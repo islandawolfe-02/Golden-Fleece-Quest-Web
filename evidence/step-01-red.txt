@@ -1,0 +1,11 @@
+# step 01 RED: probes must fail but no rules exist yet (executed on work laptop (WSL, 2026-11-28))
+# parent SHA: 7de97907af6f7bebf56b8b448c1c2b1ecff984ea (main, step 0); tree: uncommitted step-01 work
+# command: scripts/run-tests.sh probes
+FAIL any-probe.ts: the gate passed, it must fail
+FAIL non-null-probe.ts: the gate passed, it must fail
+FAIL magic-number-probe.ts: the gate passed, it must fail
+FAIL brace-probe.ts: the gate passed, it must fail
+FAIL inner-html-probe.tsx: the gate passed, it must fail
+OK   implicit-any-probe.ts: failed with TS7006
+FAILED 5 probe(s)
+EXIT=5

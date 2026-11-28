@@ -1,0 +1,3 @@
+# npm audit (full tree) (executed on work laptop (WSL, 2026-11-28)); parent SHA 7de97907af6f7bebf56b8b448c1c2b1ecff984ea
+found 0 vulnerabilities
+EXIT=0

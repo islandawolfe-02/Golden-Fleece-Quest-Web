@@ -1,0 +1,10 @@
+# step 01 RED 2 (corrected magic-number probe; rule-free eslint config and strict:false tsconfig swapped in temporarily, then restored) (executed on work laptop (WSL, 2026-11-28))
+# parent SHA: 7de97907af6f7bebf56b8b448c1c2b1ecff984ea (main, step 0)
+FAIL any-probe.ts: the gate passed, it must fail
+FAIL non-null-probe.ts: the gate passed, it must fail
+FAIL magic-number-probe.ts: the gate passed, it must fail
+FAIL brace-probe.ts: the gate passed, it must fail
+FAIL inner-html-probe.tsx: the gate passed, it must fail
+FAIL implicit-any-probe.ts: the gate passed, it must fail
+FAILED 6 probe(s)
+EXIT=6
