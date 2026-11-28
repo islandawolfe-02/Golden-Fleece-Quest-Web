@@ -1,0 +1,20 @@
+parent SHA 193a28c; executed on work laptop (WSL, 2026-11-28); npm test BEFORE the timeout fix, run 2
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web[39m
+
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 100[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 18:34:23
+[2m   Duration [22m 40.23s[2m (environment 87%, setup 13%)[22m
+
+
+real	0m44.496s
+user	0m3.036s
+sys	0m2.300s
+exit=0
