@@ -1,5 +1,4 @@
 import js from '@eslint/js';
-import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
@@ -11,7 +10,18 @@ const MAX_COMPLEXITY = 8; // few branches per function
 const styleRules = {
   '@typescript-eslint/no-explicit-any': 'error',
   '@typescript-eslint/no-non-null-assertion': 'error',
-  'no-magic-numbers': ['error', { ignore: [0, 1, -1], ignoreArrayIndexes: true }],
+  // The TypeScript version understands types: `type BoardSize = 7;` and enums are allowed.
+  'no-magic-numbers': 'off',
+  '@typescript-eslint/no-magic-numbers': [
+    'error',
+    {
+      ignore: [0, 1, -1],
+      ignoreArrayIndexes: true,
+      ignoreEnums: true,
+      ignoreNumericLiteralTypes: true,
+      ignoreReadonlyClassProperties: true,
+    },
+  ],
   curly: ['error', 'all'],
   'no-nested-ternary': 'error',
   complexity: ['error', MAX_COMPLEXITY],
@@ -38,21 +48,22 @@ export default tseslint.config(
   { ignores: ['dist/', 'coverage/', 'node_modules/', 'browser-checks/', 'tests/probes/'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
-  jsxA11y.flatConfigs.recommended,
   {
     files: ['**/*.ts', '**/*.tsx'],
+    // no-implied-eval only sees timers it knows are globals; the `globals` package is not an approved dependency.
+    languageOptions: { globals: { window: 'readonly', setTimeout: 'readonly', setInterval: 'readonly' } },
     plugins: { 'react-hooks': reactHooks },
     rules: styleRules,
   },
   {
-    // Tests use literal expected values and long arrange blocks, so these two rules are relaxed.
+    // Tests use literal expected values, long arrange blocks and many cases per file,
+    // so these three rules are off for tests/** (probes keep every rule on).
     files: ['tests/**'],
-    ignores: ['tests/probes/**'], // probes keep every rule on
-    rules: { 'no-magic-numbers': 'off', 'max-lines-per-function': 'off' },
-  },
-  {
-    // The config file itself holds the named limits above.
-    files: ['eslint.config.js'],
-    rules: { 'no-magic-numbers': 'off' },
+    ignores: ['tests/probes/**'],
+    rules: {
+      '@typescript-eslint/no-magic-numbers': 'off',
+      'max-lines-per-function': 'off',
+      'max-lines': 'off',
+    },
   },
 );

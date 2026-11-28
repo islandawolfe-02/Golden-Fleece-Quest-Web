@@ -1,0 +1,27 @@
+# step 01a GREEN-probes (executed on work laptop (WSL, 2026-11-28))
+# parent SHA: 107b39a (main); tree: uncommitted step-01a work
+# command: npm run probes
+
+> golden-fleece-quest-web@0.0.0 probes
+> bash scripts/run-tests.sh probes
+
+OK   any-probe.ts: failed with @typescript-eslint/no-explicit-any
+OK   non-null-probe.ts: failed with @typescript-eslint/no-non-null-assertion
+OK   magic-number-probe.ts: failed with @typescript-eslint/no-magic-numbers
+OK   brace-probe.ts: failed with curly
+OK   inner-html-probe.tsx: failed with no-restricted-syntax
+OK   eqeqeq-probe.ts: failed with eqeqeq
+OK   nested-ternary-probe.ts: failed with no-nested-ternary
+OK   console-probe.ts: failed with no-console
+OK   eval-probe.ts: failed with no-eval
+FAIL implied-eval-probe.ts: the gate passed, it must fail
+OK   new-func-probe.ts: failed with no-new-func
+OK   complexity-probe.ts: failed with complexity
+OK   max-lines-per-function-probe.ts: failed with max-lines-per-function
+OK   max-lines-probe.ts: failed with max-lines
+OK   rules-of-hooks-probe.tsx: failed with react-hooks/rules-of-hooks
+OK   exhaustive-deps-probe.tsx: failed with react-hooks/exhaustive-deps
+OK   allowed-type-literal-ok.ts: passed as required
+OK   implicit-any-probe.ts: failed with TS7006
+FAILED 1 of 18 probe(s)
+EXIT=1

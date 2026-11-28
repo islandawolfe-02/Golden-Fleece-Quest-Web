@@ -1,0 +1,8 @@
+# step 01a GREEN-typecheck (executed on work laptop (WSL, 2026-11-28))
+# parent SHA: 107b39a (main); tree: uncommitted step-01a work
+# command: npm run typecheck
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+EXIT=0

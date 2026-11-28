@@ -1,0 +1,17 @@
+# step 01a GREEN-build (executed on work laptop (WSL, 2026-11-28))
+# parent SHA: 107b39a (main); tree: uncommitted step-01a work
+# command: npm run build
+
+> golden-fleece-quest-web@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 15 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.33 kB │ gzip:  0.23 kB
+dist/assets/index-Cab7h1-j.js  219.14 kB │ gzip: 68.53 kB
+
+✓ built in 201ms
+EXIT=0

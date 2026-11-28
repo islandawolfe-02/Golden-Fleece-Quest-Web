@@ -1,0 +1,5 @@
+# step 01a GREEN-hygiene (executed on work laptop (WSL, 2026-11-28))
+# parent SHA: 107b39a (main); tree: uncommitted step-01a work
+# command: bash scripts/check-repo-hygiene.sh
+PASS check-repo-hygiene (4 checks)
+EXIT=0

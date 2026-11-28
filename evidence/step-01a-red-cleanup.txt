@@ -1,0 +1,34 @@
+# step 01a RED: RTL never cleans up (executed on work laptop (WSL, 2026-11-28))
+# parent SHA: 107b39a (main); tree: uncommitted step-01a work (setup file exists but is not wired in vite.config.ts yet)
+# command: npm test
+   [32m✓[39m App renders the title as the level 1 heading[32m 81[2mms[22m[39m
+[31m   [31m×[31m App renders only one title when rendered a second time in the same file[39m[32m 8[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/App.test.tsx[2m > [22mApp renders only one title when rendered a second time in the same file
+[31m[1mAssertionError[22m: expected 2 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+[36m [2m❯[22m tests/unit/App.test.tsx:[2m18:27[22m[39m
+    [90m 16|[39m   [35mconst[39m headings [33m=[39m screen[33m.[39m[34mgetAllByRole[39m([32m'heading'[39m[33m,[39m { level[33m:[39m [34m1[39m })[33m;[39m
+    [90m 17|[39m
+    [90m 18|[39m   [34mexpect[39m(headings[33m.[39mlength)[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m 19|[39m })[33m;[39m
+    [90m 20|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 18:00:27
+[2m   Duration [22m 44.94s[2m (environment 90%, import 10%)[22m
+
+EXIT=1
