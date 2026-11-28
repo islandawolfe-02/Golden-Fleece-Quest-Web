@@ -1,0 +1,16 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA d1b27e0; npm test rerun 3
+[31m[1mCaused by: Error[22m: [vitest-pool-runner]: Timeout waiting for worker to respond[39m
+[90m [2m❯[22m Timeout.<anonymous> node_modules/vitest/dist/chunks/index.6pLw0FLK.js:[2m5477:58[22m[39m
+[90m [2m❯[22m listOnTimeout node:internal/timers:[2m585:17[22m[39m
+[90m [2m❯[22m process.processTimers node:internal/timers:[2m521:7[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+
+
+[2m Test Files [22m [2mno tests[22m
+[2m      Tests [22m [2mno tests[22m
+[2m     Errors [22m [1m[31m1 error[39m[22m
+[2m   Start at [22m 19:17:38
+[2m   Duration [22m 60.09s
+
+exit 1

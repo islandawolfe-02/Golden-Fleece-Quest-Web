@@ -1,0 +1,6 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA d1b27e0; RED: selftest added, lookup unchanged
+old lookup demo (the bug): grep -F "any-probe.ts: " on a report holding only implicit-any-probe.ts:
+implicit-any-probe.ts: @typescript-eslint/no-explicit-any
+  -> matched (BUG)
+usage: bash scripts/run-tests.sh probes
+exit 2

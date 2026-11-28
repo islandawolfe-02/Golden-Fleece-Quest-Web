@@ -49,5 +49,19 @@ else
   echo "$start_output"
 fi
 
+# 5. The supplied-checker wrapper trusts ONLY the checker's exit code (a stub stands in for the real checker).
+stub_dir=$(mktemp -d)
+printf 'echo "PASS browser checks"
+exit 1
+' >"$stub_dir/pass-line-then-fail.sh"
+printf 'echo "PASS browser checks"
+exit 0
+' >"$stub_dir/pass.sh"
+CHECKER_STUB="$stub_dir/pass-line-then-fail.sh" CHECKER_LOG_DIR="$stub_dir"   bash scripts/run-supplied-checker.sh "http://127.0.0.1:1/" success >/dev/null 2>&1
+check "run-supplied-checker exits non-zero when the checker exits 1 even after a PASS line" "$([ $? -eq 1 ]; echo $?)"
+CHECKER_STUB="$stub_dir/pass.sh" CHECKER_LOG_DIR="$stub_dir"   bash scripts/run-supplied-checker.sh "http://127.0.0.1:1/" success >/dev/null 2>&1
+check "run-supplied-checker exits 0 when the checker exits 0" "$?"
+rm -rf "$stub_dir"
+
 if [ "$failures" -eq 0 ]; then echo "PASS harness-selftest"; else echo "FAILED $failures"; fi
 exit "$failures"

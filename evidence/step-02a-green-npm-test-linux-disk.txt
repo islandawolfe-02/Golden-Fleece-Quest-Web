@@ -1,0 +1,16 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA d1b27e0 + step-02a working tree, copied to the Linux disk (~/gfq-copy, node_modules copied) because npm test timed out 3 times on /mnt/c
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/gfq-copy[39m
+
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 147[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 19:25:37
+[2m   Duration [22m 1.84s[2m (environment 67%, setup 15%, tests 9%, transform 7%, import 1%, worker 1%)[22m
+
+exit 0
