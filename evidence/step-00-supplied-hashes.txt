@@ -1,0 +1,5 @@
+# SHA-256 of the supplied checker files, copied byte-identical from Week 5/Assests/integrated-release/browser/ (executed on work laptop (WSL, 2026-11-28))
+799eaf7c18ca83df7336d5fa760404bc7d66c0bb28f0611a84beb78ecf961f90  browser-checks/supplied/rehearse.mjs
+52a8ae29335b515738653c0973f195558cda24563e2c67d7f76ecd7bf72cc222  browser-checks/supplied/package.json
+97c8e37a981f974ff7a9dc9276dbb679612323afa083bdcf5701e3176ce2193f  browser-checks/supplied/package-lock.json
+# .gitignore also copied (not hashed by the guard)

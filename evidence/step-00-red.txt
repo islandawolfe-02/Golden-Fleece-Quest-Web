@@ -1,0 +1,5 @@
+# RED: guard run before the supplied files are imported (executed on work laptop (WSL, 2026-11-28))
+# parent SHA: none (root commit). Tested tree = the commit that adds this file.
+FAIL supplied_checker_files_are_unchanged: evidence/step-00-supplied-hashes.txt is missing
+FAILED 1
+EXIT=1

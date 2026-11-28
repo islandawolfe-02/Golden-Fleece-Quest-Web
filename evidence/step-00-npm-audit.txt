@@ -1,0 +1,4 @@
+# npm audit --omit=dev in browser-checks/supplied (lockfile only, no install) (executed on work laptop (WSL, 2026-11-28))
+# npm: 9.2.0  node: v22.22.1
+found 0 vulnerabilities
+EXIT=0
