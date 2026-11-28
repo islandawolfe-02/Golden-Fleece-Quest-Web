@@ -1,0 +1,13 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA d1b27e0; RED: selftest added, lookup unchanged
+old lookup demo (the bug): grep -F "any-probe.ts: " on a report holding only implicit-any-probe.ts:
+implicit-any-probe.ts: @typescript-eslint/no-explicit-any
+  -> matched (BUG)
+OK   selftest: a probe missing from the report fails (no substring match)
+OK   selftest: a bad probe reporting no rule fails
+OK   selftest: a bad probe reporting the wrong rule fails
+OK   selftest: an -ok probe reporting a rule fails
+FAIL selftest: a bad probe reporting its rule passes (expected 0 failure(s), got 1)
+FAIL selftest: an -ok probe reporting nothing passes (expected 0 failure(s), got 1)
+OK   selftest: an -ok probe missing from the report fails
+FAILED 2 of 7 probe(s)
+exit 2
