@@ -1,0 +1,13 @@
+parent SHA 193a28c; executed on work laptop (WSL, 2026-11-28); final tree check
+
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+lint=0
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 18:59:04
+[2m   Duration [22m 51.19s[2m (environment 83%, setup 16%, transform 1%)[22m
+
+test=0
