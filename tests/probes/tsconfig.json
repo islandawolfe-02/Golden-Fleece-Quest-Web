@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": ["implicit-any-probe.ts"],
+  "exclude": [],
+  "compilerOptions": { "noEmit": true }
+}

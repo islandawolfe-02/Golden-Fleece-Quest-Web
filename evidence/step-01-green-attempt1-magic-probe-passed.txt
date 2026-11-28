@@ -1,0 +1,64 @@
+# step 01 GREEN (executed on work laptop (WSL, 2026-11-28)); node v22.22.1 npm 9.2.0
+# parent SHA: 7de97907af6f7bebf56b8b448c1c2b1ecff984ea (main, step 0); tree: uncommitted step-01 work (committed as the step-01 commit)
+
+## scripts/run-tests.sh probes
+OK   any-probe.ts: failed with no-explicit-any
+OK   non-null-probe.ts: failed with no-non-null-assertion
+FAIL magic-number-probe.ts: the gate passed, it must fail
+OK   brace-probe.ts: failed with curly
+OK   inner-html-probe.tsx: failed with no-restricted-syntax
+OK   implicit-any-probe.ts: failed with TS7006
+FAILED 1 probe(s)
+EXIT=1
+
+## npm run lint
+
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+EXIT=0
+
+## npm run typecheck
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+EXIT=0
+
+## npm test
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web[39m
+
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 72[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 17:27:52
+[2m   Duration [22m 29.66s[2m (environment 79%, import 20%)[22m
+
+EXIT=0
+
+## npm run build
+
+> golden-fleece-quest-web@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 15 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.33 kB │ gzip:  0.23 kB
+dist/assets/index-Cab7h1-j.js  219.14 kB │ gzip: 68.53 kB
+
+✓ built in 449ms
+EXIT=0
+
+## scripts/check-repo-hygiene.sh
+PASS check-repo-hygiene (4 checks)
+EXIT=0
+finished
