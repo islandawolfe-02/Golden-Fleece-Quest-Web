@@ -1,0 +1,18 @@
+# step 01a GREEN-test (executed on work laptop (WSL, 2026-11-28))
+# parent SHA: 107b39a (main); tree: uncommitted step-01a work
+# command: npm run test
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web
+
+ ✓ tests/unit/App.test.tsx (2 tests) 82ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  18:09:20
+   Duration  28.30s (environment 86%, setup 13%)
+
+EXIT=0

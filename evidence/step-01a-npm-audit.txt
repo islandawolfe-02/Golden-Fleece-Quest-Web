@@ -1,0 +1,5 @@
+# step 01a audit (executed on work laptop (WSL, 2026-11-28))
+# parent SHA: 107b39a (main); tree: uncommitted step-01a work
+# command: npm audit --omit=dev
+found 0 vulnerabilities
+EXIT=0
