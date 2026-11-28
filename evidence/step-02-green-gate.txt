@@ -1,0 +1,48 @@
+parent SHA 193a28c; executed on work laptop (WSL, 2026-11-28); full gate after step 2
+spare ports closed
+== npm run lint
+
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+exit=0
+== npm run typecheck
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+exit=0
+== npm run build
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.33 kB │ gzip:  0.23 kB
+dist/assets/index-Cab7h1-j.js  219.14 kB │ gzip: 68.53 kB
+
+✓ built in 498ms
+exit=0
+== npm test
+[2m Test Files [22m [2mno tests[22m
+[2m      Tests [22m [2mno tests[22m
+[2m     Errors [22m [1m[31m1 error[39m[22m
+[2m   Start at [22m 18:44:54
+[2m   Duration [22m 60.06s
+
+exit=1
+== bash scripts/check-repo-hygiene.sh
+PASS check-repo-hygiene (4 checks)
+exit=0
+== npm audit (browser-checks/supplied, full)
+found 0 vulnerabilities
+exit=0
+== npm audit --omit=dev (app)
+found 0 vulnerabilities
+exit=0
+?? evidence/step-02-green-gate.txt
+?? evidence/step-02-green-selftest.txt
+?? evidence/step-02-red-attempt1-server-not-running.txt
+?? evidence/step-02-red.txt
+?? evidence/supplied-checker-success-20261128T184115Z.txt
+?? evidence/supplied-checker-success-20261128T184231Z.txt
+?? evidence/supplied-checker-success-20261128T184255Z.txt
+?? scripts/run-supplied-checker.sh
+?? tests/e2e/

@@ -1,0 +1,30 @@
+parent SHA 193a28c (tested tree: branch feat/step-02-supplied-checker-harness at 6568b60 + the new scripts); executed on work laptop (WSL, 2026-11-28)
+RED: supplied checker against the step-1 page, hint mode success
+
+added 2 packages in 3s
+supplied checker against: http://127.0.0.1:5173/?boardId=reference (hint mode success)
+playwright: Version 1.61.0
+chromium: 149.0.7827.55
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5173/?boardId=reference
+Call log:
+[2m  - navigating to "http://127.0.0.1:5173/?boardId=reference", waiting until "load"[22m
+
+    at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:19:14 {
+  log: [
+    '  - navigating to "http://127.0.0.1:5173/?boardId=reference", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.22.1
+checker exit code: 1
+log kept: /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/evidence/supplied-checker-success-20261128T184231Z.txt
+exit=1
+
+real	0m9.707s
+user	0m3.019s
+sys	0m1.131s
