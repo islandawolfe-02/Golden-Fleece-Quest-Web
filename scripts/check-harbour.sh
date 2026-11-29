@@ -172,7 +172,7 @@ check_tls() {
 }
 
 check_errors_limits_log() {
-  local file="$1" conf="$2" code
+  local file="$1" conf="$2" code log_format
   for code in 429 413 502 504; do
     matches "error_page[[:space:]]+$code[[:space:]]" "$conf" || fail "$file" "json-error-missing" "no error_page for $code"
   done
@@ -181,7 +181,9 @@ check_errors_limits_log() {
     fail "$file" "json-error-code" "the 429 and 413 answers must use the services' codes TOO_MANY_REQUESTS and PAYLOAD_TOO_LARGE"
   matches '^[[:space:]]*limit_req_zone[[:space:]]' "$conf" && matches '^[[:space:]]*client_max_body_size[[:space:]]' "$conf" ||
     fail "$file" "limits-missing" "limit_req_zone and client_max_body_size must both be set"
-  matches 'log_format[[:space:]]+[a-z_]+[[:space:]]+escape=json' "$conf" && matches '"requestId":"\$request_id"' "$conf" && ! matches '"request_id"' "$conf" ||
+  # Only the log_format statement counts (the JSON error pages also carry requestId): its lines up to the first ";".
+  log_format="$(awk '/log_format/ { on = 1 } on { print } on && /;[[:space:]]*$/ { exit }' <<<"$conf")"
+  matches 'log_format[[:space:]]+[a-z_]+[[:space:]]+escape=json' "$log_format" && matches '"requestId":"\$request_id"' "$log_format" && ! matches '"request_id"' "$log_format" ||
     fail "$file" "access-log-request-id" "the JSON access log needs escape=json and the one key requestId (ADR 0009), not request_id"
 }
 
