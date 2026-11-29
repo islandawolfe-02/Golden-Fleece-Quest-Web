@@ -1,12 +1,12 @@
 // The whole game screen's state in one place: the active session, the server snapshot, busy, and the voyage actions.
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Board, GameState, SessionSnapshot } from '../api/types';
 import { boardIdFromUrl } from './boardIdFromUrl';
 import { useBusy } from './useBusy';
 import { makeOpenActions } from './openActions';
 import { phaseOf, type Phase } from './phase';
 import { useOpenSession } from './useOpenSession';
-import { forgetSavedId, rememberOpened, useResumeOnLoad } from './useSavedVoyage';
+import { rememberOpened, useResumeOnLoad, useSavedVoyageNotes } from './useSavedVoyage';
 import { usePreviewBoard } from './usePreviewBoard';
 import { useSessionSnapshot } from './useSessionSnapshot';
 import { useVoyage, type Voyage } from './useVoyage';
@@ -22,6 +22,9 @@ export interface Game {
   isNewVoyage: boolean;
   /** The voyage saved before a reload was not found on the server, so it was forgotten (a notice says so). */
   savedVoyageGone: boolean;
+  /** The voyage saved before a reload would not open (an outage), so it is kept; Forget this voyage drops it. */
+  savedVoyageKept: boolean;
+  forgetSavedVoyage: () => void;
   isBusy: boolean;
   /** The server says the voyage is still going (never worked out here) and no 429 or 503 wait is running. */
   canMove: boolean;
@@ -50,36 +53,36 @@ function isTheNewVoyage(activeId: string | null, newVoyageId: string | null): bo
 }
 
 /** What the page notes each time a session becomes active, and the notice for a saved voyage the server forgot. */
-function useOpenedNotes(activeId: string | null, setActiveId: (id: string) => void, setIdText: (text: string) => void) {
+function useOpenedNotes(setActiveId: (id: string) => void, setIdText: (text: string) => void) {
   // The id of the voyage that New game made, so only that one plays the rock slide; a Load session clears it.
   const [newVoyageId, setNewVoyageId] = useState<string | null>(null);
-  const [savedVoyageGone, setSavedVoyageGone] = useState(false);
+  const saved = useSavedVoyageNotes(() => setIdText(''));
+  // A ref, not the id of the render that made this handler: the open can finish after later renders.
+  const lastOpenedId = useRef<string | null>(null);
   function onOpened(sessionId: string, isNewGame: boolean): void {
+    const previousId = lastOpenedId.current;
+    lastOpenedId.current = sessionId;
     setActiveId(sessionId);
     setNewVoyageId(isNewGame ? sessionId : null);
     setIdText(sessionId);
-    setSavedVoyageGone(false);
-    rememberOpened(sessionId, isNewGame, activeId);
+    saved.clear();
+    rememberOpened(sessionId, isNewGame, previousId);
   }
-  function onSavedVoyageGone(): void {
-    forgetSavedId();
-    setSavedVoyageGone(true);
-  }
-  return { newVoyageId, savedVoyageGone, onOpened, onSavedVoyageGone };
+  return { newVoyageId, saved, onOpened };
 }
 
 export function useGame(): Game {
   const boardId = boardIdFromUrl(window.location.search);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [idText, setIdText] = useState('');
-  const { newVoyageId, savedVoyageGone, onOpened, onSavedVoyageGone } = useOpenedNotes(activeId, setActiveId, setIdText);
+  const { newVoyageId, saved, onOpened } = useOpenedNotes(setActiveId, setIdText);
   const snapshot = useSessionSnapshot(activeId);
   const busy = useBusy(snapshot.dataUpdatedAt);
   const open = useOpenSession(boardId, busy, onOpened);
   const { board, state } = partsOf(snapshot.snapshot);
   // '' is never sent: the compass and the seer stay disabled until a session exists.
-  const voyage = useVoyage(activeId ?? '', busy, open.error, onSavedVoyageGone);
-  const { newGame, load, resume } = makeOpenActions(open, voyage, activeId, idText, setIdText, onSavedVoyageGone);
+  const voyage = useVoyage(activeId ?? '', busy, open.error, saved.onGone);
+  const { newGame, load, resume } = makeOpenActions(open, voyage, activeId, idText, setIdText, saved);
   useResumeOnLoad(resume);
   const previewBoard = usePreviewBoard(boardId);
   return {
@@ -88,7 +91,9 @@ export function useGame(): Game {
     state,
     sessionId: activeId,
     isNewVoyage: isTheNewVoyage(activeId, newVoyageId),
-    savedVoyageGone,
+    savedVoyageGone: saved.isGone,
+    savedVoyageKept: saved.isKept,
+    forgetSavedVoyage: saved.forget,
     isBusy: busy.isBusy,
     canMove: state?.status === PLAYING && !voyage.isWaiting,
     tryAgainLocked: busy.isBusy || voyage.isWaiting,

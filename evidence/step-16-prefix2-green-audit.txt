@@ -1,0 +1,4 @@
+parent: fc517f80ab290b9358ccf508df9469eb54625853 (branch test/step-16-our-own-end-to-end-tests); executed on work laptop (WSL, 2026-11-29)
+command: npm audit
+found 0 vulnerabilities
+exit: 0

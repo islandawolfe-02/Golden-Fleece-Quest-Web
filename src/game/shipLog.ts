@@ -33,13 +33,28 @@ export function shipLogKey(sessionId: string): string {
   return `${SHIP_LOG_KEY_PREFIX}${sessionId}`;
 }
 
+// localStorage is untrusted input (anyone can edit it), so each saved entry is checked before it is shown.
+// The limits are far above anything the game writes: a day is at most a board's move budget, a line is one sentence.
+const MAXIMUM_DAY = 1000;
+const MAXIMUM_DIRECTION_LENGTH = 10;
+const MAXIMUM_TEXT_LENGTH = 300;
+const MAXIMUM_REQUEST_ID_LENGTH = 100;
+
+function isShortText(value: unknown, maximumLength: number): value is string {
+  return typeof value === 'string' && value.length <= maximumLength;
+}
+
+function isDay(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= MAXIMUM_DAY;
+}
+
 function isEntry(value: unknown): value is ShipLogEntry {
   if (typeof value !== 'object' || value === null) {
     return false;
   }
   const entry = value as Record<string, unknown>;
-  const hasRequestId = entry.requestId === null || typeof entry.requestId === 'string';
-  return typeof entry.day === 'number' && typeof entry.direction === 'string' && typeof entry.text === 'string' && hasRequestId;
+  const hasRequestId = entry.requestId === null || isShortText(entry.requestId, MAXIMUM_REQUEST_ID_LENGTH);
+  return isDay(entry.day) && isShortText(entry.direction, MAXIMUM_DIRECTION_LENGTH) && isShortText(entry.text, MAXIMUM_TEXT_LENGTH) && hasRequestId;
 }
 
 /** The saved log for a session. Anything unreadable, or not a list of entries, gives an empty log. */
