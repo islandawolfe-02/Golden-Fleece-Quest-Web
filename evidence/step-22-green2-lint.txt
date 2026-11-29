@@ -1,0 +1,9 @@
+parent 9cbc927; HEAD 90e4cc59c69b392b47c5e73c42ce19e05c630f39 (dirty: uncommitted changes included); executed on work laptop (WSL, 2026-11-29)
+$ npx eslint . --quiet
+
+/home/<wsl-user>/gates.fyfmPo/src/game/voyageParts.ts
+  6:15  error  'GameState' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)
+
+exit code: 1

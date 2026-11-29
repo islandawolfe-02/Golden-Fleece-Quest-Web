@@ -121,8 +121,8 @@ describe('the ship\'s log', () => {
     await moveAndSettle('south');
     expect(logLines()).toEqual(['Day 1: The Argo rows east past the Clashing Rocks.', 'Day 1: The Argo turns back. That way is blocked. ref req-4f2a']);
   });
+
   test('the polite status line gives the facts and the log tells the same move as a story', async () => {
-  test('the polite status line says the same words as the log', async () => {
     renderApp([START, MOVED]);
     await openVoyage();
 
@@ -149,7 +149,7 @@ describe('the ship\'s log', () => {
 
     renderApp([MOVED]);
 
-    await waitFor(() => expect(logLines()).toEqual(['Day 1: The Argo rows east past the Clashing Rocks.']));
+    await waitFor(() => expect(logLines()).toEqual(['Day 1: Moved east to (1,0). 5 moves left.'])); // the saved text is shown as it was saved
     expect(element('.log-resumed').textContent).toBe('Voyage resumed at day 1');
   });
 

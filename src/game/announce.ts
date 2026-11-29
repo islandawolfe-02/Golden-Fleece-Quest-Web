@@ -5,6 +5,7 @@ import type { GameState } from '../api/types';
 
 const WON_STATUS = 'won';
 const PLAYING_STATUS = 'playing';
+const LOST_STATUS = 'lost';
 
 function movesLeftText(movesRemaining: number): string {
   return `${movesRemaining} ${movesRemaining === 1 ? 'move' : 'moves'} left.`;
@@ -28,6 +29,10 @@ export function describeOpened(state: GameState | null): string {
 export function describeMove(direction: Direction, before: GameState | null, after: GameState): string {
   if (after.status === WON_STATUS) {
     return `The Golden Fleece is won, with score ${after.score}.`;
+  }
+  if (after.status === LOST_STATUS) {
+    // The server ends a voyage as lost when the provisions run out, or (generated boards) when the Argo hits a rock or the edge.
+    return after.movesRemaining > 0 ? 'The Argo was wrecked. The voyage is over.' : 'The provisions are gone. The voyage is over.';
   }
   if (after.status !== PLAYING_STATUS) {
     return `The voyage is over: ${after.status}.`;

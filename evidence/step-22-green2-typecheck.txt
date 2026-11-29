@@ -1,0 +1,5 @@
+parent 9cbc927; HEAD 90e4cc59c69b392b47c5e73c42ce19e05c630f39 (dirty: uncommitted changes included); executed on work laptop (WSL, 2026-11-29)
+$ npx tsc --noEmit
+src/game/voyageParts.ts(6,1): error TS6133: 'GameState' is declared but its value is never read.
+tests/unit/step15Prefix.test.tsx(64,8): error TS2739: Type '{ key: string; state: { status: string; position: Position; movesRemaining: number; score: number; collected: string[]; }; }' is missing the following properties from type 'LostPanelProps': board, lastDirection
+exit code: 2

@@ -1,0 +1,83 @@
+/* The end scenes (row 22): the win, running out of provisions, and the wreck. The wreck is the one strong moment:
+   the chart shakes and the cracked hull flashes once. Under prefers-reduced-motion both are off and the wreck is a still picture. */
+.fleece {
+  display: inline-block;
+  width: 5rem;
+  height: 5rem;
+}
+
+.fleece svg {
+  width: 100%;
+  height: 100%;
+  /* The glow is still (never animated): it is all a player who asked for less motion sees. */
+  filter: drop-shadow(0 0 0.75rem var(--color-fleece-gold));
+}
+
+.panel-lost {
+  padding: 1rem;
+  border: 2px solid var(--color-rock-slate);
+  border-radius: 0.5rem;
+}
+
+.panel-lost p,
+.panel-won p {
+  margin: 0.25rem 0;
+}
+
+.wreck-art {
+  position: relative;
+  max-width: 16rem;
+}
+
+.wreck-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wreck-hull { fill: var(--art-ink); stroke: var(--color-fleece-gold); stroke-width: 1; stroke-linejoin: round; }
+.wreck-crack { fill: none; stroke: var(--color-sea-foam); stroke-width: 1.5; }
+.wreck-mast { fill: none; stroke: var(--art-parchment); stroke-width: 1.6; stroke-linecap: round; }
+.wreck-rock { fill: var(--color-rock-slate); stroke: var(--art-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.wreck-splash { fill: none; stroke: var(--color-sea-foam); stroke-width: 1.4; stroke-linecap: round; }
+.wreck-drop { fill: var(--color-sea-foam); }
+.wreck-wave { fill: none; stroke: var(--color-sea-foam); stroke-width: 1.5; opacity: 0.7; }
+
+/* The cracked-hull flash: a pale red wash over the picture, gone in under half a second. */
+.wreck-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--color-storm-signal);
+  opacity: 0;
+  pointer-events: none;
+  animation: flash 0.45s ease-out;
+}
+
+@keyframes flash {
+  0% { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+
+/* The chart shakes once when a wreck is made on this page. */
+main[data-wreck="fresh"] .chart-art {
+  animation: shake 0.5s ease-out;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  15% { transform: translateX(-8px); }
+  35% { transform: translateX(8px); }
+  55% { transform: translateX(-5px); }
+  75% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wreck-flash {
+    animation: none;
+  }
+
+  main[data-wreck="fresh"] .chart-art {
+    animation: none;
+  }
+}
