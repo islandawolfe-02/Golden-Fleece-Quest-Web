@@ -111,10 +111,46 @@ dir=$(broken ci.yml 's/^jobs:/jobs:\n  deploy:\n    runs-on: ubuntu-latest\n    
 expect "a deploy command in a workflow fails" 1 deploy-command bash scripts/check-workflows.sh "$dir"
 dir=$(broken ci.yml 's/hint_mode: \[success, validation, timeout\]/hint_mode: [success]/')
 expect "the e2e matrix without all three hint modes fails" 1 hint-mode-matrix bash scripts/check-workflows.sh "$dir"
-dir=$(broken ci.yml 's/^  push:/  pull_request_review:/')
-expect "ci.yml that does not run on push fails" 1 attribution-check-not-on-push bash scripts/check-workflows.sh "$dir"
+dir=$(broken ci.yml 's/^  pull_request:/  pull_request_review:/')
+expect "ci.yml that does not run on pull_request fails" 1 ci-trigger bash scripts/check-workflows.sh "$dir"
+dir=$(broken ci.yml 's/^  workflow_call:/  push:\n  workflow_call:/')
+expect "ci.yml that also runs on push (a duplicate run) fails" 1 ci-trigger bash scripts/check-workflows.sh "$dir"
+# PENDING is never green: no workflow script may end with exit 0 after a PENDING message, and the missing compose file must fail.
+dir=$(broken ci.yml '0,/run: |/s//&\n          exit 0/')
+expect "a run: script with exit 0 (a PENDING that reads as a pass) fails" 1 pending-reads-as-pass bash scripts/check-workflows.sh "$dir"
+dir=$(broken ci.yml 's/exit 3/exit 4/g')
+expect "a missing compose file that does not exit 3 fails" 1 compose-missing-not-failing bash scripts/check-workflows.sh "$dir"
+dir=$(broken ci.yml 's/^  e2e:/  e2e:\n    continue-on-error: true/')
+expect "continue-on-error on a job fails" 1 continue-on-error bash scripts/check-workflows.sh "$dir"
+dir=$(broken publish.yml '0,/needs: \[ci\]/s//needs: []/')
+expect "push-image that does not wait for ci fails" 1 publish-without-ci bash scripts/check-workflows.sh "$dir"
+# The release environment: GitHub creates a missing one with no reviewers, so the jobs stop unless the owner confirmed the setup.
+dir=$(broken rollback.yml '/RELEASE_ENVIRONMENT_READY/d')
+expect "rollback without the release-environment guard fails" 1 release-guard-missing bash scripts/check-workflows.sh "$dir"
+dir=$(broken publish.yml '/RELEASE_ENVIRONMENT_READY/d')
+expect "move-release-tag without the release-environment guard fails" 1 release-guard-missing bash scripts/check-workflows.sh "$dir"
+dir=$(broken ci.yml '0,/persist-credentials: false/{/persist-credentials: false/d}')
+expect "a checkout that keeps the credentials fails" 1 checkout-persists-credentials bash scripts/check-workflows.sh "$dir"
+dir=$(broken publish.yml '0,/persist-credentials: false/{/persist-credentials: false/d}')
+expect "a checkout in publish.yml that keeps the credentials fails" 1 checkout-persists-credentials bash scripts/check-workflows.sh "$dir"
 dir=$(broken publish.yml 's/refusing: \${IMAGE}:\${RELEASE_TAG} already exists/ok/')
 expect "publish that may overwrite an existing version tag fails" 1 version-tag-overwrite bash scripts/check-workflows.sh "$dir"
+
+# check-yaml.sh: every YAML file under .github must parse (the services repo once had an invalid ci.yml). No PyYAML is PENDING (3).
+yaml=tests/ci/fixtures/yaml
+# yaml_alone <fixture>: a fresh folder holding only that fixture; prints the folder.
+yaml_alone() { local d; d=$(mktemp -d "$work/yaml.XXXXXX") && cp "$yaml/$1" "$d/"; echo "$d"; }
+mkdir "$work/only-good" && cp $yaml/good.yml "$work/only-good/"
+expect "the real .github folder parses" 0 - bash scripts/check-yaml.sh .github
+expect "a good file parses" 0 - bash scripts/check-yaml.sh "$work/only-good"
+expect "a bad indent fails" 1 yaml-parse-error bash scripts/check-yaml.sh "$(yaml_alone bad-indent.yml)"
+expect "an unclosed bracket fails" 1 yaml-parse-error bash scripts/check-yaml.sh "$(yaml_alone unclosed.yml)"
+expect "a list at the top fails" 1 yaml-not-a-mapping bash scripts/check-yaml.sh "$(yaml_alone not-a-mapping.yml)"
+expect "an empty file fails" 1 yaml-not-a-mapping bash scripts/check-yaml.sh "$(yaml_alone empty.yml)"
+mkdir "$work/no-yaml"
+expect "a folder with no YAML file fails" 1 yaml-none-found bash scripts/check-yaml.sh "$work/no-yaml"
+expect "a missing folder is a usage error" 2 - bash scripts/check-yaml.sh "$work/does-not-exist"
+expect "no PyYAML is PENDING (exit 3), never a pass" 3 - env GFQ_PYTHON=/bin/false bash scripts/check-yaml.sh .github
 
 if [ "$failures" -gt 0 ]; then echo "FAIL ci-selftest ($failures)"; exit 1; fi
 echo "PASS ci-selftest"

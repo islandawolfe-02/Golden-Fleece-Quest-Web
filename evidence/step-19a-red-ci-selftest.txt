@@ -1,0 +1,65 @@
+parent 16ba434; HEAD 5b12c3b302df361a5293db74f9d5b469eaf81094; executed on work laptop (WSL, 2026-11-29)
+$ bash tests/ci/ci-selftest.sh
+OK   a SHA pin with a version comment passes
+OK   a SHA pin with no comment passes
+OK   a local action passes
+OK   a tag pin fails
+OK   a branch pin fails
+OK   a short SHA fails
+OK   an uppercase SHA fails
+OK   a placeholder is PENDING (exit 3)
+OK   a tag pin beside a placeholder still fails
+OK   a missing workflow file fails
+OK   a high finding fails
+OK   a critical finding fails
+OK   a high count with no names still fails
+OK   a moderate finding passes with a warning
+OK   a clean report passes
+OK   a network error is PENDING (exit 3)
+OK   an empty output is PENDING (exit 3)
+OK   output that is not JSON is PENDING (exit 3)
+OK   a missing recorded file fails
+OK   an unknown scope is a usage error
+OK   a sentence with 'generated with' in the middle passes
+OK   the trailer words in the middle of a line pass
+OK   a co-author trailer fails
+OK   a lower-case co-author trailer fails
+OK   an indented co-author trailer fails
+OK   a 'generated with' line fails
+OK   a bulleted 'generated with' line fails
+OK   a revision range git cannot read fails
+OK   no argument is a usage error
+OK   the real workflows pass every workflow rule
+OK   a workflow with no top-level permissions fails
+OK   pull_request_target fails
+OK   a github expression inside a run: line fails
+OK   a secret other than GITHUB_TOKEN fails
+OK   publish without the release environment fails
+OK   rollback without the release environment fails
+OK   rollback outside the shared release-tag queue fails
+OK   publish outside the shared release-tag queue fails
+OK   ci.yml with packages: write fails
+OK   a deploy command in a workflow fails
+OK   the e2e matrix without all three hint modes fails
+FAIL ci.yml that does not run on pull_request fails (expected exit 1 and rule ci-trigger, got exit 1)
+FAIL ci.yml that also runs on push (a duplicate run) fails (expected exit 1 and rule ci-trigger, got exit 0)
+FAIL a run: script with exit 0 (a PENDING that reads as a pass) fails (expected exit 1 and rule pending-reads-as-pass, got exit 0)
+FAIL a missing compose file that does not exit 3 fails (expected exit 1 and rule compose-missing-not-failing, got exit 0)
+FAIL continue-on-error on a job fails (expected exit 1 and rule continue-on-error, got exit 0)
+FAIL push-image that does not wait for ci fails (expected exit 1 and rule publish-without-ci, got exit 0)
+FAIL rollback without the release-environment guard fails (expected exit 1 and rule release-guard-missing, got exit 0)
+FAIL move-release-tag without the release-environment guard fails (expected exit 1 and rule release-guard-missing, got exit 0)
+FAIL a checkout that keeps the credentials fails (expected exit 1 and rule checkout-persists-credentials, got exit 0)
+FAIL a checkout in publish.yml that keeps the credentials fails (expected exit 1 and rule checkout-persists-credentials, got exit 0)
+OK   publish that may overwrite an existing version tag fails
+FAIL the real .github folder parses (expected exit 0 and rule -, got exit 127)
+FAIL a good file parses (expected exit 0 and rule -, got exit 127)
+FAIL a bad indent fails (expected exit 1 and rule yaml-parse-error, got exit 127)
+FAIL an unclosed bracket fails (expected exit 1 and rule yaml-parse-error, got exit 127)
+FAIL a list at the top fails (expected exit 1 and rule yaml-not-a-mapping, got exit 127)
+FAIL an empty file fails (expected exit 1 and rule yaml-not-a-mapping, got exit 127)
+FAIL a folder with no YAML file fails (expected exit 1 and rule yaml-none-found, got exit 127)
+FAIL a missing folder is a usage error (expected exit 2 and rule -, got exit 127)
+FAIL no PyYAML is PENDING (exit 3), never a pass (expected exit 3 and rule -, got exit 127)
+FAIL ci-selftest (19)
+exit 1
