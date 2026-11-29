@@ -3,14 +3,14 @@
 # One run, start to finish: starts the backend (tests/e2e/composed-up.sh) and the Vite dev server, runs the
 # supplied checker against http://127.0.0.1:<web port>/?boardId=reference, then stops only what it started.
 # Everything listens on 127.0.0.1 only (owner network rule). Ports default to the SPARE range so a backend agent
-# working in the services repo on 5055-5057 is never disturbed; PORT_API, PORT_HINT, PORT_STORE, PORT_WEB override.
+# working in the services repo on 5055-5058 is never disturbed; PORT_API, PORT_HINT, PORT_STORE, PORT_HINT_SERVICE, PORT_WEB override.
 # Exit code = the checker's (0 pass, 1 a check failed), or 2 for a setup problem.
 set -u
 cd "$(dirname "$0")/../.." || exit 2
 mode="${1:-}"
 case "$mode" in success|validation|timeout) ;; *) echo "usage: bash tests/e2e/run-checker-composed.sh success|validation|timeout"; exit 2 ;; esac
 
-export PORT_API="${PORT_API:-15055}" PORT_HINT="${PORT_HINT:-15056}" PORT_STORE="${PORT_STORE:-15057}"
+export PORT_API="${PORT_API:-15055}" PORT_HINT="${PORT_HINT:-15056}" PORT_STORE="${PORT_STORE:-15057}" PORT_HINT_SERVICE="${PORT_HINT_SERVICE:-15058}"
 web_port="${PORT_WEB:-15173}"
 if (exec 3<>"/dev/tcp/127.0.0.1/$web_port") 2>/dev/null; then echo "Port $web_port is already in use. Not starting."; exit 2; fi
 

@@ -4,13 +4,15 @@
 # temp workspace: session-store, the supplied Node hint server, game-api. Prints the workspace and the api URL.
 # It does not build (building would write into the services repo) and it never kills a process it did not
 # start: `stop` only signals the pids it recorded in the workspace.
-# Ports default to the services repo's 5055-5057; PORT_API, PORT_HINT, PORT_STORE override them (used by the self-test).
+# Ports default to the services repo's 5055-5058; PORT_API, PORT_HINT (Node model), PORT_STORE, PORT_HINT_SERVICE override them (used by the self-test).
 set -u
 cd "$(dirname "$0")/../.." || exit 2
 services_repo="$(cd .. && pwd)/Golden-Fleece-Quest-Services"
 api_port="${PORT_API:-5055}"
 hint_port="${PORT_HINT:-5056}"
 store_port="${PORT_STORE:-5057}"
+# The C# hint service (backend step 12): game-api asks it, and it asks the Node model on hint_port.
+hint_service_port="${PORT_HINT_SERVICE:-5058}"
 health_wait_seconds=90 # same wait as the services repo's run-local.sh
 
 # True when something already accepts connections on the port.
@@ -18,7 +20,7 @@ port_is_busy() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
 
 check_ports() {
   local port busy=0
-  for port in "$api_port" "$hint_port" "$store_port"; do
+  for port in "$api_port" "$hint_port" "$store_port" "$hint_service_port"; do
     if port_is_busy "$port"; then
       echo "Port $port is already in use (another test run may be using it). Not starting; stop that process yourself."
       busy=1
@@ -42,8 +44,9 @@ start_backend() {
   local store_dll="$services_repo/src/SessionStore/bin/Release/net10.0/SessionStore.dll"
   local api_dll="$services_repo/src/GameApi/bin/Release/net10.0/GameApi.dll"
   local hint_server="$services_repo/hint-server/server.mjs"
+  local hint_service_dll="$services_repo/src/Hint/bin/Release/net10.0/Hint.dll"
   local file
-  for file in "$store_dll" "$api_dll" "$hint_server"; do
+  for file in "$store_dll" "$api_dll" "$hint_server" "$hint_service_dll"; do
     if [ ! -f "$file" ]; then echo "Missing $file. Build the services repo first (its scripts/run-local.sh builds it)."; return 1; fi
   done
   check_ports || return 1
@@ -57,11 +60,14 @@ start_backend() {
   echo $! >>"$work/pids"
   HINT_PORT="$hint_port" HINT_MODE="${HINT_MODE:-success}" node "$hint_server" >"$work/hint.log" 2>&1 &
   echo $! >>"$work/pids"
-  SESSION_STORE_URL="http://127.0.0.1:$store_port" HINT_URL="http://127.0.0.1:$hint_port" TRAINING_FAILURES=1 LAB_ENV=local \
+  MODEL_URL="http://127.0.0.1:$hint_port" LAB_ENV=local \
+    dotnet "$hint_service_dll" --urls "http://127.0.0.1:$hint_service_port" >"$work/hint-service.log" 2>&1 &
+  echo $! >>"$work/pids"
+  SESSION_STORE_URL="http://127.0.0.1:$store_port" HINT_URL="http://127.0.0.1:$hint_service_port" TRAINING_FAILURES=1 LAB_ENV=local \
     dotnet "$api_dll" --urls "http://127.0.0.1:$api_port" >"$work/api.log" 2>&1 &
   echo $! >>"$work/pids"
 
-  if wait_for_health "session-store" "$store_port" "$work/store.log" && wait_for_health "game-api" "$api_port" "$work/api.log"; then
+  if wait_for_health "session-store" "$store_port" "$work/store.log" && wait_for_health "hint service" "$hint_service_port" "$work/hint-service.log" && wait_for_health "game-api" "$api_port" "$work/api.log"; then
     echo "api: http://127.0.0.1:$api_port"
     echo "stop with: bash tests/e2e/composed-up.sh stop $work"
     return 0
@@ -82,6 +88,6 @@ stop_backend() {
 case "${1:-}" in
   start) start_backend ;;
   stop) stop_backend "${2:?usage: stop <workspace>}" ;;
-  check-ports) check_ports && echo "ports $api_port $hint_port $store_port are free" ;;
+  check-ports) check_ports && echo "ports $api_port $hint_port $store_port $hint_service_port are free" ;;
   *) echo "usage: bash tests/e2e/composed-up.sh start | stop <workspace> | check-ports"; exit 2 ;;
 esac
