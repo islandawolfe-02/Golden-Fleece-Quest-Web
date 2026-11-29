@@ -80,7 +80,7 @@ describe('the style sheet', () => {
     expect(summaryRule).not.toContain('display: flex');
   });
 
-  test('the chart cell leaves room for a classic scrollbar: 4.5rem is taken off 100vw', () => {
-    expect(themeCss).toContain('--cell-size: clamp(2.25rem, calc((100vw - 4.5rem) / 7), 4.5rem);');
+  test('the chart cell leaves room for a classic scrollbar: 7rem (page padding, the meander frame and a scrollbar) is taken off 100vw', () => {
+    expect(themeCss).toContain('--cell-size: clamp(2rem, calc((100vw - 7rem) / 7), 4.5rem);');
   });
 });

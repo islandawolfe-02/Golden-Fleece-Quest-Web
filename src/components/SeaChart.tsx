@@ -1,10 +1,14 @@
 // The grid. Same id, role and class names as the supplied page (#board, .cell, .wall, .player, data-x, data-y).
 // Rows are role="row" wrappers and cells role="gridcell", which is valid ARIA (the supplied cells sat in the grid directly).
+// The grid sits inside a frame of art: a meander border and a compass rose (decoration only).
 import { useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import type { Board, Position } from '../api/types';
+import type { Facing } from '../game/facing';
+import { treasureLookAt, type TreasureLook } from '../game/treasureArt';
 import type { BumpCue } from '../motion/bump';
 import { rockSlideOf, shouldPlayRockSlide, type RockSlide } from '../motion/rocks';
+import { CompassRose, MeanderFrame } from './art/ChartFrame';
 import { ChartCell, type CellKind } from './ChartCell';
 
 // Before a voyage there is no board from the server: a blank chart of this size is drawn, decorative only.
@@ -16,10 +20,13 @@ interface SeaChartProps {
   /** null before a voyage. */
   position: Position | null;
   collected: string[];
-  /** True right after New game made this voyage: the rocks slide in (never for a loaded voyage). */
+  /** True right after Play or Reset made this voyage: the rocks slide in (never for a loaded voyage). */
   isNewVoyage?: boolean;
   /** Set after a blocked move: the Argo nudges toward the rock. */
   bump?: BumpCue | null;
+  /** Which way the Argo faces, and how many times it has rowed (the oars row once for each move). */
+  facing?: Facing;
+  strokes?: number;
 }
 
 function samePlace(a: Position, x: number, y: number): boolean {
@@ -37,7 +44,16 @@ function kindAt(board: Board | null, x: number, y: number): CellKind {
   if (board.treasures.some((treasure) => samePlace(treasure, x, y))) {
     return 'treasure';
   }
-  return samePlace(board.exit, x, y) ? 'exit' : 'sea';
+  if (samePlace(board.exit, x, y)) {
+    return 'exit';
+  }
+  return samePlace(board.start, x, y) ? 'start' : 'sea';
+}
+
+/** The picture and name of the treasure at this square, by its place in the board's list. */
+function treasureAt(board: Board | null, x: number, y: number): TreasureLook | null {
+  const index = board?.treasures.findIndex((item) => samePlace(item, x, y)) ?? -1;
+  return index < 0 ? null : treasureLookAt(index);
 }
 
 function isCollectedAt(board: Board | null, collected: string[], x: number, y: number): boolean {
@@ -61,7 +77,7 @@ interface RowProps extends SeaChartProps {
 }
 
 /** The cells of one row. */
-function cellsOfRow({ board, position, collected, bump = null, y, width, playSlide }: RowProps) {
+function cellsOfRow({ board, position, collected, bump = null, facing = 'east', strokes = 0, y, width, playSlide }: RowProps) {
   const cells = [];
   for (let x = 0; x < width; x += 1) {
     const hasShip = position !== null && samePlace(position, x, y);
@@ -73,7 +89,10 @@ function cellsOfRow({ board, position, collected, bump = null, y, width, playSli
         kind={kindAt(board, x, y)}
         hasShip={hasShip}
         isCollected={isCollectedAt(board, collected, x, y)}
+        treasure={treasureAt(board, x, y)}
         bump={hasShip ? bump : null}
+        facing={facing}
+        strokes={strokes}
         rockSlide={slideAt(board, playSlide, x, y)}
       />,
     );
@@ -99,8 +118,12 @@ export function SeaChart(props: SeaChartProps) {
     );
   }
   return (
-    <div id="board" className="board" role="grid" aria-label="Board">
-      {rows}
+    <div className="chart-art">
+      <MeanderFrame />
+      <div id="board" className="board" role="grid" aria-label="Board">
+        {rows}
+      </div>
+      <CompassRose />
     </div>
   );
 }

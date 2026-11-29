@@ -1,7 +1,6 @@
 // Row 21: the Argo, the Clashing Rocks, the treasure icons, Pagasae and Iolcus, and the chart's frame. The art is
 // decoration: every piece is hidden from screen readers and each cell's own label names what is there.
 import { render, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { Board } from '../../src/api/types';
 import { SeaChart } from '../../src/components/SeaChart';

@@ -1,0 +1,4 @@
+parent 9cbc927; HEAD 232e1b863a93fab1e4e0d4c99c505039bd136f61 (dirty: uncommitted changes included); executed on work laptop (WSL, 2026-11-29)
+$ npx tsc --noEmit
+tests/unit/chartArt.test.tsx(4,1): error TS6133: 'userEvent' is declared but its value is never read.
+exit code: 2

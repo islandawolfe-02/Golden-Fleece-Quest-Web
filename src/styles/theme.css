@@ -7,7 +7,7 @@
   --touch-target: 2.75rem;
   /* The chart cell: as big as fits, so the chart stays the hero. The 4.5rem takes off the page padding, the frame and
      a classic scrollbar (about 1 rem, which 100vw still counts), so 7 cells never overflow a 320 px screen. */
-  --cell-size: clamp(2.25rem, calc((100vw - 4.5rem) / 7), 4.5rem);
+  --cell-size: clamp(2rem, calc((100vw - 7rem) / 7), 4.5rem);
 }
 
 html {
@@ -113,20 +113,6 @@ h1 {
   );
 }
 
-.cell.wall::after {
-  content: "\25B2"; /* a rock peak, dark on the slate (foam on this slate is only 2.9:1) */
-  color: var(--color-wine-dark);
-  font-size: 1.125rem;
-}
-
-/* The Argo: the one gold object on the chart. */
-.argo {
-  padding: 0.125rem 0.375rem;
-  border-radius: 0.75rem;
-  background: var(--color-fleece-gold);
-  color: var(--color-wine-dark);
-  font-weight: 700;
-}
 
 /* Controls. */
 button {
