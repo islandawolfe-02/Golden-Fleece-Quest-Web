@@ -163,13 +163,14 @@ case "${1:-}" in
   selftest) run_selftest ;;
   unit) bash scripts/run-unit-tests.sh; exit $? ;; # the unit tests run from a copy on the Linux disk
   harbour) bash scripts/check-harbour.sh; exit $? ;; # exit 3 = PENDING (placeholders), never a pass
-  all) # unit tests, lint probes and the harbour check; PENDING is shown, and is not a pass
+  all) # unit tests, lint probes, the harbour check and the YAML parse check; PENDING is shown, and is not a pass
     bash scripts/run-unit-tests.sh; unit_status=$?
     bash scripts/run-tests.sh probes; probes_status=$?
     bash scripts/check-harbour.sh; harbour_status=$?
-    echo "unit exit $unit_status, probes exit $probes_status, harbour check exit $harbour_status (3 = PENDING, not a pass)"
-    if [ "$unit_status" -ne 0 ] || [ "$probes_status" -ne 0 ] || { [ "$harbour_status" -ne 0 ] && [ "$harbour_status" -ne 3 ]; }; then echo "FAILED"; exit 1; fi
-    if [ "$harbour_status" -eq 3 ]; then echo "PENDING: nothing failed, but the harbour check is PENDING"; exit 3; fi
+    bash scripts/check-yaml.sh .github; yaml_status=$?
+    echo "unit exit $unit_status, probes exit $probes_status, harbour check exit $harbour_status, yaml check exit $yaml_status (3 = PENDING, not a pass)"
+    if [ "$unit_status" -ne 0 ] || [ "$probes_status" -ne 0 ] || { [ "$harbour_status" -ne 0 ] && [ "$harbour_status" -ne 3 ]; } || { [ "$yaml_status" -ne 0 ] && [ "$yaml_status" -ne 3 ]; }; then echo "FAILED"; exit 1; fi
+    if [ "$harbour_status" -eq 3 ] || [ "$yaml_status" -eq 3 ]; then echo "PENDING: nothing failed, but the harbour check or the yaml check is PENDING"; exit 3; fi
     echo "PASS all"; exit 0 ;;
   *) echo "usage: bash scripts/run-tests.sh probes|selftest|unit|harbour|all"; exit 2 ;;
 esac

@@ -24,8 +24,8 @@ Call log:
 [2m     - retrying click action[22m
 [2m       - waiting 500ms[22m
 
-    at click (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:24:50)
-    at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:34:9 {
+    at click (<base>/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:24:50)
+    at <base>/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:34:9 {
   log: [
     `  - waiting for locator('[data-direction="east"]')`,
     '    - locator resolved to <button type="button" aria-disabled="true" data-direction="east" aria-keyshortcuts="ArrowRight">East</button>',

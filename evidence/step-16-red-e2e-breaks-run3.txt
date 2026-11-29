@@ -32,7 +32,7 @@ Running 1 test using 1 worker
       123 |     await expect(page.locator('[data-field="position"]')).toHaveText('(1,0)');
       124 |     await expect(page.locator('[data-field="movesRemaining"]')).toHaveText('5');
       125 |     await expect(page.locator('.log-resumed')).toHaveText('Voyage resumed at day 1');
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:122:47
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:122:47
 
     Error Context: test-results/game-retries-and-other-tabs-reload-restores-the-voyage/error-context.md
 

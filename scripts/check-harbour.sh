@@ -25,7 +25,8 @@
 #   smoke-skip-reads-as-pass              the smoke script must end PENDING (exit 3) when it skipped a check
 #   api-limit-req-missing / add-header-in-location / edge-header-doubles-upstream
 #   access-log-request-id                 the JSON access log has the one key requestId (never request_id)
-#   wildcard-outside-allowed-files        0.0.0.0, --host, host: true or a listen setting outside the Containerfile and the template
+#   entrypoint-set-eu-missing / entrypoint-stray-line   entrypoint.sh has set -eu, and only comments or blank lines before it
+#   wildcard-outside-allowed-files       0.0.0.0, --host, host: true or a listen setting outside the Containerfile and the template
 #   key-file-committed / key-material-committed
 # A placeholder (the word TBD in a base image) is not a failure and not a pass: it is PENDING until the network can give the
 # real tag and digest. Exit codes: 0 every rule holds; 1 a rule is broken; 3 nothing is broken but something is PENDING.
@@ -223,6 +224,21 @@ check_dockerignore() {
   done
 }
 
+# entrypoint.sh must have set -eu, and before it only the shebang, comments and blank lines (a broken comment once made a
+# prose line run as a command).
+check_entrypoint() {
+  local file="$folder/entrypoint.sh" line
+  [ -f "$file" ] || return 0
+  if ! grep -qx 'set -eu' "$file"; then fail "$file" "entrypoint-set-eu-missing" "set -eu is missing"; return 0; fi
+  while IFS= read -r line; do
+    case "$line" in
+      "set -eu") return 0 ;;
+      "" | "#"*) ;;
+      *) fail "$file" "entrypoint-stray-line" "a line that is not a comment comes before set -eu: $line"; return 0 ;;
+    esac
+  done <"$file"
+}
+
 # A skipped check must never read as a pass: the smoke script has to end PENDING with exit 3 when it skipped one.
 check_smoke_script() {
   local file="$folder/smoke-harbour.sh"
@@ -268,6 +284,7 @@ check_no_key_material() {
 if [ ! -f "$folder/Containerfile" ]; then fail "$folder/Containerfile" "file-missing" "the Containerfile does not exist"; else check_containerfile "$folder/Containerfile"; fi
 if [ ! -f "$folder/nginx.conf.template" ]; then fail "$folder/nginx.conf.template" "file-missing" "the template does not exist"; else check_template "$folder/nginx.conf.template"; fi
 check_other_files
+check_entrypoint
 check_dockerignore
 check_smoke_script
 check_no_key_material

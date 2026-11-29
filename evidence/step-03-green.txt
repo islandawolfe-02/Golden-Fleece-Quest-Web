@@ -1,6 +1,6 @@
 parent SHA e864ddc; executed on work laptop (WSL, 2026-11-29); GREEN attempt 2 (after lint fix), tree uncommitted
 === bash scripts/run-unit-tests.sh
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.7Fn3im[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/<wsl-user>/unit-tests.7Fn3im[39m
 
  [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
  [32m✓[39m tests/unit/client.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 16[2mms[22m[39m

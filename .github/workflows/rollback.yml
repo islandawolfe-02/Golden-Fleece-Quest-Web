@@ -26,6 +26,16 @@ jobs:
       contents: read
       packages: write
     steps:
+      # GitHub creates a missing `release` environment with no reviewers. The owner sets this repository variable to true only after
+      # creating the environment with himself as required reviewer (see the README), so without it nothing below runs.
+      - name: The release environment was set up by the owner
+        env:
+          READY: ${{ vars.RELEASE_ENVIRONMENT_READY }}
+        run: |
+          if [ "$READY" != "true" ]; then
+            echo "refusing: the repository variable RELEASE_ENVIRONMENT_READY is not true; create the release environment with a required reviewer first"
+            exit 1
+          fi
       - uses: docker/setup-buildx-action@TBD-blocked-network # version TBD (blocked: network)
       - uses: docker/login-action@TBD-blocked-network # version TBD (blocked: network)
         with:

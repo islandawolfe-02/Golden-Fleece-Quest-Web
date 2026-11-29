@@ -5,9 +5,7 @@
 name: ci
 
 on:
-  pull_request:
-  push:
-    branches-ignore: [main] # a push to main goes through publish.yml, which calls this file
+  pull_request: # a push to main goes through publish.yml, which calls this file (workflow_call), so no push trigger: it would run a pull request twice
   workflow_call:
 
 permissions:
@@ -19,6 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
         with:
+          persist-credentials: false
           fetch-depth: 0 # the check reads the commit history
       - name: Commit messages carry no attribution line (pull request, push, and push through the publish workflow)
         env:
@@ -32,11 +31,8 @@ jobs:
             range="$BASE_REF..$HEAD_REF"
           elif [ "$EVENT" = "push" ] && [ "${BEFORE_SHA#0000000000000000000000000000000000000000}" != "" ]; then
             range="$BEFORE_SHA..$PUSH_SHA"
-          elif [ "$EVENT" = "push" ]; then
-            range="$PUSH_SHA^!" # a new branch: only the newest commit
           else
-            echo "PENDING: no commit range for the $EVENT event; it is checked when the commits arrive by push or pull request"
-            exit 0
+            range="$PUSH_SHA^!" # a new branch or a release: only the commit this run is for (GITHUB_SHA)
           fi
           bash scripts/check-no-attribution.sh "$range"
 
@@ -44,6 +40,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@TBD-blocked-network # version TBD (blocked: network)
         with:
           node-version-file: .nvmrc
@@ -57,6 +55,8 @@ jobs:
           bash tests/e2e/check-harbour-selftest.sh
           bash tests/ci/ci-selftest.sh
       - run: npm run build
+      - name: No local user path or tool name in any tracked text file
+        run: bash scripts/check-no-local-identity.sh
       - name: The built files obey the edge CSP
         run: bash scripts/check-built-files.sh dist
 
@@ -64,6 +64,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@TBD-blocked-network # version TBD (blocked: network)
         with:
           node-version-file: .nvmrc
@@ -78,11 +80,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
-      # Exit 3 (a placeholder is left) fails here on purpose: PENDING is never a pass.
-      - name: Every action is pinned to a commit SHA, the workflow rules hold, and the harbour folder rules hold
+        with:
+          persist-credentials: false
+      # Exit 3 (a placeholder is left, or PyYAML is missing) fails here on purpose: PENDING is never a pass.
+      - name: Every action is pinned to a commit SHA, the workflow rules hold, every YAML file under .github parses, and the harbour folder rules hold
         run: |
           bash scripts/check-actions-pinned.sh
           bash scripts/check-workflows.sh
+          bash scripts/check-yaml.sh .github
           bash scripts/check-harbour.sh
 
   e2e:
@@ -94,30 +99,27 @@ jobs:
         hint_mode: [success, validation, timeout] # the model's HINT_MODE, one run each
     steps:
       - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@TBD-blocked-network # version TBD (blocked: network)
         with:
           node-version-file: .nvmrc
       - run: npm ci
-      # The backend is the published services images, pinned by digest in tests/e2e/compose.yaml. Until those images and
-      # that file exist this job says PENDING in the run summary and in a warning: it is never a silent skip.
+      # The backend is the published services images, pinned by digest in tests/e2e/compose.yaml. Until that file exists this
+      # job FAILS with exit 3 (PENDING): CI stays red until the e2e setup exists on the Mac, never green with a warning.
       - name: Composed backend
-        id: backend
         env:
           HINT_MODE: ${{ matrix.hint_mode }}
         run: |
           if [ ! -f tests/e2e/compose.yaml ]; then
-            echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "PENDING (services images not yet published): tests/e2e/compose.yaml is missing, so the end-to-end, accessibility and supplied-checker runs did not happen for HINT_MODE=$HINT_MODE" >> "$GITHUB_STEP_SUMMARY"
-            echo "::warning::PENDING: the end-to-end run for HINT_MODE=$HINT_MODE did not happen (no composed backend yet)"
-            exit 0
+            echo "::error::PENDING: the end-to-end run for HINT_MODE=$HINT_MODE did not happen (no composed backend yet); this job fails until tests/e2e/compose.yaml exists"
+            exit 3
           fi
           docker compose -f tests/e2e/compose.yaml up -d --wait
-          echo "ready=true" >> "$GITHUB_OUTPUT"
       - name: Install Chromium
-        if: steps.backend.outputs.ready == 'true'
         run: npx playwright install --with-deps chromium
       - name: Supplied checker, our end-to-end tests and the accessibility tests
-        if: steps.backend.outputs.ready == 'true'
         env:
           E2E_HINT_MODE: ${{ matrix.hint_mode }}
           E2E_BASE_URL: http://127.0.0.1:15173
@@ -146,6 +148,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          persist-credentials: false
       # Tests the BUILT artifact, not the source: the linux/amd64 harbour image is built, scanned and run (facilitator standard).
       - name: Build the harbour image
         run: docker build -f harbour/Containerfile -t harbour-smoke:local .
@@ -156,12 +160,9 @@ jobs:
         run: |
           if [ ! -f tests/e2e/compose.yaml ]; then
             echo "PENDING (services images not yet published): the harbour smoke test needs the composed backend, so it did not run" >> "$GITHUB_STEP_SUMMARY"
-            echo "::warning::PENDING: the harbour smoke test did not run (no composed backend yet)"
-            exit 0
+            echo "::error::PENDING: the harbour smoke test did not run (no composed backend yet); this job fails until tests/e2e/compose.yaml exists"
+            exit 3
           fi
           docker compose -f tests/e2e/compose.yaml up -d --wait
-          # Exit 3 is PENDING (the traceparent check is skipped without API_LOG): shown as a warning, never as a pass.
-          status=0
-          bash harbour/smoke-harbour.sh || status=$?
-          if [ "$status" -eq 3 ]; then echo "::warning::PENDING: a smoke check was skipped"; exit 0; fi
-          exit "$status"
+          # The smoke script's own exit 3 (PENDING: a check was skipped) stays a failure of this step, never a pass.
+          bash harbour/smoke-harbour.sh

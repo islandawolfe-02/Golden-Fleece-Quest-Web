@@ -15,7 +15,7 @@ parent SHA e864ddc; executed on work laptop (WSL, 2026-11-29); RED: tests writte
 [41m[1m FAIL [22m[49m tests/unit/parse.test.ts[2m [ tests/unit/parse.test.ts ][22m
 [31m[1mError[22m: Failed to resolve import "../../src/api/parse" from "tests/unit/parse.test.ts". Does the file exist?[39m
   Plugin: [35mvite:import-analysis[39m
-  File: [36m/home/bp-173lq/unit-tests.7qGx3M/tests/unit/parse.test.ts[39m:2:37
+  File: [36m/home/<wsl-user>/unit-tests.7qGx3M/tests/unit/parse.test.ts[39m:2:37
 [33m  1  |  import { describe, expect, test } from "vitest";
   2  |  import { parseSessionEnvelope } from "../../src/api/parse";
      |                                        ^

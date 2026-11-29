@@ -4,10 +4,10 @@ executed on work laptop (WSL, 2026-11-29); parent SHA b755189; step 15 attempt 1
 > eslint .
 
 
-/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/src/game/openActions.ts
+<base>/Golden-Fleece-Quest-Web/src/game/openActions.ts
   17:8  error  Function 'makeOpenActions' has too many lines (49). Maximum allowed is 40  max-lines-per-function
 
-/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/src/game/useGame.ts
+<base>/Golden-Fleece-Quest-Web/src/game/useGame.ts
   52:8  error  Function 'useGame' has too many lines (43). Maximum allowed is 40  max-lines-per-function
 
 ✖ 2 problems (2 errors, 0 warnings)

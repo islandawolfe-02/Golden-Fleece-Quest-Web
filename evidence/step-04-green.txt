@@ -1,7 +1,7 @@
 parent SHA 1514ad8 (b061727 + pre-fix commit); executed on work laptop (WSL, 2026-11-29); tree uncommitted when run
 == bash scripts/run-unit-tests.sh
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.awV83U[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/<wsl-user>/unit-tests.awV83U[39m
 
  [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 13[2mms[22m[39m
  [32m✓[39m tests/unit/client.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 22[2mms[22m[39m

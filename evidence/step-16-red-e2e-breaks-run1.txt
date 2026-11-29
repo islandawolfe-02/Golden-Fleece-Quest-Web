@@ -39,7 +39,7 @@ Running 8 tests using 1 worker
       30 |     await expect(page.locator('[data-field="position"]')).toHaveText('(2,2)');
       31 |     const stored = await storedSession(request, sessionId);
       32 |     expect(stored.state.status).toBe('won');
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:29:56
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:29:56
 
     Error Context: test-results/game-criterion-1-a-won-gam-06327-e-10-and-a-later-GET-agrees/error-context.md
 
@@ -57,7 +57,7 @@ Running 8 tests using 1 worker
       53 |     const after = await storedSession(request, sessionId);
       54 |     expect(after.state).toEqual(before.state);
       55 |     expect(after.state.position).toEqual({ x: 1, y: 0 });
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:52:19
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:52:19
 
     Error Context: test-results/game-criterion-2-refused-m-f4c3c-ndependent-GET-is-unchanged/error-context.md
 
@@ -75,7 +75,7 @@ Running 8 tests using 1 worker
       67 |
       68 |     const late = await moveByApi(request, sessionId, 'west', { 'Idempotency-Key': crypto.randomUUID() });
       69 |
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:66:33
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:66:33
 
     Error Context: test-results/game-criterion-2-refused-m-e36e7-TE-and-the-GET-is-unchanged/error-context.md
 
@@ -93,7 +93,7 @@ Running 8 tests using 1 worker
       87 |     expect(second.headers()['idempotent-replayed']).toBe('true');
       88 |     expect(await second.json()).toEqual(await first.json());
       89 |     const stored = await storedSession(request, sessionId);
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:86:29
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:86:29
 
     Error Context: test-results/game-retries-and-other-tab-5091f--move-and-an-identical-body/error-context.md
 
@@ -111,7 +111,7 @@ Running 8 tests using 1 worker
       106 |     const shown = await second.locator('#error').innerText();
       107 |     expect(shown).toContain('STALE_VERSION');
       108 |     expect(shown).toContain('This voyage changed in another tab.');
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:105:28
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:105:28
 
     Error Context: test-results/game-retries-and-other-tab-801c2-shows-the-other-tab-message/error-context.md
 
@@ -138,7 +138,7 @@ Running 8 tests using 1 worker
       164 |     expect((await storedSession(request, sessionId)).state).toEqual(before.state);
       165 |     await expect(page.locator('[data-field="position"]')).toHaveText('(1,0)');
       166 |   });
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:163:48
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:163:48
 
     Error Context: test-results/game-criterion-4-the-seer--4b622-d-the-state-does-not-change/error-context.md
 

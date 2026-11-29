@@ -13,7 +13,7 @@ page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5173/?boardId=referen
 Call log:
 [2m  - navigating to "http://127.0.0.1:5173/?boardId=reference", waiting until "load"[22m
 
-    at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:19:14 {
+    at <base>/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:19:14 {
   log: [
     '  - navigating to "http://127.0.0.1:5173/?boardId=reference", waiting until "load"'
   ],
@@ -22,7 +22,7 @@ Call log:
 
 Node.js v22.22.1
 checker exit code: 1
-log kept: /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/evidence/supplied-checker-success-20261128T184231Z.txt
+log kept: <base>/Golden-Fleece-Quest-Web/evidence/supplied-checker-success-20261128T184231Z.txt
 exit=1
 
 real	0m9.707s

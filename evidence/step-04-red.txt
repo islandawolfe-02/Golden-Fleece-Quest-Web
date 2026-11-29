@@ -6,7 +6,7 @@ parent SHA 1514ad8 (b061727 + pre-fix commit); executed on work laptop (WSL, 202
 [41m[1m FAIL [22m[49m tests/unit/sessionApi.test.ts[2m [ tests/unit/sessionApi.test.ts ][22m
 [31m[1mError[22m: Failed to resolve import "../../src/api/sessionApi" from "tests/unit/sessionApi.test.ts". Does the file exist?[39m
   Plugin: [35mvite:import-analysis[39m
-  File: [36m/home/bp-173lq/unit-tests.Znfrhq/tests/unit/sessionApi.test.ts[39m:2:60
+  File: [36m/home/<wsl-user>/unit-tests.Znfrhq/tests/unit/sessionApi.test.ts[39m:2:60
 [33m  1  |  import { describe, expect, test } from "vitest";
   2  |  import { askSeer, getSession, sendMove, startSession } from "../../src/api/sessionApi";
      |                                                               ^

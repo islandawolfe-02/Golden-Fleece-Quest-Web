@@ -1,0 +1,4 @@
+parent 16ba434; HEAD 57518884df8f99d502fa8dd77c5c3e22e450d289; executed on work laptop (WSL, 2026-11-29)
+$ bash scripts/check-no-local-identity.sh
+PASS: no tracked text file has a local user path or a tool name
+exit 0
