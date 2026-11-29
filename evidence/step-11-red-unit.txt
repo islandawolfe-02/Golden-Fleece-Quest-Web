@@ -1,0 +1,1452 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 1573183 (main after step 10); step 11 RED (tests only)
+tested commit: 157318308c01bac0dc15c40e31bcfd4d2a2ff1a6 (dirty: uncommitted changes are included)
+temp dir: /home/bp-173lq/unit-tests.iUFpt5
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 223 packages in 6s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.iUFpt5[39m
+
+[90mstderr[2m | tests/unit/moveHooks.test.tsx[2m > [22m[2museMove keys[2m > [22m[2ma 422 sets a bug notice and the next click gets a new key
+[22m[39mApp bug: the server refused our request. IDEMPOTENCY_KEY_REUSED req-1
+
+ [32m✓[39m tests/unit/moveHooks.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 797[2mms[22m[39m
+ [32m✓[39m tests/unit/step07Review.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1345[2mms[22m[39m
+   [32m✓[39m 1: a failed action is announced once [2m(1)[22m
+     [33m[2m✓[22m[39m a rejected move shows its message in #error only; the status line stays empty[33m 436[2mms[22m[39m
+ [32m✓[39m tests/unit/step10Prefix.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1090[2mms[22m[39m
+   [32m✓[39m the wait is its own state [2m(4)[22m
+     [33m[2m✓[22m[39m the compass stays locked after New game while the 30 second wait runs[33m 552[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewScreen.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1801[2mms[22m[39m
+   [32m✓[39m focus stays on the button that was clicked [2m(2)[22m
+     [33m[2m✓[22m[39m after a move the East button still has keyboard focus[33m 437[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m puts the active session id back in the box[33m 444[2mms[22m[39m
+ [32m✓[39m tests/unit/gameScreen.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1854[2mms[22m[39m
+ [32m✓[39m tests/unit/moveHooksFixes.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 619[2mms[22m[39m
+ [32m✓[39m tests/unit/sessionApi.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+ [32m✓[39m tests/unit/errorScreen.test.tsx [2m([22m[2m21 tests[22m[2m)[22m[33m 4423[2mms[22m[39m
+   [32m✓[39m the notice always shows the code and the request id [2m(7)[22m
+     [33m[2m✓[22m[39m 0[33m 411[2mms[22m[39m
+   [32m✓[39m 429 and 503 STORE_UNAVAILABLE [2m(4)[22m
+     [33m[2m✓[22m[39m 503 STORE_UNAVAILABLE Try again keeps the same Idempotency-Key[33m 1225[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m 404 says there is no voyage with that id[33m 409[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewHooks.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 349[2mms[22m[39m
+ [32m✓[39m tests/unit/askTheSeer.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1481[2mms[22m[39m
+   [32m✓[39m advice from the seer [2m(4)[22m
+     [33m[2m✓[22m[39m success advice shows (model) and the direction[33m 388[2mms[22m[39m
+ [32m✓[39m tests/unit/phases.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 1126[2mms[22m[39m
+   [32m✓[39m phase [2m(2)[22m
+     [33m[2m✓[22m[39m the page starts in the harbour and moves to the voyage when New game succeeds[33m 477[2mms[22m[39m
+ [32m✓[39m tests/unit/client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+ [32m✓[39m tests/unit/errorMessages.test.tsx [2m([22m[2m23 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+ [32m✓[39m tests/unit/boardPreview.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 773[2mms[22m[39m
+   [32m✓[39m the chart before a voyage [2m(4)[22m
+     [33m[2m✓[22m[39m the board comes from the envelope once a voyage starts[33m 356[2mms[22m[39m
+ [32m✓[39m tests/unit/seaChart.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 208[2mms[22m[39m
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m tests/unit/queryClientAndBusy.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [31m❯[39m tests/unit/keyboardAndLiveRegions.test.tsx [2m([22m[2m18 tests[22m[2m | [22m[31m10 failed[39m[2m)[22m[33m 9388[2mms[22m[39m
+   [31m❯[39m arrow keys sail [2m(14)[22m
+[31m     [31m×[31m an arrow key sends exactly one move[39m[33m 1442[2mms[22m[39m
+[31m     [31m×[31m ArrowUp sails north[39m[33m 1250[2mms[22m[39m
+[31m     [31m×[31m ArrowLeft sails west[39m[33m 1157[2mms[22m[39m
+[31m     [31m×[31m ArrowRight sails east[39m[33m 1145[2mms[22m[39m
+[31m     [31m×[31m ArrowDown sails south[39m[33m 1118[2mms[22m[39m
+     [32m✓[39m arrow keys are ignored while typing in #session-id[32m 127[2mms[22m[39m
+     [32m✓[39m Enter with {} sends nothing[32m 94[2mms[22m[39m
+     [32m✓[39m a with {} sends nothing[32m 67[2mms[22m[39m
+     [32m✓[39m ArrowLeft with {"altKey":true} sends nothing[32m 102[2mms[22m[39m
+     [32m✓[39m ArrowRight with {"ctrlKey":true} sends nothing[32m 163[2mms[22m[39m
+     [32m✓[39m ArrowRight with {"metaKey":true} sends nothing[32m 123[2mms[22m[39m
+     [32m✓[39m ArrowRight with {"shiftKey":true} sends nothing[32m 134[2mms[22m[39m
+     [32m✓[39m an arrow key before a voyage sends nothing[32m 25[2mms[22m[39m
+[31m     [31m×[31m holding a key does not send while busy[39m[33m 1103[2mms[22m[39m
+   [31m❯[39m the polite status line and the log say the same words [2m(1)[22m
+[31m     [31m×[31m after an arrow key the status line holds the words of describeMove[39m[33m 1085[2mms[22m[39m
+   [31m❯[39m Tab order and focus [2m(3)[22m
+[31m     [31m×[31m the first Tab stops are the compass, then the seer, then the session controls[39m[32m 107[2mms[22m[39m
+[31m     [31m×[31m focus returns to the compass after Sail again[39m[32m 119[2mms[22m[39m
+[31m     [31m×[31m each compass button names its arrow key, and the page says the arrow keys sail[39m[32m 21[2mms[22m[39m
+ [32m✓[39m tests/unit/seerTextAndBoardId.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m tests/unit/idempotencyKey.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 174[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 10 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/keyboardAndLiveRegions.test.tsx[2m > [22marrow keys sail[2m > [22man arrow key sends exactly one move
+[31m[1mAssertionError[22m[39m: expected '(0,0)' to be '(1,0)' // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<main[39m
+        [33mdata-phase[39m=[32m"voyage"[39m
+      [36m>[39m
+        [36m<h1>[39m
+          [0mGolden Fleece Quest[0m
+        [36m</h1>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Session"[39m
+          [33mclass[39m=[32m"controls"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-disabled[39m=[32m"false"[39m
+            [33mid[39m=[32m"new-game"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mNew game[0m
+          [36m</button>[39m
+          [36m<label>[39m
+            [0mSession ID[0m
+            [0m [0m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mid[39m=[32m"session-id"[39m
+              [33msize[39m=[32m"34"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mvalue[39m=[32m"a1b2c3d4e5f60718293a4b5c6d7e8f90"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<button[39m
+            [33maria-disabled[39m=[32m"false"[39m
+            [33mid[39m=[32m"load-session"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLoad session[0m
+          [36m</button>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"play"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Board"[39m
+            [33mclass[39m=[32m"board"[39m
+            [33mid[39m=[32m"board"[39m
+            [33mrole[39m=[32m"grid"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"chart-row"[39m
+              [33mrole[39m=[32m"row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 1, column 1: Your ship, the Argo"[39m
+                [33mclass[39m=[32m"cell player"[39m
+                [33mdata-x[39m=[32m"0"[39m
+                [33mdata-y[39m=[32m"0"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"argo"[39m
+                [36m>[39m
+                  [0myou[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 1, column 2: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"1"[39m
+                [33mdata-y[39m=[32m"0"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 1, column 3: Treasure"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"2"[39m
+                [33mdata-y[39m=[32m"0"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m>[39m
+                [0mT[0m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"chart-row"[39m
+              [33mrole[39m=[32m"row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 2, column 1: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"0"[39m
+                [33mdata-y[39m=[32m"1"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 2, column 2: Clashing Rocks"[39m
+                [33mclass[39m=[32m"cell wall"[39m
+                [33mdata-x[39m=[32m"1"[39m
+                [33mdata-y[39m=[32m"1"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 2, column 3: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"2"[39m
+                [33mdata-y[39m=[32m"1"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"chart-row"[39m
+              [33mrole[39m=[32m"row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 3, column 1: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"0"[39m
+                [33mdata-y[39m=[32m"2"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 3, column 2: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"1"[39m
+                [33mdata-y[39m=[32m"2"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 3, column 3: Exit"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"2"[39m
+                [33mdata-y[39m=[32m"2"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m>[39m
+                [0mexit[0m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"side"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Voyage"[39m
+              [33mclass[39m=[32m"panel-voyage"[39m
+            [36m>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"provisions"[39m
+              [36m>[39m
+                [0m6[0m
+                [0m days of provisions[0m
+              [36m</p>[39m
+              [36m<ul[39m
+                [33maria-label[39m=[32m"Treasures"[39m
+                [33mclass[39m=[32m"treasures"[39m
+              [36m>[39m
+                [36m<li>[39m
+                  [0mt1[0m
+                  [0m: [0m
+                  [0mnot yet found[0m
+                [36m</li>[39m
+              [36m</ul>[39m
+            [36m</section>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Moves"[39m
+              [33mclass[39m=[32m"moves"[39m
+              [33mrole[39m=[32m"group"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"north"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNorth[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"west"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mWest[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"east"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mEast[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"south"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mSouth[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Ask the seer"[39m
+              [33mclass[39m=[32m"seer"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mid[39m=[32m"hint"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mAsk the seer[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33maria-live[39m=[32m"polite"[39m
+                [33mclass[39m=[32m"sr-empty"[39m
+                [33mid[39m=[32m"hint-result"[39m
+              [36m/>[39m
+            [36m</section>[39m
+            [36m<details>[39m
+              [36m<summary>[39m
+                [0mRehearsal tools[0m
+              [36m</summary>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"fail"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33mid[39m=[32m"fail-next"[39m
+                  [33mtype[39m=[32m"checkbox"[39m
+                [36m/>[39m
+                [0m [0m
+                [0mFail next save (needs TRAINING_FAILURES=1)[0m
+              [36m</label>[39m
+            [36m</details>[39m
+            [36m<dl[39m
+              [33mclass[39m=[32m"state"[39m
+              [33mid[39m=[32m"state"[39m
+            [36m>[39m
+              [36m<dt>[39m
+                [0mPosition[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"position"[39m
+              [36m>[39m
+                [0m(0,0)[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mMoves remaining[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"movesRemaining"[39m
+              [36m>[39m
+                [0m6[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mScore[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"score"[39m
+              [36m>[39m
+                [0m0[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mCollected[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"collected"[39m
+              [36m>[39m
+                [0mnone[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mStatus[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"status"[39m
+              [36m>[39m
+                [0mplaying[0m
+              [36m</dd>[39m
+            [36m</dl>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"busy"[39m
+              [33mhidden[39m=[32m""[39m
+              [33mid[39m=[32m"busy"[39m
+            [36m>[39m
+              [0mWaiting for the server...[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"status-line"[39m
+              [33mid[39m=[32m"move-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m>[39m
+              [0mVoyage ready at (0,0). 6 moves left.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"sr-empty"[39m
+              [33mid[39m=[32m"error"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+Expected: [32m"([7m1[27m,0)"[39m
+Received: [31m"([7m0[27m,0)"[39m
+
+[36m [2m❯[22m tests/unit/keyboardAndLiveRegions.test.tsx:[2m62:80[22m[39m
+    [90m 60|[39m
+    [90m 61|[39m     fireEvent[33m.[39m[34mkeyDown[39m(document[33m.[39mbody[33m,[39m { key[33m:[39m [32m'ArrowRight'[39m })[33m;[39m
+    [90m 62|[39m     await waitFor(() => expect(element('[data-field="position"]').text…
+    [90m   |[39m                                                                                [31m^[39m
+    [90m 63|[39m
+    [90m 64|[39m     [34mexpect[39m(fake[33m.[39mrequests)[33m.[39m[34mtoHaveLength[39m([34m2[39m)[33m;[39m
+[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2m❯[22m checkCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2m❯[22m Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/keyboardAndLiveRegions.test.tsx[2m > [22marrow keys sail[2m > [22mArrowUp sails north
+[41m[1m FAIL [22m[49m tests/unit/keyboardAndLiveRegions.test.tsx[2m > [22marrow keys sail[2m > [22mArrowLeft sails west
+[41m[1m FAIL [22m[49m tests/unit/keyboardAndLiveRegions.test.tsx[2m > [22marrow keys sail[2m > [22mArrowRight sails east
+[41m[1m FAIL [22m[49m tests/unit/keyboardAndLiveRegions.test.tsx[2m > [22marrow keys sail[2m > [22mArrowDown sails south
+[31m[1mAssertionError[22m[39m: expected [ { path: '/api/sessions', …(1) } ] to have a length of 2 but got 1
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<main[39m
+        [33mdata-phase[39m=[32m"voyage"[39m
+      [36m>[39m
+        [36m<h1>[39m
+          [0mGolden Fleece Quest[0m
+        [36m</h1>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Session"[39m
+          [33mclass[39m=[32m"controls"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-disabled[39m=[32m"false"[39m
+            [33mid[39m=[32m"new-game"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mNew game[0m
+          [36m</button>[39m
+          [36m<label>[39m
+            [0mSession ID[0m
+            [0m [0m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mid[39m=[32m"session-id"[39m
+              [33msize[39m=[32m"34"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mvalue[39m=[32m"a1b2c3d4e5f60718293a4b5c6d7e8f90"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<button[39m
+            [33maria-disabled[39m=[32m"false"[39m
+            [33mid[39m=[32m"load-session"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLoad session[0m
+          [36m</button>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"play"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Board"[39m
+            [33mclass[39m=[32m"board"[39m
+            [33mid[39m=[32m"board"[39m
+            [33mrole[39m=[32m"grid"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"chart-row"[39m
+              [33mrole[39m=[32m"row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 1, column 1: Your ship, the Argo"[39m
+                [33mclass[39m=[32m"cell player"[39m
+                [33mdata-x[39m=[32m"0"[39m
+                [33mdata-y[39m=[32m"0"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"argo"[39m
+                [36m>[39m
+                  [0myou[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 1, column 2: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"1"[39m
+                [33mdata-y[39m=[32m"0"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 1, column 3: Treasure"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"2"[39m
+                [33mdata-y[39m=[32m"0"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m>[39m
+                [0mT[0m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"chart-row"[39m
+              [33mrole[39m=[32m"row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 2, column 1: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"0"[39m
+                [33mdata-y[39m=[32m"1"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 2, column 2: Clashing Rocks"[39m
+                [33mclass[39m=[32m"cell wall"[39m
+                [33mdata-x[39m=[32m"1"[39m
+                [33mdata-y[39m=[32m"1"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 2, column 3: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"2"[39m
+                [33mdata-y[39m=[32m"1"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"chart-row"[39m
+              [33mrole[39m=[32m"row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 3, column 1: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"0"[39m
+                [33mdata-y[39m=[32m"2"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 3, column 2: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"1"[39m
+                [33mdata-y[39m=[32m"2"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 3, column 3: Exit"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"2"[39m
+                [33mdata-y[39m=[32m"2"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m>[39m
+                [0mexit[0m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"side"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Voyage"[39m
+              [33mclass[39m=[32m"panel-voyage"[39m
+            [36m>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"provisions"[39m
+              [36m>[39m
+                [0m6[0m
+                [0m days of provisions[0m
+              [36m</p>[39m
+              [36m<ul[39m
+                [33maria-label[39m=[32m"Treasures"[39m
+                [33mclass[39m=[32m"treasures"[39m
+              [36m>[39m
+                [36m<li>[39m
+                  [0mt1[0m
+                  [0m: [0m
+                  [0mnot yet found[0m
+                [36m</li>[39m
+              [36m</ul>[39m
+            [36m</section>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Moves"[39m
+              [33mclass[39m=[32m"moves"[39m
+              [33mrole[39m=[32m"group"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"north"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNorth[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"west"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mWest[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"east"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mEast[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"south"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mSouth[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Ask the seer"[39m
+              [33mclass[39m=[32m"seer"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mid[39m=[32m"hint"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mAsk the seer[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33maria-live[39m=[32m"polite"[39m
+                [33mclass[39m=[32m"sr-empty"[39m
+                [33mid[39m=[32m"hint-result"[39m
+              [36m/>[39m
+            [36m</section>[39m
+            [36m<details>[39m
+              [36m<summary>[39m
+                [0mRehearsal tools[0m
+              [36m</summary>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"fail"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33mid[39m=[32m"fail-next"[39m
+                  [33mtype[39m=[32m"checkbox"[39m
+                [36m/>[39m
+                [0m [0m
+                [0mFail next save (needs TRAINING_FAILURES=1)[0m
+              [36m</label>[39m
+            [36m</details>[39m
+            [36m<dl[39m
+              [33mclass[39m=[32m"state"[39m
+              [33mid[39m=[32m"state"[39m
+            [36m>[39m
+              [36m<dt>[39m
+                [0mPosition[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"position"[39m
+              [36m>[39m
+                [0m(0,0)[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mMoves remaining[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"movesRemaining"[39m
+              [36m>[39m
+                [0m6[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mScore[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"score"[39m
+              [36m>[39m
+                [0m0[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mCollected[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"collected"[39m
+              [36m>[39m
+                [0mnone[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mStatus[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"status"[39m
+              [36m>[39m
+                [0mplaying[0m
+              [36m</dd>[39m
+            [36m</dl>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"busy"[39m
+              [33mhidden[39m=[32m""[39m
+              [33mid[39m=[32m"busy"[39m
+            [36m>[39m
+              [0mWaiting for the server...[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"status-line"[39m
+              [33mid[39m=[32m"move-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m>[39m
+              [0mVoyage ready at (0,0). 6 moves left.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"sr-empty"[39m
+              [33mid[39m=[32m"error"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/unit/keyboardAndLiveRegions.test.tsx:[2m77:47[22m[39m
+    [90m 75|[39m
+    [90m 76|[39m     fireEvent[33m.[39m[34mkeyDown[39m(document[33m.[39mbody[33m,[39m { key })[33m;[39m
+    [90m 77|[39m     [35mawait[39m [34mwaitFor[39m(() [33m=>[39m [34mexpect[39m(fake[33m.[39mrequests)[33m.[39m[34mtoHaveLength[39m([34m2[39m))[33m;[39m
+    [90m   |[39m                                               [31m^[39m
+    [90m 78|[39m
+    [90m 79|[39m     expect(fake.requests[1]?.init.body).toBe(`{"type":"move","directio…
+[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2m❯[22m checkCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2m❯[22m Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/keyboardAndLiveRegions.test.tsx[2m > [22marrow keys sail[2m > [22mholding a key does not send while busy
+[31m[1mAssertionError[22m[39m: expected true to be false // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<main[39m
+        [33mdata-phase[39m=[32m"voyage"[39m
+      [36m>[39m
+        [36m<h1>[39m
+          [0mGolden Fleece Quest[0m
+        [36m</h1>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Session"[39m
+          [33mclass[39m=[32m"controls"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-disabled[39m=[32m"false"[39m
+            [33mid[39m=[32m"new-game"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mNew game[0m
+          [36m</button>[39m
+          [36m<label>[39m
+            [0mSession ID[0m
+            [0m [0m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mid[39m=[32m"session-id"[39m
+              [33msize[39m=[32m"34"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mvalue[39m=[32m"a1b2c3d4e5f60718293a4b5c6d7e8f90"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<button[39m
+            [33maria-disabled[39m=[32m"false"[39m
+            [33mid[39m=[32m"load-session"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLoad session[0m
+          [36m</button>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"play"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Board"[39m
+            [33mclass[39m=[32m"board"[39m
+            [33mid[39m=[32m"board"[39m
+            [33mrole[39m=[32m"grid"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"chart-row"[39m
+              [33mrole[39m=[32m"row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 1, column 1: Your ship, the Argo"[39m
+                [33mclass[39m=[32m"cell player"[39m
+                [33mdata-x[39m=[32m"0"[39m
+                [33mdata-y[39m=[32m"0"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"argo"[39m
+                [36m>[39m
+                  [0myou[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 1, column 2: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"1"[39m
+                [33mdata-y[39m=[32m"0"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 1, column 3: Treasure"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"2"[39m
+                [33mdata-y[39m=[32m"0"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m>[39m
+                [0mT[0m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"chart-row"[39m
+              [33mrole[39m=[32m"row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 2, column 1: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"0"[39m
+                [33mdata-y[39m=[32m"1"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 2, column 2: Clashing Rocks"[39m
+                [33mclass[39m=[32m"cell wall"[39m
+                [33mdata-x[39m=[32m"1"[39m
+                [33mdata-y[39m=[32m"1"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 2, column 3: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"2"[39m
+                [33mdata-y[39m=[32m"1"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"chart-row"[39m
+              [33mrole[39m=[32m"row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 3, column 1: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"0"[39m
+                [33mdata-y[39m=[32m"2"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 3, column 2: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"1"[39m
+                [33mdata-y[39m=[32m"2"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 3, column 3: Exit"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"2"[39m
+                [33mdata-y[39m=[32m"2"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m>[39m
+                [0mexit[0m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"side"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Voyage"[39m
+              [33mclass[39m=[32m"panel-voyage"[39m
+            [36m>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"provisions"[39m
+              [36m>[39m
+                [0m6[0m
+                [0m days of provisions[0m
+              [36m</p>[39m
+              [36m<ul[39m
+                [33maria-label[39m=[32m"Treasures"[39m
+                [33mclass[39m=[32m"treasures"[39m
+              [36m>[39m
+                [36m<li>[39m
+                  [0mt1[0m
+                  [0m: [0m
+                  [0mnot yet found[0m
+                [36m</li>[39m
+              [36m</ul>[39m
+            [36m</section>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Moves"[39m
+              [33mclass[39m=[32m"moves"[39m
+              [33mrole[39m=[32m"group"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"north"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNorth[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"west"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mWest[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"east"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mEast[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"south"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mSouth[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Ask the seer"[39m
+              [33mclass[39m=[32m"seer"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mid[39m=[32m"hint"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mAsk the seer[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33maria-live[39m=[32m"polite"[39m
+                [33mclass[39m=[32m"sr-empty"[39m
+                [33mid[39m=[32m"hint-result"[39m
+              [36m/>[39m
+            [36m</section>[39m
+            [36m<details>[39m
+              [36m<summary>[39m
+                [0mRehearsal tools[0m
+              [36m</summary>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"fail"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33mid[39m=[32m"fail-next"[39m
+                  [33mtype[39m=[32m"checkbox"[39m
+                [36m/>[39m
+                [0m [0m
+                [0mFail next save (needs TRAINING_FAILURES=1)[0m
+              [36m</label>[39m
+            [36m</details>[39m
+            [36m<dl[39m
+              [33mclass[39m=[32m"state"[39m
+              [33mid[39m=[32m"state"[39m
+            [36m>[39m
+              [36m<dt>[39m
+                [0mPosition[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"position"[39m
+              [36m>[39m
+                [0m(0,0)[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mMoves remaining[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"movesRemaining"[39m
+              [36m>[39m
+                [0m6[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mScore[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"score"[39m
+              [36m>[39m
+                [0m0[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mCollected[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"collected"[39m
+              [36m>[39m
+                [0mnone[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mStatus[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"status"[39m
+              [36m>[39m
+                [0mplaying[0m
+              [36m</dd>[39m
+            [36m</dl>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"busy"[39m
+              [33mhidden[39m=[32m""[39m
+              [33mid[39m=[32m"busy"[39m
+            [36m>[39m
+              [0mWaiting for the server...[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"status-line"[39m
+              [33mid[39m=[32m"move-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m>[39m
+              [0mVoyage ready at (0,0). 6 moves left.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"sr-empty"[39m
+              [33mid[39m=[32m"error"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m tests/unit/keyboardAndLiveRegions.test.tsx:[2m141:57[22m[39m
+    [90m139|[39m
+    [90m140|[39m     fireEvent[33m.[39m[34mkeyDown[39m(document[33m.[39mbody[33m,[39m { key[33m:[39m [32m'ArrowRight'[39m })[33m;[39m
+    [90m141|[39m     [35mawait[39m [34mwaitFor[39m(() [33m=>[39m [34mexpect[39m([34melement[39m([32m'#busy'[39m)[33m.[39mhidden)[33m.[39m[34mtoBe[39m([35mfalse[39m))[33m;[39m
+    [90m   |[39m                                                         [31m^[39m
+    [90m142|[39m     fireEvent.keyDown(document.body, { key: 'ArrowRight', repeat: true…
+    [90m143|[39m     fireEvent.keyDown(document.body, { key: 'ArrowRight', repeat: true…
+[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2m❯[22m checkCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2m❯[22m Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/keyboardAndLiveRegions.test.tsx[2m > [22mthe polite status line and the log say the same words[2m > [22mafter an arrow key the status line holds the words of describeMove
+[31m[1mAssertionError[22m[39m: expected 'Voyage ready at (0,0). 6 moves left.' not to contain 'Voyage ready'
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<main[39m
+        [33mdata-phase[39m=[32m"voyage"[39m
+      [36m>[39m
+        [36m<h1>[39m
+          [0mGolden Fleece Quest[0m
+        [36m</h1>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Session"[39m
+          [33mclass[39m=[32m"controls"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-disabled[39m=[32m"false"[39m
+            [33mid[39m=[32m"new-game"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mNew game[0m
+          [36m</button>[39m
+          [36m<label>[39m
+            [0mSession ID[0m
+            [0m [0m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mid[39m=[32m"session-id"[39m
+              [33msize[39m=[32m"34"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mvalue[39m=[32m"a1b2c3d4e5f60718293a4b5c6d7e8f90"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<button[39m
+            [33maria-disabled[39m=[32m"false"[39m
+            [33mid[39m=[32m"load-session"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLoad session[0m
+          [36m</button>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"play"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Board"[39m
+            [33mclass[39m=[32m"board"[39m
+            [33mid[39m=[32m"board"[39m
+            [33mrole[39m=[32m"grid"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"chart-row"[39m
+              [33mrole[39m=[32m"row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 1, column 1: Your ship, the Argo"[39m
+                [33mclass[39m=[32m"cell player"[39m
+                [33mdata-x[39m=[32m"0"[39m
+                [33mdata-y[39m=[32m"0"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"argo"[39m
+                [36m>[39m
+                  [0myou[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 1, column 2: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"1"[39m
+                [33mdata-y[39m=[32m"0"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 1, column 3: Treasure"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"2"[39m
+                [33mdata-y[39m=[32m"0"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m>[39m
+                [0mT[0m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"chart-row"[39m
+              [33mrole[39m=[32m"row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 2, column 1: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"0"[39m
+                [33mdata-y[39m=[32m"1"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 2, column 2: Clashing Rocks"[39m
+                [33mclass[39m=[32m"cell wall"[39m
+                [33mdata-x[39m=[32m"1"[39m
+                [33mdata-y[39m=[32m"1"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 2, column 3: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"2"[39m
+                [33mdata-y[39m=[32m"1"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"chart-row"[39m
+              [33mrole[39m=[32m"row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 3, column 1: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"0"[39m
+                [33mdata-y[39m=[32m"2"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 3, column 2: Open sea"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"1"[39m
+                [33mdata-y[39m=[32m"2"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Row 3, column 3: Exit"[39m
+                [33mclass[39m=[32m"cell"[39m
+                [33mdata-x[39m=[32m"2"[39m
+                [33mdata-y[39m=[32m"2"[39m
+                [33mrole[39m=[32m"gridcell"[39m
+              [36m>[39m
+                [0mexit[0m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"side"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Voyage"[39m
+              [33mclass[39m=[32m"panel-voyage"[39m
+            [36m>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"provisions"[39m
+              [36m>[39m
+                [0m6[0m
+                [0m days of provisions[0m
+              [36m</p>[39m
+              [36m<ul[39m
+                [33maria-label[39m=[32m"Treasures"[39m
+                [33mclass[39m=[32m"treasures"[39m
+              [36m>[39m
+                [36m<li>[39m
+                  [0mt1[0m
+                  [0m: [0m
+                  [0mnot yet found[0m
+                [36m</li>[39m
+              [36m</ul>[39m
+            [36m</section>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Moves"[39m
+              [33mclass[39m=[32m"moves"[39m
+              [33mrole[39m=[32m"group"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"north"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNorth[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"west"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mWest[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"east"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mEast[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mdata-direction[39m=[32m"south"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mSouth[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Ask the seer"[39m
+              [33mclass[39m=[32m"seer"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mid[39m=[32m"hint"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mAsk the seer[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33maria-live[39m=[32m"polite"[39m
+                [33mclass[39m=[32m"sr-empty"[39m
+                [33mid[39m=[32m"hint-result"[39m
+              [36m/>[39m
+            [36m</section>[39m
+            [36m<details>[39m
+              [36m<summary>[39m
+                [0mRehearsal tools[0m
+              [36m</summary>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"fail"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33mid[39m=[32m"fail-next"[39m
+                  [33mtype[39m=[32m"checkbox"[39m
+                [36m/>[39m
+                [0m [0m
+                [0mFail next save (needs TRAINING_FAILURES=1)[0m
+              [36m</label>[39m
+            [36m</details>[39m
+            [36m<dl[39m
+              [33mclass[39m=[32m"state"[39m
+              [33mid[39m=[32m"state"[39m
+            [36m>[39m
+              [36m<dt>[39m
+                [0mPosition[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"position"[39m
+              [36m>[39m
+                [0m(0,0)[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mMoves remaining[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"movesRemaining"[39m
+              [36m>[39m
+                [0m6[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mScore[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"score"[39m
+              [36m>[39m
+                [0m0[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mCollected[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"collected"[39m
+              [36m>[39m
+                [0mnone[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mStatus[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"status"[39m
+              [36m>[39m
+                [0mplaying[0m
+              [36m</dd>[39m
+            [36m</dl>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"busy"[39m
+              [33mhidden[39m=[32m""[39m
+              [33mid[39m=[32m"busy"[39m
+            [36m>[39m
+              [0mWaiting for the server...[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"status-line"[39m
+              [33mid[39m=[32m"move-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m>[39m
+              [0mVoyage ready at (0,0). 6 moves left.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"sr-empty"[39m
+              [33mid[39m=[32m"error"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+Expected: [32m"Voyage ready"[39m
+Received: [31m"Voyage ready[7m at (0,0). 6 moves left.[27m"[39m
+
+[36m [2m❯[22m tests/unit/keyboardAndLiveRegions.test.tsx:[2m158:73[22m[39m
+    [90m156|[39m
+    [90m157|[39m     fireEvent[33m.[39m[34mkeyDown[39m(document[33m.[39mbody[33m,[39m { key[33m:[39m [32m'ArrowRight'[39m })[33m;[39m
+    [90m158|[39m     await waitFor(() => expect(element('#move-status').textContent).no…
+    [90m   |[39m                                                                         [31m^[39m
+    [90m159|[39m
+    [90m160|[39m     expect(element('#move-status').textContent).toBe('Moved east to (1…
+[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2m❯[22m checkCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2m❯[22m Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/keyboardAndLiveRegions.test.tsx[2m > [22mTab order and focus[2m > [22mthe first Tab stops are the compass, then the seer, then the session controls
+[31m[1mAssertionError[22m: expected [ 'new-game', 'session-id', …(3) ] to deeply equal [ 'north', 'west', 'east', …(2) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[31m+   "new-game",[39m
+[31m+   "session-id",[39m
+[31m+   "load-session",[39m
+[2m    "north",[22m
+[2m    "west",[22m
+[32m-   "east",[39m
+[32m-   "south",[39m
+[32m-   "hint",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/unit/keyboardAndLiveRegions.test.tsx:[2m176:31[22m[39m
+    [90m174|[39m     }
+    [90m175|[39m
+    [90m176|[39m     expect(stops.slice(0, 5)).toEqual(['north', 'west', 'east', 'south…
+    [90m   |[39m                               [31m^[39m
+    [90m177|[39m     [34mexpect[39m(stops)[33m.[39m[34mtoContain[39m([32m'new-game'[39m)[33m;[39m
+    [90m178|[39m     expect(stops.indexOf('new-game')).toBeGreaterThan(stops.indexOf('h…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/keyboardAndLiveRegions.test.tsx[2m > [22mTab order and focus[2m > [22mfocus returns to the compass after Sail again
+[31m[1mAssertionError[22m: expected 'new-game' to be 'north' // Object.is equality[39m
+
+Expected: [32m"n[7morth[27m"[39m
+Received: [31m"n[7mew-game[27m"[39m
+
+[36m [2m❯[22m tests/unit/keyboardAndLiveRegions.test.tsx:[2m189:27[22m[39m
+    [90m187|[39m     await waitFor(() => expect(element('#move-status').textContent).to…
+    [90m188|[39m
+    [90m189|[39m     [34mexpect[39m([34mfocusedName[39m())[33m.[39m[34mtoBe[39m([32m'north'[39m)[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m190|[39m   })[33m;[39m
+    [90m191|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/keyboardAndLiveRegions.test.tsx[2m > [22mTab order and focus[2m > [22meach compass button names its arrow key, and the page says the arrow keys sail
+[31m[1mAssertionError[22m: expected null to be 'ArrowUp' // Object.is equality[39m
+
+[32m- Expected:[39m
+"ArrowUp"
+
+[31m+ Received:[39m
+null
+
+[36m [2m❯[22m tests/unit/keyboardAndLiveRegions.test.tsx:[2m195:83[22m[39m
+    [90m193|[39m     [34mrenderApp[39m([])[33m;[39m
+    [90m194|[39m
+    [90m195|[39m     expect(element('[data-direction="north"]').getAttribute('aria-keys…
+    [90m   |[39m                                                                                   [31m^[39m
+    [90m196|[39m     expect(element('[data-direction="west"]').getAttribute('aria-keysh…
+    [90m197|[39m     expect(element('[data-direction="east"]').getAttribute('aria-keysh…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m20 passed[39m[22m[90m (21)[39m
+[2m      Tests [22m [1m[31m10 failed[39m[22m[2m | [22m[1m[32m202 passed[39m[22m[90m (212)[39m
+[2m   Start at [22m 07:44:01
+[2m   Duration [22m 14.57s[2m (environment 47%, tests 30%, setup 11%, transform 7%, import 4%)[22m
+
+[2m    Isolate [22m [33m21 workers spawned[39m[2m · ~2.29s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~4.57s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 1
+exit: 1

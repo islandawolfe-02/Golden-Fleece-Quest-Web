@@ -19,6 +19,8 @@ export interface Voyage {
   markOpen: () => void;
   /** Call when the open succeeded: old advice and the refresh notice go, and the opened text is worked out once. */
   openSucceeded: (state: GameState) => void;
+  /** Goes up each time New game or Load session succeeds; the compass takes keyboard focus then. */
+  compassFocusTick: number;
   failNext: boolean;
   setFailNext: (failNext: boolean) => void;
   advice: HintAdvice | null;
@@ -63,6 +65,7 @@ function makeOpenHandlers(
   setOpenedText: (text: string) => void,
   seer: SeerResult,
   move: MoveHook,
+  requestCompassFocus: () => void,
 ): Pick<Voyage, 'markOpen' | 'openSucceeded'> {
   return {
     markOpen: () => {
@@ -74,6 +77,7 @@ function makeOpenHandlers(
       seer.clear();
       move.clearRefreshFailed();
       move.forgetLastRequest(); // an old session's request must never be re-sent into the new one
+      requestCompassFocus();
     },
   };
 }
@@ -83,6 +87,7 @@ export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRe
   // Said once when an open succeeds; a later refetch of the session must not announce it again.
   const [openedText, setOpenedText] = useState('');
   const [failNext, setFailNext] = useState(false);
+  const [compassFocusTick, setCompassFocusTick] = useState(0);
   const move = useMove(sessionId, busy);
   const seer = useSeer(sessionId, busy);
   const error = errorOf(actor, openError, move, seer);
@@ -103,7 +108,8 @@ export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRe
       setActor('seer');
       seer.ask();
     },
-    ...makeOpenHandlers(setActor, setOpenedText, seer, move),
+    ...makeOpenHandlers(setActor, setOpenedText, seer, move, () => setCompassFocusTick((tick) => tick + 1)),
+    compassFocusTick,
     isWaiting,
     canTryAgain: actor === 'move' && move.canTryAgain,
     tryAgain: move.tryAgain,

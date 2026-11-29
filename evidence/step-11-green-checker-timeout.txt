@@ -1,0 +1,24 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 1573183 (main after step 10; step-11 tree uncommitted); command: bash tests/e2e/run-checker-composed.sh timeout
+workspace: /tmp/tmp.yInzuihlMu
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.yInzuihlMu
+
+added 2 packages in 5s
+supplied checker against: http://127.0.0.1:15173/?boardId=reference (hint mode timeout)
+playwright: Version 1.61.0
+chromium: 149.0.7827.55
+  ok   browser: New game shows (0,0)
+  ok   browser: East renders (1,0), five moves, score 0
+  ok   browser: South shows ILLEGAL_ACTION with a request ID (That way is blocked. ILLEGAL_ACTION, request req-0e22785e5e15)
+  ok   browser: display unchanged after the rejected South
+  ok   browser: independent GET unchanged after the rejected South
+  ok   browser: hint source fallback (The seer is unsure (fallback): east, Fallback (simulated model timed out): east is the first permitted direction in N, E, S, W order.)
+  ok   browser: hint did not move the player
+  ok   browser: East, South, South: won with score 10 at (2,2)
+  ok   browser: subsequent GET agrees: won, score 10
+  ok   browser: Load session shows the same confirmed state
+PASS browser checks
+checker exit code: 0
+log kept: /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/evidence/supplied-checker-timeout-20261129T075512Z.txt
+stopped; logs kept in /tmp/tmp.yInzuihlMu
+exit: 0

@@ -21,18 +21,11 @@ export function App() {
   return (
     <main data-phase={phase}>
       <h1>Golden Fleece Quest</h1>
-      <SessionControls
-        idText={game.idText}
-        isBusy={game.isBusy}
-        onIdChange={game.setIdText}
-        onNewGame={game.newGame}
-        onLoad={game.load}
-      />
       <section className="play">
         <SeaChart board={game.board} position={game.state?.position ?? null} collected={game.state?.collected ?? []} />
         <div className="side">
           <PhasePanel phase={phase} board={game.board} state={game.state} />
-          <Compass canMove={game.canMove} isBusy={game.isBusy} onMove={voyage.moveTo} />
+          <Compass canMove={game.canMove} isBusy={game.isBusy} focusTick={voyage.compassFocusTick} onMove={voyage.moveTo} />
           <Seer advice={voyage.advice} canAsk={game.canMove && !game.isBusy} onAsk={voyage.ask} />
           <RehearsalTools failNext={voyage.failNext} onChange={voyage.setFailNext} />
           <Readouts state={game.state} />
@@ -43,6 +36,14 @@ export function App() {
           {voyage.refreshFailed && <p role="status">{REFRESH_FAILED_TEXT}</p>}
         </div>
       </section>
+      {/* After the compass and the seer in the page, so the Tab order is compass, seer, then these (plan row 11). */}
+      <SessionControls
+        idText={game.idText}
+        isBusy={game.isBusy}
+        onIdChange={game.setIdText}
+        onNewGame={game.newGame}
+        onLoad={game.load}
+      />
     </main>
   );
 }
