@@ -9,14 +9,16 @@ import { SeaChart } from './components/SeaChart';
 import { Seer } from './components/Seer';
 import { SessionControls } from './components/SessionControls';
 import { useGame } from './game/useGame';
+import { PhasePanel } from './panels/PhasePanel';
 
 const REFRESH_FAILED_TEXT = 'Your move was accepted, but the screen could not be refreshed. Press Load session.';
 
 export function App() {
   const game = useGame();
   const { voyage } = game;
+  const { phase } = game;
   return (
-    <main>
+    <main data-phase={phase}>
       <h1>Golden Fleece Quest</h1>
       <SessionControls
         idText={game.idText}
@@ -28,6 +30,7 @@ export function App() {
       <section className="play">
         <SeaChart board={game.board} position={game.state?.position ?? null} collected={game.state?.collected ?? []} />
         <div className="side">
+          <PhasePanel phase={phase} board={game.board} state={game.state} />
           <Compass canMove={game.canMove} isBusy={game.isBusy} onMove={voyage.moveTo} />
           <Seer advice={voyage.advice} canAsk={game.canMove && !game.isBusy} onAsk={voyage.ask} />
           <RehearsalTools failNext={voyage.failNext} onChange={voyage.setFailNext} />
