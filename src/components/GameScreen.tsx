@@ -50,10 +50,15 @@ interface GameBarProps {
 /** The top bar: the Ship's papers menu on the left, the name, and Reset on the right. */
 function GameBar({ game, showTitle, papersOpen, setPapersOpen, reset }: GameBarProps) {
   const { voyage } = game;
+  // The drawer shuts as Load session starts, so an error or the loaded voyage is not hidden behind it.
+  const closeThenLoad = () => {
+    setPapersOpen(false);
+    game.load();
+  };
   return (
     <header className="game-bar">
       <PapersDrawer open={papersOpen} onToggle={() => setPapersOpen(!papersOpen)} onClose={() => setPapersOpen(false)}>
-        <SessionControls idText={game.idText} isBusy={game.isBusy} onIdChange={game.setIdText} onLoad={game.load} />
+        <SessionControls idText={game.idText} isBusy={game.isBusy} onIdChange={game.setIdText} onLoad={closeThenLoad} />
         <ShipsLog entries={voyage.log.entries} resumedDay={voyage.log.resumedDay} />
         <RehearsalTools failNext={voyage.failNext} onChange={voyage.setFailNext} />
       </PapersDrawer>

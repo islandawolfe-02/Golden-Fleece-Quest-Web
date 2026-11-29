@@ -1,5 +1,7 @@
 /* global process, console, document, fetch, URL */
-// Writes the screenshot evidence (plan row 17) for BOTH boards: the 3 by 3 reference board and the random 7 by 7 board.
+// Writes the screenshot evidence (plan rows 17 and 24) for BOTH boards: the 3 by 3 reference board and the random 7 by 7 board.
+// Redesign (rows 20 to 23): the title, the voyage, the open Ship's papers drawer, a refused move (3x3) or a wreck (7x7),
+// a win, running out of provisions, a phone page and a reduced-motion page.
 //   node scripts/capture-evidence.mjs <reference page url, with ?boardId=reference> [hint mode]
 //   node scripts/capture-evidence.mjs --check-only <folder>      (only checks that every planned file is there)
 // Run it against the composed backend with:
@@ -13,9 +15,13 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 
-const BOARDS = ['3x3', '7x7'];
-const SHOTS = ['harbour', 'voyage', 'rejection', 'won', 'lost', 'mobile', 'reduced-motion'];
-const FILE_PREFIX = 'step-17';
+// A refused move on the reference board is a 409; on the random board the same move (North from the start) is a wreck (owner decision D6).
+const SHOTS_OF = {
+  '3x3': ['title', 'voyage', 'papers', 'rejection', 'won', 'lost-provisions', 'mobile', 'reduced-motion'],
+  '7x7': ['title', 'voyage', 'papers', 'wreck', 'won', 'lost-provisions', 'mobile', 'reduced-motion'],
+};
+const BOARDS = Object.keys(SHOTS_OF);
+const FILE_PREFIX = 'step-24';
 const SETTLE_MS = 2500; // longer than the panel exit, the chart unfold and the rock slide (all under 2 s)
 const WIN_SETTLE_MS = 6000; // the confetti burst falls for about 3 s
 const SLOW_MACHINE_TIMEOUT_MS = 90000;
@@ -29,7 +35,7 @@ export function fileNameOf(board, shot) {
 
 /** Every file this script is planned to write. */
 export function plannedFiles() {
-  return BOARDS.flatMap((board) => SHOTS.map((shot) => fileNameOf(board, shot)));
+  return BOARDS.flatMap((board) => SHOTS_OF[board].map((shot) => fileNameOf(board, shot)));
 }
 
 /** The planned files that are missing or empty in a folder. */
@@ -42,7 +48,7 @@ function reportMissing(folder) {
   for (const name of missing) {
     console.log(`  FAIL screenshot missing or empty: ${name}`);
   }
-  console.log(missing.length === 0 ? `PASS all ${BOARDS.length * SHOTS.length} screenshots are in ${folder}` : `FAIL ${missing.length} screenshot(s) missing`);
+  console.log(missing.length === 0 ? `PASS all ${plannedFiles().length} screenshots are in ${folder}` : `FAIL ${missing.length} screenshot(s) missing`);
   return missing.length === 0 ? 0 : 1;
 }
 
@@ -118,9 +124,32 @@ async function click(page, selector) {
   await page.waitForSelector('#busy', { state: 'hidden' });
 }
 
-async function newGame(page) {
+/** Play on the title, and wait until the title has lifted away. */
+async function play(page) {
   await click(page, '#new-game');
+  await page.waitForSelector('.title-screen', { state: 'detached' });
   await settle(page);
+}
+
+/** Reset: a new voyage on a new board. While the voyage is still playing it asks first, so Abandon is pressed. */
+async function reset(page) {
+  await page.click('#reset-voyage');
+  const question = await page.waitForSelector('#reset-confirm', { timeout: 500 }).then(() => true, () => false);
+  if (question) {
+    await page.click('#reset-abandon');
+  }
+  await page.waitForSelector('#busy', { state: 'hidden' });
+  await settle(page);
+}
+
+/** Opens the Ship's papers drawer, takes the picture and closes it again. */
+async function papersShot(page, folder, boardName) {
+  await page.click('#papers-toggle');
+  await page.waitForSelector('#papers[data-open="true"]');
+  await settle(page);
+  await takeShot(page, folder, boardName, 'papers');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#papers[data-open="false"]');
 }
 
 async function storedBoard(page) {
@@ -141,34 +170,35 @@ async function takeShot(page, folder, board, shot) {
   console.log(`  wrote ${fileNameOf(board, shot)}`);
 }
 
-// One board: harbour, voyage, a refused move, a win, a loss on the desktop page; then a phone page and a reduced-motion page.
+// One board: title, voyage, papers, a refused move or a wreck, a win, a loss on the desktop page; then a phone page and a reduced-motion page.
 async function captureBoard(browser, url, boardName, folder) {
   const context = await browser.newContext({ viewport: DESKTOP });
   const page = await context.newPage();
   page.setDefaultTimeout(SLOW_MACHINE_TIMEOUT_MS);
   await page.goto(url);
-  await page.waitForSelector('.cell');
+  await page.waitForSelector('.title-screen');
   await settle(page);
-  await takeShot(page, folder, boardName, 'harbour');
+  await takeShot(page, folder, boardName, 'title');
 
-  await newGame(page);
+  await play(page);
   await takeShot(page, folder, boardName, 'voyage');
+  await papersShot(page, folder, boardName);
 
-  // North from the start is the top edge on every board, so it is refused whatever the walls are.
+  // North from the start is the top edge on every board: refused (409) on the reference board, a wreck on the random one.
   await click(page, '[data-direction="north"]');
   await settle(page);
-  await takeShot(page, folder, boardName, 'rejection');
+  await takeShot(page, folder, boardName, boardName === '3x3' ? 'rejection' : 'wreck');
 
-  await newGame(page);
+  await reset(page);
   // Each New game on the 7 by 7 page makes a NEW random board, so the route is planned from the board now in play.
   await sail(page, winningRoute(await storedBoard(page)));
   await settle(page, WIN_SETTLE_MS);
   await takeShot(page, folder, boardName, 'won');
 
-  await newGame(page);
+  await reset(page);
   await sail(page, wastingRoute(await storedBoard(page)));
   await settle(page);
-  await takeShot(page, folder, boardName, 'lost');
+  await takeShot(page, folder, boardName, 'lost-provisions');
   await context.close();
 
   for (const [shot, options] of [['mobile', { viewport: MOBILE }], ['reduced-motion', { viewport: DESKTOP, reducedMotion: 'reduce' }]]) {
@@ -176,8 +206,8 @@ async function captureBoard(browser, url, boardName, folder) {
     const otherPage = await other.newPage();
     otherPage.setDefaultTimeout(SLOW_MACHINE_TIMEOUT_MS);
     await otherPage.goto(url);
-    await otherPage.waitForSelector('.cell');
-    await newGame(otherPage);
+    await otherPage.waitForSelector('.title-screen');
+    await play(otherPage);
     await takeShot(otherPage, folder, boardName, shot);
     await other.close();
   }

@@ -1,0 +1,3 @@
+parent 9cbc927; HEAD 3851df7612e90ffc27166e6d4c346d4719791d17 (dirty: uncommitted changes included); executed on work laptop (WSL, 2026-11-29)
+$ npx eslint . --quiet
+exit code: 0
