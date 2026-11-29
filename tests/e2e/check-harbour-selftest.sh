@@ -174,7 +174,15 @@ expect_entrypoint "entrypoint refuses a URL with a path" "http://game-api:8080/a
 expect_entrypoint "entrypoint refuses a URL with a trailing slash" "http://game-api:8080/" yes
 expect_entrypoint "entrypoint refuses a URL with no scheme" "game-api:8080" yes
 expect_entrypoint "entrypoint refuses a URL with a space" "http://game-api:8080 evil" yes
+expect_entrypoint "entrypoint refuses a URL with a second line" $'http://game-api:8080\nevil' yes
 expect_entrypoint "entrypoint accepts scheme://host:port" "http://game-api.gf-backend.svc.cluster.local:8080" no
+
+# The entrypoint's own shape: set -eu comes first, and only comments or blank lines may sit before it (a broken comment once
+# turned a prose line into a command).
+dir=$(fresh_copy); break_file "$dir/entrypoint.sh" '0,/^set -eu/s//envsubst, and the result goes to tmp\nset -eu/'
+expect_rule "a prose line before set -eu in the entrypoint" entrypoint-stray-line "$dir"
+dir=$(fresh_copy); break_file "$dir/entrypoint.sh" '/^set -eu/d'
+expect_rule "no set -eu in the entrypoint" entrypoint-set-eu-missing "$dir"
 
 # Edge headers must not double the service's own: Retry-After only on an edge-made 429, Cache-Control not on /api.
 dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/\$status:\$upstream_status/$status/'
