@@ -1,0 +1,20 @@
+supplied checker against: http://127.0.0.1:15173/?boardId=reference (hint mode timeout)
+playwright: Version 1.61.0
+chromium: 149.0.7827.55
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: Timeout 30000ms exceeded.
+Call log:
+[2m  - navigating to "http://127.0.0.1:15173/?boardId=reference", waiting until "load"[22m
+
+    at <base>/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:19:14 {
+  log: [
+    '  - navigating to "http://127.0.0.1:15173/?boardId=reference", waiting until "load"'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.1
+checker exit code: 1

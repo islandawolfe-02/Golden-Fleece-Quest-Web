@@ -1,0 +1,13 @@
+parent 16ba434; HEAD 23495cb41593d083889d0a41c8b1385212509405; executed on work laptop (WSL, 2026-11-29)
+$ bash tests/e2e/run-e2e-composed.sh validation --grep seer
+workspace: /tmp/tmp.Rm3z9z3ea9
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.Rm3z9z3ea9
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/e2e/game.spec.ts:153:3 › criterion 4: the seer › the hint comes from the model or the fallback, and the state does not change (5.9s)
+
+  1 passed (15.1s)
+stopped; logs kept in /tmp/tmp.Rm3z9z3ea9
+exit 0
