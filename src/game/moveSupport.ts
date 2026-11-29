@@ -6,6 +6,7 @@ import { getSession, sendMove, type Direction, type MoveResult } from '../api/se
 import type { GameState, SessionSnapshot } from '../api/types';
 import { bumpCueOf, isRockAhead, type BumpCue } from '../motion/bump';
 import { newIdempotencyKey } from './idempotencyKey';
+import { rejectedEntry, type ShipLogEntry } from './shipLog';
 
 const SAVE_FAILED_CODE = 'SAVE_FAILED';
 // After these the stored state may differ from the screen (or must be confirmed), so the session is read again.
@@ -133,4 +134,10 @@ export function isWinningMove(before: GameState | null, after: GameState): boole
 export function bumpFor(client: QueryClient, sessionId: string, request: MoveRequest, error: Error): BumpCue | null {
   const board = client.getQueryData<SessionSnapshot>(sessionKey(sessionId))?.session.board ?? null;
   return bumpCueOf(error, request.direction, request.key, isRockAhead(board, request.before?.position ?? null, request.direction));
+}
+
+/** The log line for a move the game rules refused (a rejection of any other kind is not logged). */
+export function rejectionEntryFor(client: QueryClient, sessionId: string, request: MoveRequest, error: Error): ShipLogEntry | null {
+  const session = client.getQueryData<SessionSnapshot>(sessionKey(sessionId))?.session ?? null;
+  return error instanceof ApiRequestError ? rejectedEntry(request, error, session) : null;
 }

@@ -8,6 +8,7 @@ import { Readouts } from './components/Readouts';
 import { RehearsalTools } from './components/RehearsalTools';
 import { SeaChart } from './components/SeaChart';
 import { Seer } from './components/Seer';
+import { ShipsLog } from './components/ShipsLog';
 import { SessionControls } from './components/SessionControls';
 import { TryAgain } from './components/TryAgain';
 import { useGame, type Game } from './game/useGame';
@@ -15,6 +16,7 @@ import { ChartUnfold } from './motion/ChartUnfold';
 import { PhaseTransition } from './motion/PhaseTransition';
 import { PhasePanel } from './panels/PhasePanel';
 
+const SAVED_VOYAGE_GONE_TEXT = 'Your last voyage was not found on the server, so it was forgotten. Press New game to sail again.';
 const REFRESH_FAILED_TEXT = 'Your move was accepted, but the screen could not be refreshed. Press Load session.';
 
 /** The chart: it unfolds again for each voyage, and its rocks slide in only for a voyage New game just made. */
@@ -47,10 +49,12 @@ function PlayArea({ game }: { game: Game }) {
         <Seer advice={voyage.advice} canAsk={game.canMove && !game.isBusy} onAsk={voyage.ask} />
         <RehearsalTools failNext={voyage.failNext} onChange={voyage.setFailNext} />
         <Readouts state={game.state} />
+        <ShipsLog entries={voyage.log.entries} resumedDay={voyage.log.resumedDay} />
         <BusyIndicator isBusy={game.isBusy} />
         <MoveStatus text={voyage.statusText} />
         <ErrorNotice error={voyage.error} />
         <TryAgain visible={voyage.canTryAgain} locked={game.tryAgainLocked} onTryAgain={voyage.tryAgain} />
+        {game.savedVoyageGone && <p className="resume-note">{SAVED_VOYAGE_GONE_TEXT}</p>}
         {voyage.refreshFailed && <p role="status">{REFRESH_FAILED_TEXT}</p>}
       </div>
     </section>

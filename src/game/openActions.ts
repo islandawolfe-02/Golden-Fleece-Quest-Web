@@ -1,10 +1,33 @@
 // What the New game and Load session buttons do once the server has answered (the request itself is in useOpenSession).
+// The same code resumes a voyage that was saved in this browser before a reload.
+import { dayOf } from './shipLog';
 import type { OpenResult, OpenSession } from './useOpenSession';
 import type { Voyage } from './useVoyage';
 
 export interface OpenActions {
   newGame: () => void;
   load: () => void;
+  /** Opens the session id that was saved before a reload. If the server no longer knows it, `onGone` is called. */
+  resume: (savedId: string) => void;
+}
+
+// The server does not know this id, or it is not a voyage id at all: either way the saved id is useless.
+const GONE_CODES = ['NOT_FOUND', 'INVALID_SESSION_ID'];
+
+/** Old advice and the refresh notice go only when the open really succeeded. A loaded voyage says where it resumed. */
+function afterOpen(voyage: Voyage, result: OpenResult, isLoad: boolean): void {
+  if (result.outcome !== 'opened') {
+    return;
+  }
+  const { session } = result.snapshot;
+  voyage.openSucceeded(session.state);
+  if (isLoad) {
+    voyage.log.markResumed(session.sessionId, dayOf(session));
+  }
+}
+
+function isGone(result: OpenResult): boolean {
+  return result.outcome === 'failed' && result.error !== null && GONE_CODES.includes(result.error.code);
 }
 
 export function makeOpenActions(
@@ -13,26 +36,32 @@ export function makeOpenActions(
   activeId: string | null,
   idText: string,
   setIdText: (text: string) => void,
+  onGone: () => void,
 ): OpenActions {
-  // Old advice and the refresh notice go only when the open really succeeded.
-  function afterOpen(result: OpenResult): void {
-    if (result.outcome === 'opened') {
-      voyage.openSucceeded(result.snapshot.session.state);
-    }
-  }
   return {
     newGame: () => {
       voyage.markOpen();
-      void open.newGame().then(afterOpen);
+      void open.newGame().then((result) => afterOpen(voyage, result, false));
     },
     load: () => {
       voyage.markOpen();
       void open.load(idText).then((result) => {
-        afterOpen(result);
+        afterOpen(voyage, result, true);
         // A failed Load leaves the active voyage on screen, so the box shows its id again, not the id that failed.
         // An ignored click changed nothing, so it never touches the box.
         if (result.outcome === 'failed' && activeId !== null) {
           setIdText(activeId);
+        }
+      });
+    },
+    resume: (savedId) => {
+      setIdText(savedId);
+      voyage.markOpen();
+      void open.load(savedId).then((result) => {
+        afterOpen(voyage, result, true);
+        if (isGone(result)) {
+          setIdText('');
+          onGone();
         }
       });
     },

@@ -5,6 +5,7 @@ import { afterEach, vi } from 'vitest';
 // Without this, every render stays in the page and later tests see old screens.
 afterEach(() => {
   cleanup();
+  localStorage.clear(); // saved ids and logs must never leak from one test into the next
 });
 
 // jsdom has no canvas, and any test that wins a game would start the real confetti animation and fail later with an

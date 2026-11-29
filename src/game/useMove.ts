@@ -8,6 +8,7 @@ import { isAppBug } from '../copy/messages';
 import type { BumpCue } from '../motion/bump';
 import { describeMove } from './announce';
 import { makeSender, type Tracking } from './moveSender';
+import { acceptedEntry, type ShipLogEntry } from './shipLog';
 import {
   bumpFor,
   confirmedState,
@@ -16,6 +17,7 @@ import {
   keepMoveResult,
   newMoveRequest,
   recoverFromMoveError,
+  rejectionEntryFor,
   reportAppBug,
   retryOf,
   sendGuardedMove,
@@ -50,9 +52,11 @@ export interface MoveHook {
 export interface MoveListeners {
   /** Called once when a move accepted on this page takes the voyage to won. */
   onWon: () => void;
+  /** Called with the log line of an accepted move (never a replay) or of a move the game rules refused. */
+  onLog: (entry: ShipLogEntry) => void;
 }
 
-const NO_LISTENERS: MoveListeners = { onWon: (): void => undefined };
+const NO_LISTENERS: MoveListeners = { onWon: (): void => undefined, onLog: (): void => undefined };
 
 type MoveMutation = UseMutationResult<MoveResult, Error, MoveRequest>;
 
@@ -75,6 +79,9 @@ function useMoveMutation(
     onSuccess: async (result, request) => {
       tracking.current.lastRequest = null; // an accepted move is never re-sent
       setters.setAnnouncement(describeMove(request.direction, request.before, result.snapshot.session.state));
+      if (!result.replayed) {
+        listeners.onLog(acceptedEntry(request, result.snapshot.session));
+      }
       if (isWinningMove(request.before, result.snapshot.session.state)) {
         listeners.onWon();
       }
@@ -82,6 +89,10 @@ function useMoveMutation(
     },
     onError: async (error, request) => {
       setters.setBump(bumpFor(client, sessionId, request, error));
+      const entry = rejectionEntryFor(client, sessionId, request, error);
+      if (entry !== null) {
+        listeners.onLog(entry);
+      }
       if (error instanceof ApiRequestError && isAppBug(error)) {
         reportAppBug(error);
       }

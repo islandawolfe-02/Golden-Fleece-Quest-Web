@@ -1,0 +1,32 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA b755189; step 15 GREEN final (tree uncommitted); command: PAGE_CHECK_SCRIPT=browser-checks/own/page-checks.mjs bash tests/e2e/run-checker-composed.sh success
+workspace: /tmp/tmp.bAFSqgGqzp
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.bAFSqgGqzp
+  ok   page: 3x3, 320 px wide: the harbour has no sideways scroll
+  ok   page: 3x3, 320 px wide: the board shows 9 cells (9 found)
+  ok   page: 3x3, 320 px wide: the voyage has no sideways scroll
+  ok   page: 3x3, 320 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 3x3, 320 px wide: the rock cell has its icon drawn by CSS (text stays empty)
+  ok   page: 3x3, 320 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 3x3, 320 px wide: the focus ring has a 2 px wine-dark inner ring
+  ok   page: 3x3, 320 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 3x3, 320 px wide: no console errors (none)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: Timeout 30000ms exceeded.
+Call log:
+[2m  - navigating to "http://127.0.0.1:15173/?boardId=reference", waiting until "load"[22m
+
+    at layoutChecks (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/own/page-checks.mjs:172:14)
+    at async file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Web/browser-checks/own/page-checks.mjs:297:7 {
+  log: [
+    '  - navigating to "http://127.0.0.1:15173/?boardId=reference", waiting until "load"'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.1
+stopped; logs kept in /tmp/tmp.bAFSqgGqzp
+exit code: 1

@@ -8,6 +8,7 @@ import { describeOpened } from './announce';
 import type { BusyControl } from './useBusy';
 import { useCelebration } from '../motion/useCelebration';
 import { useMove, type MoveHook } from './useMove';
+import { useShipLog, type ShipLog } from './useShipLog';
 import { useRetryWait } from './useRetryWait';
 import { useSeer, type SeerResult } from './useSeer';
 
@@ -33,6 +34,8 @@ export interface Voyage {
   canTryAgain: boolean;
   /** Re-sends the last move with the same Idempotency-Key. */
   tryAgain: () => void;
+  /** The ship's log of the active session (saved in this browser). */
+  log: ShipLog;
   /** The Argo nudges toward the rock after a blocked move; null otherwise. */
   bump: BumpCue | null;
   /** An accepted move that could not be confirmed by a fresh read. */
@@ -87,13 +90,27 @@ function makeOpenHandlers(
   };
 }
 
+/** The two small switches of a voyage: the "fail next save" tick, and the counter that sends keyboard focus to the compass. */
+function useVoyageFlags() {
+  const [failNext, setFailNext] = useState(false);
+  const [compassFocusTick, setCompassFocusTick] = useState(0);
+  return { failNext, setFailNext, compassFocusTick, requestCompassFocus: () => setCompassFocusTick((tick) => tick + 1) };
+}
+
+/** The move hook, wired to the confetti (a win made on this page) and to the ship's log. */
+function useLoggedMove(sessionId: string, busy: BusyControl): { move: MoveHook; log: ShipLog } {
+  const log = useShipLog(sessionId);
+  const celebrateWin = useCelebration();
+  const move = useMove(sessionId, busy, { onWon: celebrateWin, onLog: (entry) => log.add(sessionId, entry) });
+  return { move, log };
+}
+
 export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRequestError | null): Voyage {
   const [actor, setActor] = useState<Actor>(null);
   // Said once when an open succeeds; a later refetch of the session must not announce it again.
   const [openedText, setOpenedText] = useState('');
-  const [failNext, setFailNext] = useState(false);
-  const [compassFocusTick, setCompassFocusTick] = useState(0);
-  const move = useMove(sessionId, busy, { onWon: useCelebration() });
+  const flags = useVoyageFlags();
+  const { move, log } = useLoggedMove(sessionId, busy);
   const seer = useSeer(sessionId, busy);
   const error = errorOf(actor, openError, move, seer);
   // The wait follows the errors themselves, not the one on screen: New game cannot shorten a 429 wait.
@@ -102,24 +119,23 @@ export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRe
   return {
     moveTo: (direction) => {
       // A click that sends nothing (another move is in flight) must change nothing else on screen.
-      if (!move.move(direction, failNext)) {
+      if (!move.move(direction, flags.failNext)) {
         return;
       }
       setActor('move');
       seer.clear(); // advice is for the position it was asked at
-      setFailNext(false); // the failure hook applies to one request only (supplied rule)
+      flags.setFailNext(false); // the failure hook applies to one request only (supplied rule)
     },
     ask: () => {
       setActor('seer');
       seer.ask();
     },
-    ...makeOpenHandlers(setActor, setOpenedText, seer, move, () => setCompassFocusTick((tick) => tick + 1)),
-    compassFocusTick,
+    ...makeOpenHandlers(setActor, setOpenedText, seer, move, flags.requestCompassFocus),
+    ...flags,
+    log,
     isWaiting,
     canTryAgain: actor === 'move' && move.canTryAgain,
     tryAgain: move.tryAgain,
-    failNext,
-    setFailNext,
     advice: seer.advice,
     error,
     refreshFailed: move.refreshFailed,

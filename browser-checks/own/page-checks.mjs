@@ -35,6 +35,8 @@ const PANEL_LEAVES_WITHIN_MS = 1500;
 const CONFETTI_APPEARS_WITHIN_MS = 1500;
 const QUIET_MS = 1000;
 const MINIMUM_CLASSIC_SCROLLBAR_PX = 8;
+// The dev server can be slow while another build runs on the same laptop (two runs timed out at the default 30 s).
+const SLOW_MACHINE_TIMEOUT_MS = 90000;
 // Longer than the panel exit (350 ms), the chart unfold (350 ms), the rock slide (250 ms + 10 x 40 ms + 350 ms) and the morph.
 const SETTLE_MS = 2500;
 let failures = 0;
@@ -50,6 +52,14 @@ const PAGES = [
   { label: '7x7', url: randomUrl, cells: 49, walls: 10, knownMoves: false },
 ];
 
+/** A browser context whose waits are long enough for a busy laptop. */
+async function openContext(browser, options) {
+  const context = await browser.newContext(options);
+  context.setDefaultNavigationTimeout(SLOW_MACHINE_TIMEOUT_MS);
+  context.setDefaultTimeout(SLOW_MACHINE_TIMEOUT_MS);
+  return context;
+}
+
 function check(condition, message) {
   console.log(`  ${condition ? 'ok  ' : 'FAIL'} page: ${message}`);
   if (!condition) failures += 1;
@@ -63,6 +73,7 @@ async function sampleNewVoyage(page) {
     window.__motionSamples = new Promise((resolve) => {
       const transforms = new Set();
       let visibleAt = null;
+      let shownAt = null;
       function onFrame() {
         const elapsed = performance.now() - start;
         for (const element of document.querySelectorAll('.chart-frame, .argo')) {
@@ -70,9 +81,10 @@ async function sampleNewVoyage(page) {
         }
         const frame = document.querySelector('.chart-frame');
         const isNewChart = frame !== null && frame.querySelector('.cell.wall') !== null;
+        if (shownAt === null && isNewChart) shownAt = elapsed;
         if (visibleAt === null && isNewChart && getComputedStyle(frame).opacity === '1') visibleAt = elapsed;
         if (elapsed < sampleMs) requestAnimationFrame(onFrame);
-        else resolve({ transforms: [...transforms], visibleAt });
+        else resolve({ transforms: [...transforms], visibleAt, shownAt });
       }
       requestAnimationFrame(onFrame);
     });
@@ -157,7 +169,7 @@ async function settledBoardChecks(tab, { label, walls }, reducedMotion) {
 
 // The layout checks at one width: no sideways scroll, 44 px targets, the rock icon, the focus ring, clean loading.
 async function layoutChecks(browser, { label, url, cells }, name, size) {
-  const context = await browser.newContext({ viewport: size });
+  const context = await openContext(browser, { viewport: size });
   const page = await context.newPage();
   const badResponses = [];
   page.on('response', (response) => {
@@ -218,7 +230,7 @@ async function layoutChecks(browser, { label, url, cells }, name, size) {
 async function scrollbarChecks({ label, url }) {
   const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
   try {
-    const context = await browser.newContext({ viewport: NARROW });
+    const context = await openContext(browser, { viewport: NARROW });
     const page = await context.newPage();
     await page.goto(url);
     await page.waitForSelector('.cell');
@@ -238,7 +250,7 @@ async function scrollbarChecks({ label, url }) {
 // After New game by keyboard, and after Load session by keyboard, focus is on the compass (not lost to the page body).
 async function focusChecks(browser, { label, url }) {
   const onFirstCompassButton = (page) => page.evaluate(() => document.activeElement?.getAttribute('data-direction') === 'north');
-  const context = await browser.newContext({ viewport: WIDE });
+  const context = await openContext(browser, { viewport: WIDE });
   const page = await context.newPage();
   await page.goto(url);
   await page.waitForSelector('.cell');
@@ -251,7 +263,7 @@ async function focusChecks(browser, { label, url }) {
   await context.close();
 
   // A fresh context has empty storage, so this is a plain Load session from the harbour.
-  const second = await browser.newContext({ viewport: WIDE });
+  const second = await openContext(browser, { viewport: WIDE });
   const loadPage = await second.newPage();
   await loadPage.goto(url);
   await loadPage.waitForSelector('.cell');
@@ -268,11 +280,13 @@ async function focusChecks(browser, { label, url }) {
 async function motionChecks(browser, page) {
   const { label, url, knownMoves } = page;
   for (const reducedMotion of ['reduce', 'no-preference']) {
-    const context = await browser.newContext({ viewport: WIDE, reducedMotion });
+    const context = await openContext(browser, { viewport: WIDE, reducedMotion });
     const tab = await context.newPage();
     await tab.goto(url);
     await tab.waitForSelector('.cell');
-    const { transforms, visibleAt } = await sampleNewVoyage(tab);
+    const { transforms, visibleAt, shownAt } = await sampleNewVoyage(tab);
+    // Counted from the frame where the new chart first exists, so the server's answer time (slow on a busy laptop) is not in it.
+    const unfoldMs = visibleAt === null || shownAt === null ? null : visibleAt - shownAt;
     const panelLeft = await tab.waitForSelector('.panel-harbour', { state: 'detached', timeout: PANEL_LEAVES_WITHIN_MS }).then(() => true, () => false);
     check(panelLeft, `${label} ${reducedMotion}: the harbour panel finishes its exit and leaves (within ${PANEL_LEAVES_WITHIN_MS} ms)`);
     check((await tab.locator('.panel-voyage').count()) === 1, `${label} ${reducedMotion}: the voyage panel enters after it`);
@@ -280,7 +294,7 @@ async function motionChecks(browser, page) {
     const moved = transforms.filter((transform) => transform !== 'none');
     if (reducedMotion === 'reduce') {
       check(moved.length === 0, `${label} reduced motion: no transform ever runs on the chart or the Argo (${moved.join('; ') || 'none'})`);
-      check(visibleAt !== null && visibleAt <= VISIBLE_WITHIN_MS, `${label} reduced motion: the chart is fully visible within 300 ms (at ${Math.round(visibleAt)} ms)`);
+      check(unfoldMs !== null && unfoldMs <= VISIBLE_WITHIN_MS, `${label} reduced motion: the new chart is fully visible within 300 ms of appearing (${unfoldMs === null ? 'never' : Math.round(unfoldMs)} ms)`);
     } else {
       check(moved.length > 0, `${label} full motion (control): the sampler sees the chart unfold (${moved.length} transforms seen: ${moved.slice(0, 2).join('; ')})`);
     }
