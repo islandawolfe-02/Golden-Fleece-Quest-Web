@@ -1,0 +1,8 @@
+executed on work laptop (WSL, 2026-11-29), parent SHA fb0b36e. RED: old run-supplied-checker.sh with relative CHECKER_STUB / CHECKER_LOG_DIR
+logs/supplied-checker-success-20261129T035349Z.txt: No such file or directory (os error 2)
+supplied checker against: http://127.0.0.1:1/ (hint mode success)
+bash: pass.sh: No such file or directory
+checker exit code: 127
+log kept: logs/supplied-checker-success-20261129T035349Z.txt
+exit code: 127
+log dir has: ls: cannot access '/tmp/tmp.GJkvkYvyrl/logs': No such file or directory

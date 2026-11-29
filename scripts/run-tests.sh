@@ -161,7 +161,8 @@ run_probes() {
 case "${1:-}" in
   probes) run_probes ;;
   selftest) run_selftest ;;
-  *) echo "usage: bash scripts/run-tests.sh probes|selftest"; exit 2 ;;
+  unit) bash scripts/run-unit-tests.sh; exit $? ;; # the unit tests run from a copy on the Linux disk
+  *) echo "usage: bash scripts/run-tests.sh probes|selftest|unit"; exit 2 ;;
 esac
 
 if [ "$failures" -eq 0 ]; then echo "PASS probes ($probes_run probes behaved as required)"; else echo "FAILED $failures of $probes_run probe(s)"; fi

@@ -6,8 +6,17 @@
 # Exit code = the checker's (0 pass, 1 a check failed), or 2 for a usage or setup problem.
 # Needs the network the first time (npm ci and the Chromium download), then works from the local cache.
 set -u -o pipefail
+# Test seams for tests/e2e/harness-selftest.sh only: CHECKER_STUB replaces the real checker (and skips the setup),
+# CHECKER_LOG_DIR keeps the self-test logs out of evidence/. Both are made absolute BEFORE the first cd, so a
+# relative path means "relative to the folder you ran the script from", not to the repo.
+checker_stub="${CHECKER_STUB:-}"
+if [ -n "$checker_stub" ]; then checker_stub="$(cd "$(dirname "$checker_stub")" && pwd)/$(basename "$checker_stub")" || exit 2; fi
+log_dir="${CHECKER_LOG_DIR:-}"
+if [ -n "$log_dir" ]; then mkdir -p "$log_dir" && log_dir="$(cd "$log_dir" && pwd)" || exit 2; fi
+
 cd "$(dirname "$0")/.." || exit 2
 repo_root=$(pwd)
+[ -n "$log_dir" ] || log_dir="$repo_root/evidence"
 
 page_url="${1:-}"
 hint_mode="${2:-}"
@@ -17,9 +26,6 @@ case "$hint_mode" in
 esac
 if [ -z "$page_url" ]; then echo "usage: bash scripts/run-supplied-checker.sh <page url> success|validation|timeout"; exit 2; fi
 
-# Test seams for tests/e2e/harness-selftest.sh only: CHECKER_STUB replaces the real checker (and skips the setup),
-# CHECKER_LOG_DIR keeps the self-test logs out of evidence/.
-log_dir="${CHECKER_LOG_DIR:-$repo_root/evidence}"
 log_file="$log_dir/supplied-checker-$hint_mode-$(date -u +%Y%m%dT%H%M%SZ).txt"
 
 cd browser-checks/supplied || exit 2
@@ -33,7 +39,7 @@ fi
 {
   echo "supplied checker against: $page_url (hint mode $hint_mode)"
   if [ -n "${CHECKER_STUB:-}" ]; then
-    bash "$CHECKER_STUB" "$page_url" "$hint_mode"
+    bash "$checker_stub" "$page_url" "$hint_mode"
   else
     echo "playwright: $(npx --no-install playwright --version)"
     echo "chromium: $(node --input-type=module -e "import { chromium } from 'playwright'; const b = await chromium.launch(); console.log(b.version()); await b.close();")"
