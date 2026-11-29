@@ -1,9 +1,7 @@
-// The player's ship. Plain for now: the cell label names it for screen readers, so the glyph is decorative.
-// The look and the glide between cells come in steps 12 to 14.
+// The player's ship on the chart. The cell label names it for screen readers, so the glyph is decorative.
+// It shares layoutId "argo" with the quay glyph in the harbour (ArgoGlyph), so Motion can morph and glide it.
+import { ArgoGlyph } from './ArgoGlyph';
+
 export function ArgoToken() {
-  return (
-    <span className="argo" aria-hidden="true">
-      you
-    </span>
-  );
+  return <ArgoGlyph text="you" />;
 }

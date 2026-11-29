@@ -286,3 +286,9 @@ dl.state dd {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* The wrapper that lets the chart unfold (src/motion/ChartUnfold.tsx). It must not shrink or stretch the chart. */
+.chart-frame {
+  flex: none;
+  max-width: 100%;
+}

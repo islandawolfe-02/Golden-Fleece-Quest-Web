@@ -50,6 +50,8 @@ async function openVoyage(answer: FakeAnswer) {
   const fake = renderApp([answer]);
   await userEvent.setup().click(element('#new-game'));
   await waitFor(() => expect(element('#busy').hidden).toBe(true));
+  // The harbour panel plays its exit (about 350 ms) before the new phase's panel enters (step 13), so wait for it.
+  await waitFor(() => expect(document.querySelector('.panel-harbour')).toBeNull(), { timeout: 3000 });
   return fake;
 }
 
