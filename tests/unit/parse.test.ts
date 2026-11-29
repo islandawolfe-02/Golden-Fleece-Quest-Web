@@ -26,15 +26,13 @@ describe('parseSessionEnvelope', () => {
 
     expect(envelope.sessionId).toBe('a1b2c3d4e5f60718293a4b5c6d7e8f90');
     expect(envelope.state.movesRemaining).toBe(6);
-    expect(envelope.board?.walls).toEqual([{ x: 1, y: 1 }]);
+    expect(envelope.board.walls).toEqual([{ x: 1, y: 1 }]);
   });
 
-  test('a body without a board is accepted (older backend)', () => {
+  test('a body without a board is rejected (the backend always sends it since backend step 5)', () => {
     const withoutBoard = { ...REFERENCE_SESSION, board: undefined };
 
-    const envelope = parseSessionEnvelope(withoutBoard);
-
-    expect(envelope.board).toBeUndefined();
+    expect(() => parseSessionEnvelope(withoutBoard)).toThrow('"board" must be an object');
   });
 
   test('a session body missing a field is rejected by parseSessionEnvelope', () => {

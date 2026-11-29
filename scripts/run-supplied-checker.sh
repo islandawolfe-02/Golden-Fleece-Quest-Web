@@ -10,7 +10,11 @@ set -u -o pipefail
 # CHECKER_LOG_DIR keeps the self-test logs out of evidence/. Both are made absolute BEFORE the first cd, so a
 # relative path means "relative to the folder you ran the script from", not to the repo.
 checker_stub="${CHECKER_STUB:-}"
-if [ -n "$checker_stub" ]; then checker_stub="$(cd "$(dirname "$checker_stub")" && pwd)/$(basename "$checker_stub")" || exit 2; fi
+if [ -n "$checker_stub" ]; then
+  # A `|| exit 2` after the substitution never fires (the assignment is last), so the file is checked directly.
+  checker_stub="$(cd "$(dirname "$checker_stub")" 2>/dev/null && pwd)/$(basename "$checker_stub")"
+  if [ ! -f "$checker_stub" ]; then echo "CHECKER_STUB not found: $checker_stub"; exit 2; fi
+fi
 log_dir="${CHECKER_LOG_DIR:-}"
 if [ -n "$log_dir" ]; then mkdir -p "$log_dir" && log_dir="$(cd "$log_dir" && pwd)" || exit 2; fi
 

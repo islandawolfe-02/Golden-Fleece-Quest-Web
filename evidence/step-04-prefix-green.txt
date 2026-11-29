@@ -1,0 +1,45 @@
+parent SHA b061727; executed on work laptop (WSL, 2026-11-29); GREEN for pre-fixes a-d, tree uncommitted
+== bash scripts/run-unit-tests.sh
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.42um8P[39m
+
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m tests/unit/client.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 141[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m17 passed[39m[22m[90m (17)[39m
+[2m   Start at [22m 04:42:02
+[2m   Duration [22m 2.25s[2m (environment 69%, setup 18%, transform 9%, tests 4%, worker 1%, import 1%)[22m
+
+npm test exit code: 0
+exit 0
+== bash tests/e2e/harness-selftest.sh
+OK   run-supplied-checker exits non-zero when the checker exits 1 even after a PASS line
+OK   run-supplied-checker exits 0 when the checker exits 0
+OK   run-supplied-checker accepts a relative CHECKER_STUB
+OK   run-supplied-checker writes the log into the relative CHECKER_LOG_DIR
+OK   run-supplied-checker exits 2 when CHECKER_STUB does not exist
+OK   run-supplied-checker names the missing stub
+OK   run-unit-tests passes a failing test exit code (3) through
+OK   run-unit-tests printed its temp dir
+OK   run-unit-tests deleted its temp dir after failing tests
+OK   run-unit-tests prints the tested commit
+OK   run-unit-tests exits 0 when the tests pass
+OK   run-unit-tests leaves no temp dir behind
+OK   run-unit-tests refuses a temp root under /mnt/ with exit 2
+PASS harness-selftest
+exit 0
+== npm run lint
+
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+exit 0
+== npm run typecheck
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
