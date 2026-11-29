@@ -4,8 +4,8 @@ workspace: /tmp/tmp.cxjzD3Bl2h
 api: http://127.0.0.1:15055
 stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.cxjzD3Bl2h
 Error: Project(s) "chromium" not found. Available projects: ""
-    at Object.filterProjects (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/node_modules/playwright/lib/runner/index.js:2096:11)
-    at runTests (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/node_modules/playwright/lib/cli/testActions.js:61:30)
-    at _Command.<anonymous> (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/node_modules/playwright/lib/program.js:53:7)
+    at Object.filterProjects (<base>/Golden-Fleece-Quest-Web/node_modules/playwright/lib/runner/index.js:2096:11)
+    at runTests (<base>/Golden-Fleece-Quest-Web/node_modules/playwright/lib/cli/testActions.js:61:30)
+    at _Command.<anonymous> (<base>/Golden-Fleece-Quest-Web/node_modules/playwright/lib/program.js:53:7)
 stopped; logs kept in /tmp/tmp.cxjzD3Bl2h
 exit code: 1

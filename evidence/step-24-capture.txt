@@ -19,6 +19,6 @@ stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.AXPScGiBrR
   wrote step-24-7x7-lost-provisions.png
   wrote step-24-7x7-mobile.png
   wrote step-24-7x7-reduced-motion.png
-PASS all 16 screenshots are in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/evidence/screenshots/
+PASS all 16 screenshots are in <base>/Golden-Fleece-Quest-Web/evidence/screenshots/
 stopped; logs kept in /tmp/tmp.AXPScGiBrR
 exit code: 0

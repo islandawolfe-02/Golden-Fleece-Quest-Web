@@ -45,7 +45,7 @@ Running 21 tests using 1 worker
       38 |
       39 |     expect(await blockingViolations(page)).toEqual([]);
       40 |   });
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:37:16
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:37:16
 
     Error Context: test-results/a11y-accessibility-axe-fin-d850e-lations-on-the-title-screen/error-context.md
 
@@ -67,8 +67,8 @@ Running 21 tests using 1 worker
       25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
       26 |   await page.click('#new-game');
       27 |   await created;
-        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:43:5
+        at playFrom (<base>/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:43:5
 
     Error Context: test-results/a11y-accessibility-axe-fin-b3ab9-al-violations-on-the-voyage/error-context.md
 
@@ -89,8 +89,8 @@ Running 21 tests using 1 worker
       25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
       26 |   await page.click('#new-game');
       27 |   await created;
-        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:49:5
+        at playFrom (<base>/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:49:5
 
     Error Context: test-results/a11y-accessibility-axe-fin-ffe71-he-error-notice-is-showing-/error-context.md
 
@@ -111,8 +111,8 @@ Running 21 tests using 1 worker
       25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
       26 |   await page.click('#new-game');
       27 |   await created;
-        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:57:5
+        at playFrom (<base>/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:57:5
 
     Error Context: test-results/a11y-accessibility-axe-fin-150a4-ions-when-the-voyage-is-won/error-context.md
 
@@ -134,8 +134,8 @@ Running 21 tests using 1 worker
       25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
       26 |   await page.click('#new-game');
       27 |   await created;
-        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:67:5
+        at playFrom (<base>/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:67:5
 
     Error Context: test-results/a11y-accessibility-axe-fin-788b5-ons-when-the-voyage-is-lost/error-context.md
 
@@ -157,8 +157,8 @@ Running 21 tests using 1 worker
       25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
       26 |   await page.click('#new-game');
       27 |   await created;
-        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:75:5
+        at playFrom (<base>/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:75:5
 
     Error Context: test-results/a11y-accessibility-axe-fin-e8751-e-Ship-s-papers-drawer-open/error-context.md
 
@@ -180,8 +180,8 @@ Running 21 tests using 1 worker
       25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
       26 |   await page.click('#new-game');
       27 |   await created;
-        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:82:5
+        at playFrom (<base>/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:82:5
 
     Error Context: test-results/a11y-accessibility-axe-fin-f6550-ith-the-Reset-question-open/error-context.md
 
@@ -202,8 +202,8 @@ Running 21 tests using 1 worker
       25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
       26 |   await page.click('#new-game');
       27 |   await created;
-        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:90:5
+        at playFrom (<base>/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:90:5
 
     Error Context: test-results/a11y-accessibility-axe-fin-8ac06-wrecked-on-the-7-by-7-board/error-context.md
 
@@ -222,7 +222,7 @@ Running 21 tests using 1 worker
       100 |     expect(await blockingViolations(page)).toEqual([]);
       101 |
       102 |     await page.click('#new-game');
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:99:16
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:99:16
 
     Error Context: test-results/a11y-accessibility-axe-fin-a98a9-the-title-and-on-the-voyage/error-context.md
 
@@ -241,7 +241,7 @@ Running 21 tests using 1 worker
       114 |     await page.keyboard.press('Tab'); // the first stop on the title is Play
       115 |     await expect(page.locator('#new-game')).toBeFocused();
       116 |
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:113:16
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:113:16
 
     Error Context: test-results/a11y-accessibility-keyboar-8161d-gh-wins-the-reference-board/error-context.md
 
@@ -260,7 +260,7 @@ Running 21 tests using 1 worker
       142 |     await page.waitForTimeout(SETTLE_MS);
       143 |     expect(await hasSidewaysScroll(page)).toBe(false);
       144 |
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:141:16
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:141:16
 
     Error Context: test-results/a11y-accessibility-a-narro-b12b7-he-voyage-and-after-the-win/error-context.md
 
@@ -281,8 +281,8 @@ Running 21 tests using 1 worker
       25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
       26 |   await page.click('#new-game');
       27 |   await created;
-        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:25:23
+        at playFrom (<base>/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:25:23
 
     Error Context: test-results/e2e-game-criterion-1-a-won-af074-e-10-and-a-later-GET-agrees/error-context.md
 
@@ -303,8 +303,8 @@ Running 21 tests using 1 worker
       25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
       26 |   await page.click('#new-game');
       27 |   await created;
-        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:44:23
+        at playFrom (<base>/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:44:23
 
     Error Context: test-results/e2e-game-criterion-2-refus-79089-ndependent-GET-is-unchanged/error-context.md
 
@@ -325,8 +325,8 @@ Running 21 tests using 1 worker
       25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
       26 |   await page.click('#new-game');
       27 |   await created;
-        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:99:23
+        at playFrom (<base>/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:99:23
 
     Error Context: test-results/e2e-game-retries-and-other-72c4f-shows-the-other-tab-message/error-context.md
 
@@ -348,8 +348,8 @@ Running 21 tests using 1 worker
       25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
       26 |   await page.click('#new-game');
       27 |   await created;
-        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:120:23
+        at playFrom (<base>/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:120:23
 
     Error Context: test-results/e2e-game-retries-and-other-tabs-reload-restores-the-voyage/error-context.md
 
@@ -370,8 +370,8 @@ Running 21 tests using 1 worker
       25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
       26 |   await page.click('#new-game');
       27 |   await created;
-        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:137:23
+        at playFrom (<base>/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:137:23
 
     Error Context: test-results/e2e-game-criterion-5-the-b-49d59-e-stored-state-is-unchanged/error-context.md
 
@@ -392,8 +392,8 @@ Running 21 tests using 1 worker
       25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
       26 |   await page.click('#new-game');
       27 |   await created;
-        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:159:23
+        at playFrom (<base>/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:159:23
 
     Error Context: test-results/e2e-game-owner-decision-D6-4af3f-grees-the-wreck-scene-shows/error-context.md
 
@@ -415,8 +415,8 @@ Running 21 tests using 1 worker
       25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
       26 |   await page.click('#new-game');
       27 |   await created;
-        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:180:23
+        at playFrom (<base>/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:180:23
 
     Error Context: test-results/e2e-game-criterion-4-the-s-d820a-d-the-state-does-not-change/error-context.md
 

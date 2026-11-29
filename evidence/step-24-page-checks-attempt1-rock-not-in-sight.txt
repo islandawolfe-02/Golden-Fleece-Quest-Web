@@ -104,10 +104,10 @@ page.getAttribute: Timeout 90000ms exceeded.
 Call log:
   - waiting for locator('.cell.wall')
 
-    at slideMark (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/own/page-checks.mjs:238:32)
-    at rockBumpAndWinChecks (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/own/page-checks.mjs:240:16)
-    at async motionChecks (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/own/page-checks.mjs:300:5)
-    at async file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Web/browser-checks/own/page-checks.mjs:324:5 {
+    at slideMark (<base>/Golden-Fleece-Quest-Web/browser-checks/own/page-checks.mjs:238:32)
+    at rockBumpAndWinChecks (<base>/Golden-Fleece-Quest-Web/browser-checks/own/page-checks.mjs:240:16)
+    at async motionChecks (<base>/Golden-Fleece-Quest-Web/browser-checks/own/page-checks.mjs:300:5)
+    at async file://<base>/Golden-Fleece-Quest-Web/browser-checks/own/page-checks.mjs:324:5 {
   log: [ "  - waiting for locator('.cell.wall')" ],
   name: 'TimeoutError'
 }
