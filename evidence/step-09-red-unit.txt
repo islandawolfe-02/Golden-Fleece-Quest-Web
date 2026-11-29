@@ -1,0 +1,82 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 3b571d5; command: bash scripts/run-unit-tests.sh
+            [36m>[39m
+              [0mWaiting for the server...[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"sr-empty"[39m
+              [33mid[39m=[32m"move-status"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"error"[39m
+              [33mid[39m=[32m"error"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [0mGAME_COMPLETE: server text (request req-77)[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+Expected: [32m"won"[39m
+Received: [31m"playing"[39m
+
+[36m [2m❯[22m tests/unit/errorScreen.test.tsx:[2m190:49[22m[39m
+    [90m188|[39m
+    [90m189|[39m     const fake = await startAndMoveEast([problem(409, 'GAME_COMPLETE')…
+    [90m190|[39m     [35mawait[39m [34mwaitFor[39m(() [33m=>[39m [34mexpect[39m([34mfield[39m([32m'status'[39m))[33m.[39m[34mtoBe[39m([32m'won'[39m))[33m;[39m
+    [90m   |[39m                                                 [31m^[39m
+    [90m191|[39m
+    [90m192|[39m     [34mexpect[39m(fake[33m.[39mrequests[[34m2[39m][33m?.[39mpath)[33m.[39m[34mtoBe[39m([32m`/api/sessions/[39m[36m${[39m[33mSESSION_ID[39m[36m}[39m[32m`[39m)[33m;[39m
+[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2m❯[22m checkCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2m❯[22m Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/errorScreen.test.tsx[2m > [22mbugs of ours[2m > [22ma 422 shows the sail-again text and writes the code and request id to the console
+[31m[1mAssertionError[22m: expected 'IDEMPOTENCY_KEY_REUSED: server text (…' to be 'Something went wrong in the app. Plea…' // Object.is equality[39m
+
+Expected: [32m"[7mSomething went wrong in the app. Please sail again. [27mIDEMPOTENCY_KEY_REUSED[7m, [27mrequest req-77"[39m
+Received: [31m"IDEMPOTENCY_KEY_REUSED[7m: server text ([27mrequest req-77[7m)[27m"[39m
+
+[36m [2m❯[22m tests/unit/errorScreen.test.tsx:[2m211:43[22m[39m
+    [90m209|[39m     [35mawait[39m [34mstartAndMoveEast[39m([[34mproblem[39m([34m422[39m[33m,[39m [32m'IDEMPOTENCY_KEY_REUSED'[39m)])[33m;[39m
+    [90m210|[39m
+    [90m211|[39m     [34mexpect[39m([34melement[39m([32m'#error'[39m)[33m.[39mtextContent)[33m.[39m[34mtoBe[39m(
+    [90m   |[39m                                           [31m^[39m
+    [90m212|[39m       'Something went wrong in the app. Please sail again. IDEMPOTENCY…
+    [90m213|[39m     )[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/errorScreen.test.tsx[2m > [22ma failed Load session[2m > [22m404 says there is no voyage with that id
+[31m[1mAssertionError[22m: expected 'NOT_FOUND: server text (request req-7…' to be 'No voyage with that id. NOT_FOUND, re…' // Object.is equality[39m
+
+Expected: [32m"N[7mo voyage with that id. NOT_FOUND, [27mrequest req-77"[39m
+Received: [31m"N[7mOT_FOUND: server text ([27mrequest req-77[7m)[27m"[39m
+
+[36m [2m❯[22m tests/unit/errorScreen.test.tsx:[2m235:43[22m[39m
+    [90m233|[39m     await waitFor(() => expect(element('#error').textContent).not.toBe…
+    [90m234|[39m
+    [90m235|[39m     expect(element('#error').textContent).toBe('No voyage with that id…
+    [90m   |[39m                                           [31m^[39m
+    [90m236|[39m   })[33m;[39m
+    [90m237|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/19]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m16 passed[39m[22m[90m (18)[39m
+[2m      Tests [22m [1m[31m18 failed[39m[22m[2m | [22m[1m[32m134 passed[39m[22m[90m (152)[39m
+[2m   Start at [22m 06:54:16
+[2m   Duration [22m 10.68s[2m (environment 53%, tests 25%, setup 11%, transform 7%, import 3%)[22m
+
+[2m    Isolate [22m [33m18 workers spawned[39m[2m · ~2.14s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~3.36s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 1
+EXIT=1

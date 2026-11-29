@@ -6,8 +6,11 @@ import { getSession, sendMove, type Direction, type MoveResult } from '../api/se
 import type { GameState, SessionSnapshot } from '../api/types';
 import { newIdempotencyKey } from './idempotencyKey';
 
-const STALE_VERSION_STATUS = 412;
 const SERVICE_UNAVAILABLE_STATUS = 503;
+const SAVE_FAILED_CODE = 'SAVE_FAILED';
+// After these the stored state may differ from the screen (or must be confirmed), so the session is read again.
+// STALE_VERSION: another tab moved. GAME_COMPLETE: the voyage ended. SAVE_FAILED and INTERNAL_ERROR: confirm what is stored.
+const REFETCH_CODES = ['STALE_VERSION', 'GAME_COMPLETE', SAVE_FAILED_CODE, 'INTERNAL_ERROR'];
 
 export interface MoveRequest {
   direction: Direction;
@@ -62,25 +65,35 @@ export async function keepMoveResult(client: QueryClient, sessionId: string, res
   }
 }
 
-/** A 412 means another tab moved: show the live state. The rejected move is NOT replayed. Other errors change nothing. */
+/** Reads the live state after the errors in REFETCH_CODES. A rejected move is NOT replayed. Other errors change nothing. */
 export async function recoverFromMoveError(client: QueryClient, sessionId: string, error: Error): Promise<void> {
-  if (!(error instanceof ApiRequestError) || error.status !== STALE_VERSION_STATUS) {
+  if (!(error instanceof ApiRequestError) || !REFETCH_CODES.includes(error.code)) {
     return;
   }
   try {
     await refetchSession(client, sessionId);
   } catch {
-    // The 412 notice stays on screen; the next move meets another 412 and reads again. Never throw from here:
-    // an error in this callback would hide the original one.
+    // The original notice stays on screen; the next move reads again. Never throw from here: an error in this
+    // callback would hide the original one.
   }
 }
 
-/** True when the server may or may not have applied the move. Only then may Try again re-send the same key. */
+/**
+ * True when the server may or may not have applied the move (or a failed save may be tried again): only then may Try
+ * again re-send the same key.
+ */
 export function isResultUnknown(error: Error): boolean {
   if (!(error instanceof ApiRequestError)) {
     return false;
   }
-  return error.code === NETWORK_ERROR_CODE || error.code === HTTP_ERROR_CODE || error.status === SERVICE_UNAVAILABLE_STATUS;
+  const isUnknown = error.code === NETWORK_ERROR_CODE || error.code === HTTP_ERROR_CODE;
+  return isUnknown || error.code === SAVE_FAILED_CODE || error.status === SERVICE_UNAVAILABLE_STATUS;
+}
+
+/** Writes a bug of ours to the console with the code and request id, so it can be traced (plan 3.4). */
+export function reportAppBug(error: ApiRequestError): void {
+  // eslint-disable-next-line no-console -- the one place the app logs: a bug of ours must be findable by request id
+  console.error('App bug: the server refused our request.', error.code, error.requestId);
 }
 
 /** One click's request: its own Idempotency-Key, the latest ETag, and the state the click started from. */
