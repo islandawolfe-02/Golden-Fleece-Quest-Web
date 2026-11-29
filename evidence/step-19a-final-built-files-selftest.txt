@@ -1,0 +1,15 @@
+parent 16ba434; HEAD 23495cb41593d083889d0a41c8b1385212509405; executed on work laptop (WSL, 2026-11-29)
+$ bash tests/e2e/check-built-files-selftest.sh
+OK   a clean dist passes
+OK   an inline script fails
+OK   an inline style tag fails
+OK   an inline style attribute fails
+OK   an inline event handler fails
+OK   an absolute API URL fails
+OK   an http:// link fails
+OK   a font from another host fails
+OK   a protocol-relative font fails
+OK   a font from our own origin passes
+OK   a missing folder is a setup problem (exit 2)
+PASS check-built-files-selftest
+exit 0

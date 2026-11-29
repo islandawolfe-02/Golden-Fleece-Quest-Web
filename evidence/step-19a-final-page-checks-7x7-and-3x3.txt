@@ -1,0 +1,90 @@
+parent 16ba434; HEAD 23495cb41593d083889d0a41c8b1385212509405; executed on work laptop (WSL, 2026-11-29)
+$ env PAGE_CHECK_SCRIPT=browser-checks/own/page-checks.mjs bash tests/e2e/run-checker-composed.sh success
+workspace: /tmp/tmp.I6sqMv2Ark
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.I6sqMv2Ark
+  ok   page: 3x3, 320 px wide: the harbour has no sideways scroll
+  ok   page: 3x3, 320 px wide: the board shows 9 cells (9 found)
+  ok   page: 3x3, 320 px wide: the voyage has no sideways scroll
+  ok   page: 3x3, 320 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 3x3, 320 px wide: the rock cell has its icon drawn by CSS (text stays empty)
+  ok   page: 3x3, 320 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 3x3, 320 px wide: the focus ring has a 2 px wine-dark inner ring
+  ok   page: 3x3, 320 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 3x3, 320 px wide: no console errors (none)
+  ok   page: 3x3, 1280 px wide: the harbour has no sideways scroll
+  ok   page: 3x3, 1280 px wide: the board shows 9 cells (9 found)
+  ok   page: 3x3, 1280 px wide: the voyage has no sideways scroll
+  ok   page: 3x3, 1280 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 3x3, 1280 px wide: the rock cell has its icon drawn by CSS (text stays empty)
+  ok   page: 3x3, 1280 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 3x3, 1280 px wide: the focus ring has a 2 px wine-dark inner ring
+  ok   page: 3x3, 1280 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 3x3, 1280 px wide: no console errors (none)
+  ok   page: 3x3, 320 px wide: a classic scrollbar is really shown (15 px), so this check means something
+  ok   page: 3x3, 320 px wide with a 15 px scrollbar: the voyage has no sideways scroll
+  ok   page: 3x3: after New game by keyboard, focus is on the first compass button
+  ok   page: 3x3: after Load session by keyboard, focus is on the first compass button
+  ok   page: 3x3 reduce: the harbour panel finishes its exit and leaves (within 1500 ms)
+  ok   page: 3x3 reduce: the voyage panel enters after it
+  ok   page: 3x3 reduce, settled: exactly 1 rock cells, all visible with hatch and icon inside the chart (1 found, 1 drawn)
+  ok   page: 3x3 reduce, settled: the Argo glyph is visible on the square the position names ((0,0), cell (0,0))
+  ok   page: 3x3 reduce, settled: no harbour text in the page or in the accessibility tree
+  ok   page: 3x3 reduced motion: no transform ever runs on the chart or the Argo (none)
+  ok   page: 3x3 reduced motion: the new chart is fully visible within 300 ms of appearing (0 ms)
+  ok   page: 3x3 reduce: the rocks slide in after New game only when motion is allowed
+  ok   page: 3x3 reduce: Load session of the open voyage does not redraw the chart, so the rocks do not slide again
+  ok   page: 3x3 reduce: a blocked move bumps the Argo only when motion is allowed (data-bump null)
+  ok   page: 3x3 reduced motion: no canvas at all after the win (no confetti)
+  ok   page: 3x3 no-preference: the harbour panel finishes its exit and leaves (within 1500 ms)
+  ok   page: 3x3 no-preference: the voyage panel enters after it
+  ok   page: 3x3 no-preference, settled: exactly 1 rock cells, all visible with hatch and icon inside the chart (1 found, 1 drawn)
+  ok   page: 3x3 no-preference, settled: the Argo glyph is visible on the square the position names ((0,0), cell (0,0))
+  ok   page: 3x3 no-preference, settled: no harbour text in the page or in the accessibility tree
+  ok   page: 3x3 full motion (control): the sampler sees the chart unfold (51 transforms seen: matrix(1, 0, 0, 1, 277.402, 0); matrix(1, 0, 0, 1, 266.429, 0))
+  ok   page: 3x3 no-preference: the rocks slide in after New game only when motion is allowed
+  ok   page: 3x3 no-preference: Load session of the open voyage does not redraw the chart, so the rocks do not slide again
+  ok   page: 3x3 no-preference: a blocked move bumps the Argo only when motion is allowed (data-bump south)
+  ok   page: 3x3 full motion (control): a confetti canvas appears after the win, so the check can see one
+  ok   page: 7x7, 320 px wide: the harbour has no sideways scroll
+  ok   page: 7x7, 320 px wide: the board shows 49 cells (49 found)
+  ok   page: 7x7, 320 px wide: the voyage has no sideways scroll
+  ok   page: 7x7, 320 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 7x7, 320 px wide: the rock cell has its icon drawn by CSS (text stays empty)
+  ok   page: 7x7, 320 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 7x7, 320 px wide: the focus ring has a 2 px wine-dark inner ring
+  ok   page: 7x7, 320 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 7x7, 320 px wide: no console errors (none)
+  ok   page: 7x7, 1280 px wide: the harbour has no sideways scroll
+  ok   page: 7x7, 1280 px wide: the board shows 49 cells (49 found)
+  ok   page: 7x7, 1280 px wide: the voyage has no sideways scroll
+  ok   page: 7x7, 1280 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 7x7, 1280 px wide: the rock cell has its icon drawn by CSS (text stays empty)
+  ok   page: 7x7, 1280 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 7x7, 1280 px wide: the focus ring has a 2 px wine-dark inner ring
+  ok   page: 7x7, 1280 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 7x7, 1280 px wide: no console errors (none)
+  ok   page: 7x7, 320 px wide: a classic scrollbar is really shown (15 px), so this check means something
+  ok   page: 7x7, 320 px wide with a 15 px scrollbar: the voyage has no sideways scroll
+  ok   page: 7x7: after New game by keyboard, focus is on the first compass button
+  ok   page: 7x7: after Load session by keyboard, focus is on the first compass button
+  ok   page: 7x7 reduce: the harbour panel finishes its exit and leaves (within 1500 ms)
+  ok   page: 7x7 reduce: the voyage panel enters after it
+  ok   page: 7x7 reduce, settled: exactly 10 rock cells, all visible with hatch and icon inside the chart (10 found, 10 drawn)
+  ok   page: 7x7 reduce, settled: the Argo glyph is visible on the square the position names ((0,0), cell (0,0))
+  ok   page: 7x7 reduce, settled: no harbour text in the page or in the accessibility tree
+  ok   page: 7x7 reduced motion: no transform ever runs on the chart or the Argo (none)
+  ok   page: 7x7 reduced motion: the new chart is fully visible within 300 ms of appearing (117 ms)
+  ok   page: 7x7 reduce: the rocks slide in after New game only when motion is allowed
+  ok   page: 7x7 reduce: Load session of the open voyage does not redraw the chart, so the rocks do not slide again
+  ok   page: 7x7 no-preference: the harbour panel finishes its exit and leaves (within 1500 ms)
+  ok   page: 7x7 no-preference: the voyage panel enters after it
+  ok   page: 7x7 no-preference, settled: exactly 10 rock cells, all visible with hatch and icon inside the chart (10 found, 10 drawn)
+  ok   page: 7x7 no-preference, settled: the Argo glyph is visible on the square the position names ((0,0), cell (0,0))
+  ok   page: 7x7 no-preference, settled: no harbour text in the page or in the accessibility tree
+  ok   page: 7x7 full motion (control): the sampler sees the chart unfold (45 transforms seen: matrix(0.96747, 0, 0, 0.96747, 0, 0); matrix(1.39981, 0, 0, 1.19792, 529.359, 57.5))
+  ok   page: 7x7 no-preference: the rocks slide in after New game only when motion is allowed
+  ok   page: 7x7 no-preference: Load session of the open voyage does not redraw the chart, so the rocks do not slide again
+PASS page checks
+stopped; logs kept in /tmp/tmp.I6sqMv2Ark
+exit 0

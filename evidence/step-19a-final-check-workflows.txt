@@ -1,0 +1,4 @@
+parent 16ba434; HEAD 23495cb41593d083889d0a41c8b1385212509405; executed on work laptop (WSL, 2026-11-29)
+$ bash scripts/check-workflows.sh
+PASS: every workflow rule holds
+exit 0

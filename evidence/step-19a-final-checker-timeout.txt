@@ -1,0 +1,30 @@
+parent 16ba434; HEAD 23495cb41593d083889d0a41c8b1385212509405; executed on work laptop (WSL, 2026-11-29)
+$ bash tests/e2e/run-checker-composed.sh timeout
+workspace: /tmp/tmp.3g26VylBsw
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.3g26VylBsw
+
+added 2 packages in 10s
+supplied checker against: http://127.0.0.1:15173/?boardId=reference (hint mode timeout)
+playwright: Version 1.61.0
+chromium: 149.0.7827.55
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: Timeout 30000ms exceeded.
+Call log:
+[2m  - navigating to "http://127.0.0.1:15173/?boardId=reference", waiting until "load"[22m
+
+    at <base>/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:19:14 {
+  log: [
+    '  - navigating to "http://127.0.0.1:15173/?boardId=reference", waiting until "load"'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.1
+checker exit code: 1
+log kept: <base>/Golden-Fleece-Quest-Web/evidence/supplied-checker-timeout-20261129T171642Z.txt
+stopped; logs kept in /tmp/tmp.3g26VylBsw
+exit 1

@@ -1,0 +1,4 @@
+parent 16ba434; HEAD 23495cb41593d083889d0a41c8b1385212509405; executed on work laptop (WSL, 2026-11-29)
+$ bash scripts/check-built-files.sh dist
+PASS check-built-files (dist)
+exit 0
