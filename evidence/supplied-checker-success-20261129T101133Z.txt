@@ -1,0 +1,50 @@
+supplied checker against: http://127.0.0.1:15173/?boardId=reference (hint mode success)
+playwright: Version 1.61.0
+chromium: 149.0.7827.55
+  FAIL browser: New game shows (0,0)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-direction="east"]')[22m
+[2m    - locator resolved to <button type="button" aria-disabled="true" data-direction="east" aria-keyshortcuts="ArrowRight">East</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at click (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:24:50)
+    at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:34:9 {
+  log: [
+    `  - waiting for locator('[data-direction="east"]')`,
+    '    - locator resolved to <button type="button" aria-disabled="true" data-direction="east" aria-keyshortcuts="ArrowRight">East</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    58 × waiting for element to be visible, enabled and stable',
+    '       - element is not enabled',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.1
+checker exit code: 1

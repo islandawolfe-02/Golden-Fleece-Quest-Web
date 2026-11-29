@@ -1,12 +1,11 @@
 // Helpers of useMove: reading the session again, keeping a move's answer, and deciding what a failure means.
 import type { QueryClient } from '@tanstack/react-query';
-import { ApiRequestError, HTTP_ERROR_CODE, NETWORK_ERROR_CODE } from '../api/errors';
+import { ApiRequestError, HTTP_ERROR_CODE, NETWORK_ERROR_CODE, SERVICE_UNAVAILABLE_STATUS } from '../api/errors';
 import { sessionKey } from '../api/queryKeys';
 import { getSession, sendMove, type Direction, type MoveResult } from '../api/sessionApi';
 import type { GameState, SessionSnapshot } from '../api/types';
 import { newIdempotencyKey } from './idempotencyKey';
 
-const SERVICE_UNAVAILABLE_STATUS = 503;
 const SAVE_FAILED_CODE = 'SAVE_FAILED';
 // After these the stored state may differ from the screen (or must be confirmed), so the session is read again.
 // STALE_VERSION: another tab moved. GAME_COMPLETE: the voyage ended. SAVE_FAILED and INTERNAL_ERROR: confirm what is stored.

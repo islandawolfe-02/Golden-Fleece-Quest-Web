@@ -1,0 +1,23 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA cc6900b; step 14 pre-fix GREEN (one SERVICE_UNAVAILABLE_STATUS; a refactor with no behaviour change, so no RED; tree uncommitted); command: npm run build
+
+> golden-fleece-quest-web@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 540 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.27 kB
+dist/assets/index-DCHN7MXP.css   12.41 kB │ gzip:   3.53 kB
+dist/assets/index-pfqOFzXg.js   421.08 kB │ gzip: 135.43 kB
+
+✓ built in 31.40s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 28.1s of the 31.3s build (90%).
+
+  total  %build  calls    avg    max  callback
+  27.0s     86%      1  27.0s  27.0s  plugin @tailwindcss/vite:generate:build · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+exit code: 0

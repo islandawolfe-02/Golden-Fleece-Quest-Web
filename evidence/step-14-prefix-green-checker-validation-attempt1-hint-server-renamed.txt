@@ -1,0 +1,3 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA cc6900b; step 14 pre-fix GREEN (one SERVICE_UNAVAILABLE_STATUS; a refactor with no behaviour change, so no RED; tree uncommitted); command: bash tests/e2e/run-checker-composed.sh validation
+Missing /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/hint-server/server.mjs. Build the services repo first (its scripts/run-local.sh builds it).
+exit code: 2
