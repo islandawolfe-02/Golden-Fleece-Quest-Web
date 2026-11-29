@@ -7,11 +7,13 @@ import type { Direction, MoveResult } from '../api/sessionApi';
 import { isAppBug } from '../copy/messages';
 import { describeMove } from './announce';
 import {
+  confirmedState,
   isResultUnknown,
   keepMoveResult,
   newMoveRequest,
   recoverFromMoveError,
   reportAppBug,
+  retryOf,
   sendGuardedMove,
   type MoveRequest,
 } from './moveSupport';
@@ -31,6 +33,8 @@ export interface MoveHook {
   refreshFailed: boolean;
   /** Clears the refresh notice (called by New game and Load session). */
   clearRefreshFailed: () => void;
+  /** Forgets the request Try again would re-send (called when another session is opened: its key belongs to the old one). */
+  forgetLastRequest: () => void;
   /** Words for the status line after the last accepted move ("" until one is accepted). */
   announcement: string;
 }
@@ -79,16 +83,14 @@ function useMoveMutation(
   });
 }
 
-export function useMove(sessionId: string, busy: BusyControl): MoveHook {
-  const client = useQueryClient();
-  const tracking = useRef<Tracking>({ lastRequest: null, inFlight: false });
-  const [refreshFailed, setRefreshFailed] = useState(false);
-  const [announcement, setAnnouncement] = useState('');
-  const mutation = useMoveMutation(sessionId, tracking, { setRefreshFailed, setAnnouncement });
-  useEndBusyWhenSettled(mutation, busy.end);
-
-  /** Returns true when the request was sent. */
-  function send(request: MoveRequest): boolean {
+/** Sends one request unless another is in flight. Returns true when it was sent. */
+function useSender(
+  tracking: MutableRefObject<Tracking>,
+  mutation: MoveMutation,
+  busy: BusyControl,
+  setRefreshFailed: (failed: boolean) => void,
+): (request: MoveRequest) => boolean {
+  return (request) => {
     if (tracking.current.inFlight) {
       return false;
     }
@@ -98,22 +100,39 @@ export function useMove(sessionId: string, busy: BusyControl): MoveHook {
     busy.begin();
     mutation.mutate(request);
     return true;
-  }
+  };
+}
+
+export function useMove(sessionId: string, busy: BusyControl): MoveHook {
+  const client = useQueryClient();
+  const tracking = useRef<Tracking>({ lastRequest: null, inFlight: false });
+  const [refreshFailed, setRefreshFailed] = useState(false);
+  const [announcement, setAnnouncement] = useState('');
+  // The ref alone does not redraw the screen, so forgetting it also bumps this counter.
+  const [, setForgotten] = useState(0);
+  const mutation = useMoveMutation(sessionId, tracking, { setRefreshFailed, setAnnouncement });
+  useEndBusyWhenSettled(mutation, busy.end);
+  const send = useSender(tracking, mutation, busy, setRefreshFailed);
 
   const error = asApiRequestError(mutation.error);
   return {
     move: (direction, failNext) => send(newMoveRequest(client, sessionId, direction, failNext)),
     tryAgain: () => {
-      if (tracking.current.lastRequest !== null) {
-        send(tracking.current.lastRequest);
+      const last = tracking.current.lastRequest;
+      if (last !== null) {
+        send(retryOf(last, confirmedState(client, sessionId)));
       }
     },
     isPending: mutation.isPending,
     error,
     bugNotice: error !== null && isAppBug(error),
-    canTryAgain: error !== null && isResultUnknown(error),
+    canTryAgain: error !== null && isResultUnknown(error) && tracking.current.lastRequest !== null,
     refreshFailed,
     clearRefreshFailed: () => setRefreshFailed(false),
+    forgetLastRequest: () => {
+      tracking.current.lastRequest = null;
+      setForgotten((count) => count + 1);
+    },
     announcement,
   };
 }

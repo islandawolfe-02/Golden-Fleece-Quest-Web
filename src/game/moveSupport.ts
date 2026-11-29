@@ -111,3 +111,12 @@ export function newMoveRequest(client: QueryClient, sessionId: string, direction
 export function confirmedState(client: QueryClient, sessionId: string): GameState | null {
   return client.getQueryData<SessionSnapshot>(sessionKey(sessionId))?.session.state ?? null;
 }
+
+/**
+ * The request Try again sends: the same key, direction and If-Match, so the server can replay it. The training-failure
+ * flag is not sent again: a failed save stored nothing and no key (ADR-0007), so the retry is a fresh attempt.
+ * `before` is the state confirmed now, so the announcement compares against what the screen shows at the retry.
+ */
+export function retryOf(last: MoveRequest, confirmedNow: GameState | null): MoveRequest {
+  return { ...last, failNext: false, before: confirmedNow };
+}

@@ -72,7 +72,7 @@ describe('the notice always shows the code and the request id', () => {
     [problem(409, 'GAME_COMPLETE'), 'This voyage is over. Sail again. GAME_COMPLETE, request req-77'],
     [problem(412, 'STALE_VERSION'), 'This voyage changed in another tab. Reload it to continue. STALE_VERSION, request req-77'],
     [problem(500, 'INTERNAL_ERROR'), 'The harbour is in trouble. Nothing was changed. INTERNAL_ERROR, request req-77'],
-    [problem(418, 'TEAPOT'), 'Unexpected reply (HTTP 418). TEAPOT, request req-77'],
+    [problem(418, 'TEAPOT'), 'server text TEAPOT, request req-77'],
   ])('%#', async (answer, expected) => {
     await startAndMoveEast([answer, LIVE_START]);
 
@@ -114,8 +114,9 @@ describe('429 and 503 STORE_UNAVAILABLE', () => {
   });
 
   test('503 STORE_UNAVAILABLE Try again keeps the same Idempotency-Key', async () => {
-    const fake = await startAndMoveEast([problem(503, 'STORE_UNAVAILABLE', { 'Retry-After': '0' }), MOVED]);
-    await waitFor(() => expect(element('#try-again').getAttribute('aria-disabled')).toBe('false'));
+    const fake = await startAndMoveEast([problem(503, 'STORE_UNAVAILABLE', { 'Retry-After': '1' }), MOVED]);
+    // The lock lasts at least 1 second (Retry-After 1 here), so this one wait is real time.
+    await waitFor(() => expect(element('#try-again').getAttribute('aria-disabled')).toBe('false'), { timeout: 3000 });
 
     fireEvent.click(element('#try-again'));
     await waitFor(() => expect(field('position')).toBe('(1,0)'));

@@ -1,0 +1,397 @@
+executed on work laptop (WSL, 2026-11-29); parent main 9f04024; branch feat/step-10-ask-the-seer; step-10 pre-fix RED (tests only, no source change)
+tested commit: 514d3f5f8a1b45dd14e27f6291f9babb7ca587ac (dirty: uncommitted changes are included)
+temp dir: /home/bp-173lq/unit-tests.YGCSoG
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 223 packages in 4s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.YGCSoG[39m
+
+[90mstderr[2m | tests/unit/moveHooks.test.tsx[2m > [22m[2museMove keys[2m > [22m[2ma 422 sets a bug notice and the next click gets a new key
+[22m[39mApp bug: the server refused our request. IDEMPOTENCY_KEY_REUSED req-1
+
+ [32m✓[39m tests/unit/moveHooksFixes.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 524[2mms[22m[39m
+ [32m✓[39m tests/unit/moveHooks.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 858[2mms[22m[39m
+ [32m✓[39m tests/unit/step07Review.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1387[2mms[22m[39m
+   [32m✓[39m 1: a failed action is announced once [2m(1)[22m
+     [33m[2m✓[22m[39m a rejected move shows its message in #error only; the status line stays empty[33m 346[2mms[22m[39m
+ [32m✓[39m tests/unit/gameScreen.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1956[2mms[22m[39m
+   [32m✓[39m what the checker reads after a click [2m(4)[22m
+     [33m[2m✓[22m[39m hint text holds (model) for a model answer and the result is shown only after busy ends[33m 302[2mms[22m[39m
+ [31m❯[39m tests/unit/step10Prefix.test.tsx [2m([22m[2m12 tests[22m[2m | [22m[31m10 failed[39m[2m)[22m[33m 1427[2mms[22m[39m
+   [31m❯[39m one name for one fact [2m(1)[22m
+[31m     [31m×[31m REFERENCE_BOARD_ID is defined in exactly one source file[39m[32m 80[2mms[22m[39m
+   [31m❯[39m Try again after a deliberate failure [2m(1)[22m
+[31m     [31m×[31m the failure flag is sent once; the retry keeps the key and the If-Match but not the flag[39m[33m 348[2mms[22m[39m
+   [31m❯[39m the wait is its own state [2m(4)[22m
+[31m     [31m×[31m the compass stays locked after New game while the 30 second wait runs[39m[33m 581[2mms[22m[39m
+[31m     [31m×[31m the lock holds when the error is no longer passed in, and ends at the deadline[39m[32m 31[2mms[22m[39m
+[31m     [31m×[31m a Retry-After of 0 still locks for 1 second[39m[32m 29[2mms[22m[39m
+[31m     [31m×[31m a Retry-After above the cap says the wait is longer than the lock[39m[32m 1[2mms[22m[39m
+   [31m❯[39m unknown codes show the server words, never HTTP 0 [2m(3)[22m
+[31m     [31m×[31m an unknown code shows the server message[39m[32m 1[2mms[22m[39m
+     [32m✓[39m an unknown code with no message and a status shows the status[32m 0[2mms[22m[39m
+[31m     [31m×[31m an unknown code with no message and no status never shows HTTP 0[39m[32m 14[2mms[22m[39m
+   [31m❯[39m Try again belongs to one request of one session [2m(3)[22m
+[31m     [31m×[31m forgetting the last request removes Try again and sends nothing[39m[32m 67[2mms[22m[39m
+[31m     [31m×[31m Try again compares the announcement with the state confirmed when it is sent[39m[32m 134[2mms[22m[39m
+     [32m✓[39m contract: a keyed retry with an older If-Match is answered by replay, not by 412[32m 127[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewScreen.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 2206[2mms[22m[39m
+   [32m✓[39m focus stays on the button that was clicked [2m(2)[22m
+     [33m[2m✓[22m[39m after a move the East button still has keyboard focus[33m 310[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m puts the active session id back in the box[33m 372[2mms[22m[39m
+ [32m✓[39m tests/unit/sessionApi.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 100[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewHooks.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 394[2mms[22m[39m
+ [31m❯[39m tests/unit/errorMessages.test.tsx [2m([22m[2m23 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[32m 145[2mms[22m[39m
+   [31m❯[39m describeError gives the themed sentence of each row of plan 3.4 [2m(15)[22m
+     [32m✓[39m 0: ApiRequestError: server text[32m 2[2mms[22m[39m
+     [32m✓[39m 1: ApiRequestError: server text[32m 0[2mms[22m[39m
+     [32m✓[39m 2: ApiRequestError: server text[32m 8[2mms[22m[39m
+     [32m✓[39m 3: ApiRequestError: server text[32m 1[2mms[22m[39m
+     [32m✓[39m 4: ApiRequestError: server text[32m 1[2mms[22m[39m
+     [32m✓[39m 5: ApiRequestError: server text[32m 0[2mms[22m[39m
+     [32m✓[39m 6: ApiRequestError: server text[32m 0[2mms[22m[39m
+     [32m✓[39m 7: ApiRequestError: server text[32m 0[2mms[22m[39m
+     [32m✓[39m 8: ApiRequestError: server text[32m 1[2mms[22m[39m
+     [32m✓[39m 9: ApiRequestError: server text[32m 0[2mms[22m[39m
+     [32m✓[39m 10: ApiRequestError: server text[32m 0[2mms[22m[39m
+[31m     [31m×[31m 11: ApiRequestError: server text[39m[32m 31[2mms[22m[39m
+[31m     [31m×[31m 12: ApiRequestError: server text[39m[32m 1[2mms[22m[39m
+     [32m✓[39m 429 and 503 STORE_UNAVAILABLE say how long to wait, from Retry-After[32m 0[2mms[22m[39m
+     [32m✓[39m one second is not plural[32m 0[2mms[22m[39m
+   [32m✓[39m retryWaitSeconds [2m(4)[22m
+     [32m✓[39m a missing Retry-After gives the default of 2 seconds[32m 0[2mms[22m[39m
+     [32m✓[39m a Retry-After above the cap is cut to 30 seconds[32m 0[2mms[22m[39m
+     [32m✓[39m a Retry-After of 7 is used as sent[32m 0[2mms[22m[39m
+     [32m✓[39m other errors and no error give no wait[32m 0[2mms[22m[39m
+   [32m✓[39m isAppBug [2m(1)[22m
+     [32m✓[39m 422, 400 and 413 codes are our own bugs; others are not[32m 0[2mms[22m[39m
+   [31m❯[39m useRetryWait locks the controls for the wait and then lets go (fake timers) [2m(3)[22m
+[31m     [31m×[31m 429 with Retry-After 5 is waiting for 5 seconds, then not[39m[32m 63[2mms[22m[39m
+[31m     [31m×[31m a new 429 waits again after the first wait ended[39m[32m 16[2mms[22m[39m
+     [32m✓[39m an error with no wait never locks, and no error never locks[32m 4[2mms[22m[39m
+ [31m❯[39m tests/unit/errorScreen.test.tsx [2m([22m[2m21 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 4489[2mms[22m[39m
+   [31m❯[39m the notice always shows the code and the request id [2m(7)[22m
+     [33m[2m✓[22m[39m 0[33m 304[2mms[22m[39m
+     [32m✓[39m 1[32m 135[2mms[22m[39m
+     [32m✓[39m 2[32m 165[2mms[22m[39m
+     [32m✓[39m 3[32m 233[2mms[22m[39m
+[31m     [31m×[31m 4[39m[32m 188[2mms[22m[39m
+     [32m✓[39m the request id in the notice is the one in the X-Request-Id header when the body has none[32m 155[2mms[22m[39m
+     [32m✓[39m an error with no request id still shows the code[32m 185[2mms[22m[39m
+   [32m✓[39m 429 and 503 STORE_UNAVAILABLE [2m(4)[22m
+     [32m✓[39m 429 says the wait and locks the compass and the seer, and sends no second request[32m 148[2mms[22m[39m
+     [32m✓[39m 429 with no Retry-After header waits the default 2 seconds[32m 251[2mms[22m[39m
+     [33m[2m✓[22m[39m 503 STORE_UNAVAILABLE Try again keeps the same Idempotency-Key[33m 1164[2mms[22m[39m
+     [32m✓[39m Try again is locked while the wait runs[32m 70[2mms[22m[39m
+   [32m✓[39m what happens after a failed save or an unknown result [2m(7)[22m
+     [32m✓[39m SAVE_FAILED refetches the session and says the position is unchanged[32m 74[2mms[22m[39m
+     [32m✓[39m SAVE_FAILED Try again re-sends the same key and the same If-Match[32m 169[2mms[22m[39m
+     [32m✓[39m INTERNAL_ERROR refetches, offers no Try again, and the next click gets a new key[32m 134[2mms[22m[39m
+     [32m✓[39m a lost answer says the move may not be saved, and Try again re-sends the same key[32m 285[2mms[22m[39m
+     [32m✓[39m a rejected move (409 ILLEGAL_ACTION) offers no Try again[32m 93[2mms[22m[39m
+     [32m✓[39m GAME_COMPLETE refetches the session and shows the finished voyage[32m 174[2mms[22m[39m
+     [32m✓[39m 412 refetches the session and does not replay the move[32m 87[2mms[22m[39m
+   [32m✓[39m bugs of ours [2m(2)[22m
+     [32m✓[39m a 422 shows the sail-again text and writes the code and request id to the console[32m 78[2mms[22m[39m
+     [32m✓[39m a rejected move that is not a bug writes nothing to the console[32m 111[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [32m✓[39m 404 says there is no voyage with that id[32m 280[2mms[22m[39m
+ [32m✓[39m tests/unit/phases.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 1202[2mms[22m[39m
+   [32m✓[39m phase [2m(2)[22m
+     [33m[2m✓[22m[39m the page starts in the harbour and moves to the voyage when New game succeeds[33m 580[2mms[22m[39m
+ [32m✓[39m tests/unit/client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 91[2mms[22m[39m
+ [32m✓[39m tests/unit/boardPreview.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 591[2mms[22m[39m
+   [32m✓[39m the chart before a voyage [2m(4)[22m
+     [33m[2m✓[22m[39m the board comes from the envelope once a voyage starts[33m 344[2mms[22m[39m
+ [32m✓[39m tests/unit/seaChart.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 186[2mms[22m[39m
+ [32m✓[39m tests/unit/queryClientAndBusy.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 95[2mms[22m[39m
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m tests/unit/seerTextAndBoardId.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m tests/unit/idempotencyKey.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 214[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 15 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/errorMessages.test.tsx[2m > [22mdescribeError gives the themed sentence of each row of plan 3.4[2m > [22m11: ApiRequestError: server text
+[31m[1mAssertionError[22m: expected 'Unexpected reply (HTTP 418).' to be 'server text' // Object.is equality[39m
+
+Expected: [32m"server text"[39m
+Received: [31m"Unexpected reply (HTTP 418)."[39m
+
+[36m [2m❯[22m tests/unit/errorMessages.test.tsx:[2m39:34[22m[39m
+    [90m 37|[39m     [[34mfailure[39m([34m502[39m[33m,[39m [32m'BAD_GATEWAY'[39m)[33m,[39m [32m'server text'[39m][33m,[39m
+    [90m 38|[39m   ])([32m'%#: %s'[39m[33m,[39m (error[33m,[39m sentence) [33m=>[39m {
+    [90m 39|[39m     [34mexpect[39m([34mdescribeError[39m(error))[33m.[39m[34mtoBe[39m(sentence)[33m;[39m
+    [90m   |[39m                                  [31m^[39m
+    [90m 40|[39m   })[33m;[39m
+    [90m 41|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/errorMessages.test.tsx[2m > [22mdescribeError gives the themed sentence of each row of plan 3.4[2m > [22m12: ApiRequestError: server text
+[31m[1mAssertionError[22m: expected 'Unexpected reply (HTTP 502).' to be 'server text' // Object.is equality[39m
+
+Expected: [32m"server text"[39m
+Received: [31m"Unexpected reply (HTTP 502)."[39m
+
+[36m [2m❯[22m tests/unit/errorMessages.test.tsx:[2m39:34[22m[39m
+    [90m 37|[39m     [[34mfailure[39m([34m502[39m[33m,[39m [32m'BAD_GATEWAY'[39m)[33m,[39m [32m'server text'[39m][33m,[39m
+    [90m 38|[39m   ])([32m'%#: %s'[39m[33m,[39m (error[33m,[39m sentence) [33m=>[39m {
+    [90m 39|[39m     [34mexpect[39m([34mdescribeError[39m(error))[33m.[39m[34mtoBe[39m(sentence)[33m;[39m
+    [90m   |[39m                                  [31m^[39m
+    [90m 40|[39m   })[33m;[39m
+    [90m 41|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/errorMessages.test.tsx[2m > [22museRetryWait locks the controls for the wait and then lets go (fake timers)[2m > [22m429 with Retry-After 5 is waiting for 5 seconds, then not
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/unit/errorMessages.test.tsx:[2m90:28[22m[39m
+    [90m 88|[39m     [35mconst[39m error [33m=[39m [34mfailure[39m([34m429[39m[33m,[39m [32m'TOO_MANY_REQUESTS'[39m[33m,[39m [34m5[39m)[33m;[39m
+    [90m 89|[39m     [35mconst[39m { result } [33m=[39m [34mrenderHook[39m(() [33m=>[39m [34museRetryWait[39m([error]))[33m;[39m
+    [90m 90|[39m     [34mexpect[39m(result[33m.[39mcurrent)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m 91|[39m
+    [90m 92|[39m     [34mact[39m(() [33m=>[39m vi[33m.[39m[34madvanceTimersByTime[39m([34m4999[39m))[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/errorMessages.test.tsx[2m > [22museRetryWait locks the controls for the wait and then lets go (fake timers)[2m > [22ma new 429 waits again after the first wait ended
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/unit/errorMessages.test.tsx:[2m108:28[22m[39m
+    [90m106|[39m     [34mrerender[39m({ error[33m:[39m [34mfailure[39m([34m429[39m[33m,[39m [32m'TOO_MANY_REQUESTS'[39m[33m,[39m [34m2[39m) })[33m;[39m
+    [90m107|[39m
+    [90m108|[39m     [34mexpect[39m(result[33m.[39mcurrent)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m109|[39m   })[33m;[39m
+    [90m110|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/errorScreen.test.tsx[2m > [22mthe notice always shows the code and the request id[2m > [22m4
+[31m[1mAssertionError[22m: expected 'Unexpected reply (HTTP 418). TEAPOT, …' to be 'server text TEAPOT, request req-77' // Object.is equality[39m
+
+Expected: [32m"[7mserver text[27m TEAPOT, request req-77"[39m
+Received: [31m"[7mUnexpected reply (HTTP 418).[27m TEAPOT, request req-77"[39m
+
+[36m [2m❯[22m tests/unit/errorScreen.test.tsx:[2m79:43[22m[39m
+    [90m 77|[39m     [35mawait[39m [34mstartAndMoveEast[39m([answer[33m,[39m [33mLIVE_START[39m])[33m;[39m
+    [90m 78|[39m
+    [90m 79|[39m     [34mexpect[39m([34melement[39m([32m'#error'[39m)[33m.[39mtextContent)[33m.[39m[34mtoBe[39m(expected)[33m;[39m
+    [90m   |[39m                                           [31m^[39m
+    [90m 80|[39m   })[33m;[39m
+    [90m 81|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step10Prefix.test.tsx[2m > [22mone name for one fact[2m > [22mREFERENCE_BOARD_ID is defined in exactly one source file
+[31m[1mAssertionError[22m: expected [ …(2) ] to have a length of 1 but got 2[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+[36m [2m❯[22m tests/unit/step10Prefix.test.tsx:[2m51:25[22m[39m
+    [90m 49|[39m     const definitions = Object.values(sources).filter((text) => /const…
+    [90m 50|[39m
+    [90m 51|[39m     [34mexpect[39m(definitions)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m 52|[39m   })[33m;[39m
+    [90m 53|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step10Prefix.test.tsx[2m > [22mTry again after a deliberate failure[2m > [22mthe failure flag is sent once; the retry keeps the key and the If-Match but not the flag
+[31m[1mAssertionError[22m: expected 'after-write' to be '' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[31m+ after-write[39m
+
+[36m [2m❯[22m tests/unit/step10Prefix.test.tsx:[2m68:53[22m[39m
+    [90m 66|[39m
+    [90m 67|[39m     expect(headerOf(fake, 0, 'X-Training-Failure')).toBe('after-write'…
+    [90m 68|[39m     [34mexpect[39m([34mheaderOf[39m(fake[33m,[39m [34m2[39m[33m,[39m [32m'X-Training-Failure'[39m))[33m.[39m[34mtoBe[39m([32m''[39m)[33m;[39m
+    [90m   |[39m                                                     [31m^[39m
+    [90m 69|[39m     expect(headerOf(fake, 2, 'Idempotency-Key')).toBe(headerOf(fake, 0…
+    [90m 70|[39m     [34mexpect[39m([34mheaderOf[39m(fake[33m,[39m [34m2[39m[33m,[39m [32m'If-Match'[39m))[33m.[39m[34mtoBe[39m([32m'"1"'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step10Prefix.test.tsx[2m > [22mthe wait is its own state[2m > [22mthe compass stays locked after New game while the 30 second wait runs
+[31m[1mAssertionError[22m: expected 'false' to be 'true' // Object.is equality[39m
+
+Expected: [32m"[7mtru[27me"[39m
+Received: [31m"[7mfals[27me"[39m
+
+[36m [2m❯[22m tests/unit/step10Prefix.test.tsx:[2m99:79[22m[39m
+    [90m 97|[39m     [35mawait[39m [34mwaitFor[39m(() [33m=>[39m [34mexpect[39m([34melement[39m([32m'#busy'[39m)[33m.[39mhidden)[33m.[39m[34mtoBe[39m([35mtrue[39m))[33m;[39m
+    [90m 98|[39m
+    [90m 99|[39m     expect(element('[data-direction="south"]').getAttribute('aria-disa…
+    [90m   |[39m                                                                               [31m^[39m
+    [90m100|[39m     expect(element('#hint').getAttribute('aria-disabled')).toBe('true'…
+    [90m101|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step10Prefix.test.tsx[2m > [22mthe wait is its own state[2m > [22mthe lock holds when the error is no longer passed in, and ends at the deadline
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/unit/step10Prefix.test.tsx:[2m108:28[22m[39m
+    [90m106|[39m     [35mconst[39m first[33m:[39m ([33mApiRequestError[39m [33m|[39m [35mnull[39m)[] [33m=[39m [error][33m;[39m
+    [90m107|[39m     const { result, rerender } = renderHook(({ errors }) => useRetryWa…
+    [90m108|[39m     [34mexpect[39m(result[33m.[39mcurrent)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m109|[39m
+    [90m110|[39m     [34mrerender[39m({ errors[33m:[39m [[35mnull[39m] })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step10Prefix.test.tsx[2m > [22mthe wait is its own state[2m > [22ma Retry-After of 0 still locks for 1 second
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m tests/unit/step10Prefix.test.tsx:[2m122:37[22m[39m
+    [90m120|[39m     [35mconst[39m error [33m=[39m [34mfailure[39m([34m429[39m[33m,[39m [32m'TOO_MANY_REQUESTS'[39m[33m,[39m [32m'm'[39m[33m,[39m [34m0[39m)[33m;[39m
+    [90m121|[39m     [35mconst[39m { result } [33m=[39m [34mrenderHook[39m(() [33m=>[39m [34museRetryWait[39m([error]))[33m;[39m
+    [90m122|[39m     [34mexpect[39m([34mretryWaitSeconds[39m(error))[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m123|[39m     [34mexpect[39m(result[33m.[39mcurrent)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m124|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step10Prefix.test.tsx[2m > [22mthe wait is its own state[2m > [22ma Retry-After above the cap says the wait is longer than the lock
+[31m[1mAssertionError[22m: expected 'The harbour records are unavailable. …' to be 'The harbour records are unavailable. …' // Object.is equality[39m
+
+Expected: [32m"The harbour records are unavailable. Try again in 30 seconds[7m or more[27m."[39m
+Received: [31m"The harbour records are unavailable. Try again in 30 seconds."[39m
+
+[36m [2m❯[22m tests/unit/step10Prefix.test.tsx:[2m131:71[22m[39m
+    [90m129|[39m
+    [90m130|[39m   test('a Retry-After above the cap says the wait is longer than the l…
+    [90m131|[39m     expect(describeError(failure(503, 'STORE_UNAVAILABLE', 'm', 99))).…
+    [90m   |[39m                                                                       [31m^[39m
+    [90m132|[39m       'The harbour records are unavailable. Try again in 30 seconds or…
+    [90m133|[39m     )[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step10Prefix.test.tsx[2m > [22munknown codes show the server words, never HTTP 0[2m > [22man unknown code shows the server message
+[31m[1mAssertionError[22m: expected 'Unexpected reply (HTTP 418).' to be 'I am a teapot.' // Object.is equality[39m
+
+Expected: [32m"[7mI am a teapot[27m."[39m
+Received: [31m"[7mUnexpected reply (HTTP 418)[27m."[39m
+
+[36m [2m❯[22m tests/unit/step10Prefix.test.tsx:[2m139:69[22m[39m
+    [90m137|[39m [34mdescribe[39m([32m'unknown codes show the server words, never HTTP 0'[39m[33m,[39m () [33m=>[39m {
+    [90m138|[39m   [34mtest[39m([32m'an unknown code shows the server message'[39m[33m,[39m () [33m=>[39m {
+    [90m139|[39m     expect(describeError(failure(418, 'TEAPOT', 'I am a teapot.'))).to…
+    [90m   |[39m                                                                     [31m^[39m
+    [90m140|[39m   })[33m;[39m
+    [90m141|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step10Prefix.test.tsx[2m > [22munknown codes show the server words, never HTTP 0[2m > [22man unknown code with no message and no status never shows HTTP 0
+[31m[1mAssertionError[22m: expected 'Unexpected reply (HTTP 0).' to be 'Something unexpected happened.' // Object.is equality[39m
+
+Expected: [32m"[7mSomething unexpected happened[27m."[39m
+Received: [31m"[7mUnexpected reply (HTTP 0)[27m."[39m
+
+[36m [2m❯[22m tests/unit/step10Prefix.test.tsx:[2m147:50[22m[39m
+    [90m145|[39m
+    [90m146|[39m   test('an unknown code with no message and no status never shows HTTP…
+    [90m147|[39m     expect(describeError(failure(0, 'ODD', ''))).toBe('Something unexp…
+    [90m   |[39m                                                  [31m^[39m
+    [90m148|[39m   })[33m;[39m
+    [90m149|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step10Prefix.test.tsx[2m > [22mTry again belongs to one request of one session[2m > [22mforgetting the last request removes Try again and sends nothing
+[31m[1mTypeError[22m: result.current.forgetLastRequest is not a function[39m
+[36m [2m❯[22m tests/unit/step10Prefix.test.tsx:[2m159:30[22m[39m
+    [90m157|[39m     [35mawait[39m [34mwaitFor[39m(() [33m=>[39m [34mexpect[39m(result[33m.[39mcurrent[33m.[39mcanTryAgain)[33m.[39m[34mtoBe[39m([35mtrue[39m))[33m;[39m
+    [90m158|[39m
+    [90m159|[39m     [34mact[39m(() [33m=>[39m result[33m.[39mcurrent[33m.[39m[34mforgetLastRequest[39m())[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m160|[39m     [34mact[39m(() [33m=>[39m result[33m.[39mcurrent[33m.[39m[34mtryAgain[39m())[33m;[39m
+    [90m161|[39m
+[90m [2m❯[22m node_modules/@testing-library/react/dist/act-compat.js:[2m47:24[22m[39m
+[90m [2m❯[22m process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:[2m890:22[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/react/dist/act-compat.js:[2m46:25[22m[39m
+[90m [2m❯[22m tests/unit/step10Prefix.test.tsx:[2m159:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step10Prefix.test.tsx[2m > [22mTry again belongs to one request of one session[2m > [22mTry again compares the announcement with the state confirmed when it is sent
+[31m[1mAssertionError[22m: expected 'Moved east to (2,0). Treasure collect…' to be 'Moved east to (2,0). 4 moves left.' // Object.is equality[39m
+
+Expected: [32m"Moved east to (2,0). 4 moves left."[39m
+Received: [31m"Moved east to (2,0).[7m Treasure collected.[27m 4 moves left."[39m
+
+[36m [2m❯[22m tests/unit/step10Prefix.test.tsx:[2m185:41[22m[39m
+    [90m183|[39m     await waitFor(() => expect(result.current.announcement).not.toBe('…
+    [90m184|[39m
+    [90m185|[39m     expect(result.current.announcement).toBe('Moved east to (2,0). 4 m…
+    [90m   |[39m                                         [31m^[39m
+    [90m186|[39m   })[33m;[39m
+    [90m187|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m16 passed[39m[22m[90m (19)[39m
+[2m      Tests [22m [1m[31m15 failed[39m[22m[2m | [22m[1m[32m172 passed[39m[22m[90m (187)[39m
+[2m   Start at [22m 07:14:26
+[2m   Duration [22m 10.58s[2m (environment 50%, tests 26%, setup 12%, transform 8%, import 4%)[22m
+
+[2m    Isolate [22m [33m19 workers spawned[39m[2m · ~1.93s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~3.31s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 1
+exit: 1
