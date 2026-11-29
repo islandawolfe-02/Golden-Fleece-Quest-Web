@@ -12,6 +12,17 @@ interface ChartCellProps {
   isCollected: boolean;
 }
 
+/** What the ship sits on, so a screen reader still hears about the exit or the treasure under it. */
+function underShip(kind: CellKind, isCollected: boolean): string {
+  if (kind === 'exit') {
+    return ', on the Exit';
+  }
+  if (kind === 'treasure') {
+    return isCollected ? ', on a collected treasure' : ', on a treasure';
+  }
+  return '';
+}
+
 /** "Row 3, column 5: Clashing Rocks". Rows and columns count from 1 for people; data-x and data-y count from 0. */
 function labelOf({ x, y, kind, hasShip, isCollected }: ChartCellProps): string {
   const place = `Row ${y + 1}, column ${x + 1}: `;
@@ -19,7 +30,7 @@ function labelOf({ x, y, kind, hasShip, isCollected }: ChartCellProps): string {
     return `${place}Clashing Rocks`;
   }
   if (hasShip) {
-    return `${place}Your ship, the Argo`;
+    return `${place}Your ship, the Argo${underShip(kind, isCollected)}`;
   }
   if (kind === 'treasure') {
     return isCollected ? `${place}Treasure collected` : `${place}Treasure`;

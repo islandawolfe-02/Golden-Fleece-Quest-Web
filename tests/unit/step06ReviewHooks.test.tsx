@@ -40,12 +40,13 @@ describe('busy for a move ends only when the move settles', () => {
     expect(result.current.isBusy).toBe(true);
   });
 
-  test('beginOpen ends busy when a newer snapshot is rendered (New game and Load session)', () => {
+  test('an open ends busy when its own snapshot is rendered (New game and Load session)', () => {
     const { result, rerender } = renderHook(({ updatedAt }) => useBusy(updatedAt), { initialProps: { updatedAt: 100 } });
 
     act(() => result.current.beginOpen());
     rerender({ updatedAt: 100 });
     expect(result.current.isBusy).toBe(true);
+    act(() => result.current.endOpenAt(200));
     rerender({ updatedAt: 200 });
 
     expect(result.current.isBusy).toBe(false);
@@ -105,7 +106,7 @@ describe('open ignores a second call while one is running', () => {
   test('two New game calls in one tick send one request', async () => {
     const fake = stubFetch([START, START]);
     const beginOpen = vi.fn();
-    const busy = { beginOpen, end: vi.fn() };
+    const busy = { beginOpen, endOpenAt: vi.fn(), end: vi.fn() };
     const onOpened = vi.fn();
     const client = createQueryClient();
     const wrapper = ({ children }: { children: ReactNode }) => (

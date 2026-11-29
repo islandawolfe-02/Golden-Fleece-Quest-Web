@@ -1,6 +1,6 @@
 // The game's API calls (api-endpoints.md). Each one returns what the server said; nothing here decides game rules.
 import { request, type ApiResponse } from './client';
-import { ApiRequestError, HTTP_ERROR_CODE, INVALID_SESSION_ID_CODE, NO_STATUS } from './errors';
+import { ApiRequestError, HTTP_ERROR_CODE, INVALID_BOARD_ID_CODE, INVALID_SESSION_ID_CODE, NO_STATUS } from './errors';
 import { parseBoard, parseSessionEnvelope } from './parse';
 import type { Board, HintAdvice, SessionSnapshot } from './types';
 
@@ -28,22 +28,23 @@ const SAFE_ID = /^[A-Za-z0-9._-]{1,64}$/;
 // "." and "..": allowed by the rule above, but a browser would read them as path steps and leave /api/sessions.
 const DOT_SEGMENTS = ['.', '..'];
 const INVALID_SESSION_ID_MESSAGE = 'That voyage id is not valid.';
+const INVALID_BOARD_ID_MESSAGE = 'That board id is not valid.';
 
 // The check is the protection (no id can add path parts); encodeURIComponent would not stop "..".
-function checkSafeId(id: string): void {
+function checkSafeId(id: string, code: string, message: string): void {
   if (!SAFE_ID.test(id) || DOT_SEGMENTS.includes(id)) {
-    throw new ApiRequestError(NO_STATUS, INVALID_SESSION_ID_CODE, INVALID_SESSION_ID_MESSAGE, null, null);
+    throw new ApiRequestError(NO_STATUS, code, message, null, null);
   }
 }
 
 function sessionPath(sessionId: string): string {
-  checkSafeId(sessionId);
+  checkSafeId(sessionId, INVALID_SESSION_ID_CODE, INVALID_SESSION_ID_MESSAGE);
   return `/api/sessions/${sessionId}`;
 }
 
 /** GET /api/boards/{id}: a fixed board (the server serves only the reference board; random boards come inside a session). */
 export async function getBoard(boardId: string, fetchFunction?: FetchFunction): Promise<Board> {
-  checkSafeId(boardId);
+  checkSafeId(boardId, INVALID_BOARD_ID_CODE, INVALID_BOARD_ID_MESSAGE);
   const response = await request(`/api/boards/${boardId}`, { method: 'GET' }, fetchFunction);
   return parseBoard(response.body);
 }

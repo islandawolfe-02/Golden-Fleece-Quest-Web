@@ -131,7 +131,7 @@ describe('every result is announced in one polite status line', () => {
     expect(element('#move-status').textContent).toBe('You won with score 10.');
   });
 
-  test('a rejected move says the server reason', async () => {
+  test('a rejected move leaves the status line empty: the alert in #error says the reason once', async () => {
     renderApp([START, ILLEGAL]);
     const user = userEvent.setup();
     await startVoyage(user);
@@ -139,7 +139,8 @@ describe('every result is announced in one polite status line', () => {
     await user.click(element('[data-direction="south"]'));
     await waitFor(() => expect(element('#busy').hidden).toBe(true));
 
-    expect(element('#move-status').textContent).toBe('That way is blocked.');
+    expect(element('#move-status').textContent).toBe('');
+    expect(element('#error').textContent).toContain('That way is blocked.');
   });
 
   test('the status text is not inside any data-field', async () => {

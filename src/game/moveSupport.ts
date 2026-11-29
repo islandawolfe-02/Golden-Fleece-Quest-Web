@@ -3,7 +3,8 @@ import type { QueryClient } from '@tanstack/react-query';
 import { ApiRequestError, HTTP_ERROR_CODE, NETWORK_ERROR_CODE } from '../api/errors';
 import { sessionKey } from '../api/queryKeys';
 import { getSession, sendMove, type Direction, type MoveResult } from '../api/sessionApi';
-import type { SessionSnapshot } from '../api/types';
+import type { GameState, SessionSnapshot } from '../api/types';
+import { newIdempotencyKey } from './idempotencyKey';
 
 const STALE_VERSION_STATUS = 412;
 const SERVICE_UNAVAILABLE_STATUS = 503;
@@ -14,6 +15,8 @@ export interface MoveRequest {
   failNext: boolean;
   /** The ETag this click sends. Kept so Try again sends the same one; filled in at send time when none was cached. */
   etag: string | null;
+  /** The confirmed state when the click started: the announcement compares against it, not against a later cache. */
+  before: GameState | null;
 }
 
 export function latestEtag(client: QueryClient, sessionId: string): string | null {
@@ -78,4 +81,20 @@ export function isResultUnknown(error: Error): boolean {
     return false;
   }
   return error.code === NETWORK_ERROR_CODE || error.code === HTTP_ERROR_CODE || error.status === SERVICE_UNAVAILABLE_STATUS;
+}
+
+/** One click's request: its own Idempotency-Key, the latest ETag, and the state the click started from. */
+export function newMoveRequest(client: QueryClient, sessionId: string, direction: Direction, failNext: boolean): MoveRequest {
+  return {
+    direction,
+    key: newIdempotencyKey(),
+    failNext,
+    etag: latestEtag(client, sessionId),
+    before: confirmedState(client, sessionId),
+  };
+}
+
+/** The confirmed state in the cache right now (null before a voyage). Read when a click starts. */
+export function confirmedState(client: QueryClient, sessionId: string): GameState | null {
+  return client.getQueryData<SessionSnapshot>(sessionKey(sessionId))?.session.state ?? null;
 }

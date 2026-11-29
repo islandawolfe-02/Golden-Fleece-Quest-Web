@@ -44,6 +44,8 @@ export function parseRetryAfterSeconds(headerValue: string | null): number | nul
 
 /** Code used when a session id fails the safe-id rule, so no request is made (api-endpoints.md: letters, digits, . _ -). */
 export const INVALID_SESSION_ID_CODE = 'INVALID_SESSION_ID';
+/** The same for a board id (GET /api/boards/{id}). */
+export const INVALID_BOARD_ID_CODE = 'INVALID_BOARD_ID';
 
 const UNKNOWN_FAILURE_MESSAGE = 'The server sent an answer the game does not understand.';
 // The name a browser gives the error of a cancelled fetch.

@@ -3,6 +3,8 @@ import { useState } from 'react';
 import type { Board, GameState, SessionSnapshot } from '../api/types';
 import { boardIdFromUrl } from './boardIdFromUrl';
 import { useBusy } from './useBusy';
+import { makeOpenActions } from './openActions';
+import { phaseOf, type Phase } from './phase';
 import { useOpenSession } from './useOpenSession';
 import { usePreviewBoard } from './usePreviewBoard';
 import { useSessionSnapshot } from './useSessionSnapshot';
@@ -16,6 +18,8 @@ export interface Game {
   isBusy: boolean;
   /** The server says the voyage is still going (never worked out here). */
   canMove: boolean;
+  /** Which part of the voyage the page is in, from the server's status. */
+  phase: Phase;
   idText: string;
   setIdText: (text: string) => void;
   newGame: () => void;
@@ -43,8 +47,8 @@ export function useGame(): Game {
   });
   const { board, state } = partsOf(snapshot.snapshot);
   // '' is never sent: the compass and the seer stay disabled until a session exists.
-  const voyage = useVoyage(activeId ?? '', busy, open.error, state);
-
+  const voyage = useVoyage(activeId ?? '', busy, open.error);
+  const { newGame, load } = makeOpenActions(open, voyage, activeId, idText, setIdText);
   const previewBoard = usePreviewBoard(boardId);
   return {
     // The session's own board wins; the preview only fills the chart before a voyage.
@@ -54,19 +58,9 @@ export function useGame(): Game {
     canMove: state?.status === PLAYING,
     idText,
     setIdText,
-    newGame: () => {
-      voyage.markOpen();
-      open.newGame();
-    },
-    load: () => {
-      voyage.markOpen();
-      void open.load(idText).then((opened) => {
-        // A failed Load leaves the active voyage on screen, so the box shows its id again, not the id that failed.
-        if (!opened && activeId !== null) {
-          setIdText(activeId);
-        }
-      });
-    },
+    phase: phaseOf(state),
+    newGame,
+    load,
     voyage,
   };
 }
