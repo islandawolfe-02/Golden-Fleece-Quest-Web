@@ -3,8 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { boardKey } from '../api/queryKeys';
 import { getBoard } from '../api/sessionApi';
 import type { Board } from '../api/types';
-
-const REFERENCE_BOARD_ID = 'reference';
+import { REFERENCE_BOARD_ID } from './boardIdFromUrl';
 
 /** The board to draw before a voyage, or null (blank chart) for the random mode or if it cannot be read. */
 export function usePreviewBoard(boardId: string): Board | null {
