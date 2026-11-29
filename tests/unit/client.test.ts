@@ -105,6 +105,17 @@ describe('request failures that are not an HTTP answer', () => {
     await expect(request('/api/sessions/s1', {}, abortingFetch as typeof fetch)).rejects.toBe(cancelled);
   });
 
+  test('a really aborted fetch is rethrown as an AbortError, not turned into NETWORK_ERROR', async () => {
+    // The real fetch builds its own AbortError, from a different realm than jsdom's DOMException (127.0.0.1 only, never connects).
+    const controller = new AbortController();
+    controller.abort();
+
+    const failure = await request('http://127.0.0.1:9/never', { signal: controller.signal }).catch((error: unknown) => error);
+
+    expect(failure).not.toBeInstanceOf(ApiRequestError);
+    expect((failure as Error).name).toBe('AbortError');
+  });
+
   test('a body that fails while it is being read becomes NETWORK_ERROR, not a raw TypeError', async () => {
     const brokenBody = {
       ok: true,

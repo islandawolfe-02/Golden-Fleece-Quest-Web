@@ -41,3 +41,6 @@ export function parseRetryAfterSeconds(headerValue: string | null): number | nul
   }
   return Number(trimmed);
 }
+
+/** Code used when a session id fails the safe-id rule, so no request is made (api-endpoints.md: letters, digits, . _ -). */
+export const INVALID_SESSION_ID_CODE = 'INVALID_SESSION_ID';

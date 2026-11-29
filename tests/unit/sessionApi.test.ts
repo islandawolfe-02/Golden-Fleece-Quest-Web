@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { askSeer, getSession, sendMove, startSession } from '../../src/api/sessionApi';
+import { ApiRequestError } from '../../src/api/errors';
 import { sessionKey } from '../../src/api/queryKeys';
 import { createFakeApi } from '../support/fakeApi';
 import { REFERENCE_SESSION_JSON } from '../support/sessions';
@@ -98,13 +99,39 @@ describe('sendMove', () => {
     expect(replayed.replayed).toBe(true);
     expect(fresh.replayed).toBe(false);
   });
+});
 
-  test('sendMove encodes the session id so it cannot change the path', async () => {
+describe('session id check', () => {
+  // Literals: the backend's safe-id rule is ^[A-Za-z0-9._-]{1,64}$, and "." or ".." would climb out of /api/sessions.
+  const BAD_IDS = ['.', '..', '', 'a/../b', 'a b', 'a?b', 'x'.repeat(65)];
+
+  test.each(BAD_IDS)('getSession refuses the id %j and makes no request', async (badId) => {
     const fake = createFakeApi([{ status: 200, body: REFERENCE_SESSION_JSON }]);
 
-    await sendMove('a/../b', 'east', MOVE_KEY, null, false, fake.fetch);
+    const failure = await getSession(badId, fake.fetch).catch((error: unknown) => error);
 
-    expect(fake.requests[0]?.path).toBe('/api/sessions/a%2F..%2Fb/actions');
+    expect(failure).toBeInstanceOf(ApiRequestError);
+    expect((failure as ApiRequestError).code).toBe('INVALID_SESSION_ID');
+    expect(fake.requests).toHaveLength(0);
+  });
+
+  test('sendMove and askSeer refuse a bad id too', async () => {
+    const fake = createFakeApi([]);
+
+    const moveFailure = await sendMove('..', 'east', MOVE_KEY, null, false, fake.fetch).catch((error: unknown) => error);
+    const seerFailure = await askSeer('..', fake.fetch).catch((error: unknown) => error);
+
+    expect((moveFailure as ApiRequestError).code).toBe('INVALID_SESSION_ID');
+    expect((seerFailure as ApiRequestError).code).toBe('INVALID_SESSION_ID');
+    expect(fake.requests).toHaveLength(0);
+  });
+
+  test('an id with dots, dashes and underscores is accepted', async () => {
+    const fake = createFakeApi([{ status: 200, body: REFERENCE_SESSION_JSON }]);
+
+    await getSession('a.b_c-d', fake.fetch);
+
+    expect(fake.requests[0]?.path).toBe('/api/sessions/a.b_c-d');
   });
 });
 
@@ -120,6 +147,16 @@ describe('askSeer', () => {
     expect(fake.requests[0]?.init.body).toBe('{}');
     expect(advice.source).toBe('fallback');
     expect(advice.requestId).toBe('req-1');
+  });
+
+  test('a malformed hint body becomes an HTTP_ERROR that keeps the request id', async () => {
+    const fake = createFakeApi([{ status: 200, body: '{"source":5}', headers: { 'X-Request-Id': 'req-77' } }]);
+
+    const failure = await askSeer(SESSION_ID, fake.fetch).catch((error: unknown) => error);
+
+    expect(failure).toBeInstanceOf(ApiRequestError);
+    expect((failure as ApiRequestError).code).toBe('HTTP_ERROR');
+    expect((failure as ApiRequestError).requestId).toBe('req-77');
   });
 });
 
