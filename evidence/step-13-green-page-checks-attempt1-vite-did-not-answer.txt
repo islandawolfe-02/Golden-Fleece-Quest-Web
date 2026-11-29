@@ -1,0 +1,6 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 98725a8; step 13 GREEN (tree uncommitted); command: bash tests/e2e/run-checker-composed.sh success
+workspace: /tmp/tmp.Q5RpYvWJyp
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.Q5RpYvWJyp
+Vite did not answer:
+stopped; logs kept in /tmp/tmp.Q5RpYvWJyp

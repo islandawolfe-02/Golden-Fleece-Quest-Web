@@ -1,37 +1,35 @@
-// The page: one layout, every supplied id (plan 2.1). Later steps add phases, panels, motion and the real look.
+// The page: one layout, every supplied id (plan 2.1).
 import { BusyIndicator } from './components/BusyIndicator';
 import { Compass } from './components/Compass';
 import { ErrorNotice } from './components/ErrorNotice';
 import { MoveStatus } from './components/MoveStatus';
+import { Quay } from './components/Quay';
 import { Readouts } from './components/Readouts';
 import { RehearsalTools } from './components/RehearsalTools';
 import { SeaChart } from './components/SeaChart';
 import { Seer } from './components/Seer';
 import { SessionControls } from './components/SessionControls';
 import { TryAgain } from './components/TryAgain';
-import { useGame } from './game/useGame';
+import { useGame, type Game } from './game/useGame';
+import { ChartUnfold } from './motion/ChartUnfold';
+import { PhaseTransition } from './motion/PhaseTransition';
 import { PhasePanel } from './panels/PhasePanel';
 
 const REFRESH_FAILED_TEXT = 'Your move was accepted, but the screen could not be refreshed. Press Load session.';
 
-export function App() {
-  const game = useGame();
+/** The chart and the column beside it (panel, compass, seer, readouts, messages). */
+function PlayArea({ game }: { game: Game }) {
   const { voyage, phase } = game;
-  const sessionControls = (
-    <SessionControls
-      key="session-controls"
-      idText={game.idText}
-      isBusy={game.isBusy}
-      onIdChange={game.setIdText}
-      onNewGame={game.newGame}
-      onLoad={game.load}
-    />
-  );
-  const playArea = (
-    <section key="play" className="play">
-      <SeaChart board={game.board} position={game.state?.position ?? null} collected={game.state?.collected ?? []} />
+  return (
+    <section className="play">
+      <ChartUnfold hasVoyage={phase !== 'harbour'}>
+        <SeaChart board={game.board} position={game.state?.position ?? null} collected={game.state?.collected ?? []} />
+      </ChartUnfold>
       <div className="side">
-        <PhasePanel phase={phase} board={game.board} state={game.state} />
+        {phase === 'harbour' && <Quay />}
+        <PhaseTransition phase={phase}>
+          <PhasePanel phase={phase} board={game.board} state={game.state} />
+        </PhaseTransition>
         <Compass canMove={game.canMove} isBusy={game.isBusy} focusTick={voyage.compassFocusTick} onMove={voyage.moveTo} />
         <Seer advice={voyage.advice} canAsk={game.canMove && !game.isBusy} onAsk={voyage.ask} />
         <RehearsalTools failNext={voyage.failNext} onChange={voyage.setFailNext} />
@@ -44,11 +42,26 @@ export function App() {
       </div>
     </section>
   );
+}
+
+export function App() {
+  const game = useGame();
+  const sessionControls = (
+    <SessionControls
+      key="session-controls"
+      idText={game.idText}
+      isBusy={game.isBusy}
+      onIdChange={game.setIdText}
+      onNewGame={game.newGame}
+      onLoad={game.load}
+    />
+  );
   // In the harbour the session controls come first, because a keyboard user needs them to start. Once a voyage
   // opens they come after the compass and the seer (plan row 11). The keys let React move the same elements.
-  const sections = phase === 'harbour' ? [sessionControls, playArea] : [playArea, sessionControls];
+  const playArea = <PlayArea key="play" game={game} />;
+  const sections = game.phase === 'harbour' ? [sessionControls, playArea] : [playArea, sessionControls];
   return (
-    <main data-phase={phase}>
+    <main data-phase={game.phase}>
       <h1>Golden Fleece Quest</h1>
       {sections}
     </main>

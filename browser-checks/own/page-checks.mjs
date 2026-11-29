@@ -1,6 +1,8 @@
 // Our own browser checks (Chromium via the supplied, pinned Playwright). Not the supplied checker.
 //   node browser-checks/own/page-checks.mjs <page url> <hint mode>        (run by tests/e2e/run-checker-composed.sh)
 // Step 12: layout from 320 px wide, 44 px touch targets, the focus ring, the rock icon, nothing failed to load.
+// Step 13: with reduced motion emulated nothing is ever transformed and the chart is visible within 300 ms;
+// with full motion the same sampler sees the chart unfold (the control, so the check can really see motion).
 // Screenshots go to evidence/screenshots/. Exit code: 0 all passed, 1 a check failed.
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
@@ -18,11 +20,40 @@ const WIDE = { width: 1280, height: 800 };
 const TOUCH_TARGET_PX = 44;
 const GOLD = 'rgb(230, 181, 48)';
 const WINE_DARK = 'rgb(38, 24, 58)';
+const SAMPLE_MS = 700;
+const VISIBLE_WITHIN_MS = 300;
+const PANEL_LEAVES_WITHIN_MS = 1500;
 let failures = 0;
 
 function check(condition, message) {
   console.log(`  ${condition ? 'ok  ' : 'FAIL'} page: ${message}`);
   if (!condition) failures += 1;
+}
+
+// Clicks New game and watches every animation frame for SAMPLE_MS: which transforms the chart wrapper and the Argo
+// glyphs ever have, and when the new chart (the one holding the rock cell) first reaches full opacity.
+async function sampleNewVoyage(page) {
+  await page.evaluate((sampleMs) => {
+    const start = performance.now();
+    window.__motionSamples = new Promise((resolve) => {
+      const transforms = new Set();
+      let visibleAt = null;
+      function onFrame() {
+        const elapsed = performance.now() - start;
+        for (const element of document.querySelectorAll('.chart-frame, .argo')) {
+          transforms.add(getComputedStyle(element).transform);
+        }
+        const frame = document.querySelector('.chart-frame');
+        const isNewChart = frame !== null && frame.querySelector('.cell.wall') !== null;
+        if (visibleAt === null && isNewChart && getComputedStyle(frame).opacity === '1') visibleAt = elapsed;
+        if (elapsed < sampleMs) requestAnimationFrame(onFrame);
+        else resolve({ transforms: [...transforms], visibleAt });
+      }
+      requestAnimationFrame(onFrame);
+    });
+  }, SAMPLE_MS);
+  await page.click('#new-game');
+  return page.evaluate(() => window.__motionSamples);
 }
 
 mkdirSync(SHOTS, { recursive: true });
@@ -80,6 +111,24 @@ try {
 
     check(badResponses.length === 0, `${name} px wide: nothing failed to load (${badResponses.join('; ') || 'no 4xx or 5xx'})`);
     check(consoleErrors.length === 0, `${name} px wide: no console errors (${consoleErrors.join('; ') || 'none'})`);
+    await context.close();
+  }
+  for (const reducedMotion of ['reduce', 'no-preference']) {
+    const context = await browser.newContext({ viewport: WIDE, reducedMotion });
+    const page = await context.newPage();
+    await page.goto(base);
+    await page.waitForSelector('.cell');
+    const { transforms, visibleAt } = await sampleNewVoyage(page);
+    const panelLeft = await page.waitForSelector('.panel-harbour', { state: 'detached', timeout: PANEL_LEAVES_WITHIN_MS }).then(() => true, () => false);
+    check(panelLeft, `${reducedMotion}: the harbour panel finishes its exit and leaves (within ${PANEL_LEAVES_WITHIN_MS} ms)`);
+    check((await page.locator('.panel-voyage').count()) === 1, `${reducedMotion}: the voyage panel enters after it`);
+    const moved = transforms.filter((transform) => transform !== 'none');
+    if (reducedMotion === 'reduce') {
+      check(moved.length === 0, `reduced motion: no transform ever runs on the chart or the Argo (${moved.join("; ") || "none"})`);
+      check(visibleAt !== null && visibleAt <= VISIBLE_WITHIN_MS, `reduced motion: the chart is fully visible within 300 ms (at ${Math.round(visibleAt)} ms)`);
+    } else {
+      check(moved.length > 0, `full motion (control): the sampler sees the chart unfold (${moved.length} transforms seen: ${moved.slice(0, 2).join("; ")})`);
+    }
     await context.close();
   }
 } finally {

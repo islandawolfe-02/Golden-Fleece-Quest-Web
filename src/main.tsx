@@ -3,6 +3,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { createQueryClient } from './game/queryClient';
+import { MotionRoot } from './motion/MotionRoot';
 import './styles/index.css';
 
 const rootElement = document.getElementById('root');
@@ -14,7 +15,9 @@ if (rootElement === null) {
 createRoot(rootElement).render(
   <StrictMode>
     <QueryClientProvider client={createQueryClient()}>
-      <App />
+      <MotionRoot>
+        <App />
+      </MotionRoot>
     </QueryClientProvider>
   </StrictMode>,
 );

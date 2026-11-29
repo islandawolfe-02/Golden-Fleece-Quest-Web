@@ -1,0 +1,29 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 98725a8; step 13 GREEN final (tree uncommitted); command: bash tests/e2e/run-checker-composed.sh success
+workspace: /tmp/tmp.Sr7PrTQfJo
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.Sr7PrTQfJo
+  ok   page: 320 px wide: the harbour has no sideways scroll
+  ok   page: 320 px wide: the voyage has no sideways scroll
+  ok   page: 320 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 320 px wide: the rock cell has its icon drawn by CSS (text stays empty)
+  ok   page: 320 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 320 px wide: the focus ring has a 2 px wine-dark inner ring
+  ok   page: 320 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 320 px wide: no console errors (none)
+  ok   page: 1280 px wide: the harbour has no sideways scroll
+  ok   page: 1280 px wide: the voyage has no sideways scroll
+  ok   page: 1280 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 1280 px wide: the rock cell has its icon drawn by CSS (text stays empty)
+  ok   page: 1280 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 1280 px wide: the focus ring has a 2 px wine-dark inner ring
+  ok   page: 1280 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 1280 px wide: no console errors (none)
+  ok   page: reduce: the harbour panel finishes its exit and leaves (within 1500 ms)
+  ok   page: reduce: the voyage panel enters after it
+  ok   page: reduced motion: no transform ever runs on the chart or the Argo (none)
+  ok   page: reduced motion: the chart is fully visible within 300 ms (at 4 ms)
+  ok   page: no-preference: the harbour panel finishes its exit and leaves (within 1500 ms)
+  ok   page: no-preference: the voyage panel enters after it
+  ok   page: full motion (control): the sampler sees the chart unfold (53 transforms seen: matrix(1, 0, 0, 1, 264.75, 0); matrix(1, 0, 0, 1, 246.179, 0))
+PASS page checks
+stopped; logs kept in /tmp/tmp.Sr7PrTQfJo

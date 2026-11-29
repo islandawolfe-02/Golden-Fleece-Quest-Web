@@ -1,0 +1,168 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 98725a8; step 13 first GREEN attempt (tree uncommitted)
+tested commit: 98725a81881e13e792933840517f8dde9ea11758 (dirty: uncommitted changes are included)
+temp dir: /home/bp-173lq/unit-tests.vm4Vte
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 239 packages in 6s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.vm4Vte[39m
+
+[90mstderr[2m | tests/unit/moveHooks.test.tsx[2m > [22m[2museMove keys[2m > [22m[2ma 422 sets a bug notice and the next click gets a new key
+[22m[39mApp bug: the server refused our request. IDEMPOTENCY_KEY_REUSED req-1
+
+ [32m✓[39m tests/unit/moveHooks.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 815[2mms[22m[39m
+ [32m✓[39m tests/unit/step07Review.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1963[2mms[22m[39m
+   [32m✓[39m 1: a failed action is announced once [2m(1)[22m
+     [33m[2m✓[22m[39m a rejected move shows its message in #error only; the status line stays empty[33m 647[2mms[22m[39m
+   [32m✓[39m 2: advice goes only when an open succeeds [2m(2)[22m
+     [33m[2m✓[22m[39m a failed New game leaves the advice on screen[33m 354[2mms[22m[39m
+     [33m[2m✓[22m[39m a successful New game clears the advice[33m 323[2mms[22m[39m
+ [32m✓[39m tests/unit/step10Prefix.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1413[2mms[22m[39m
+   [32m✓[39m the wait is its own state [2m(4)[22m
+     [33m[2m✓[22m[39m the compass stays locked after New game while the 30 second wait runs[33m 804[2mms[22m[39m
+ [32m✓[39m tests/unit/gameScreen.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 2831[2mms[22m[39m
+   [32m✓[39m the supplied ids and attributes [2m(3)[22m
+     [33m[2m✓[22m[39m data fields show exactly (0,0), 6, 0, none, playing after New game[33m 492[2mms[22m[39m
+   [32m✓[39m busy after a hint [2m(1)[22m
+     [33m[2m✓[22m[39m busy stays on for the first move after a hint, until the new position is rendered[33m 413[2mms[22m[39m
+   [32m✓[39m after a win [2m(1)[22m
+     [33m[2m✓[22m[39m controls stay present and Load session works after a win[33m 343[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewScreen.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 3215[2mms[22m[39m
+   [32m✓[39m focus stays on the button that was clicked [2m(2)[22m
+     [33m[2m✓[22m[39m after a move the East button still has keyboard focus[33m 608[2mms[22m[39m
+   [32m✓[39m every result is announced in one polite status line [2m(6)[22m
+     [33m[2m✓[22m[39m the winning move says You won with score 10[33m 332[2mms[22m[39m
+     [33m[2m✓[22m[39m a rejected move leaves the status line empty: the alert in #error says the reason once[33m 305[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m puts the active session id back in the box[33m 608[2mms[22m[39m
+ [32m✓[39m tests/unit/keyboardAndLiveRegions.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 3359[2mms[22m[39m
+   [32m✓[39m arrow keys sail [2m(14)[22m
+     [33m[2m✓[22m[39m an arrow key sends exactly one move[33m 659[2mms[22m[39m
+ [32m✓[39m tests/unit/moveHooksFixes.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 662[2mms[22m[39m
+ [32m✓[39m tests/unit/sessionApi.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 93[2mms[22m[39m
+ [32m✓[39m tests/unit/errorScreen.test.tsx [2m([22m[2m21 tests[22m[2m)[22m[33m 6175[2mms[22m[39m
+   [32m✓[39m the notice always shows the code and the request id [2m(7)[22m
+     [33m[2m✓[22m[39m 0[33m 620[2mms[22m[39m
+   [32m✓[39m 429 and 503 STORE_UNAVAILABLE [2m(4)[22m
+     [33m[2m✓[22m[39m 429 with no Retry-After header waits the default 2 seconds[33m 356[2mms[22m[39m
+     [33m[2m✓[22m[39m 503 STORE_UNAVAILABLE Try again keeps the same Idempotency-Key[33m 1348[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m 404 says there is no voyage with that id[33m 626[2mms[22m[39m
+ [32m✓[39m tests/unit/errorMessages.test.tsx [2m([22m[2m23 tests[22m[2m)[22m[32m 140[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewHooks.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 397[2mms[22m[39m
+ [32m✓[39m tests/unit/askTheSeer.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 2104[2mms[22m[39m
+   [32m✓[39m advice from the seer [2m(4)[22m
+     [33m[2m✓[22m[39m success advice shows (model) and the direction[33m 516[2mms[22m[39m
+     [33m[2m✓[22m[39m hint null shows no permitted move[33m 305[2mms[22m[39m
+ [31m❯[39m tests/unit/phases.test.tsx [2m([22m[2m9 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[33m 1934[2mms[22m[39m
+   [32m✓[39m phase [2m(2)[22m
+     [32m✓[39m phase is harbour with no session, voyage while playing, won, lost[32m 15[2mms[22m[39m
+     [33m[2m✓[22m[39m the page starts in the harbour and moves to the voyage when New game succeeds[33m 629[2mms[22m[39m
+   [32m✓[39m controls [2m(2)[22m
+     [32m✓[39m compass and seer are disabled when not playing[32m 88[2mms[22m[39m
+     [32m✓[39m the UI sends no move after won (button disabled)[32m 211[2mms[22m[39m
+   [31m❯[39m panels [2m(5)[22m
+[31m     [31m×[31m win panel shows score 30 on the random board[39m[32m 150[2mms[22m[39m
+[31m     [31m×[31m win panel shows score 10 on the reference board (from the server value)[39m[32m 219[2mms[22m[39m
+[31m     [31m×[31m lost panel shows what happened[39m[33m 304[2mms[22m[39m
+[31m     [31m×[31m the voyage panel shows provisions from the server and treasures from collected, not computed[39m[32m 257[2mms[22m[39m
+     [32m✓[39m the harbour panel invites the player to set sail[32m 57[2mms[22m[39m
+ [32m✓[39m tests/unit/client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+ [32m✓[39m tests/unit/theme.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 57[2mms[22m[39m
+ [32m✓[39m tests/unit/step12Prefix.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 1839[2mms[22m[39m
+   [32m✓[39m a held arrow key is one move [2m(2)[22m
+     [33m[2m✓[22m[39m a repeat event sends nothing, even after the first move has settled[33m 903[2mms[22m[39m
+   [32m✓[39m Tab order by phase [2m(3)[22m
+     [33m[2m✓[22m[39m once a voyage opens the order is compass, seer, then the session controls[33m 521[2mms[22m[39m
+ [32m✓[39m tests/unit/motion.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 912[2mms[22m[39m
+   [32m✓[39m PhaseTransition [2m(2)[22m
+     [33m[2m✓[22m[39m the old panel stays until its exit finishes[33m 810[2mms[22m[39m
+ [32m✓[39m tests/unit/seaChart.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 321[2mms[22m[39m
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m tests/unit/queryClientAndBusy.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m tests/unit/boardPreview.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 967[2mms[22m[39m
+   [32m✓[39m the chart before a voyage [2m(4)[22m
+     [33m[2m✓[22m[39m reference mode draws the 9-cell reference board from GET /api/boards/reference[33m 337[2mms[22m[39m
+     [33m[2m✓[22m[39m the board comes from the envelope once a voyage starts[33m 501[2mms[22m[39m
+ [32m✓[39m tests/unit/seerTextAndBoardId.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m tests/unit/argoLayoutId.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m tests/unit/idempotencyKey.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 187[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/phases.test.tsx[2m > [22mpanels[2m > [22mwin panel shows score 30 on the random board
+[31m[1mError[22m: no element matches .panel-won[39m
+[36m [2m❯[22m element tests/unit/phases.test.tsx:[2m44:11[22m[39m
+    [90m 42|[39m   [35mconst[39m found [33m=[39m document[33m.[39mquerySelector[33m<[39m[33mHTMLElement[39m[33m>[39m(selector)[33m;[39m
+    [90m 43|[39m   [35mif[39m (found [33m===[39m [35mnull[39m) {
+    [90m 44|[39m     [35mthrow[39m [35mnew[39m [33mError[39m([32m`no element matches [39m[36m${[39mselector[36m}[39m[32m`[39m)[33m;[39m
+    [90m   |[39m           [31m^[39m
+    [90m 45|[39m   }
+    [90m 46|[39m   [35mreturn[39m found[33m;[39m
+[90m [2m❯[22m tests/unit/phases.test.tsx:[2m105:12[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/phases.test.tsx[2m > [22mpanels[2m > [22mwin panel shows score 10 on the reference board (from the server value)
+[31m[1mError[22m: no element matches .panel-won[39m
+[36m [2m❯[22m element tests/unit/phases.test.tsx:[2m44:11[22m[39m
+    [90m 42|[39m   [35mconst[39m found [33m=[39m document[33m.[39mquerySelector[33m<[39m[33mHTMLElement[39m[33m>[39m(selector)[33m;[39m
+    [90m 43|[39m   [35mif[39m (found [33m===[39m [35mnull[39m) {
+    [90m 44|[39m     [35mthrow[39m [35mnew[39m [33mError[39m([32m`no element matches [39m[36m${[39mselector[36m}[39m[32m`[39m)[33m;[39m
+    [90m   |[39m           [31m^[39m
+    [90m 45|[39m   }
+    [90m 46|[39m   [35mreturn[39m found[33m;[39m
+[90m [2m❯[22m tests/unit/phases.test.tsx:[2m112:12[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/phases.test.tsx[2m > [22mpanels[2m > [22mlost panel shows what happened
+[31m[1mError[22m: no element matches .panel-lost[39m
+[36m [2m❯[22m element tests/unit/phases.test.tsx:[2m44:11[22m[39m
+    [90m 42|[39m   [35mconst[39m found [33m=[39m document[33m.[39mquerySelector[33m<[39m[33mHTMLElement[39m[33m>[39m(selector)[33m;[39m
+    [90m 43|[39m   [35mif[39m (found [33m===[39m [35mnull[39m) {
+    [90m 44|[39m     [35mthrow[39m [35mnew[39m [33mError[39m([32m`no element matches [39m[36m${[39mselector[36m}[39m[32m`[39m)[33m;[39m
+    [90m   |[39m           [31m^[39m
+    [90m 45|[39m   }
+    [90m 46|[39m   [35mreturn[39m found[33m;[39m
+[90m [2m❯[22m tests/unit/phases.test.tsx:[2m120:12[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/phases.test.tsx[2m > [22mpanels[2m > [22mthe voyage panel shows provisions from the server and treasures from collected, not computed
+[31m[1mError[22m: no element matches .provisions[39m
+[36m [2m❯[22m element tests/unit/phases.test.tsx:[2m44:11[22m[39m
+    [90m 42|[39m   [35mconst[39m found [33m=[39m document[33m.[39mquerySelector[33m<[39m[33mHTMLElement[39m[33m>[39m(selector)[33m;[39m
+    [90m 43|[39m   [35mif[39m (found [33m===[39m [35mnull[39m) {
+    [90m 44|[39m     [35mthrow[39m [35mnew[39m [33mError[39m([32m`no element matches [39m[36m${[39mselector[36m}[39m[32m`[39m)[33m;[39m
+    [90m   |[39m           [31m^[39m
+    [90m 45|[39m   }
+    [90m 46|[39m   [35mreturn[39m found[33m;[39m
+[90m [2m❯[22m tests/unit/phases.test.tsx:[2m131:12[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m24 passed[39m[22m[90m (25)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m240 passed[39m[22m[90m (244)[39m
+[2m   Start at [22m 08:53:47
+[2m   Duration [22m 19.02s[2m (environment 45%, tests 26%, setup 19%, transform 6%, import 3%)[22m
+
+[2m    Isolate [22m [33m25 workers spawned[39m[2m · ~2.43s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~6.24s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 1
