@@ -14,10 +14,11 @@ failures=0
 DIGEST="sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 
 # fresh_copy: a new copy of the real folder; prints its path. (mktemp, not a counter: this runs in a subshell.)
+# The case folder stands for the repo root: it holds harbour/ and the root .dockerignore, so root-level rules can be broken too.
 fresh_copy() {
-  local dir
-  dir=$(mktemp -d "$work/case.XXXXXX") && cp -r harbour/. "$dir"
-  echo "$dir"
+  local root
+  root=$(mktemp -d "$work/case.XXXXXX") && mkdir "$root/harbour" && cp -r harbour/. "$root/harbour" && cp .dockerignore "$root/.dockerignore"
+  echo "$root/harbour"
 }
 
 # expect_rule <name> <rule> <folder>: the checker must exit 1 and print rule=<rule>.
@@ -137,8 +138,61 @@ dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/limit_req_zone/d'
 expect_rule "no rate limit" limits-missing "$dir"
 dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/client_max_body_size/d'
 expect_rule "no size limit" limits-missing "$dir"
-dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/"request_id":"\$request_id",//'
-expect_rule "the access log has no request_id" access-log-request-id "$dir"
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/"requestId":"\$request_id",//'
+expect_rule "the access log has no requestId" access-log-request-id "$dir"
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/{"time":/{"request_id":"$request_id","time":/'
+expect_rule "the access log also writes the second key request_id" access-log-request-id "$dir"
+
+# Build context: a .dockerignore keeps the host's node_modules, .git, evidence and secrets out of `COPY . .`.
+dir=$(fresh_copy); rm "$dir/../.dockerignore"
+expect_rule "no .dockerignore" dockerignore-missing "$dir"
+dir=$(fresh_copy); grep -v '^\.env' "$dir/../.dockerignore" > "$dir/../di.tmp"; mv "$dir/../di.tmp" "$dir/../.dockerignore"
+expect_rule ".dockerignore does not list .env files" dockerignore-incomplete "$dir"
+dir=$(fresh_copy); grep -v '^node_modules' "$dir/../.dockerignore" > "$dir/../di.tmp"; mv "$dir/../di.tmp" "$dir/../.dockerignore"
+expect_rule ".dockerignore does not list node_modules" dockerignore-incomplete "$dir"
+
+# The smoke script: a skipped check must end as PENDING (exit 3), never PASS.
+dir=$(fresh_copy); break_file "$dir/smoke-harbour.sh" '/exit 3/d'
+expect_rule "the smoke script has no PENDING exit for a skipped check" smoke-skip-reads-as-pass "$dir"
+
+# The entrypoint refuses a GAME_API_URL that is not scheme://host[:port] with no path (a path would rewrite /api).
+# It runs the real entrypoint: a refusal prints "scheme://host" and exits 2 before any file is touched. (An accepted URL goes
+# on to read /etc/harbour, which does not exist here, so it stops later with a different message: that is fine for this test.)
+expect_entrypoint() {
+  local name=$1 url=$2 want_refused=$3 status output
+  output=$(GAME_API_URL="$url" sh harbour/entrypoint.sh 2>&1)
+  status=$?
+  if { [ "$want_refused" = yes ] && [ "$status" -eq 2 ] && grep -q 'scheme://host' <<<"$output"; } ||
+    { [ "$want_refused" = no ] && ! grep -q 'scheme://host' <<<"$output"; }; then
+    echo "OK   $name"
+  else
+    echo "FAIL $name (entrypoint exit $status)"
+    failures=$((failures + 1))
+  fi
+}
+expect_entrypoint "entrypoint refuses a URL with a path" "http://game-api:8080/api" yes
+expect_entrypoint "entrypoint refuses a URL with a trailing slash" "http://game-api:8080/" yes
+expect_entrypoint "entrypoint refuses a URL with no scheme" "game-api:8080" yes
+expect_entrypoint "entrypoint refuses a URL with a space" "http://game-api:8080 evil" yes
+expect_entrypoint "entrypoint accepts scheme://host:port" "http://game-api.gf-backend.svc.cluster.local:8080" no
+
+# Edge headers must not double the service's own: Retry-After only on an edge-made 429, Cache-Control not on /api.
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/\$status:\$upstream_status/$status/'
+expect_rule "Retry-After is added to every 429, even the service's own" edge-header-doubles-upstream "$dir"
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/~\^\/api\//d'
+expect_rule "Cache-Control is added to /api answers too" edge-header-doubles-upstream "$dir"
+
+# A refused method gets a JSON 403, not NGINX's HTML page.
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/error_page 403/d'
+expect_rule "no JSON page for 403" json-error-missing "$dir"
+
+# Limits and the headers inside locations.
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/limit_req zone=/d'
+expect_rule "no limit_req inside location /api/" api-limit-req-missing "$dir"
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/location = \/healthz {/a\            add_header X-Test 1;'
+expect_rule "an add_header inside a location drops the server headers" add-header-in-location "$dir"
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/client_max_body_size 1000;/client_max_body_size 0;/'
+expect_rule "client_max_body_size 0 (no limit)" limits-missing "$dir"
 
 # Files that must not hold a wildcard address, and key material.
 dir=$(fresh_copy); echo 'listen 0.0.0.0:8443;' >> "$dir/entrypoint.sh"
@@ -147,6 +201,8 @@ dir=$(fresh_copy); echo 'docker run -p 18443:8443 harbour' >> "$dir/smoke-harbou
 expect_rule "--host in the smoke script" wildcard-outside-allowed-files "$dir"
 dir=$(fresh_copy); printf 'x' > "$dir/tls.key"
 expect_rule "a key file in the folder" key-file-committed "$dir"
+dir=$(fresh_copy); printf 'x' > "$dir/../deploy.key"
+expect_rule "a key file in the repo root, outside harbour/" key-file-committed "$dir"
 dir=$(fresh_copy); printf 'x' > "$dir/server.pem"
 expect_rule "a pem file in the folder" key-file-committed "$dir"
 dir=$(fresh_copy); printf -- '-----BEGIN %s-----\n' 'PRIVATE KEY' >> "$dir/entrypoint.sh"

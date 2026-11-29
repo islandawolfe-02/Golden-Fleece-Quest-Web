@@ -1,0 +1,86 @@
+parent 3f2781d; executed on work laptop (WSL, 2026-11-29)
+command: bash tests/ci/ci-selftest.sh; exit $?
+OK   a SHA pin with a version comment passes
+OK   a SHA pin with no comment passes
+OK   a local action passes
+OK   a tag pin fails
+OK   a branch pin fails
+OK   a short SHA fails
+OK   an uppercase SHA fails
+OK   a placeholder is PENDING (exit 3)
+OK   a tag pin beside a placeholder still fails
+OK   a missing workflow file fails
+OK   a high finding fails
+OK   a critical finding fails
+OK   a high count with no names still fails
+OK   a moderate finding passes with a warning
+OK   a clean report passes
+OK   a network error is PENDING (exit 3)
+OK   an empty output is PENDING (exit 3)
+OK   output that is not JSON is PENDING (exit 3)
+OK   a missing recorded file fails
+OK   an unknown scope is a usage error
+OK   a sentence with 'generated with' in the middle passes
+OK   the trailer words in the middle of a line pass
+OK   a co-author trailer fails
+OK   a lower-case co-author trailer fails
+OK   an indented co-author trailer fails
+OK   a 'generated with' line fails
+OK   a bulleted 'generated with' line fails
+OK   a revision range git cannot read fails
+OK   no argument is a usage error
+FAIL the real workflows pass every workflow rule (expected exit 0 and rule -, got exit 127)
+cp: cannot stat '.github/workflows/*.yml': No such file or directory
+sed: can't read /tmp/tmp.nFSTDySkvz/wf.trKjL1/ci.yml: No such file or directory
+the test itself: sed failed on ci.yml
+FAIL a workflow with no top-level permissions fails (expected exit 1 and rule permissions-missing, got exit 127)
+cp: cannot stat '.github/workflows/*.yml': No such file or directory
+sed: can't read /tmp/tmp.nFSTDySkvz/wf.pu7Jxe/ci.yml: No such file or directory
+the test itself: sed failed on ci.yml
+FAIL pull_request_target fails (expected exit 1 and rule pull-request-target, got exit 127)
+cp: cannot stat '.github/workflows/*.yml': No such file or directory
+sed: can't read /tmp/tmp.nFSTDySkvz/wf.ZTk4eZ/ci.yml: No such file or directory
+the test itself: sed failed on ci.yml
+FAIL a github expression inside a run: line fails (expected exit 1 and rule expression-in-run, got exit 127)
+cp: cannot stat '.github/workflows/*.yml': No such file or directory
+sed: can't read /tmp/tmp.nFSTDySkvz/wf.KBpmpf/ci.yml: No such file or directory
+the test itself: sed failed on ci.yml
+FAIL a secret other than GITHUB_TOKEN fails (expected exit 1 and rule other-secret, got exit 127)
+cp: cannot stat '.github/workflows/*.yml': No such file or directory
+sed: can't read /tmp/tmp.nFSTDySkvz/wf.esgjha/publish.yml: No such file or directory
+the test itself: sed failed on publish.yml
+FAIL publish without the release environment fails (expected exit 1 and rule release-environment-missing, got exit 127)
+cp: cannot stat '.github/workflows/*.yml': No such file or directory
+sed: can't read /tmp/tmp.nFSTDySkvz/wf.gx2RQS/rollback.yml: No such file or directory
+the test itself: sed failed on rollback.yml
+FAIL rollback without the release environment fails (expected exit 1 and rule release-environment-missing, got exit 127)
+cp: cannot stat '.github/workflows/*.yml': No such file or directory
+sed: can't read /tmp/tmp.nFSTDySkvz/wf.9aD33k/rollback.yml: No such file or directory
+the test itself: sed failed on rollback.yml
+FAIL rollback outside the shared release-tag queue fails (expected exit 1 and rule release-concurrency-missing, got exit 127)
+cp: cannot stat '.github/workflows/*.yml': No such file or directory
+sed: can't read /tmp/tmp.nFSTDySkvz/wf.ZIrFKv/publish.yml: No such file or directory
+the test itself: sed failed on publish.yml
+FAIL publish outside the shared release-tag queue fails (expected exit 1 and rule release-concurrency-missing, got exit 127)
+cp: cannot stat '.github/workflows/*.yml': No such file or directory
+sed: can't read /tmp/tmp.nFSTDySkvz/wf.94kEgz/ci.yml: No such file or directory
+the test itself: sed failed on ci.yml
+FAIL ci.yml with packages: write fails (expected exit 1 and rule write-permission-outside-release, got exit 127)
+cp: cannot stat '.github/workflows/*.yml': No such file or directory
+sed: can't read /tmp/tmp.nFSTDySkvz/wf.KClf3Y/ci.yml: No such file or directory
+the test itself: sed failed on ci.yml
+FAIL a deploy command in a workflow fails (expected exit 1 and rule deploy-command, got exit 127)
+cp: cannot stat '.github/workflows/*.yml': No such file or directory
+sed: can't read /tmp/tmp.nFSTDySkvz/wf.uGn9vE/ci.yml: No such file or directory
+the test itself: sed failed on ci.yml
+FAIL the e2e matrix without all three hint modes fails (expected exit 1 and rule hint-mode-matrix, got exit 127)
+cp: cannot stat '.github/workflows/*.yml': No such file or directory
+sed: can't read /tmp/tmp.nFSTDySkvz/wf.lkoHIT/ci.yml: No such file or directory
+the test itself: sed failed on ci.yml
+FAIL ci.yml that does not run on push fails (expected exit 1 and rule attribution-check-not-on-push, got exit 127)
+cp: cannot stat '.github/workflows/*.yml': No such file or directory
+sed: can't read /tmp/tmp.nFSTDySkvz/wf.cmX60K/publish.yml: No such file or directory
+the test itself: sed failed on publish.yml
+FAIL publish that may overwrite an existing version tag fails (expected exit 1 and rule version-tag-overwrite, got exit 127)
+FAIL ci-selftest (14)
+exit: 1

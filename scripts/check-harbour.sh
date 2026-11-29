@@ -21,7 +21,10 @@
 #   tls-protocols / tls-certificate-missing
 #   json-error-missing / json-error-code  JSON pages for 429, 413, 502 and 504 with the services' codes
 #   limits-missing                        a rate limit and a size limit exist
-#   access-log-request-id                 the JSON access log has the field request_id
+#   dockerignore-missing / dockerignore-incomplete   the repo root .dockerignore lists what must stay out of the build
+#   smoke-skip-reads-as-pass              the smoke script must end PENDING (exit 3) when it skipped a check
+#   api-limit-req-missing / add-header-in-location / edge-header-doubles-upstream
+#   access-log-request-id                 the JSON access log has the one key requestId (never request_id)
 #   wildcard-outside-allowed-files        0.0.0.0, --host, host: true or a listen setting outside the Containerfile and the template
 #   key-file-committed / key-material-committed
 # A placeholder (the word TBD in a base image) is not a failure and not a pass: it is PENDING until the network can give the
@@ -29,6 +32,8 @@
 set -u
 cd "$(dirname "$0")/.." || exit 2
 folder="${1:-harbour}"
+# The repo root: the build context, where .dockerignore lives and where key files must not appear either.
+root="$(cd "$folder/.." && pwd)"
 fails=0
 pendings=0
 
@@ -172,17 +177,59 @@ check_tls() {
 }
 
 check_errors_limits_log() {
-  local file="$1" conf="$2" code
-  for code in 429 413 502 504; do
+  local file="$1" conf="$2" code log_format
+  for code in 429 413 502 504 403; do
     matches "error_page[[:space:]]+$code[[:space:]]" "$conf" || fail "$file" "json-error-missing" "no error_page for $code"
   done
   # Case-sensitive on purpose: the codes are exact strings, and the named locations are called @payload_too_large.
   grep -q '"code":"TOO_MANY_REQUESTS"' <<<"$conf" && grep -q '"code":"PAYLOAD_TOO_LARGE"' <<<"$conf" ||
     fail "$file" "json-error-code" "the 429 and 413 answers must use the services' codes TOO_MANY_REQUESTS and PAYLOAD_TOO_LARGE"
-  matches '^[[:space:]]*limit_req_zone[[:space:]]' "$conf" && matches '^[[:space:]]*client_max_body_size[[:space:]]' "$conf" ||
-    fail "$file" "limits-missing" "limit_req_zone and client_max_body_size must both be set"
-  matches 'log_format[[:space:]]+[a-z_]+[[:space:]]+escape=json' "$conf" && matches '"request_id":"\$request_id"' "$conf" ||
-    fail "$file" "access-log-request-id" "the JSON access log needs escape=json and the field request_id"
+  matches '^[[:space:]]*limit_req_zone[[:space:]]' "$conf" && matches '^[[:space:]]*client_max_body_size[[:space:]]+[1-9]' "$conf" ||
+    fail "$file" "limits-missing" "limit_req_zone and a non-zero client_max_body_size (0 means no limit) must both be set"
+  # Only the log_format statement counts (the JSON error pages also carry requestId): its lines up to the first ";".
+  log_format="$(awk '/log_format/ { on = 1 } on { print } on && /;[[:space:]]*$/ { exit }' <<<"$conf")"
+  matches 'log_format[[:space:]]+[a-z_]+[[:space:]]+escape=json' "$log_format" && matches '"requestId":"\$request_id"' "$log_format" && ! matches '"request_id"' "$log_format" ||
+    fail "$file" "access-log-request-id" "the JSON access log needs escape=json and the one key requestId (ADR 0009), not request_id"
+}
+
+# The lines of every `location` block of the template (nested braces counted), one block after another.
+location_blocks() {
+  awk '/^[[:space:]]*location[[:space:]]/ { on = 1 } on { print } on { n = gsub(/\{/, "{"); m = gsub(/\}/, "}"); depth += n - m; if (depth <= 0) { on = 0; depth = 0 } }' <<<"$1"
+}
+
+check_locations_and_edge_headers() {
+  local file="$1" conf="$2" api_block
+  # An add_header inside a location would drop every server-level security header for that location.
+  if location_blocks "$conf" | grep -Eqi '^[[:space:]]*add_header[[:space:]]'; then
+    fail "$file" "add-header-in-location" "an add_header inside a location drops the server-level security headers"
+  fi
+  api_block="$(awk '/^[[:space:]]*location[[:space:]]+\/api\// { on = 1 } on { print } on { n = gsub(/\{/, "{"); m = gsub(/\}/, "}"); depth += n - m; if (depth <= 0) exit }' <<<"$conf")"
+  matches '^[[:space:]]*limit_req[[:space:]]+zone=' "$api_block" ||
+    fail "$file" "api-limit-req-missing" "location /api/ has no limit_req (the zone alone limits nothing)"
+  # The edge must not add a second copy of a header the service already sends.
+  matches '\$status:\$upstream_status' "$conf" && matches '~\^/api/' "$conf" ||
+    fail "$file" "edge-header-doubles-upstream" "Retry-After must be set only for an edge-made 429 (map on \$status:\$upstream_status) and Cache-Control not on /api/ answers"
+}
+
+# The build context is the repo root, so its .dockerignore decides what `COPY . .` can reach.
+check_dockerignore() {
+  local ignore="$root/.dockerignore" entry
+  if [ ! -f "$ignore" ]; then
+    fail "$ignore" "dockerignore-missing" "without a .dockerignore, COPY . . takes node_modules, .git, evidence and .env files into the build"
+    return
+  fi
+  for entry in node_modules .git evidence test-results playwright-report dist '.env*' '*.pem' '*.key'; do
+    grep -Fxq -- "$entry" "$ignore" || fail "$ignore" "dockerignore-incomplete" "$entry is not listed"
+  done
+}
+
+# A skipped check must never read as a pass: the smoke script has to end PENDING with exit 3 when it skipped one.
+check_smoke_script() {
+  local file="$folder/smoke-harbour.sh"
+  [ -f "$file" ] || return
+  if ! grep -q 'PENDING smoke-harbour' "$file" || ! grep -q 'exit 3' "$file"; then
+    fail "$file" "smoke-skip-reads-as-pass" "a skipped check must end the script as PENDING with exit 3, never PASS"
+  fi
 }
 
 check_template() {
@@ -194,6 +241,7 @@ check_template() {
   check_locations "$file" "$conf"
   check_tls "$file" "$conf"
   check_errors_limits_log "$file" "$conf"
+  check_locations_and_edge_headers "$file" "$conf"
 }
 
 # The wildcard address and the listen setting belong in the Containerfile and the template, and nowhere else.
@@ -211,15 +259,17 @@ check_no_key_material() {
   local file
   while IFS= read -r file; do
     fail "$file" "key-file-committed" "a certificate or key file must never be committed (the Secret is made by hand on the Mac)"
-  done < <(find "$folder" -type f \( -name '*.pem' -o -name '*.key' -o -name '*.crt' -o -name '*.p12' -o -name '*.pfx' \))
+  done < <(find "$root" \( -name node_modules -o -name .git -o -name dist \) -prune -o -type f \( -name '*.pem' -o -name '*.key' -o -name '*.crt' -o -name '*.p12' -o -name '*.pfx' \) -print)
   while IFS= read -r file; do
     fail "$file" "key-material-committed" "the file holds certificate or private key text"
-  done < <(grep -rlE -- 'BEGIN ([A-Z ]*PRIVATE KEY|CERTIFICATE)' "$folder" 2>/dev/null)
+  done < <(grep -rlE --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist -- 'BEGIN ([A-Z ]*PRIVATE KEY|CERTIFICATE)' "$root" 2>/dev/null)
 }
 
 if [ ! -f "$folder/Containerfile" ]; then fail "$folder/Containerfile" "file-missing" "the Containerfile does not exist"; else check_containerfile "$folder/Containerfile"; fi
 if [ ! -f "$folder/nginx.conf.template" ]; then fail "$folder/nginx.conf.template" "file-missing" "the template does not exist"; else check_template "$folder/nginx.conf.template"; fi
 check_other_files
+check_dockerignore
+check_smoke_script
 check_no_key_material
 
 if [ "$fails" -gt 0 ]; then

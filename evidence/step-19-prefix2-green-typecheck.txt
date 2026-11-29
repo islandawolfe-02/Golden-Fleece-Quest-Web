@@ -1,0 +1,7 @@
+parent 3f2781d; executed on work laptop (WSL, 2026-11-29)
+command: npm run typecheck; exit $?
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+exit: 0

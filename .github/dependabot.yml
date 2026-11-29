@@ -1,0 +1,18 @@
+# Dependency updates (plan section 10): npm, the pinned Actions, and the harbour base images.
+# TBD (verify online): Dependabot's docker ecosystem may only look for files named Dockerfile, not Containerfile; if so, the
+# base image digests are bumped by hand and this section changes. The compose digests of tests/e2e/compose.yaml get their
+# own docker entry when that file exists.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/harbour"
+    schedule:
+      interval: "weekly"

@@ -15,6 +15,7 @@ port="${HARBOUR_PORT:-18443}"
 base="https://127.0.0.1:$port"
 image="harbour-smoke:local"
 failures=0
+skipped=0 # a skipped check is never a pass: any skip ends the script as PENDING (exit 3)
 
 work=$(mktemp -d)
 container=""
@@ -72,7 +73,7 @@ check "/api/sessions proxies without a rewrite (201 and an id)" "grep -q ' 201' 
 edge_id=$(grep -i '^x-request-id:' "$work/created.headers" | head -n 1 | cut -d' ' -f2 | tr -d '\r')
 check "a client-sent X-Request-Id is replaced" "[ -n '$edge_id' ] && [ '$edge_id' != 'spoofed-by-client' ]"
 sleep 1 # the access log line is written when the request ends
-check "the id the client got is in the JSON access log" "grep -q '\"request_id\":\"$edge_id\"' '$work/logs/access.log'"
+check "the id the client got is in the JSON access log" "grep -q '\"requestId\":\"$edge_id\"' '$work/logs/access.log'"
 if [ -n "${API_LOG:-}" ]; then
   trace_id="0af7651916cd43dd8448eb211c80319c"
   curl -ks -H "traceparent: 00-$trace_id-b7ad6b7169203331-01" "$base/api/sessions/$session_id" >/dev/null
@@ -80,6 +81,7 @@ if [ -n "${API_LOG:-}" ]; then
   check "traceparent reaches the API" "grep -q '$trace_id' '$API_LOG'"
 else
   echo "SKIPPED traceparent reaches the API (set API_LOG to the game-api log file)"
+  skipped=$((skipped + 1))
 fi
 
 # Refusals from the edge are JSON, and the stored session is the same after each one.
@@ -100,4 +102,5 @@ sleep 2 # let the rate window pass before the last read
 check "the stored session is unchanged after the 429s" "[ \"\$(curl -ks '$base/api/sessions/$session_id')\" = \"\$before\" ]"
 
 if [ "$failures" -gt 0 ]; then echo "FAIL smoke-harbour ($failures)"; exit 1; fi
+if [ "$skipped" -gt 0 ]; then echo "PENDING smoke-harbour: every check that ran passed, but $skipped were skipped; this is not a pass"; exit 3; fi
 echo "PASS smoke-harbour"

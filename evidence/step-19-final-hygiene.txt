@@ -1,0 +1,4 @@
+parent 3f2781d; executed on work laptop (WSL, 2026-11-29)
+command: bash scripts/check-repo-hygiene.sh
+PASS check-repo-hygiene (4 checks)
+exit: 0
