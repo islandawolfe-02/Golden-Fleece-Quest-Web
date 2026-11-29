@@ -78,7 +78,7 @@ export function useGame(): Game {
   const open = useOpenSession(boardId, busy, onOpened);
   const { board, state } = partsOf(snapshot.snapshot);
   // '' is never sent: the compass and the seer stay disabled until a session exists.
-  const voyage = useVoyage(activeId ?? '', busy, open.error);
+  const voyage = useVoyage(activeId ?? '', busy, open.error, onSavedVoyageGone);
   const { newGame, load, resume } = makeOpenActions(open, voyage, activeId, idText, setIdText, onSavedVoyageGone);
   useResumeOnLoad(resume);
   const previewBoard = usePreviewBoard(boardId);

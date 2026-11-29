@@ -98,19 +98,19 @@ function useVoyageFlags() {
 }
 
 /** The move hook, wired to the confetti (a win made on this page) and to the ship's log. */
-function useLoggedMove(sessionId: string, busy: BusyControl): { move: MoveHook; log: ShipLog } {
+function useLoggedMove(sessionId: string, busy: BusyControl, onSessionGone: () => void): { move: MoveHook; log: ShipLog } {
   const log = useShipLog(sessionId);
   const celebrateWin = useCelebration();
-  const move = useMove(sessionId, busy, { onWon: celebrateWin, onLog: (entry) => log.add(sessionId, entry) });
+  const move = useMove(sessionId, busy, { onWon: celebrateWin, onLog: (entry) => log.add(sessionId, entry), onSessionGone });
   return { move, log };
 }
 
-export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRequestError | null): Voyage {
+export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRequestError | null, onSessionGone: () => void): Voyage {
   const [actor, setActor] = useState<Actor>(null);
   // Said once when an open succeeds; a later refetch of the session must not announce it again.
   const [openedText, setOpenedText] = useState('');
   const flags = useVoyageFlags();
-  const { move, log } = useLoggedMove(sessionId, busy);
+  const { move, log } = useLoggedMove(sessionId, busy, onSessionGone);
   const seer = useSeer(sessionId, busy);
   const error = errorOf(actor, openError, move, seer);
   // The wait follows the errors themselves, not the one on screen: New game cannot shorten a 429 wait.

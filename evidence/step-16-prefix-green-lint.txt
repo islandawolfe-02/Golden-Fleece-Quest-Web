@@ -1,0 +1,14 @@
+parent: 67d835867689cf7c07a91cf1e0ba4b8ed3cbd98f (branch test/step-16-our-own-end-to-end-tests); executed on work laptop (WSL, 2026-11-29)
+command: npm run lint
+
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+
+/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/src/game/useMove.ts
+   79:1  error  Function 'useMoveMutation' has too many lines (42). Maximum allowed is 40  max-lines-per-function
+  151:1  error  File has too many lines (160). Maximum allowed is 150                      max-lines
+
+✖ 2 problems (2 errors, 0 warnings)
+
+exit: 1

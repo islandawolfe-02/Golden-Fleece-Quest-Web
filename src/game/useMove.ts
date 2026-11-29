@@ -54,9 +54,18 @@ export interface MoveListeners {
   onWon: () => void;
   /** Called with the log line of an accepted move (never a replay) or of a move the game rules refused. */
   onLog: (entry: ShipLogEntry) => void;
+  /** Called when the server says the session does not exist (NOT_FOUND on a move): the saved id is useless. */
+  onSessionGone: () => void;
 }
 
-const NO_LISTENERS: MoveListeners = { onWon: (): void => undefined, onLog: (): void => undefined };
+// The server does not know this session (plan 3.4): a move on it also forgets the saved id.
+const SESSION_GONE_CODE = 'NOT_FOUND';
+
+const NO_LISTENERS: MoveListeners = {
+  onWon: (): void => undefined,
+  onLog: (): void => undefined,
+  onSessionGone: (): void => undefined,
+};
 
 type MoveMutation = UseMutationResult<MoveResult, Error, MoveRequest>;
 
@@ -95,6 +104,9 @@ function useMoveMutation(
       }
       if (error instanceof ApiRequestError && isAppBug(error)) {
         reportAppBug(error);
+      }
+      if (error instanceof ApiRequestError && error.code === SESSION_GONE_CODE) {
+        listeners.onSessionGone();
       }
       if (!isResultUnknown(error)) {
         tracking.current.lastRequest = null; // a definite answer: the next click is a new move with a new key
