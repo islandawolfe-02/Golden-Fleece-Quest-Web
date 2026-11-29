@@ -119,7 +119,7 @@ describe('panels', () => {
     await openVoyage(LOST_REFERENCE);
 
     expect(element('main').getAttribute('data-phase')).toBe('lost');
-    expect(element('.panel-lost').textContent).toContain('The provisions ran out at (1,0)');
+    expect(element('.panel-lost').textContent).toContain('The provisions ran out within sight of Iolcus.');
     expect(element('[data-field="status"]').textContent).toBe('lost');
   });
 

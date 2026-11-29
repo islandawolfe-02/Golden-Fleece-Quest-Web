@@ -119,9 +119,9 @@ describe('the ship\'s log', () => {
 
     await moveAndSettle('east');
     await moveAndSettle('south');
-    expect(logLines()).toEqual(['Day 1: Moved east to (1,0). 5 moves left.', 'Day 1: That way is blocked. ref req-4f2a']);
+    expect(logLines()).toEqual(['Day 1: The Argo rows east past the Clashing Rocks.', 'Day 1: The Argo turns back. That way is blocked. ref req-4f2a']);
   });
-
+  test('the polite status line gives the facts and the log tells the same move as a story', async () => {
   test('the polite status line says the same words as the log', async () => {
     renderApp([START, MOVED]);
     await openVoyage();
@@ -129,7 +129,7 @@ describe('the ship\'s log', () => {
     await moveAndSettle('east');
 
     expect(element('#move-status').textContent).toBe('Moved east to (1,0). 5 moves left.');
-    expect(logLines()[0]).toBe(`Day 1: ${element('#move-status').textContent}`);
+    expect(logLines()[0]).toBe('Day 1: The Argo rows east past the Clashing Rocks.');
   });
 
   test('log is capped at 50, keeping the newest', () => {
@@ -149,7 +149,7 @@ describe('the ship\'s log', () => {
 
     renderApp([MOVED]);
 
-    await waitFor(() => expect(logLines()).toEqual(['Day 1: Moved east to (1,0). 5 moves left.']));
+    await waitFor(() => expect(logLines()).toEqual(['Day 1: The Argo rows east past the Clashing Rocks.']));
     expect(element('.log-resumed').textContent).toBe('Voyage resumed at day 1');
   });
 
