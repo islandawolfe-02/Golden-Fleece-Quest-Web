@@ -1,0 +1,25 @@
+parent: dbfe0633d9c87be0cee03e59bafee3bc37f4521c (branch feat/step-18-harbour-edge-proxy-image); executed on work laptop (WSL, 2026-11-29)
+command: npm run build
+
+> golden-fleece-quest-web@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 552 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.27 kB
+dist/assets/index-Cm-IfoB1.css   14.87 kB │ gzip:   4.01 kB
+dist/assets/index-DE13AZb2.js   439.62 kB │ gzip: 142.17 kB
+
+✓ built in 13.69s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 13.3s of the 13.7s build (97%).
+
+  total  %build  calls    avg    max  callback
+  12.0s     88%      1  12.0s  12.0s  plugin @tailwindcss/vite:generate:build · transform
+   1.0s      7%      1   1.0s   1.0s  plugin vite:prepare-out-dir · renderStart
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+exit: 0

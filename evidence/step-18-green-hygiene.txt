@@ -1,0 +1,4 @@
+parent: dbfe0633d9c87be0cee03e59bafee3bc37f4521c (branch feat/step-18-harbour-edge-proxy-image); executed on work laptop (WSL, 2026-11-29)
+command: bash scripts/check-repo-hygiene.sh
+PASS check-repo-hygiene (4 checks)
+exit: 0

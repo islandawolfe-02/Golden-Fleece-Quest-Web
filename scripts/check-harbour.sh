@@ -1,0 +1,234 @@
+#!/usr/bin/env bash
+# Static check of the harbour edge-proxy folder (plan 9.1). It only READS files: it never builds or runs an image, and it
+# never runs nginx, so it is safe on the work laptop. The real proof (smoke-harbour.sh and `nginx -t`) is PENDING until
+# CI or the Mac runs it.
+# Usage: check-harbour.sh [folder]      (default: harbour)
+# Each failure prints "FAIL <file>: rule=<name>: <why>". Rules:
+#   file-missing                          Containerfile and nginx.conf.template must exist
+#   base-not-pinned-by-digest / base-digest-invalid
+#                                         every base image is image@sha256:<64 hex>
+#   user-missing / user-is-root / user-not-numeric
+#                                         the last stage ends as a numeric non-root user
+#   csp-missing / csp-weak / csp-unsafe   a CSP with default-src 'none', script-src 'self', frame-ancestors 'none', no unsafe-* and no *
+#   hsts-missing / hsts-too-long / hsts-flags
+#                                         HSTS with a short max-age (at most one day), no includeSubDomains, no preload
+#   header-missing / header-not-always    nosniff, Referrer-Policy, Permissions-Policy, Cross-Origin-Opener-Policy; every header "always"
+#   request-id-not-replaced / request-id-client-value-kept / request-id-response-missing / traceparent-missing
+#   api-path-rewrite / api-proxy-missing / api-methods
+#                                         /api is proxied with no rewrite and only GET and POST
+#   healthz-missing / internal-not-blocked
+#   cache-immutable-missing / cache-no-cache-missing
+#   tls-protocols / tls-certificate-missing
+#   json-error-missing / json-error-code  JSON pages for 429, 413, 502 and 504 with the services' codes
+#   limits-missing                        a rate limit and a size limit exist
+#   access-log-request-id                 the JSON access log has the field request_id
+#   wildcard-outside-allowed-files        0.0.0.0, --host, host: true or a listen setting outside the Containerfile and the template
+#   key-file-committed / key-material-committed
+# A placeholder (the word TBD in a base image) is not a failure and not a pass: it is PENDING until the network can give the
+# real tag and digest. Exit codes: 0 every rule holds; 1 a rule is broken; 3 nothing is broken but something is PENDING.
+set -u
+cd "$(dirname "$0")/.." || exit 2
+folder="${1:-harbour}"
+fails=0
+pendings=0
+
+fail() {
+  echo "FAIL $1: rule=$2: $3"
+  fails=$((fails + 1))
+}
+
+pending() {
+  echo "PENDING $1: rule=$2: $3"
+  pendings=$((pendings + 1))
+}
+
+# Comment lines are dropped first, so a rule is never satisfied (or broken) by a sentence in a comment.
+without_comments() { grep -v '^[[:space:]]*#' "$1"; }
+
+# matches <pattern> <text>: extended regex, case-insensitive.
+matches() { grep -Eqi -- "$1" <<<"$2"; }
+
+check_bases() {
+  local file="$1" text="$2" line image next_word stage_names=" " stage_name
+  while IFS= read -r line; do
+    read -ra words <<<"$line"
+    local index=1
+    while [[ "${words[$index]:-}" == --* ]]; do index=$((index + 1)); done
+    image="${words[$index]:-}"
+    next_word="${words[$((index + 1))]:-}"
+    stage_name=""
+    if [ "${next_word,,}" = "as" ]; then stage_name="${words[$((index + 2))]:-}"; fi
+    if [ "$image" != "scratch" ] && [[ "$stage_names" != *" $image "* ]]; then
+      if [[ "$image" == *TBD* ]]; then
+        pending "$file" "base-placeholder" "$image has a placeholder; the real tag and digest need the network"
+      elif [[ "$image" != *@sha256:* ]]; then
+        fail "$file" "base-not-pinned-by-digest" "$image has no @sha256: digest"
+      elif ! [[ "${image##*@sha256:}" =~ ^[0-9a-f]{64}$ ]]; then
+        fail "$file" "base-digest-invalid" "$image: the digest is not 64 lowercase hex characters"
+      fi
+    fi
+    if [ -n "$stage_name" ]; then stage_names="$stage_names$stage_name "; fi
+  done < <(grep -Ei '^FROM ' <<<"$text")
+}
+
+check_user() {
+  local file="$1" text="$2" user
+  user="$(awk 'tolower($1)=="from"{user=""} tolower($1)=="user"{user=$2} END{print user}' <<<"$text")"
+  if [ -z "$user" ]; then
+    fail "$file" "user-missing" "the last stage never sets USER, so it would run as root"
+  elif [[ "$user" == "0" || "$user" == 0:* || "$user" == "root" || "$user" == root:* ]]; then
+    fail "$file" "user-is-root" "USER $user"
+  elif ! [[ "$user" =~ ^[1-9][0-9]*(:[0-9]+)?$ ]]; then
+    fail "$file" "user-not-numeric" "USER $user is a name; use a numeric id"
+  fi
+}
+
+check_containerfile() {
+  local file="$1" text
+  # One instruction per line: lines ending in a backslash are joined, comment lines are dropped.
+  text="$(sed -e ':a' -e '/\\$/N; s/\\\n//; ta' "$file" | grep -v '^[[:space:]]*#')"
+  check_bases "$file" "$text"
+  check_user "$file" "$text"
+}
+
+# The add_header line for a header name, or nothing.
+header_line() { grep -Ei "^[[:space:]]*add_header[[:space:]]+$1[[:space:]]" <<<"$2" | head -n 1; }
+
+check_security_headers() {
+  local file="$1" conf="$2" csp hsts max_age name
+  csp="$(header_line 'Content-Security-Policy' "$conf")"
+  if [ -z "$csp" ]; then
+    fail "$file" "csp-missing" "no Content-Security-Policy header"
+  else
+    matches "default-src 'none'" "$csp" && matches "script-src 'self'" "$csp" && matches "frame-ancestors 'none'" "$csp" ||
+      fail "$file" "csp-weak" "the CSP must have default-src 'none', script-src 'self' and frame-ancestors 'none'"
+    matches "unsafe-inline|unsafe-eval|[[:space:]]\*[[:space:];\"]" "$csp" && fail "$file" "csp-unsafe" "the CSP allows unsafe-inline, unsafe-eval or a * source"
+  fi
+  hsts="$(header_line 'Strict-Transport-Security' "$conf")"
+  if [ -z "$hsts" ]; then
+    fail "$file" "hsts-missing" "no Strict-Transport-Security header"
+  else
+    max_age="$(grep -Eoi 'max-age=[0-9]+' <<<"$hsts" | head -n 1 | cut -d= -f2)"
+    if [ -z "$max_age" ] || [ "$max_age" -gt 86400 ]; then fail "$file" "hsts-too-long" "max-age must be present and at most 86400 seconds (plan: 300)"; fi
+    matches "includeSubDomains|preload" "$hsts" && fail "$file" "hsts-flags" "HSTS must not have includeSubDomains or preload (ADR 0005)"
+  fi
+  for name in X-Content-Type-Options Referrer-Policy Permissions-Policy Cross-Origin-Opener-Policy; do
+    if [ -z "$(header_line "$name" "$conf")" ]; then
+      fail "$file" "header-missing" "no add_header for $name"
+    fi
+  done
+  if [ -n "$(header_line X-Content-Type-Options "$conf")" ] && ! matches 'X-Content-Type-Options[[:space:]]+"nosniff"' "$conf"; then
+    fail "$file" "header-missing" "X-Content-Type-Options must be nosniff"
+  fi
+  # Without "always" a header is missing from error answers (the 404s and the edge's own 429 and 413).
+  if grep -Ei '^[[:space:]]*add_header[[:space:]]' <<<"$conf" | grep -Eqvi '[[:space:]]always;'; then
+    fail "$file" "header-not-always" "every add_header needs the always flag"
+  fi
+}
+
+check_request_id() {
+  local file="$1" conf="$2"
+  matches 'http_x_request_id' "$conf" && fail "$file" "request-id-client-value-kept" "\$http_x_request_id keeps the id the client sent"
+  matches 'proxy_set_header[[:space:]]+X-Request-Id[[:space:]]+\$request_id;' "$conf" ||
+    fail "$file" "request-id-not-replaced" "proxy_set_header X-Request-Id \$request_id; is missing"
+  matches 'add_header[[:space:]]+X-Request-Id[[:space:]]+\$request_id[[:space:]]+always;' "$conf" ||
+    fail "$file" "request-id-response-missing" "add_header X-Request-Id \$request_id always; is missing"
+  matches 'proxy_set_header[[:space:]]+traceparent[[:space:]]+\$http_traceparent;' "$conf" ||
+    fail "$file" "traceparent-missing" "the traceparent header is not passed to the API"
+}
+
+check_api_route() {
+  local file="$1" conf="$2" pass_lines
+  matches '^[[:space:]]*rewrite[[:space:]]' "$conf" && fail "$file" "api-path-rewrite" "a rewrite directive can change the /api path"
+  pass_lines="$(grep -Ei '^[[:space:]]*proxy_pass[[:space:]]' <<<"$conf")"
+  if [ -z "$pass_lines" ]; then
+    fail "$file" "api-proxy-missing" "there is no proxy_pass"
+  elif grep -Eqvi '^[[:space:]]*proxy_pass[[:space:]]+\$\{GAME_API_URL\};[[:space:]]*$' <<<"$pass_lines"; then
+    fail "$file" "api-path-rewrite" "proxy_pass must be exactly proxy_pass \${GAME_API_URL}; (a path after it replaces the /api prefix)"
+  fi
+  matches 'limit_except[[:space:]]+GET[[:space:]]+POST[[:space:]]*\{' "$conf" ||
+    fail "$file" "api-methods" "limit_except GET POST { deny all; } is missing, so other methods reach the API"
+}
+
+check_locations() {
+  local file="$1" conf="$2"
+  matches 'location[[:space:]]+=[[:space:]]+/healthz' "$conf" || fail "$file" "healthz-missing" "location = /healthz is missing"
+  if ! grep -Ei -A3 'location[[:space:]]+/internal/' <<<"$conf" | grep -Eqi 'return[[:space:]]+(404|403)|deny[[:space:]]+all'; then
+    fail "$file" "internal-not-blocked" "location /internal/ must return 404 (or 403)"
+  fi
+  matches 'immutable' "$conf" || fail "$file" "cache-immutable-missing" "hashed assets need Cache-Control ... immutable"
+  matches '"no-cache"' "$conf" || fail "$file" "cache-no-cache-missing" "index.html needs Cache-Control: no-cache"
+}
+
+check_tls() {
+  local file="$1" conf="$2" protocols
+  protocols="$(grep -Ei '^[[:space:]]*ssl_protocols[[:space:]]' <<<"$conf" | head -n 1)"
+  if ! matches '^[[:space:]]*ssl_protocols[[:space:]]+TLSv1\.2[[:space:]]+TLSv1\.3;[[:space:]]*$' "$protocols"; then
+    fail "$file" "tls-protocols" "ssl_protocols must be exactly TLSv1.2 TLSv1.3"
+  fi
+  if ! matches '^[[:space:]]*ssl_certificate[[:space:]]+/etc/harbour/tls/tls\.crt;' "$conf" || ! matches '^[[:space:]]*ssl_certificate_key[[:space:]]+/etc/harbour/tls/tls\.key;' "$conf"; then
+    fail "$file" "tls-certificate-missing" "the certificate and key must be read from /etc/harbour/tls (a mounted Secret)"
+  fi
+}
+
+check_errors_limits_log() {
+  local file="$1" conf="$2" code
+  for code in 429 413 502 504; do
+    matches "error_page[[:space:]]+$code[[:space:]]" "$conf" || fail "$file" "json-error-missing" "no error_page for $code"
+  done
+  # Case-sensitive on purpose: the codes are exact strings, and the named locations are called @payload_too_large.
+  grep -q '"code":"TOO_MANY_REQUESTS"' <<<"$conf" && grep -q '"code":"PAYLOAD_TOO_LARGE"' <<<"$conf" ||
+    fail "$file" "json-error-code" "the 429 and 413 answers must use the services' codes TOO_MANY_REQUESTS and PAYLOAD_TOO_LARGE"
+  matches '^[[:space:]]*limit_req_zone[[:space:]]' "$conf" && matches '^[[:space:]]*client_max_body_size[[:space:]]' "$conf" ||
+    fail "$file" "limits-missing" "limit_req_zone and client_max_body_size must both be set"
+  matches 'log_format[[:space:]]+[a-z_]+[[:space:]]+escape=json' "$conf" && matches '"request_id":"\$request_id"' "$conf" ||
+    fail "$file" "access-log-request-id" "the JSON access log needs escape=json and the field request_id"
+}
+
+check_template() {
+  local file="$1" conf
+  conf="$(without_comments "$file")"
+  check_security_headers "$file" "$conf"
+  check_request_id "$file" "$conf"
+  check_api_route "$file" "$conf"
+  check_locations "$file" "$conf"
+  check_tls "$file" "$conf"
+  check_errors_limits_log "$file" "$conf"
+}
+
+# The wildcard address and the listen setting belong in the Containerfile and the template, and nowhere else.
+check_other_files() {
+  local file
+  while IFS= read -r file; do
+    case "$(basename "$file")" in Containerfile | nginx.conf.template) continue ;; esac
+    if without_comments "$file" | grep -Eqi '0\.0\.0\.0|--host|host:[[:space:]]*true|^[[:space:]]*listen[[:space:]]'; then
+      fail "$file" "wildcard-outside-allowed-files" "0.0.0.0, --host, host: true or a listen setting is allowed only in the Containerfile and nginx.conf.template"
+    fi
+  done < <(find "$folder" -type f)
+}
+
+check_no_key_material() {
+  local file
+  while IFS= read -r file; do
+    fail "$file" "key-file-committed" "a certificate or key file must never be committed (the Secret is made by hand on the Mac)"
+  done < <(find "$folder" -type f \( -name '*.pem' -o -name '*.key' -o -name '*.crt' -o -name '*.p12' -o -name '*.pfx' \))
+  while IFS= read -r file; do
+    fail "$file" "key-material-committed" "the file holds certificate or private key text"
+  done < <(grep -rlE -- 'BEGIN ([A-Z ]*PRIVATE KEY|CERTIFICATE)' "$folder" 2>/dev/null)
+}
+
+if [ ! -f "$folder/Containerfile" ]; then fail "$folder/Containerfile" "file-missing" "the Containerfile does not exist"; else check_containerfile "$folder/Containerfile"; fi
+if [ ! -f "$folder/nginx.conf.template" ]; then fail "$folder/nginx.conf.template" "file-missing" "the template does not exist"; else check_template "$folder/nginx.conf.template"; fi
+check_other_files
+check_no_key_material
+
+if [ "$fails" -gt 0 ]; then
+  echo "FAIL: $fails rule(s) broken"
+  exit 1
+fi
+if [ "$pendings" -gt 0 ]; then
+  echo "PENDING: no rule is broken, $pendings placeholder(s) wait for the network (exit 3 is not a pass); the smoke test and nginx -t are PENDING (CI or the Mac)"
+  exit 3
+fi
+echo "PASS: every harbour rule holds (the smoke test and nginx -t still run in CI or on the Mac)"
+exit 0
