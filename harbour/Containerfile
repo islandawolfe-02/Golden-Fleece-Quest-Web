@@ -1,0 +1,24 @@
+# harbour: the edge proxy image (plan 9.1). Build context is the repo root:
+#   docker buildx build --platform linux/amd64,linux/arm64 -f harbour/Containerfile .
+# Never built or run on the work laptop (owner rule); CI and the Mac build it (harbour/smoke-harbour.sh).
+# Both base images are TBD (blocked: network): the real tag and the manifest-list digest (one pin covers both
+# platforms) are chosen when the network is available, and scripts/check-harbour.sh reports them as PENDING until
+# then. Never guess one. The nginx image must be the "unprivileged" kind that can run without root.
+# The build stage runs on the build machine's own architecture, so only the small run stage differs per platform.
+FROM --platform=$BUILDPLATFORM docker.io/library/node:TBD-blocked-network@sha256:TBD-blocked-network AS build
+WORKDIR /src
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM docker.io/nginxinc/nginx-unprivileged:TBD-blocked-network@sha256:TBD-blocked-network
+# The built site, owned by the numeric user below, which is also the user the deploy repo's pod runs as.
+COPY --from=build --chown=10001:10001 /src/dist/ /usr/share/nginx/html/
+COPY --chown=10001:10001 harbour/nginx.conf.template /etc/harbour/nginx.conf.template
+COPY --chown=10001:10001 --chmod=0555 harbour/entrypoint.sh /usr/local/bin/harbour-entrypoint.sh
+# The port is above 1023 so a non-root user may bind it. GAME_API_URL is set by the deploy repo (the entrypoint stops without it).
+EXPOSE 8443
+# A number, not a name, so Kubernetes can prove the process is not root.
+USER 10001
+ENTRYPOINT ["/usr/local/bin/harbour-entrypoint.sh"]

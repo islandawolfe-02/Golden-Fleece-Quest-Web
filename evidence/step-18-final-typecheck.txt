@@ -1,0 +1,7 @@
+parent: dbfe0633d9c87be0cee03e59bafee3bc37f4521c (branch feat/step-18-harbour-edge-proxy-image); executed on work laptop (WSL, 2026-11-29)
+command: npm run typecheck
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+exit: 0

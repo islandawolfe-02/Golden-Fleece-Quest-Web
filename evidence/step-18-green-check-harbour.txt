@@ -1,0 +1,6 @@
+parent: dbfe0633d9c87be0cee03e59bafee3bc37f4521c (branch feat/step-18-harbour-edge-proxy-image); executed on work laptop (WSL, 2026-11-29)
+command: bash scripts/check-harbour.sh
+PENDING harbour/Containerfile: rule=base-placeholder: docker.io/library/node:TBD-blocked-network@sha256:TBD-blocked-network has a placeholder; the real tag and digest need the network
+PENDING harbour/Containerfile: rule=base-placeholder: docker.io/nginxinc/nginx-unprivileged:TBD-blocked-network@sha256:TBD-blocked-network has a placeholder; the real tag and digest need the network
+PENDING: no rule is broken, 2 placeholder(s) wait for the network (exit 3 is not a pass); the smoke test and nginx -t are PENDING (CI or the Mac)
+exit: 3

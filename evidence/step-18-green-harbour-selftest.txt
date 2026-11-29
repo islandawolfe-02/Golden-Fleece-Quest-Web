@@ -1,0 +1,52 @@
+parent: dbfe0633d9c87be0cee03e59bafee3bc37f4521c (branch feat/step-18-harbour-edge-proxy-image); executed on work laptop (WSL, 2026-11-29)
+command: bash tests/e2e/check-harbour-selftest.sh
+OK   the real folder has no broken rule (pending: base images)
+OK   real digests make it pass
+OK   no USER line
+OK   USER root
+OK   USER 0
+OK   USER by name
+OK   a base image with no digest
+OK   a digest that is not 64 hex characters
+OK   no CSP
+OK   CSP with unsafe-inline
+OK   CSP without frame-ancestors
+OK   no HSTS
+OK   HSTS for two years
+OK   HSTS with includeSubDomains and preload
+OK   no nosniff
+OK   no Referrer-Policy
+OK   no Permissions-Policy
+OK   no Cross-Origin-Opener-Policy
+OK   headers without always (missing on error answers)
+OK   a client-sent X-Request-Id is kept
+OK   X-Request-Id is not set for the API
+OK   X-Request-Id is not on the answer
+OK   traceparent is not passed
+OK   a rewrite directive
+OK   proxy_pass with a path (strips /api)
+OK   no proxy_pass
+OK   POST not allowed on /api
+OK   every method allowed on /api
+OK   no /healthz
+OK   /internal/ not blocked
+OK   /internal/ answers 200
+OK   hashed assets not immutable
+OK   index.html not no-cache
+OK   old TLS versions
+OK   no certificate path
+OK   no JSON page for 429
+OK   no JSON page for 504
+OK   the 413 code is not the services' code
+OK   no rate limit
+OK   no size limit
+OK   the access log has no request_id
+OK   a wildcard address in the entrypoint
+OK   --host in the smoke script
+OK   a key file in the folder
+OK   a pem file in the folder
+OK   private key text inside a script
+OK   the template is missing
+OK   a wildcard address in the Containerfile and the template is allowed
+PASS check-harbour-selftest
+exit: 0
