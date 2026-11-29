@@ -1,6 +1,7 @@
 // What this browser remembers about the active voyage (plan 4.2): its id, so a reload can open it again.
 import { useEffect, useRef, useState } from 'react';
 import { isSafeId } from '../api/sessionApi';
+import { forgetVisited } from './fog';
 import { forgetShipLog } from './shipLog';
 import { readStored, removeStored, SESSION_STORAGE_KEY, writeStored } from './storage';
 
@@ -8,6 +9,7 @@ import { readStored, removeStored, SESSION_STORAGE_KEY, writeStored } from './st
 export function rememberOpened(sessionId: string, isNewGame: boolean, previousId: string | null): void {
   if (isNewGame && previousId !== null && previousId !== sessionId) {
     forgetShipLog(previousId);
+    forgetVisited(previousId);
   }
   if (isSafeId(sessionId)) {
     writeStored(SESSION_STORAGE_KEY, sessionId);

@@ -9,7 +9,7 @@ import { HarbourMark, Lighthouse } from './art/PlaceMarks';
 import { RocksArt } from './art/RocksArt';
 import { TreasureIcon } from './art/TreasureIcons';
 import { ArgoToken } from './ArgoToken';
-import { labelOf, type CellKind } from './cellLabel';
+import { fogLabel, labelOf, type CellKind } from './cellLabel';
 
 export type { CellKind };
 
@@ -28,6 +28,8 @@ interface ChartCellProps {
   strokes: number;
   /** Only used by a wall: set when the rocks slide in on a new voyage (null otherwise). */
   rockSlide: RockSlide | null;
+  /** The square is covered by mist (fog of war): nothing of what lies in it is drawn or named. */
+  isFogged: boolean;
 }
 
 function classOf(kind: CellKind, hasShip: boolean): string {
@@ -63,8 +65,16 @@ function CellArt({ kind, isCollected, treasure }: Pick<ChartCellProps, 'kind' | 
   );
 }
 
+/** A square under mist: no kind, no picture and no name of what is under it. */
+function FoggedCell({ x, y }: { x: number; y: number }) {
+  return <div role="gridcell" className="cell fogged" data-kind="fog" data-x={x} data-y={y} aria-label={fogLabel(x, y)} />;
+}
+
 export function ChartCell(props: ChartCellProps) {
-  const { x, y, kind, hasShip, isCollected, treasure, bump, facing, strokes, rockSlide } = props;
+  const { x, y, kind, hasShip, isCollected, treasure, bump, facing, strokes, rockSlide, isFogged } = props;
+  if (isFogged) {
+    return <FoggedCell x={x} y={y} />;
+  }
   const common = {
     role: 'gridcell',
     className: classOf(kind, hasShip),

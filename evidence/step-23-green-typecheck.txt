@@ -1,0 +1,3 @@
+parent 9cbc927; HEAD a7b8686dfa4e6b355653ea20c03a6ee2c649cd9c (dirty: uncommitted changes included); executed on work laptop (WSL, 2026-11-29)
+$ npx tsc --noEmit
+exit code: 0

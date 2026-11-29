@@ -1,0 +1,13 @@
+parent 9cbc927; HEAD a7b8686dfa4e6b355653ea20c03a6ee2c649cd9c (dirty: uncommitted changes included); executed on work laptop (WSL, 2026-11-29)
+$ npx eslint . --quiet
+
+/home/<wsl-user>/gates.4Lfdxb/src/components/SeaChart.tsx
+  83:1  error  Function 'cellsOfRow' has a complexity of 9. Maximum allowed is 8  complexity
+
+/home/<wsl-user>/gates.4Lfdxb/src/game/fog.ts
+  63:8  error  Function 'revealedFrom' has a complexity of 9. Maximum allowed is 8                                                                                                                       complexity
+  91:9  error  The 'visited' conditional could make the dependencies of useEffect Hook (at line 99) change on every render. To fix this, wrap the initialization of 'visited' in its own useMemo() Hook  react-hooks/exhaustive-deps
+
+✖ 3 problems (3 errors, 0 warnings)
+
+exit code: 1
