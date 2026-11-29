@@ -8,8 +8,8 @@ import type { Voyage } from './useVoyage';
 export interface OpenActions {
   newGame: () => void;
   load: () => void;
-  /** Opens the session id that was saved before a reload (see SavedVoyageNotes for what happens when it will not open). */
-  resume: (savedId: string) => void;
+  /** Opens the session id that was saved before a reload (see SavedVoyageNotes for what happens when it will not open). The promise ends when that is settled. */
+  resume: (savedId: string) => Promise<void>;
 }
 
 // The server does not know this id, or it is not a voyage id at all: either way the saved id is useless.
@@ -38,11 +38,11 @@ function resumeSaved(
   savedId: string,
   setIdText: (text: string) => void,
   saved: Pick<SavedVoyageNotes, 'onGone' | 'onKept'>,
-): void {
+): Promise<void> {
   setIdText(savedId);
   voyage.markOpen();
   // A voyage the server forgot is told by the note alone, so its error is not shown as well.
-  void open.load(savedId, GONE_CODES).then((result) => {
+  return open.load(savedId, GONE_CODES).then((result) => {
     afterOpen(voyage, result, true);
     if (isGone(result)) {
       setIdText('');

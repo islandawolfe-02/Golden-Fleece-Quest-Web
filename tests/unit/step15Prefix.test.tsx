@@ -7,7 +7,6 @@ import type { Board, GameState } from '../../src/api/types';
 import { Treasures } from '../../src/components/Treasures';
 import { PhaseTransition } from '../../src/motion/PhaseTransition';
 import { rockSlideOf } from '../../src/motion/rocks';
-import { HarbourPanel } from '../../src/panels/HarbourPanel';
 import { LostPanel } from '../../src/panels/LostPanel';
 import { VoyagePanel } from '../../src/panels/VoyagePanel';
 import { WonPanel } from '../../src/panels/WonPanel';
@@ -60,7 +59,6 @@ describe('the panel that is leaving', () => {
 
   test('no live region sits in any phase panel, so nothing inside the animated wrapper is announced twice', () => {
     const panels = [
-      <HarbourPanel key="harbour" />,
       <VoyagePanel key="voyage" board={BOARD} state={STATE} />,
       <WonPanel key="won" board={BOARD} state={{ ...STATE, status: 'won', score: 10 }} />,
       <LostPanel key="lost" state={{ ...STATE, status: 'lost' }} />,

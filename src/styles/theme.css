@@ -52,28 +52,6 @@ h1 {
   box-shadow: 0 0 0 2px var(--color-wine-dark);
 }
 
-/* Layout: the chart first and large, the quiet column beside it (below it on a narrow screen). */
-.play {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  align-items: flex-start;
-}
-
-.side {
-  display: flex;
-  flex: 1 1 18rem;
-  flex-direction: column;
-  gap: 0.75rem;
-  min-width: 0;
-}
-
-.side p,
-.side ul,
-.side dl {
-  margin: 0;
-}
-
 .controls {
   display: flex;
   flex-wrap: wrap;

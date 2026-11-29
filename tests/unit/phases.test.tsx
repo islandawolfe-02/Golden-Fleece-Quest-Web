@@ -50,8 +50,8 @@ async function openVoyage(answer: FakeAnswer) {
   const fake = renderApp([answer]);
   await userEvent.setup().click(element('#new-game'));
   await waitFor(() => expect(element('#busy').hidden).toBe(true));
-  // The harbour panel plays its exit (about 350 ms) before the new phase's panel enters (step 13), so wait for it.
-  await waitFor(() => expect(document.querySelector('.panel-harbour')).toBeNull(), { timeout: 3000 });
+  // The empty panel plays its exit (about 350 ms) before the new phase's panel enters (step 13), so wait for the new one.
+  await waitFor(() => expect(document.querySelector('.stage-right section[aria-label]')).not.toBeNull(), { timeout: 3000 });
   return fake;
 }
 
@@ -135,10 +135,10 @@ describe('panels', () => {
     expect(treasures).toEqual(['t1: not yet found', 't2: collected', 't3: not yet found']);
   });
 
-  test('the harbour panel invites the player to set sail', () => {
+  test('before a voyage there is no phase panel, only the title', () => {
     renderApp([]);
 
-    expect(element('.panel-harbour').textContent).toContain('Set sail');
+    expect(document.querySelector('.stage-right section[aria-label]')).toBeNull();
     expect(screen.queryByText('Score', { selector: '.panel-won *' })).toBeNull();
   });
 });

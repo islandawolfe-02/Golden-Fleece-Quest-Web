@@ -1,0 +1,515 @@
+parent commit: 9cbc927f74b225c6e6628492acce15740e61dacb (executed on work laptop, WSL, 2026-11-29)
+tested commit: 9cbc927f74b225c6e6628492acce15740e61dacb (dirty: uncommitted changes are included)
+temp dir: /home/<wsl-user>/unit-tests.jEt1OL
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 246 packages in 10s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/<wsl-user>/unit-tests.jEt1OL
+
+ ✓ tests/unit/step07Review.test.tsx (12 tests) 2921ms
+   ✓ 1: a failed action is announced once (1)
+     ✓ a rejected move shows its message in #error only; the status line stays empty 834ms
+   ✓ 2: advice goes only when an open succeeds (2)
+     ✓ a failed New game leaves the advice on screen 811ms
+     ✓ a successful New game clears the advice 538ms
+   ✓ 6: "Voyage ready" is worked out once (1)
+     ✓ a later change in the cached state does not rewrite the opened text 328ms
+ ✓ tests/unit/step10Prefix.test.tsx (12 tests) 1969ms
+   ✓ Try again after a deliberate failure (1)
+     ✓ the failure flag is sent once; the retry keeps the key and the If-Match but not the flag 390ms
+   ✓ the wait is its own state (4)
+     ✓ the compass stays locked after New game while the 30 second wait runs 1097ms
+ ✓ tests/unit/gameScreen.test.tsx (11 tests) 4170ms
+   ✓ the supplied ids and attributes (3)
+     ✓ data fields show exactly (0,0), 6, 0, none, playing after New game 516ms
+   ✓ what the checker reads after a click (4)
+     ✓ hint text holds (model) for a model answer and the result is shown only after busy ends 635ms
+     ✓ hint text holds (fallback) for a fallback answer 592ms
+   ✓ busy after a hint (1)
+     ✓ busy stays on for the first move after a hint, until the new position is rendered 600ms
+   ✓ after a win (1)
+     ✓ controls stay present and Load session works after a win 445ms
+ ✓ tests/unit/step16Prefix2.test.tsx (17 tests) 4425ms
+   ✓ item 1: a replayed move is logged unless its key was logged already (2)
+     ✓ a lost answer, then Try again answered as a replay, gives exactly one log entry 1040ms
+   ✓ items 2 and 3: the in-memory log follows the active session (2)
+     ✓ play A, New game (B), Load A: the log is empty and nothing is written back 1891ms
+   ✓ item 7 (a guard: it passed before the fix): New game removes the log of the session it leaves (1)
+     ✓ A, New game B, move on B, New game C: the saved logs of A and B are gone 571ms
+ ✓ tests/unit/keyboardAndLiveRegions.test.tsx (18 tests) 5634ms
+   ✓ arrow keys sail (14)
+     ✓ an arrow key sends exactly one move 831ms
+     ✓ ArrowUp sails north 419ms
+     ✓ ArrowDown sails south 496ms
+     ✓ ArrowRight with {"ctrlKey":true} sends nothing 320ms
+   ✓ Tab order and focus (3)
+     ✓ the first Tab stops are the compass, then the seer, then the session controls 583ms
+     ✓ focus returns to the compass after Sail again 453ms
+ ✓ tests/unit/rocksBumpAndWin.test.tsx (21 tests) 7660ms
+   ✓ the rocks (3)
+     ✓ the rocks slide in after New game and not after Load session 952ms
+   ✓ the bump (7)
+     ✓ a blocked move marks the Argo with the direction, and the next move clears it 640ms
+     ✓ a blocked move at the edge shows the error but no bump 474ms
+     ✓ another error code leaves no bump 374ms
+   ✓ the win on screen (6)
+     ✓ a win made in another tab, then Load session on the same id, throws no confetti 516ms
+     ✓ a refetch after GAME_COMPLETE shows the finished voyage and throws no confetti 448ms
+     ✓ a recovery after STALE_VERSION that shows a won voyage throws no confetti 321ms
+     ✓ loading a session that is already won throws no confetti 1573ms
+     ✓ the won panel holds the Fleece glyph 1856ms
+stderr | tests/unit/moveHooks.test.tsx > useMove keys > a 422 sets a bug notice and the next click gets a new key
+App bug: the server refused our request. IDEMPOTENCY_KEY_REUSED req-1
+
+ ✓ tests/unit/errorScreen.test.tsx (21 tests) 8215ms
+   ✓ the notice always shows the code and the request id (7)
+     ✓ 0 796ms
+     ✓ 1 326ms
+     ✓ 2 494ms
+     ✓ 3 408ms
+     ✓ 4 341ms
+     ✓ the request id in the notice is the one in the X-Request-Id header when the body has none 456ms
+   ✓ 429 and 503 STORE_UNAVAILABLE (4)
+     ✓ 503 STORE_UNAVAILABLE Try again keeps the same Idempotency-Key 1331ms
+     ✓ Try again is locked while the wait runs 426ms
+   ✓ what happens after a failed save or an unknown result (7)
+     ✓ SAVE_FAILED refetches the session and says the position is unchanged 362ms
+     ✓ INTERNAL_ERROR refetches, offers no Try again, and the next click gets a new key 384ms
+     ✓ a lost answer says the move may not be saved, and Try again re-sends the same key 315ms
+   ✓ bugs of ours (2)
+     ✓ a 422 shows the sail-again text and writes the code and request id to the console 321ms
+   ✓ a failed Load session (1)
+     ✓ 404 says there is no voyage with that id 364ms
+ ✓ tests/unit/moveHooks.test.tsx (10 tests) 819ms
+ ✓ tests/unit/moveHooksFixes.test.tsx (9 tests) 697ms
+ ✓ tests/unit/sessionApi.test.ts (20 tests) 132ms
+ ✓ tests/unit/resumeAndShipsLog.test.tsx (11 tests) 2828ms
+   ✓ the stored session id (4)
+     ✓ the active session id is stored in localStorage after New game 728ms
+     ✓ New game creates a new session and leaves the old one stored on the server 350ms
+   ✓ the ship's log (7)
+     ✓ the log gets one entry per accepted or rejected move 420ms
+     ✓ New game removes the old session's saved log 329ms
+ ❯ tests/unit/titleAndPapers.test.tsx (13 tests | 11 failed) 3721ms
+   ❯ the title screen (4)
+     × shows the name and one Play button (#new-game) and nothing else to press 274ms
+     ✓ Play starts a voyage and the title leaves 464ms
+     ✓ a reload with a saved voyage skips the title at once 148ms
+     × a saved voyage the server forgot brings the title back 1187ms
+   ❯ the Ships papers drawer (4)
+     × is closed by default, with the session id, Load session, the log and the rehearsal tools still in the page 108ms
+     × opens from the menu button as a modal dialog, and Escape closes it and returns the focus 204ms
+     × keeps the focus inside: Tab from the last control goes to the first 172ms
+     × the arrow keys do not sail while the drawer is open 242ms
+   ❯ Reset (4)
+     × while the voyage is playing it asks first, and Keep sailing sends nothing and returns the focus 242ms
+     × Escape means Keep sailing 189ms
+     × Abandon starts a new voyage on a new board (a second POST to the server) 167ms
+     × after a win it starts at once, without asking 261ms
+   ❯ the words (1)
+     × the word you appears nowhere in the app source 18ms
+ ✓ tests/unit/step06ReviewScreen.test.tsx (12 tests) 3912ms
+   ✓ focus stays on the button that was clicked (2)
+     ✓ after a move the East button still has keyboard focus 923ms
+   ✓ every result is announced in one polite status line (6)
+     ✓ a move says where the ship is and how many moves are left 316ms
+     ✓ the winning move says You won with score 10 358ms
+     ✓ a rejected move leaves the status line empty: the alert in #error says the reason once 317ms
+     ✓ the status text is not inside any data-field 303ms
+   ✓ a failed Load session (1)
+     ✓ puts the active session id back in the box 692ms
+ ✓ tests/unit/step06ReviewHooks.test.tsx (6 tests) 487ms
+ ✓ tests/unit/errorMessages.test.tsx (23 tests) 217ms
+ ✓ tests/unit/client.test.ts (11 tests) 58ms
+ ✓ tests/unit/askTheSeer.test.tsx (7 tests) 2380ms
+   ✓ advice from the seer (4)
+     ✓ success advice shows (model) and the direction 519ms
+     ✓ fallback advice shows (fallback) and says the seer is unsure 313ms
+     ✓ hint null shows no permitted move 335ms
+   ✓ the seer never changes the voyage (2)
+     ✓ 503 HINT_UNAVAILABLE leaves the voyage untouched and the controls usable 360ms
+ ✓ tests/unit/theme.test.ts (19 tests) 130ms
+ ✓ tests/unit/phases.test.tsx (9 tests) 5327ms
+   ✓ phase (2)
+     ✓ the page starts in the harbour and moves to the voyage when New game succeeds 849ms
+   ✓ controls (2)
+     ✓ the UI sends no move after won (button disabled) 862ms
+   ✓ panels (5)
+     ✓ win panel shows score 30 on the random board 891ms
+     ✓ win panel shows score 10 on the reference board (from the server value) 806ms
+     ✓ lost panel shows what happened 920ms
+     ✓ the voyage panel shows provisions from the server and treasures from collected, not computed 855ms
+ ✓ tests/unit/step12Prefix.test.tsx (5 tests) 2047ms
+   ✓ a held arrow key is one move (2)
+     ✓ a repeat event sends nothing, even after the first move has settled 885ms
+   ✓ Tab order by phase (3)
+     ✓ once a voyage opens the order is compass, seer, then the session controls 530ms
+ ✓ tests/unit/step15Prefix.test.tsx (6 tests) 1140ms
+   ✓ the panel that is leaving (2)
+     ✓ is inert and hidden from screen readers while it exits, and the new panel is neither 904ms
+ ✓ tests/unit/seaChart.test.tsx (6 tests) 580ms
+ ✓ tests/unit/motion.test.tsx (6 tests) 986ms
+   ✓ PhaseTransition (2)
+     ✓ the old panel stays until its exit finishes 858ms
+ ✓ tests/unit/boardPreview.test.tsx (5 tests) 1608ms
+   ✓ the chart before a voyage (4)
+     ✓ reference mode draws the 9-cell reference board from GET /api/boards/reference 483ms
+     ✓ the board comes from the envelope once a voyage starts 834ms
+ ✓ tests/unit/argoLayoutId.test.tsx (3 tests) 119ms
+ ✓ tests/unit/parse.test.ts (5 tests) 21ms
+ ✓ tests/unit/step16Prefix.test.tsx (2 tests) 1093ms
+   ✓ a move on a session the server does not know (2)
+     ✓ NOT_FOUND on a move forgets the stored id and shows the resume note 811ms
+ ✓ tests/unit/queryClientAndBusy.test.tsx (4 tests) 109ms
+ ✓ tests/unit/seerTextAndBoardId.test.ts (7 tests) 9ms
+ ✓ tests/unit/idempotencyKey.test.ts (2 tests) 7ms
+ ✓ tests/unit/App.test.tsx (2 tests) 265ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/titleAndPapers.test.tsx > the title screen > shows the name and one Play button (#new-game) and nothing else to press
+Error: no element matches .title-screen
+ ❯ element tests/support/appScreen.tsx:24:11
+     22|   const found = document.querySelector<HTMLElement>(selector);
+     23|   if (found === null) {
+     24|     throw new Error(`no element matches ${selector}`);
+       |           ^
+     25|   }
+     26|   return found;
+ ❯ tests/unit/titleAndPapers.test.tsx:29:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/unit/titleAndPapers.test.tsx > the title screen > a saved voyage the server forgot brings the title back
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <main
+        data-phase="harbour"
+      >
+        <h1>
+          Golden Fleece Quest
+        </h1>
+        <section
+          aria-label="Session"
+          class="controls"
+        >
+          <button
+            aria-disabled="false"
+            id="new-game"
+            type="button"
+          >
+            New game
+          </button>
+          <label>
+            Session ID
+             
+            <input
+              autocomplete="off"
+              id="session-id"
+              size="34"
+              spellcheck="false"
+              value=""
+            />
+          </label>
+          <button
+            aria-disabled="false"
+            id="load-session"
+            type="button"
+          >
+            Load session
+          </button>
+        </section>
+        <section
+          class="play"
+        >
+          <div
+            class="chart-frame"
+            style="opacity: 1; transform: none;"
+          >
+            <div
+              aria-label="Board"
+              class="board"
+              id="board"
+              role="grid"
+            >
+              <div
+                class="chart-row"
+                role="row"
+              >
+                <div
+                  aria-label="Row 1, column 1: Open sea"
+                  class="cell"
+                  data-kind="sea"
+                  data-x="0"
+                  data-y="0"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="Row 1, column 2: Open sea"
+                  class="cell"
+                  data-kind="sea"
+                  data-x="1"
+                  data-y="0"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="Row 1, column 3: Open sea"
+                  class="cell"
+                  data-kind="sea"
+                  data-x="2"
+                  data-y="0"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="Row 1, column 4: Open sea"
+                  class="cell"
+                  data-kind="sea"
+                  data-x="3"
+                  data-y="0"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="Row 1, column 5: Open sea"
+                  class="cell"
+                  data-kind="sea"
+                  data-x="4"
+                  data-y="0"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="Row 1, column 6: Open sea"
+                  class="cell"
+                  data-kind="sea"
+                  data-x="5"
+                  data-y="0"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="Row 1, column 7: Open sea"
+                  class="cell"
+                  data-kind="sea"
+                  data-x="6"
+                  data-y="0"
+                  role="gridcell"
+                />
+              </div>
+              <div
+                class="chart-row"
+                role="row"
+              >
+                <div
+                  aria-label="Row 2, column 1: Open sea"
+                  class="cell"
+                  data-kind="sea"
+                  data-x="0"
+                  data-y="1"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="Row 2, column 2: Open sea"
+                  class="cell"
+                  data-kind="sea"
+                  data-x="1"
+                  data-y="1"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="Row 2, column 3: Open sea"
+                  class="cell"
+                  data-kind="sea"
+                  data-x="2"
+                  data-y="1"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="Row 2, column 4: Open sea"
+                  class="cell"
+                  data-kind="sea"
+                  data-x="3"
+                  data-y="1"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="Row 2, column 5: Open sea"
+                  class="cell"
+                  data-kind="sea"
+                  data-x="4"
+                  data-y="1"
+                  role="gridcell"
+                />
+                <div
+                  aria-label="Ro...
+ ❯ tests/unit/titleAndPapers.test.tsx:56:77
+     54|     renderApp([NOT_FOUND]);
+     55|
+     56|     await waitFor(() => expect(document.querySelector('.title-screen')…
+       |                                                                             ^
+     57|   });
+     58| });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/unit/titleAndPapers.test.tsx > the Ships papers drawer > is closed by default, with the session id, Load session, the log and the rehearsal tools still in the page
+Error: no element matches #papers-toggle
+ ❯ element tests/support/appScreen.tsx:24:11
+     22|   const found = document.querySelector<HTMLElement>(selector);
+     23|   if (found === null) {
+     24|     throw new Error(`no element matches ${selector}`);
+       |           ^
+     25|   }
+     26|   return found;
+ ❯ tests/unit/titleAndPapers.test.tsx:64:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/unit/titleAndPapers.test.tsx > the Ships papers drawer > opens from the menu button as a modal dialog, and Escape closes it and returns the focus
+Error: no element matches #papers-toggle
+ ❯ element tests/support/appScreen.tsx:24:11
+     22|   const found = document.querySelector<HTMLElement>(selector);
+     23|   if (found === null) {
+     24|     throw new Error(`no element matches ${selector}`);
+       |           ^
+     25|   }
+     26|   return found;
+ ❯ tests/unit/titleAndPapers.test.tsx:78:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  tests/unit/titleAndPapers.test.tsx > the Ships papers drawer > keeps the focus inside: Tab from the last control goes to the first
+Error: no element matches #papers-toggle
+ ❯ element tests/support/appScreen.tsx:24:11
+     22|   const found = document.querySelector<HTMLElement>(selector);
+     23|   if (found === null) {
+     24|     throw new Error(`no element matches ${selector}`);
+       |           ^
+     25|   }
+     26|   return found;
+ ❯ tests/unit/titleAndPapers.test.tsx:95:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  tests/unit/titleAndPapers.test.tsx > the Ships papers drawer > the arrow keys do not sail while the drawer is open
+Error: no element matches #papers-toggle
+ ❯ element tests/support/appScreen.tsx:24:11
+     22|   const found = document.querySelector<HTMLElement>(selector);
+     23|   if (found === null) {
+     24|     throw new Error(`no element matches ${selector}`);
+       |           ^
+     25|   }
+     26|   return found;
+ ❯ tests/unit/titleAndPapers.test.tsx:108:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  tests/unit/titleAndPapers.test.tsx > Reset > while the voyage is playing it asks first, and Keep sailing sends nothing and returns the focus
+Error: no element matches #reset-voyage
+ ❯ element tests/support/appScreen.tsx:24:11
+     22|   const found = document.querySelector<HTMLElement>(selector);
+     23|   if (found === null) {
+     24|     throw new Error(`no element matches ${selector}`);
+       |           ^
+     25|   }
+     26|   return found;
+ ❯ tests/unit/titleAndPapers.test.tsx:121:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  tests/unit/titleAndPapers.test.tsx > Reset > Escape means Keep sailing
+Error: no element matches #reset-voyage
+ ❯ element tests/support/appScreen.tsx:24:11
+     22|   const found = document.querySelector<HTMLElement>(selector);
+     23|   if (found === null) {
+     24|     throw new Error(`no element matches ${selector}`);
+       |           ^
+     25|   }
+     26|   return found;
+ ❯ tests/unit/titleAndPapers.test.tsx:135:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  tests/unit/titleAndPapers.test.tsx > Reset > Abandon starts a new voyage on a new board (a second POST to the server)
+Error: no element matches #reset-voyage
+ ❯ element tests/support/appScreen.tsx:24:11
+     22|   const found = document.querySelector<HTMLElement>(selector);
+     23|   if (found === null) {
+     24|     throw new Error(`no element matches ${selector}`);
+       |           ^
+     25|   }
+     26|   return found;
+ ❯ tests/unit/titleAndPapers.test.tsx:147:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  tests/unit/titleAndPapers.test.tsx > Reset > after a win it starts at once, without asking
+Error: no element matches #reset-voyage
+ ❯ element tests/support/appScreen.tsx:24:11
+     22|   const found = document.querySelector<HTMLElement>(selector);
+     23|   if (found === null) {
+     24|     throw new Error(`no element matches ${selector}`);
+       |           ^
+     25|   }
+     26|   return found;
+ ❯ tests/unit/titleAndPapers.test.tsx:163:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  tests/unit/titleAndPapers.test.tsx > the words > the word you appears nowhere in the app source
+AssertionError: expected [ 'App.tsx', 'api/client.ts', …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "App.tsx",
++   "api/client.ts",
++   "components/ArgoToken.tsx",
++   "components/ChartCell.tsx",
++   "copy/messages.ts",
++   "game/announce.ts",
++   "panels/WonPanel.tsx",
++ ]
+
+ ❯ tests/unit/titleAndPapers.test.tsx:176:23
+    174|     const offenders = files.filter((name) => /\byou(r|rs|rself)?\b/i.t…
+    175|
+    176|     expect(offenders).toEqual([]);
+       |                       ^
+    177|   });
+    178| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  1 failed | 30 passed (31)
+      Tests  11 failed | 304 passed (315)
+   Start at  18:29:36
+   Duration  31.22s (environment 37%, tests 34%, import 10%, transform 10%, setup 9%)
+
+    Isolate  31 workers spawned · ~2.75s startup each (spawn + environment, per file)
+             at least ~9.44s faster with isolate: false — reuses workers across files instead of one per file
+
+npm test exit code: 1
+exit code: 1

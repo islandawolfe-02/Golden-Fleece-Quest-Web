@@ -1,7 +1,6 @@
-// Picks the side panel for the phase. Needs a board and a state for every phase except the harbour.
+// Picks the side panel for the phase. Needs a board and a state; before a voyage (the title is on screen) there is none.
 import type { Board, GameState } from '../api/types';
 import type { Phase } from '../game/phase';
-import { HarbourPanel } from './HarbourPanel';
 import { LostPanel } from './LostPanel';
 import { VoyagePanel } from './VoyagePanel';
 import { WonPanel } from './WonPanel';
@@ -14,7 +13,7 @@ interface PhasePanelProps {
 
 export function PhasePanel({ phase, board, state }: PhasePanelProps) {
   if (board === null || state === null) {
-    return <HarbourPanel />;
+    return null;
   }
   if (phase === 'voyage') {
     return <VoyagePanel board={board} state={state} />;

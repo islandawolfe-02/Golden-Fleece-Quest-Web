@@ -38,7 +38,7 @@ function labelOf({ x, y, kind, hasShip, isCollected }: ChartCellProps): string {
     return `${place}Clashing Rocks`;
   }
   if (hasShip) {
-    return `${place}You, aboard the Argo${underShip(kind, isCollected)}`;
+    return `${place}The Argo${underShip(kind, isCollected)}`;
   }
   if (kind === 'treasure') {
     return isCollected ? `${place}Treasure collected` : `${place}Treasure`;

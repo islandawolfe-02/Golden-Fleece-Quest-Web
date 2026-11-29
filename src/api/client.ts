@@ -3,7 +3,7 @@ import { ApiRequestError, HTTP_ERROR_CODE, NETWORK_ERROR_CODE, NO_STATUS, isAbor
 
 const REQUEST_ID_HEADER = 'X-Request-Id';
 const RETRY_AFTER_HEADER = 'Retry-After';
-const NETWORK_ERROR_MESSAGE = 'The server could not be reached. The result of your last action is unknown.';
+const NETWORK_ERROR_MESSAGE = 'The server could not be reached. The result of the last action is unknown.';
 const HTTP_ERROR_MESSAGE = 'The server sent an answer the game does not understand.';
 
 export interface ApiResponse {

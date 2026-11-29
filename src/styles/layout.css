@@ -1,0 +1,254 @@
+/* The screens (rows 20 and later): the title, the game screen with the chart in the centre, the Ship's papers drawer
+   and the Reset question. Only the movement that answers the player, and none of it under prefers-reduced-motion
+   (a 150 ms fade instead). No inline styles: the CSP says style-src 'self'. */
+
+/* The title: a wine-dark sea, one fine gold horizon line, the name, and one Play button. */
+.title-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1rem;
+  background: linear-gradient(180deg, var(--color-wine-dark) 0 55%, var(--color-deep-tide) 100%);
+  text-align: center;
+}
+
+.title-screen h1 {
+  margin: 0;
+  font-size: clamp(2.4375rem, 9vw, 4.8rem);
+  line-height: 1.05;
+}
+
+.horizon {
+  width: min(32rem, 80vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-fleece-gold), transparent);
+}
+
+.title-screen #new-game {
+  min-width: 9rem;
+  min-height: 3.25rem;
+  font-size: 1.25rem;
+}
+
+/* The game screen: always in the page, hidden and inert while the title is up. */
+.game-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+main[data-screen="title"] .game-screen {
+  visibility: hidden;
+}
+
+.game-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.game-bar h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.papers-toggle {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* The chart sits in the middle; the seer is on its left and the compass on its right on a wide screen. The page order
+   (chart, compass, seer) is also the reading and Tab order, so the grid only places the three columns. */
+.stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.stage-centre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stage-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stage-left {
+  width: min(100%, 24rem);
+}
+
+@media (min-width: 64rem) {
+  .stage {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+  }
+
+  .stage-left {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .stage-centre {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .stage-right {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+  }
+}
+
+/* The provisions strip under the chart: the readouts in one slim row. */
+.stage-centre dl.state {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.stage-centre dl.state dt,
+.stage-centre dl.state dd {
+  display: inline;
+}
+
+.stage-centre dl.state dt::after {
+  content: " ";
+}
+
+.seer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--color-rock-slate);
+  border-radius: 0.75rem;
+  background: var(--color-deep-tide);
+}
+
+.seer p {
+  margin: 0;
+}
+
+/* Messages: below the chart on the game screen, and over the title when an error comes before a voyage. */
+.notices {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+main[data-screen="title"] .notices {
+  position: fixed;
+  right: 1rem;
+  bottom: 1.5rem;
+  left: 1rem;
+  z-index: 60;
+}
+
+/* The Ship's papers drawer: slides in from the left. Closed, it is moved off screen and hidden (it stays in the page). */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgb(0 0 0 / 55%);
+}
+
+.papers {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 80;
+  box-sizing: border-box;
+  width: min(26rem, 100vw);
+  padding: 1rem;
+  overflow-y: auto;
+  border-right: 2px solid var(--color-rock-slate);
+  background: var(--color-wine-dark);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.3s ease-out, visibility 0s linear 0.3s;
+}
+
+.papers[data-open="true"] {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.3s ease-out;
+}
+
+.papers-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.papers h2,
+.papers h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.papers .controls {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.confirm {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 80;
+  display: flex;
+  box-sizing: border-box;
+  width: min(24rem, calc(100vw - 2rem));
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 2px solid var(--color-fleece-gold);
+  border-radius: 0.75rem;
+  background: var(--color-wine-dark);
+  transform: translate(-50%, -50%);
+}
+
+.confirm p {
+  margin: 0;
+}
+
+.confirm-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .papers {
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.15s linear, visibility 0s linear 0.15s;
+  }
+
+  .papers[data-open="true"] {
+    opacity: 1;
+    transition: opacity 0.15s linear;
+  }
+}

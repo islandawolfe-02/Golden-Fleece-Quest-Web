@@ -10,8 +10,8 @@ import { MOVED_SESSION_JSON, REFERENCE_SESSION_JSON } from '../support/sessions'
 
 const START = { status: 201, body: REFERENCE_SESSION_JSON, headers: { ETag: '"1"' } };
 const MOVED = { status: 200, body: MOVED_SESSION_JSON, headers: { ETag: '"2"' } };
-// Tab stops before the end of the chart controls: 4 compass buttons, the seer, the rehearsal summary, then 3 session controls.
-const TAB_STOPS_TO_CHECK = 12;
+// Tab stops checked once a voyage is open: the menu, Reset, the 4 compass buttons and the seer.
+const TAB_STOPS_TO_CHECK = 11;
 
 function element(selector: string): HTMLElement {
   const found = document.querySelector<HTMLElement>(selector);
@@ -82,28 +82,29 @@ describe('a held arrow key is one move', () => {
 });
 
 describe('Tab order by phase', () => {
-  test('in the harbour the first stops are New game, the session id box and Load session', async () => {
+  test('on the title the first stop is Play', async () => {
     renderApp([]);
 
-    const stops = await tabStops(3);
+    const stops = await tabStops(1);
 
-    expect(stops).toEqual(['new-game', 'session-id', 'load-session']);
+    expect(stops).toEqual(['new-game']);
   });
 
-  test('once a voyage opens the order is compass, seer, then the session controls', async () => {
+  test('once a voyage opens the order is the menu, Reset, the compass, then the seer', async () => {
     renderApp([START]);
     await userEvent.setup().click(element('#new-game'));
     await waitFor(() => expect(element('#busy').hidden).toBe(true));
+    await waitFor(() => expect(document.querySelector('.title-screen')).toBeNull(), { timeout: 3000 }); // the title lifts away first
     element('[data-direction="north"]').blur();
 
     const stops = await tabStops(TAB_STOPS_TO_CHECK);
 
-    expect(stops.slice(0, 5)).toEqual(['north', 'west', 'east', 'south', 'hint']);
-    expect(stops.indexOf('new-game')).toBeGreaterThan(stops.indexOf('hint'));
-    expect(stops.indexOf('load-session')).toBeGreaterThan(stops.indexOf('new-game'));
+    // jsdom does not skip an inert drawer the way a browser does, so its four controls are left out of the list.
+    const insideClosedDrawer = ['papers-close', 'session-id', 'load-session', 'fail-next'];
+    expect(stops.filter((name) => !insideClosedDrawer.includes(name)).slice(0, 7)).toEqual(['papers-toggle', 'reset-voyage', 'north', 'west', 'east', 'south', 'hint']);
   });
 
-  test('every supplied id stays mounted in the harbour', () => {
+  test('every supplied id stays mounted on the title screen', () => {
     renderApp([]);
 
     const ids = ['#new-game', '#session-id', '#load-session', '#board', '#hint', '#hint-result', '#busy', '#error', '#fail-next'];

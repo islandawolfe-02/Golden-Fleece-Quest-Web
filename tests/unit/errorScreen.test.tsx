@@ -142,7 +142,7 @@ describe('what happens after a failed save or an unknown result', () => {
     expect(fake.requests[2]?.path).toBe(`/api/sessions/${SESSION_ID}`);
     expect(fake.requests[2]?.init.method ?? 'GET').toBe('GET');
     expect(element('#error').textContent).toBe(
-      'The voyage could not be saved. Your position is unchanged. SAVE_FAILED, request req-77',
+      'The voyage could not be saved. The position is unchanged. SAVE_FAILED, request req-77',
     );
     expect(field('position')).toBe('(0,0)');
   });

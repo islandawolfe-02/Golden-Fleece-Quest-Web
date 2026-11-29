@@ -8,6 +8,7 @@ import { App } from '../../src/App';
 import { describeMove } from '../../src/game/announce';
 import { createQueryClient } from '../../src/game/queryClient';
 import { parseSessionEnvelope } from '../../src/api/parse';
+import { startNewVoyage } from '../support/appScreen';
 import { createFakeApi, type FakeAnswer, type FakeApi } from '../support/fakeApi';
 import { MOVED_SESSION_JSON, REFERENCE_SESSION_JSON } from '../support/sessions';
 
@@ -38,6 +39,7 @@ async function startVoyage(answers: FakeAnswer[]): Promise<FakeApi> {
   const fake = renderApp([START, ...answers]);
   await userEvent.setup().click(element('#new-game'));
   await waitFor(() => expect(element('#busy').hidden).toBe(true));
+  await waitFor(() => expect(document.querySelector('.title-screen')).toBeNull(), { timeout: 3000 }); // the title lifts away first
   return fake;
 }
 
@@ -163,29 +165,26 @@ describe('the polite status line and the log say the same words', () => {
 });
 
 describe('Tab order and focus', () => {
-  test('the first Tab stops are the compass, then the seer, then the session controls', async () => {
-    // Once a voyage is open (in the harbour the controls come first: tests/unit/step12Prefix.test.tsx).
+  test('the first Tab stops are the menu and Reset, then the compass, then the seer', async () => {
     await startVoyage([]);
     element('[data-direction="north"]').blur();
     const user = userEvent.setup();
     const stops: string[] = [];
 
+    // jsdom does not skip an inert drawer the way a browser does, so its four controls are left out of the list.
+    const insideClosedDrawer = ['papers-close', 'session-id', 'load-session', 'fail-next'];
     for (let count = 0; count < 11; count += 1) {
       await user.tab();
       stops.push(focusedName());
     }
 
-    expect(stops.slice(0, 5)).toEqual(['north', 'west', 'east', 'south', 'hint']);
-    expect(stops).toContain('new-game');
-    expect(stops.indexOf('new-game')).toBeGreaterThan(stops.indexOf('hint'));
-    expect(stops.indexOf('load-session')).toBeGreaterThan(stops.indexOf('new-game'));
+    expect(stops.filter((name) => !insideClosedDrawer.includes(name)).slice(0, 7)).toEqual(['papers-toggle', 'reset-voyage', 'north', 'west', 'east', 'south', 'hint']);
   });
 
-  test('focus returns to the compass after Sail again', async () => {
+  test('focus returns to the compass after Reset starts a new voyage', async () => {
     await startVoyage([START]);
-    const user = userEvent.setup();
 
-    await user.click(element('#new-game'));
+    await startNewVoyage();
     await waitFor(() => expect(element('#move-status').textContent).toContain('Voyage ready'));
 
     expect(focusedName()).toBe('north');

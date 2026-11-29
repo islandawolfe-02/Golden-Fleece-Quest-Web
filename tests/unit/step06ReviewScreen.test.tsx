@@ -120,7 +120,7 @@ describe('every result is announced in one polite status line', () => {
     expect(element('#move-status').textContent).toBe('Moved east to (2,0). Treasure collected. 4 moves left.');
   });
 
-  test('the winning move says You won with score 10', async () => {
+  test('the winning move says the Fleece is won with score 10', async () => {
     renderApp([START, WON]);
     const user = userEvent.setup();
     await startVoyage(user);
@@ -128,7 +128,7 @@ describe('every result is announced in one polite status line', () => {
     await user.click(element('[data-direction="south"]'));
     await waitFor(() => expect(element('#busy').hidden).toBe(true));
 
-    expect(element('#move-status').textContent).toBe('You won with score 10.');
+    expect(element('#move-status').textContent).toBe('The Golden Fleece is won, with score 10.');
   });
 
   test('a rejected move leaves the status line empty: the alert in #error says the reason once', async () => {
