@@ -1,0 +1,177 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA cc6900b; step 14 GREEN attempt 1 (tree uncommitted); command: bash scripts/run-unit-tests.sh
+tested commit: d55a37b6788b0c26ea0180e1cedd9b774738f547 (dirty: uncommitted changes are included)
+temp dir: /home/bp-173lq/unit-tests.unWNTn
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 241 packages in 6s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.unWNTn[39m
+
+[90mstderr[2m | tests/unit/moveHooks.test.tsx[2m > [22m[2museMove keys[2m > [22m[2ma 422 sets a bug notice and the next click gets a new key
+[22m[39mApp bug: the server refused our request. IDEMPOTENCY_KEY_REUSED req-1
+
+ [32m✓[39m tests/unit/moveHooks.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 795[2mms[22m[39m
+ [32m✓[39m tests/unit/step07Review.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 2190[2mms[22m[39m
+   [32m✓[39m 1: a failed action is announced once [2m(1)[22m
+     [33m[2m✓[22m[39m a rejected move shows its message in #error only; the status line stays empty[33m 667[2mms[22m[39m
+   [32m✓[39m 2: advice goes only when an open succeeds [2m(2)[22m
+     [33m[2m✓[22m[39m a failed New game leaves the advice on screen[33m 440[2mms[22m[39m
+     [33m[2m✓[22m[39m a successful New game clears the advice[33m 539[2mms[22m[39m
+ [32m✓[39m tests/unit/step10Prefix.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1460[2mms[22m[39m
+   [32m✓[39m the wait is its own state [2m(4)[22m
+     [33m[2m✓[22m[39m the compass stays locked after New game while the 30 second wait runs[33m 743[2mms[22m[39m
+ [32m✓[39m tests/unit/gameScreen.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 3367[2mms[22m[39m
+   [32m✓[39m the supplied ids and attributes [2m(3)[22m
+     [33m[2m✓[22m[39m data fields show exactly (0,0), 6, 0, none, playing after New game[33m 491[2mms[22m[39m
+   [32m✓[39m reference mode [2m(2)[22m
+     [33m[2m✓[22m[39m ?boardId=reference starts the reference board[33m 401[2mms[22m[39m
+   [32m✓[39m what the checker reads after a click [2m(4)[22m
+     [33m[2m✓[22m[39m hint text holds (model) for a model answer and the result is shown only after busy ends[33m 316[2mms[22m[39m
+   [32m✓[39m busy after a hint [2m(1)[22m
+     [33m[2m✓[22m[39m busy stays on for the first move after a hint, until the new position is rendered[33m 391[2mms[22m[39m
+   [32m✓[39m after a win [2m(1)[22m
+     [33m[2m✓[22m[39m controls stay present and Load session works after a win[33m 352[2mms[22m[39m
+ [32m✓[39m tests/unit/keyboardAndLiveRegions.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 4042[2mms[22m[39m
+   [32m✓[39m arrow keys sail [2m(14)[22m
+     [33m[2m✓[22m[39m an arrow key sends exactly one move[33m 686[2mms[22m[39m
+     [33m[2m✓[22m[39m ArrowDown sails south[33m 339[2mms[22m[39m
+   [32m✓[39m Tab order and focus [2m(3)[22m
+     [33m[2m✓[22m[39m the first Tab stops are the compass, then the seer, then the session controls[33m 311[2mms[22m[39m
+ [32m✓[39m tests/unit/rocksBumpAndWin.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 5024[2mms[22m[39m
+   [32m✓[39m the rocks [2m(2)[22m
+     [33m[2m✓[22m[39m the rocks slide in after New game and not after Load session[33m 719[2mms[22m[39m
+   [32m✓[39m the bump [2m(4)[22m
+     [33m[2m✓[22m[39m a blocked move marks the Argo with the direction, and the next move clears it[33m 468[2mms[22m[39m
+   [32m✓[39m the win on screen [2m(3)[22m
+     [33m[2m✓[22m[39m loading a session that is already won throws no confetti[33m 1262[2mms[22m[39m
+     [33m[2m✓[22m[39m the won panel holds the Fleece glyph[33m 1900[2mms[22m[39m
+ [32m✓[39m tests/unit/sessionApi.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+ [32m✓[39m tests/unit/moveHooksFixes.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 700[2mms[22m[39m
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ [32m✓[39m tests/unit/errorScreen.test.tsx [2m([22m[2m21 tests[22m[2m)[22m[33m 7884[2mms[22m[39m
+   [32m✓[39m the notice always shows the code and the request id [2m(7)[22m
+     [33m[2m✓[22m[39m 0[33m 688[2mms[22m[39m
+     [33m[2m✓[22m[39m 3[33m 472[2mms[22m[39m
+     [33m[2m✓[22m[39m 4[33m 425[2mms[22m[39m
+   [32m✓[39m 429 and 503 STORE_UNAVAILABLE [2m(4)[22m
+     [33m[2m✓[22m[39m 429 says the wait and locks the compass and the seer, and sends no second request[33m 352[2mms[22m[39m
+     [33m[2m✓[22m[39m 503 STORE_UNAVAILABLE Try again keeps the same Idempotency-Key[33m 1382[2mms[22m[39m
+   [32m✓[39m what happens after a failed save or an unknown result [2m(7)[22m
+     [33m[2m✓[22m[39m SAVE_FAILED refetches the session and says the position is unchanged[33m 324[2mms[22m[39m
+     [33m[2m✓[22m[39m SAVE_FAILED Try again re-sends the same key and the same If-Match[33m 322[2mms[22m[39m
+     [33m[2m✓[22m[39m INTERNAL_ERROR refetches, offers no Try again, and the next click gets a new key[33m 344[2mms[22m[39m
+     [33m[2m✓[22m[39m GAME_COMPLETE refetches the session and shows the finished voyage[33m 380[2mms[22m[39m
+   [32m✓[39m bugs of ours [2m(2)[22m
+     [33m[2m✓[22m[39m a 422 shows the sail-again text and writes the code and request id to the console[33m 336[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m 404 says there is no voyage with that id[33m 641[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewScreen.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 3812[2mms[22m[39m
+   [32m✓[39m focus stays on the button that was clicked [2m(2)[22m
+     [33m[2m✓[22m[39m after a move the East button still has keyboard focus[33m 969[2mms[22m[39m
+   [32m✓[39m every result is announced in one polite status line [2m(6)[22m
+     [33m[2m✓[22m[39m a move says where the ship is and how many moves are left[33m 325[2mms[22m[39m
+     [33m[2m✓[22m[39m the winning move says You won with score 10[33m 459[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m puts the active session id back in the box[33m 692[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewHooks.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 435[2mms[22m[39m
+ [32m✓[39m tests/unit/errorMessages.test.tsx [2m([22m[2m23 tests[22m[2m)[22m[32m 138[2mms[22m[39m
+ [32m✓[39m tests/unit/client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 130[2mms[22m[39m
+ [32m✓[39m tests/unit/askTheSeer.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 2314[2mms[22m[39m
+   [32m✓[39m advice from the seer [2m(4)[22m
+     [33m[2m✓[22m[39m success advice shows (model) and the direction[33m 541[2mms[22m[39m
+     [33m[2m✓[22m[39m fallback advice shows (fallback) and says the seer is unsure[33m 336[2mms[22m[39m
+     [33m[2m✓[22m[39m the hint request is a POST to the hint route of the active session with an empty body[33m 310[2mms[22m[39m
+   [32m✓[39m the seer never changes the voyage [2m(2)[22m
+     [33m[2m✓[22m[39m 503 HINT_UNAVAILABLE leaves the voyage untouched and the controls usable[33m 308[2mms[22m[39m
+ [32m✓[39m tests/unit/theme.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m tests/unit/seaChart.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 442[2mms[22m[39m
+ [32m✓[39m tests/unit/queryClientAndBusy.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 130[2mms[22m[39m
+ [32m✓[39m tests/unit/phases.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 5246[2mms[22m[39m
+   [32m✓[39m phase [2m(2)[22m
+     [33m[2m✓[22m[39m the page starts in the harbour and moves to the voyage when New game succeeds[33m 563[2mms[22m[39m
+   [32m✓[39m controls [2m(2)[22m
+     [33m[2m✓[22m[39m the UI sends no move after won (button disabled)[33m 868[2mms[22m[39m
+   [32m✓[39m panels [2m(5)[22m
+     [33m[2m✓[22m[39m win panel shows score 30 on the random board[33m 938[2mms[22m[39m
+     [33m[2m✓[22m[39m win panel shows score 10 on the reference board (from the server value)[33m 906[2mms[22m[39m
+     [33m[2m✓[22m[39m lost panel shows what happened[33m 824[2mms[22m[39m
+     [33m[2m✓[22m[39m the voyage panel shows provisions from the server and treasures from collected, not computed[33m 997[2mms[22m[39m
+ [32m✓[39m tests/unit/step12Prefix.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 1644[2mms[22m[39m
+   [32m✓[39m a held arrow key is one move [2m(2)[22m
+     [33m[2m✓[22m[39m a repeat event sends nothing, even after the first move has settled[33m 802[2mms[22m[39m
+   [32m✓[39m Tab order by phase [2m(3)[22m
+     [33m[2m✓[22m[39m once a voyage opens the order is compass, seer, then the session controls[33m 398[2mms[22m[39m
+ [32m✓[39m tests/unit/boardPreview.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 1159[2mms[22m[39m
+   [32m✓[39m the chart before a voyage [2m(4)[22m
+     [33m[2m✓[22m[39m reference mode draws the 9-cell reference board from GET /api/boards/reference[33m 371[2mms[22m[39m
+     [33m[2m✓[22m[39m the board comes from the envelope once a voyage starts[33m 548[2mms[22m[39m
+ [32m✓[39m tests/unit/motion.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 966[2mms[22m[39m
+   [32m✓[39m PhaseTransition [2m(2)[22m
+     [33m[2m✓[22m[39m the old panel stays until its exit finishes[33m 814[2mms[22m[39m
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m tests/unit/seerTextAndBoardId.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m tests/unit/idempotencyKey.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m tests/unit/argoLayoutId.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 241[2mms[22m[39m
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Errors [49m[22m[31m⎯⎯⎯⎯⎯⎯[39m
+[31m[1m
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.[22m[39m
+
+[31m⎯⎯⎯⎯⎯[39m[1m[41m Uncaught Exception [49m[22m[31m⎯⎯⎯⎯⎯[39m
+[31m[1mTypeError[22m: Cannot read properties of null (reading 'clearRect')[39m
+[90m [2m❯[22m update node_modules/canvas-confetti/src/confetti.js:[2m509:17[22m[39m
+[90m [2m❯[22m onFrame node_modules/canvas-confetti/src/confetti.js:[2m97:13[22m[39m
+[90m [2m❯[22m invokeTheCallbackFunction node_modules/jsdom/lib/generated/idl/Function.js:[2m19:26[22m[39m
+[90m [2m❯[22m runAnimationFrameCallbacks node_modules/jsdom/lib/jsdom/browser/Window.js:[2m681:11[22m[39m
+[90m [2m❯[22m Timeout._onTimeout node_modules/jsdom/lib/jsdom/browser/Window.js:[2m631:9[22m[39m
+[90m [2m❯[22m listOnTimeout node:internal/timers:[2m585:17[22m[39m
+[90m [2m❯[22m process.processTimers node:internal/timers:[2m521:7[22m[39m
+
+[31mThis error originated in "[1mtests/unit/errorScreen.test.tsx[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe last test to run before this error was "[1mGAME_COMPLETE refetches the session and shows the finished voyage[22m". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.[39m
+
+[31m⎯⎯⎯⎯⎯[39m[1m[41m Uncaught Exception [49m[22m[31m⎯⎯⎯⎯⎯[39m
+[31m[1mTypeError[22m: Cannot read properties of null (reading 'clearRect')[39m
+[90m [2m❯[22m update node_modules/canvas-confetti/src/confetti.js:[2m509:17[22m[39m
+[90m [2m❯[22m onFrame node_modules/canvas-confetti/src/confetti.js:[2m97:13[22m[39m
+[90m [2m❯[22m invokeTheCallbackFunction node_modules/jsdom/lib/generated/idl/Function.js:[2m19:26[22m[39m
+[90m [2m❯[22m runAnimationFrameCallbacks node_modules/jsdom/lib/jsdom/browser/Window.js:[2m681:11[22m[39m
+[90m [2m❯[22m Timeout._onTimeout node_modules/jsdom/lib/jsdom/browser/Window.js:[2m631:9[22m[39m
+[90m [2m❯[22m listOnTimeout node:internal/timers:[2m585:17[22m[39m
+[90m [2m❯[22m process.processTimers node:internal/timers:[2m521:7[22m[39m
+
+[31mThis error originated in "[1mtests/unit/step06ReviewScreen.test.tsx[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe last test to run before this error was "[1mthe winning move says You won with score 10[22m". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.[39m
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+
+
+[2m Test Files [22m [1m[32m26 passed[39m[22m[90m (26)[39m
+[2m      Tests [22m [1m[32m260 passed[39m[22m[90m (260)[39m
+[2m     Errors [22m [1m[31m2 errors[39m[22m
+[2m   Start at [22m 10:30:40
+[2m   Duration [22m 20.95s[2m (environment 40%, tests 34%, setup 10%, import 8%, transform 7%)[22m
+
+[2m    Isolate [22m [33m26 workers spawned[39m[2m · ~2.35s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~6.38s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 1
+exit code: 1

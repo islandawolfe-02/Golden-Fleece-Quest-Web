@@ -1,0 +1,6 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA cc6900b; step 14 GREEN final (tree uncommitted); command: bash tests/e2e/run-checker-composed.sh success
+workspace: /tmp/tmp.rTi7JCw5FK
+The session-store did not answer /health within 90 seconds. Its log:
+stopped; logs kept in /tmp/tmp.rTi7JCw5FK
+No pids file in /tmp/tmp.rTi7JCw5FK; nothing to stop.
+exit code: 2

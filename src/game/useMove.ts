@@ -5,6 +5,7 @@ import { useRef, useState, type MutableRefObject } from 'react';
 import { ApiRequestError, asApiRequestError } from '../api/errors';
 import type { Direction, MoveResult } from '../api/sessionApi';
 import { isAppBug } from '../copy/messages';
+import { bumpCueOf, type BumpCue } from '../motion/bump';
 import { describeMove } from './announce';
 import {
   confirmedState,
@@ -35,6 +36,9 @@ export interface MoveHook {
   clearRefreshFailed: () => void;
   /** Forgets the request Try again would re-send (called when another session is opened: its key belongs to the old one). */
   forgetLastRequest: () => void;
+  /** The nudge after a blocked move (ILLEGAL_ACTION only), else null. A new move clears it; so does clearBump (New game, Load). */
+  bump: BumpCue | null;
+  clearBump: () => void;
   /** Words for the status line after the last accepted move ("" until one is accepted). */
   announcement: string;
 }
@@ -53,6 +57,7 @@ type MoveMutation = UseMutationResult<MoveResult, Error, MoveRequest>;
 interface MoveOutcomeSetters {
   setRefreshFailed: (failed: boolean) => void;
   setAnnouncement: (text: string) => void;
+  setBump: (cue: BumpCue | null) => void;
 }
 
 function useMoveMutation(
@@ -68,7 +73,8 @@ function useMoveMutation(
       setters.setAnnouncement(describeMove(request.direction, request.before, result.snapshot.session.state));
       setters.setRefreshFailed(!(await keepMoveResult(client, sessionId, result)));
     },
-    onError: async (error) => {
+    onError: async (error, request) => {
+      setters.setBump(bumpCueOf(error, request.direction, request.key));
       if (error instanceof ApiRequestError && isAppBug(error)) {
         reportAppBug(error);
       }
@@ -88,7 +94,7 @@ function useSender(
   tracking: MutableRefObject<Tracking>,
   mutation: MoveMutation,
   busy: BusyControl,
-  setRefreshFailed: (failed: boolean) => void,
+  clearLastOutcome: () => void,
 ): (request: MoveRequest) => boolean {
   return (request) => {
     if (tracking.current.inFlight) {
@@ -96,7 +102,7 @@ function useSender(
     }
     tracking.current.inFlight = true;
     tracking.current.lastRequest = request;
-    setRefreshFailed(false); // a new move starts clean; its own outcome sets the notice again
+    clearLastOutcome(); // a new move starts clean: no refresh notice and no nudge; its own outcome sets them again
     busy.begin();
     mutation.mutate(request);
     return true;
@@ -108,11 +114,15 @@ export function useMove(sessionId: string, busy: BusyControl): MoveHook {
   const tracking = useRef<Tracking>({ lastRequest: null, inFlight: false });
   const [refreshFailed, setRefreshFailed] = useState(false);
   const [announcement, setAnnouncement] = useState('');
+  const [bump, setBump] = useState<BumpCue | null>(null);
   // The ref alone does not redraw the screen, so forgetting it also bumps this counter.
   const [, setForgotten] = useState(0);
-  const mutation = useMoveMutation(sessionId, tracking, { setRefreshFailed, setAnnouncement });
+  const mutation = useMoveMutation(sessionId, tracking, { setRefreshFailed, setAnnouncement, setBump });
   useEndBusyWhenSettled(mutation, busy.end);
-  const send = useSender(tracking, mutation, busy, setRefreshFailed);
+  const send = useSender(tracking, mutation, busy, () => {
+    setRefreshFailed(false);
+    setBump(null);
+  });
 
   const error = asApiRequestError(mutation.error);
   return {
@@ -129,6 +139,8 @@ export function useMove(sessionId: string, busy: BusyControl): MoveHook {
     canTryAgain: error !== null && isResultUnknown(error) && tracking.current.lastRequest !== null,
     refreshFailed,
     clearRefreshFailed: () => setRefreshFailed(false),
+    bump,
+    clearBump: () => setBump(null),
     forgetLastRequest: () => {
       tracking.current.lastRequest = null;
       setForgotten((count) => count + 1);

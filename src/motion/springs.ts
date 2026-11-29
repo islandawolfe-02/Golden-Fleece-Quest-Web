@@ -34,3 +34,24 @@ export const REDUCED_FADE: Transition = {
 
 /** The one shared-element name: the quay Argo and the board token are the same ship (Motion morphs between them). */
 export const ARGO_LAYOUT_ID = 'argo';
+
+/** How far the Argo nudges toward a rock it cannot pass. Small, so it reads as a bump and not as a move. */
+export const BUMP_DISTANCE_PX = 6;
+
+/** The bump goes out and comes back in this long: quick enough to feel like a knock. */
+export const BUMP_MS = 260;
+
+/** The Clashing Rocks slide in one after another, this far apart, so the eye can follow them. */
+export const ROCK_STAGGER_MS = 40;
+
+/** The rocks wait for the chart to open (the unfold takes PHASE_DURATION_MS) before the first one moves. */
+export const ROCK_FIRST_DELAY_MS = 250;
+
+/** Each rock starts this far outside its square, on the nearer side edge of the chart. */
+export const ROCK_SLIDE_FROM_PX = 48;
+
+/** A treasure's check starts small and pops to full size. 1 is full size. */
+export const TREASURE_POP_FROM_SCALE = 0.4;
+
+/** The Fleece glyph on the win panel starts small and scales in. 1 is full size. */
+export const FLEECE_FROM_SCALE = 0.5;

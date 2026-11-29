@@ -29,13 +29,13 @@ function endBusyWhenRendered(busy: OpenBusyControl, storedAt: number | undefined
   busy.endOpenAt(storedAt);
 }
 
-export function useOpenSession(boardId: string, busy: OpenBusyControl, onOpened: (sessionId: string) => void): OpenSession {
+export function useOpenSession(boardId: string, busy: OpenBusyControl, onOpened: (sessionId: string, isNewGame: boolean) => void): OpenSession {
   const client = useQueryClient();
   const [error, setError] = useState<ApiRequestError | null>(null);
   // A ref, so a second call in the same tick (a double click) is seen before the first render.
   const isOpening = useRef(false);
 
-  async function open(work: () => Promise<SessionSnapshot>): Promise<OpenResult> {
+  async function open(work: () => Promise<SessionSnapshot>, isNewGame: boolean): Promise<OpenResult> {
     if (isOpening.current) {
       return IGNORED;
     }
@@ -46,7 +46,7 @@ export function useOpenSession(boardId: string, busy: OpenBusyControl, onOpened:
       const snapshot = await work();
       const key = sessionKey(snapshot.session.sessionId);
       client.setQueryData(key, snapshot);
-      onOpened(snapshot.session.sessionId);
+      onOpened(snapshot.session.sessionId, isNewGame);
       endBusyWhenRendered(busy, client.getQueryState(key)?.dataUpdatedAt);
       return { outcome: 'opened', snapshot };
     } catch (failure) {
@@ -59,8 +59,8 @@ export function useOpenSession(boardId: string, busy: OpenBusyControl, onOpened:
   }
 
   return {
-    newGame: () => open(() => startSession(boardId)),
-    load: (sessionId) => open(() => getSession(sessionId.trim())),
+    newGame: () => open(() => startSession(boardId), true),
+    load: (sessionId) => open(() => getSession(sessionId.trim()), false),
     error,
   };
 }
