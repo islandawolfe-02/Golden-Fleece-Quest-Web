@@ -1,0 +1,16 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 1573183 (main after step 10; step-11 tree uncommitted); command: npm run build
+
+> golden-fleece-quest-web@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 104 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.27 kB
+dist/assets/index-D7eDemqA.css    0.41 kB │ gzip:  0.30 kB
+dist/assets/index-XRI2g6qh.js   276.14 kB │ gzip: 86.76 kB
+
+✓ built in 3.63s
+exit: 0
