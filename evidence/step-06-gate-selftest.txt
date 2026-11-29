@@ -1,0 +1,10 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA c4f9c42; command: bash -c bash scripts/run-tests.sh selftest
+OK   selftest: a probe missing from the report fails (no substring match)
+OK   selftest: a bad probe reporting no rule fails
+OK   selftest: a bad probe reporting the wrong rule fails
+OK   selftest: an -ok probe reporting a rule fails
+OK   selftest: a bad probe reporting its rule passes
+OK   selftest: an -ok probe reporting nothing passes
+OK   selftest: an -ok probe missing from the report fails
+PASS probes (7 probes behaved as required)
+EXIT=0

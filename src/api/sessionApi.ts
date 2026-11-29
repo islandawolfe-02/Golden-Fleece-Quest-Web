@@ -48,8 +48,17 @@ export async function startSession(boardId: string, fetchFunction?: FetchFunctio
 }
 
 /** GET /api/sessions/{id}: the stored session and its ETag. */
-export async function getSession(sessionId: string, fetchFunction?: FetchFunction): Promise<SessionSnapshot> {
-  return toSnapshot(await request(sessionPath(sessionId), { method: 'GET' }, fetchFunction));
+export async function getSession(
+  sessionId: string,
+  fetchFunction?: FetchFunction,
+  signal?: AbortSignal,
+): Promise<SessionSnapshot> {
+  // TanStack Query's signal lets it cancel a read nobody waits for any more.
+  const init: RequestInit = { method: 'GET' };
+  if (signal !== undefined) {
+    init.signal = signal;
+  }
+  return toSnapshot(await request(sessionPath(sessionId), init, fetchFunction));
 }
 
 /** POST /api/sessions/{id}/actions: one move. The ETag is sent exactly as received (quotes kept). With no ETag known the header is left out on purpose: plan 3.3 allows it (an older backend), and the server then applies its supplied no-check behaviour. */

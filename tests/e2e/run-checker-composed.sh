@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Usage: bash tests/e2e/run-checker-composed.sh success|validation|timeout
+# One run, start to finish: starts the backend (tests/e2e/composed-up.sh) and the Vite dev server, runs the
+# supplied checker against http://127.0.0.1:<web port>/?boardId=reference, then stops only what it started.
+# Everything listens on 127.0.0.1 only (owner network rule). Ports default to the SPARE range so a backend agent
+# working in the services repo on 5055-5057 is never disturbed; PORT_API, PORT_HINT, PORT_STORE, PORT_WEB override.
+# Exit code = the checker's (0 pass, 1 a check failed), or 2 for a setup problem.
+set -u
+cd "$(dirname "$0")/../.." || exit 2
+mode="${1:-}"
+case "$mode" in success|validation|timeout) ;; *) echo "usage: bash tests/e2e/run-checker-composed.sh success|validation|timeout"; exit 2 ;; esac
+
+export PORT_API="${PORT_API:-15055}" PORT_HINT="${PORT_HINT:-15056}" PORT_STORE="${PORT_STORE:-15057}"
+web_port="${PORT_WEB:-15173}"
+if (exec 3<>"/dev/tcp/127.0.0.1/$web_port") 2>/dev/null; then echo "Port $web_port is already in use. Not starting."; exit 2; fi
+
+up_log=$(mktemp)
+HINT_MODE="$mode" bash tests/e2e/composed-up.sh start >"$up_log" 2>&1 || { cat "$up_log"; exit 2; }
+cat "$up_log"
+workspace=$(sed -n 's/^workspace: //p' "$up_log")
+web_pid=""
+stop_all() {
+  if [ -n "$web_pid" ]; then kill "$web_pid" 2>/dev/null; fi
+  bash tests/e2e/composed-up.sh stop "$workspace"
+}
+trap stop_all EXIT
+
+API_PROXY_TARGET="http://127.0.0.1:$PORT_API" ./node_modules/.bin/vite --port "$web_port" --strictPort \
+  >"$workspace/web.log" 2>&1 &
+web_pid=$!
+for _ in $(seq 1 30); do
+  if curl -fs "http://127.0.0.1:$web_port/" >/dev/null; then break; fi
+  sleep 1
+done
+curl -fs "http://127.0.0.1:$web_port/" >/dev/null || { echo "Vite did not answer:"; cat "$workspace/web.log"; exit 2; }
+
+bash scripts/run-supplied-checker.sh "http://127.0.0.1:$web_port/?boardId=reference" "$mode"

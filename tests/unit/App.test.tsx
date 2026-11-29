@@ -1,9 +1,19 @@
+import { QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import { expect, test } from 'vitest';
 import { App } from '../../src/App';
+import { createQueryClient } from '../../src/game/queryClient';
+
+function renderApp(): void {
+  render(
+    <QueryClientProvider client={createQueryClient()}>
+      <App />
+    </QueryClientProvider>,
+  );
+}
 
 test('App renders the title as the level 1 heading', () => {
-  render(<App />);
+  renderApp();
 
   const heading = screen.getByRole('heading', { level: 1, name: 'Golden Fleece Quest' });
 
@@ -11,7 +21,7 @@ test('App renders the title as the level 1 heading', () => {
 });
 
 test('App renders only one title when rendered a second time in the same file', () => {
-  render(<App />);
+  renderApp();
 
   const headings = screen.getAllByRole('heading', { level: 1 });
 

@@ -1,0 +1,24 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA c4f9c42; command: bash tests/e2e/run-checker-composed.sh success
+workspace: /tmp/tmp.Etoq77TPFY
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.Etoq77TPFY
+
+added 2 packages in 7s
+supplied checker against: http://127.0.0.1:15173/?boardId=reference (hint mode success)
+playwright: Version 1.61.0
+chromium: 149.0.7827.55
+  ok   browser: New game shows (0,0)
+  ok   browser: East renders (1,0), five moves, score 0
+  ok   browser: South shows ILLEGAL_ACTION with a request ID (ILLEGAL_ACTION: Move rejected; confirmed state is unchanged. (request req-1a20342159b8))
+  ok   browser: display unchanged after the rejected South
+  ok   browser: independent GET unchanged after the rejected South
+  ok   browser: hint source model (The seer (model) says east: Simulated model: east moves you closer to the treasure.)
+  ok   browser: hint did not move the player
+  ok   browser: East, South, South: won with score 10 at (2,2)
+  ok   browser: subsequent GET agrees: won, score 10
+  ok   browser: Load session shows the same confirmed state
+PASS browser checks
+checker exit code: 0
+log kept: /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/evidence/supplied-checker-success-20261129T053608Z.txt
+stopped; logs kept in /tmp/tmp.Etoq77TPFY
+EXIT=0

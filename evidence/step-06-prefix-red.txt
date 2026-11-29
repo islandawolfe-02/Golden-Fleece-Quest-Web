@@ -1,0 +1,82 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA de0a9a8; command: bash scripts/run-unit-tests.sh
+  "message": "The server sent an answer the game does not understand.",
+  "status": 0,
+  "code": "HTTP_ERROR",
+  "requestId": null,
+  "retryAfterSeconds": null,
+  "name": "ApiRequestError",
+}
+
+[36m [2m❯[22m tests/unit/moveHooksFixes.test.tsx:[2m152:42[22m[39m
+    [90m150|[39m     const cancelled = Object.assign(new Error('aborted'), { name: 'Abo…
+    [90m151|[39m
+    [90m152|[39m     [34mexpect[39m([34masApiRequestError[39m(cancelled))[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m   |[39m                                          [31m^[39m
+    [90m153|[39m   })[33m;[39m
+    [90m154|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/moveHooksFixes.test.tsx[2m > [22mcancelled requests[2m > [22mgetSession passes the abort signal to fetch
+[31m[1mAssertionError[22m: expected undefined to be AbortSignal { aborted: false } // Object.is equality[39m
+
+[32m- Expected:[39m
+AbortSignal {
+  Symbol(kEvents): Map {},
+  Symbol(events.maxEventTargetListeners): 0,
+  Symbol(events.maxEventTargetListenersWarned): false,
+  Symbol(kHandlers): Map {},
+  Symbol(kAborted): false,
+  Symbol(kReason): undefined,
+  Symbol(kComposite): false,
+}
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m tests/unit/moveHooksFixes.test.tsx:[2m161:43[22m[39m
+    [90m159|[39m     [35mawait[39m [34mgetSession[39m([33mSESSION_ID[39m[33m,[39m fake[33m.[39mfetch[33m,[39m controller[33m.[39msignal)[33m;[39m
+    [90m160|[39m
+    [90m161|[39m     [34mexpect[39m(fake[33m.[39mrequests[[34m0[39m][33m?.[39minit[33m.[39msignal)[33m.[39m[34mtoBe[39m(controller[33m.[39msignal)[33m;[39m
+    [90m   |[39m                                           [31m^[39m
+    [90m162|[39m   })[33m;[39m
+    [90m163|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Errors [49m[22m[31m⎯⎯⎯⎯⎯⎯[39m
+[31m[1m
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.[22m[39m
+
+[31m⎯⎯⎯⎯[39m[1m[41m Unhandled Rejection [49m[22m[31m⎯⎯⎯⎯⎯[39m
+[31m[1mApiRequestError[22m: The server could not be reached. The result of your last action is unknown.[39m
+[36m [2m❯[22m rethrowAbortOrNetworkError src/api/client.ts:[2m69:9[22m[39m
+    [90m 67|[39m   }
+    [90m 68|[39m   // No usable answer: for a move the outcome is unknown, so the UI mu…
+    [90m 69|[39m   throw new ApiRequestError(NO_STATUS, NETWORK_ERROR_CODE, NETWORK_ERR…
+    [90m   |[39m         [31m^[39m
+    [90m 70|[39m }
+    [90m 71|[39m
+[90m [2m❯[22m request src/api/client.ts:[2m82:5[22m[39m
+[90m [2m❯[22m runNextTicks node:internal/process/task_queues:[2m64:5[22m[39m
+[90m [2m❯[22m process.processTimers node:internal/timers:[2m518:9[22m[39m
+[90m [2m❯[22m getSession src/api/sessionApi.ts:[2m52:21[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ status: 0, code: 'NETWORK_ERROR', requestId: null, retryAfterSeconds: null }[39m
+[31mThis error originated in "[1mtests/unit/moveHooksFixes.test.tsx[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe last test to run before this error was "[1ma replayed move whose refetch fails is a success with a refresh notice and no ETag[22m". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.[39m
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[31m9 failed[39m[22m[2m | [22m[1m[32m52 passed[39m[22m[90m (61)[39m
+[2m     Errors [22m [1m[31m1 error[39m[22m
+[2m   Start at [22m 05:21:03
+[2m   Duration [22m 5.61s[2m (environment 43%, tests 39%, setup 10%, transform 5%, import 2%)[22m
+
+npm test exit code: 1
+EXIT=1

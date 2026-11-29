@@ -1,21 +1,22 @@
-// One move at a time. Each click makes its own Idempotency-Key; Try again re-sends the same one (ADR-0007).
-import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import { useRef } from 'react';
+// One move at a time. Each click makes its own Idempotency-Key; Try again re-sends the same one only when the
+// result of the first try is unknown (ADR-0007).
+import { useMutation, useQueryClient, type UseMutationResult } from '@tanstack/react-query';
+import { useRef, useState, type MutableRefObject } from 'react';
 import { ApiRequestError, asApiRequestError } from '../api/errors';
-import { sessionKey } from '../api/queryKeys';
-import { getSession, sendMove, type Direction, type MoveResult } from '../api/sessionApi';
-import type { SessionSnapshot } from '../api/types';
-import type { BusyControl } from './useBusy';
+import type { Direction, MoveResult } from '../api/sessionApi';
+import { newIdempotencyKey } from './idempotencyKey';
+import {
+  isResultUnknown,
+  keepMoveResult,
+  latestEtag,
+  recoverFromMoveError,
+  sendGuardedMove,
+  type MoveRequest,
+} from './moveSupport';
+import { useEndBusyWhenSettled, type BusyControl } from './useBusy';
 
-const STALE_VERSION_STATUS = 412;
 // Errors that mean the app itself sent a bad request (plan 3.4): one key per click, so these should never happen.
 const BUG_CODES = ['IDEMPOTENCY_KEY_REUSED', 'INVALID_REQUEST', 'PAYLOAD_TOO_LARGE'];
-
-interface MoveRequest {
-  direction: Direction;
-  key: string;
-  failNext: boolean;
-}
 
 export interface MoveHook {
   move: (direction: Direction, failNext: boolean) => void;
@@ -24,63 +25,73 @@ export interface MoveHook {
   error: ApiRequestError | null;
   /** True when the failure was our own bug: show the sail-again notice. */
   bugNotice: boolean;
+  /** True when an accepted move could not be confirmed by a fresh read: the screen may be one move behind. */
+  refreshFailed: boolean;
 }
 
-function latestEtag(client: QueryClient, sessionId: string): string | null {
-  return client.getQueryData<SessionSnapshot>(sessionKey(sessionId))?.etag ?? null;
+/** What useMove remembers between clicks. Refs, because both are read in the same tick as the click. */
+interface Tracking {
+  /** The request Try again would re-send. Cleared whenever re-sending could repeat or contradict a move. */
+  lastRequest: MoveRequest | null;
+  /** Set synchronously, so a double click in one tick sends one move (mutation.isPending lags a render). */
+  inFlight: boolean;
 }
 
-/** Reads the session again from the server (works whether or not a screen is watching it). */
-function refetchSession(client: QueryClient, sessionId: string): Promise<SessionSnapshot> {
-  return client.fetchQuery({ queryKey: sessionKey(sessionId), queryFn: () => getSession(sessionId), staleTime: 0 });
-}
+type MoveMutation = UseMutationResult<MoveResult, Error, MoveRequest>;
 
-/** The response is the truth: it replaces the cache entry. Busy clears when this snapshot is rendered. */
-async function keepMoveResult(client: QueryClient, sessionId: string, result: MoveResult): Promise<void> {
-  client.setQueryData(sessionKey(sessionId), result.snapshot);
-  if (result.replayed) {
-    // A replayed body carries an old ETag, so read the live one before the next move.
-    await refetchSession(client, sessionId);
-  }
-}
-
-/** A 412 means another tab moved: show the live state. The rejected move is NOT replayed. Other errors change nothing. */
-async function recoverFromMoveError(client: QueryClient, sessionId: string, error: Error): Promise<void> {
-  if (error instanceof ApiRequestError && error.status === STALE_VERSION_STATUS) {
-    await refetchSession(client, sessionId);
-  }
+function useMoveMutation(
+  sessionId: string,
+  tracking: MutableRefObject<Tracking>,
+  setRefreshFailed: (failed: boolean) => void,
+): MoveMutation {
+  const client = useQueryClient();
+  return useMutation<MoveResult, Error, MoveRequest>({
+    mutationFn: (request) => sendGuardedMove(client, sessionId, request),
+    onSuccess: async (result) => {
+      tracking.current.lastRequest = null; // an accepted move is never re-sent
+      setRefreshFailed(!(await keepMoveResult(client, sessionId, result)));
+    },
+    onError: async (error) => {
+      if (!isResultUnknown(error)) {
+        tracking.current.lastRequest = null; // a definite answer: the next click is a new move with a new key
+      }
+      await recoverFromMoveError(client, sessionId, error);
+    },
+    onSettled: () => {
+      tracking.current.inFlight = false;
+    },
+  });
 }
 
 export function useMove(sessionId: string, busy: BusyControl): MoveHook {
   const client = useQueryClient();
-  const lastRequest = useRef<MoveRequest | null>(null);
-
-  const mutation = useMutation<MoveResult, Error, MoveRequest>({
-    mutationFn: (request) =>
-      sendMove(sessionId, request.direction, request.key, latestEtag(client, sessionId), request.failNext),
-    onSuccess: (result) => keepMoveResult(client, sessionId, result),
-    onError: async (error) => {
-      await recoverFromMoveError(client, sessionId, error);
-      busy.end();
-    },
-  });
+  const tracking = useRef<Tracking>({ lastRequest: null, inFlight: false });
+  const [refreshFailed, setRefreshFailed] = useState(false);
+  const mutation = useMoveMutation(sessionId, tracking, setRefreshFailed);
+  useEndBusyWhenSettled(mutation, busy.end);
 
   function send(request: MoveRequest): void {
-    lastRequest.current = request;
+    if (tracking.current.inFlight) {
+      return;
+    }
+    tracking.current.inFlight = true;
+    tracking.current.lastRequest = request;
     busy.begin();
     mutation.mutate(request);
   }
 
   const error = asApiRequestError(mutation.error);
   return {
-    move: (direction, failNext) => send({ direction, key: crypto.randomUUID(), failNext }),
+    move: (direction, failNext) =>
+      send({ direction, key: newIdempotencyKey(), failNext, etag: latestEtag(client, sessionId) }),
     tryAgain: () => {
-      if (lastRequest.current !== null) {
-        send(lastRequest.current);
+      if (tracking.current.lastRequest !== null) {
+        send(tracking.current.lastRequest);
       }
     },
     isPending: mutation.isPending,
     error,
     bugNotice: error !== null && BUG_CODES.includes(error.code),
+    refreshFailed,
   };
 }
