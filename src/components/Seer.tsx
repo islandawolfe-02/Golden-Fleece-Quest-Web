@@ -11,7 +11,7 @@ interface SeerProps {
 
 export function Seer({ advice, canAsk, onAsk }: SeerProps) {
   return (
-    <>
+    <section className="seer" aria-label="Ask the seer">
       <button
         id="hint"
         type="button"
@@ -22,11 +22,11 @@ export function Seer({ advice, canAsk, onAsk }: SeerProps) {
           }
         }}
       >
-        Hint
+        Ask the seer
       </button>
       <p id="hint-result" className={advice === null ? 'sr-empty' : 'hint'} aria-live="polite">
         {advice === null ? '' : describeAdvice(advice)}
       </p>
-    </>
+    </section>
   );
 }
