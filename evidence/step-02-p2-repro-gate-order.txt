@@ -5,7 +5,7 @@ parent SHA 193a28c; executed on work laptop (WSL, 2026-11-28); repro: lint+typec
 > vitest run
 
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m<base>/Golden-Fleece-Quest-Web[39m
 
  [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 83[2mms[22m[39m
 
@@ -21,7 +21,7 @@ exit=0
 > vitest run
 
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m<base>/Golden-Fleece-Quest-Web[39m
 
  [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 87[2mms[22m[39m
 
@@ -37,7 +37,7 @@ exit=0
 > vitest run
 
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m<base>/Golden-Fleece-Quest-Web[39m
 
  [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 97[2mms[22m[39m
 
@@ -53,7 +53,7 @@ exit=0
 > vitest run
 
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m<base>/Golden-Fleece-Quest-Web[39m
 
  [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 78[2mms[22m[39m
 
@@ -69,7 +69,7 @@ exit=0
 > vitest run
 
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m<base>/Golden-Fleece-Quest-Web[39m
 
  [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 106[2mms[22m[39m
 
@@ -85,7 +85,7 @@ exit=0
 > vitest run
 
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m<base>/Golden-Fleece-Quest-Web[39m
 
  [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 103[2mms[22m[39m
 

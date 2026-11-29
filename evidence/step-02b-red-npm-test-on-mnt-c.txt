@@ -1,7 +1,7 @@
 executed on work laptop (WSL, 2026-11-29), parent SHA fb0b36e. RED: npm test directly on /mnt/c
 
 [31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Error [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
-[31m[1mError[22m: [vitest-pool]: Failed to start threads worker for test files /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/unit/App.test.tsx.[39m
+[31m[1mError[22m: [vitest-pool]: Failed to start threads worker for test files <base>/Golden-Fleece-Quest-Web/tests/unit/App.test.tsx.[39m
 [90m [2m❯[22m node_modules/vitest/dist/chunks/index.6pLw0FLK.js:[2m6039:94[22m[39m
 [90m [2m❯[22m Pool.schedule node_modules/vitest/dist/chunks/index.6pLw0FLK.js:[2m6039:5[22m[39m
 

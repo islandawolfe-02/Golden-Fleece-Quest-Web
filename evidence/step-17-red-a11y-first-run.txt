@@ -36,7 +36,7 @@ Running 9 tests using 1 worker
       46 |   });
       47 |
       48 |   test('after a refused move (the error notice is showing)', async ({ page }) => {
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:45:44
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:45:44
 
     Error Context: test-results/a11y-accessibility-axe-fin-b3ab9-al-violations-on-the-voyage/error-context.md
 
@@ -59,7 +59,7 @@ Running 9 tests using 1 worker
       54 |   });
       55 |
       56 |   test('when the voyage is won', async ({ page }) => {
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:53:44
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:53:44
 
     Error Context: test-results/a11y-accessibility-axe-fin-ffe71-he-error-notice-is-showing-/error-context.md
 
@@ -82,7 +82,7 @@ Running 9 tests using 1 worker
       64 |   });
       65 |
       66 |   test('when the voyage is lost', async ({ page }) => {
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:63:44
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:63:44
 
     Error Context: test-results/a11y-accessibility-axe-fin-150a4-ions-when-the-voyage-is-won/error-context.md
 
@@ -105,7 +105,7 @@ Running 9 tests using 1 worker
       72 |   });
       73 |
       74 |   test('on the random 7 by 7 board, in the harbour and on the voyage', async ({ page }) => {
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:71:44
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:71:44
 
     Error Context: test-results/a11y-accessibility-axe-fin-788b5-ons-when-the-voyage-is-lost/error-context.md
 
@@ -128,7 +128,7 @@ Running 9 tests using 1 worker
       84 |   });
       85 | });
       86 |
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:83:44
+        at <base>/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:83:44
 
     Error Context: test-results/a11y-accessibility-axe-fin-bc406-e-harbour-and-on-the-voyage/error-context.md
 

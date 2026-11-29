@@ -6,7 +6,7 @@
 > vitest run
 
 
- RUN  v5.1.2 /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web
+ RUN  v5.1.2 <base>/Golden-Fleece-Quest-Web
 
  ✓ tests/unit/App.test.tsx (2 tests) 82ms
 

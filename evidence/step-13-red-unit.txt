@@ -1,6 +1,6 @@
 executed on work laptop (WSL, 2026-11-29); parent SHA 98725a8 (main after step 12); step 13 RED (tests only)
 tested commit: 98725a81881e13e792933840517f8dde9ea11758 (dirty: uncommitted changes are included)
-temp dir: /home/bp-173lq/unit-tests.jpjOcH
+temp dir: /home/<wsl-user>/unit-tests.jpjOcH
 npm WARN EBADENGINE Unsupported engine {
 npm WARN EBADENGINE   package: 'jsdom@31.0.1',
 npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
@@ -18,7 +18,7 @@ added 239 packages in 6s
 > vitest run
 
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.jpjOcH[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/<wsl-user>/unit-tests.jpjOcH[39m
 
 [90mstderr[2m | tests/unit/moveHooks.test.tsx[2m > [22m[2museMove keys[2m > [22m[2ma 422 sets a bug notice and the next click gets a new key
 [22m[39mApp bug: the server refused our request. IDEMPOTENCY_KEY_REUSED req-1
@@ -90,7 +90,7 @@ added 239 packages in 6s
 [41m[1m FAIL [22m[49m tests/unit/motion.test.tsx[2m [ tests/unit/motion.test.tsx ][22m
 [31m[1mError[22m: Failed to resolve import "../../src/motion/MotionRoot" from "tests/unit/motion.test.tsx". Does the file exist?[39m
   Plugin: [35mvite:import-analysis[39m
-  File: [36m/home/bp-173lq/unit-tests.jpjOcH/tests/unit/motion.test.tsx[39m:7:27
+  File: [36m/home/<wsl-user>/unit-tests.jpjOcH/tests/unit/motion.test.tsx[39m:7:27
 [33m  5  |  import { useContext } from "react";
   6  |  import { afterEach, beforeEach, describe, expect, test } from "vitest";
   7  |  import { MotionRoot } from "../../src/motion/MotionRoot";

@@ -1,6 +1,6 @@
 executed on work laptop (WSL, 2026-11-29); parent SHA cc6900b; step 14 RED (row 14 tests, no code yet; pre-fix d55a37b committed); command: bash scripts/run-unit-tests.sh
 tested commit: d55a37b6788b0c26ea0180e1cedd9b774738f547 (dirty: uncommitted changes are included)
-temp dir: /home/bp-173lq/unit-tests.Y8lG05
+temp dir: /home/<wsl-user>/unit-tests.Y8lG05
 npm WARN EBADENGINE Unsupported engine {
 npm WARN EBADENGINE   package: 'jsdom@31.0.1',
 npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
@@ -18,7 +18,7 @@ added 239 packages in 6s
 > vitest run
 
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.Y8lG05[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/<wsl-user>/unit-tests.Y8lG05[39m
 
  [31m❯[39m tests/unit/rocksBumpAndWin.test.tsx [2m([22m[2m0 test[22m[2m)[22m
 [90mstderr[2m | tests/unit/moveHooks.test.tsx[2m > [22m[2museMove keys[2m > [22m[2ma 422 sets a bug notice and the next click gets a new key
@@ -119,7 +119,7 @@ added 239 packages in 6s
 [41m[1m FAIL [22m[49m tests/unit/rocksBumpAndWin.test.tsx[2m [ tests/unit/rocksBumpAndWin.test.tsx ][22m
 [31m[1mError[22m: Failed to resolve import "../../src/motion/bump" from "tests/unit/rocksBumpAndWin.test.tsx". Does the file exist?[39m
   Plugin: [35mvite:import-analysis[39m
-  File: [36m/home/bp-173lq/unit-tests.Y8lG05/tests/unit/rocksBumpAndWin.test.tsx[39m:13:0
+  File: [36m/home/<wsl-user>/unit-tests.Y8lG05/tests/unit/rocksBumpAndWin.test.tsx[39m:13:0
 [33m  11 |  const __vi_import_5__ = await import("../../src/components/SeaChart");
   12 |  const __vi_import_6__ = await import("../../src/game/queryClient");
   13 |  const __vi_import_7__ = await import("../../src/motion/bump");

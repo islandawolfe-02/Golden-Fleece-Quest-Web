@@ -13,7 +13,7 @@ added 221 packages in 3s
 > vitest run
 
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.R4i5yA[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/<wsl-user>/unit-tests.R4i5yA[39m
 
  [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
  [32m✓[39m tests/unit/client.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 15[2mms[22m[39m
@@ -32,7 +32,7 @@ exit: 0
 > eslint .
 
 
-/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/unit/parse.test.ts
+<base>/Golden-Fleece-Quest-Web/tests/unit/parse.test.ts
   33:20  error  '_board' is assigned a value but never used  @typescript-eslint/no-unused-vars
   41:20  error  '_state' is assigned a value but never used  @typescript-eslint/no-unused-vars
 

@@ -4,7 +4,7 @@ node:internal/modules/esm/resolve:275
     throw new ERR_MODULE_NOT_FOUND(
           ^
 
-Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs' imported from /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/[eval1]
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<base>/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs' imported from <base>/Golden-Fleece-Quest-Web/[eval1]
     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
     at moduleResolve (node:internal/modules/esm/resolve:861:10)
     at defaultResolve (node:internal/modules/esm/resolve:985:11)
@@ -13,7 +13,7 @@ Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/mnt/c/Offline_Codes/Repositor
     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:310:38)
     at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
   code: 'ERR_MODULE_NOT_FOUND',
-  url: 'file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs'
+  url: 'file://<base>/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs'
 }
 
 Node.js v22.22.1

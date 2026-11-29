@@ -4,16 +4,16 @@ executed on work laptop (WSL, 2026-11-29); parent SHA df17e38; command: npm run 
 > eslint .
 
 
-/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/src/App.tsx
+<base>/Golden-Fleece-Quest-Web/src/App.tsx
   17:8  error  Function 'App' has a complexity of 9. Maximum allowed is 8  complexity
 
-/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/src/game/useGame.ts
+<base>/Golden-Fleece-Quest-Web/src/game/useGame.ts
   34:8  error  Function 'useGame' has too many lines (47). Maximum allowed is 40  max-lines-per-function
 
-/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/src/game/useMove.ts
+<base>/Golden-Fleece-Quest-Web/src/game/useMove.ts
   80:8  error  Function 'useMove' has too many lines (44). Maximum allowed is 40  max-lines-per-function
 
-/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/src/game/useOpenSession.ts
+<base>/Golden-Fleece-Quest-Web/src/game/useOpenSession.ts
   23:8  error  Function 'useOpenSession' has too many lines (44). Maximum allowed is 40  max-lines-per-function
 
 ✖ 4 problems (4 errors, 0 warnings)

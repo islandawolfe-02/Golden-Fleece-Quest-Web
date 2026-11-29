@@ -2,7 +2,7 @@ executed on work laptop (WSL, 2026-11-29), parent SHA fb0b36e, working tree unco
 === run 1
 
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.0t5kBk[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/<wsl-user>/unit-tests.0t5kBk[39m
 
  [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 85[2mms[22m[39m
 
@@ -16,7 +16,7 @@ run 1 exit: 0 seconds: 8.175310906
 === run 2
 
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.T2xQuH[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/<wsl-user>/unit-tests.T2xQuH[39m
 
  [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 93[2mms[22m[39m
 
@@ -30,7 +30,7 @@ run 2 exit: 0 seconds: 7.085722991
 === run 3
 
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.cF5HRK[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/<wsl-user>/unit-tests.cF5HRK[39m
 
  [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 95[2mms[22m[39m
 

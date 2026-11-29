@@ -36,11 +36,11 @@ Call log:
 [2m      - retrying click action[22m
 [2m        - waiting 500ms[22m
 
-    at click (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs:117:14)
-    at sail (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs:135:11)
-    at async captureBoard (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs:169:3)
-    at async main (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs:204:5)
-    at async file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs:213:16 {
+    at click (<base>/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs:117:14)
+    at sail (<base>/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs:135:11)
+    at async captureBoard (<base>/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs:169:3)
+    at async main (<base>/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs:204:5)
+    at async file://<base>/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs:213:16 {
   log: [
     `  - waiting for locator('[data-direction="south"]')`,
     '    - locator resolved to <button type="button" aria-disabled="true" data-direction="south" aria-keyshortcuts="ArrowDown">South</button>',

@@ -23,7 +23,7 @@ Running 1 test using 1 worker
       146 |     const stored = await storedSession(request, sessionId);
       147 |     expect(stored.state.position).toEqual({ x: 0, y: 0 });
       148 |     expect(stored.state.movesRemaining).toBe(6);
-        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:145:52
+        at <base>/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:145:52
 
     Error Context: test-results/game-criterion-5-the-brows-61f2e-e-stored-state-is-unchanged/error-context.md
 

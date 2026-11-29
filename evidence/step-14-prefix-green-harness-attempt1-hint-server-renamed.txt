@@ -4,7 +4,7 @@ OK   composed-up check-ports exits 1 when a port is busy
 OK   composed-up names the busy port in its message
 OK   composed-up check-ports exits 0 when the ports are free
 FAIL composed-up start succeeds on spare ports
-Missing /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Services/hint-server/server.mjs. Build the services repo first (its scripts/run-local.sh builds it).
+Missing <base>/Golden-Fleece-Quest-Services/hint-server/server.mjs. Build the services repo first (its scripts/run-local.sh builds it).
 OK   run-supplied-checker exits non-zero when the checker exits 1 even after a PASS line
 OK   run-supplied-checker exits 0 when the checker exits 0
 OK   run-supplied-checker accepts a relative CHECKER_STUB

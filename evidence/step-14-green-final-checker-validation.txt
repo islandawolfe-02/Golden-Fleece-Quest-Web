@@ -19,6 +19,6 @@ chromium: 149.0.7827.55
   ok   browser: Load session shows the same confirmed state
 PASS browser checks
 checker exit code: 0
-log kept: /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/evidence/supplied-checker-validation-20261129T110526Z.txt
+log kept: <base>/Golden-Fleece-Quest-Web/evidence/supplied-checker-validation-20261129T110526Z.txt
 stopped; logs kept in /tmp/tmp.kG3gnTS1aD
 exit code: 0

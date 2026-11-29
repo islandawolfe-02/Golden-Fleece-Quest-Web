@@ -13,14 +13,14 @@ page.waitForSelector: Timeout 30000ms exceeded.
 Call log:
 [2m  - waiting for locator('.cell') to be visible[22m
 
-    at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:30:14 {
+    at <base>/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:30:14 {
   log: [ "  - waiting for locator('.cell') to be visible" ],
   name: 'TimeoutError'
 }
 
 Node.js v22.22.1
 checker exit code: 1
-log kept: /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/evidence/supplied-checker-success-20261128T184255Z.txt
+log kept: <base>/Golden-Fleece-Quest-Web/evidence/supplied-checker-success-20261128T184255Z.txt
 
 real	0m40.294s
 user	0m3.660s

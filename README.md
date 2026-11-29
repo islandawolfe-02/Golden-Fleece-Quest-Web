@@ -43,3 +43,9 @@ CI builds, tests, scans and pushes the harbour image. **CI never deploys** and t
   `rollback.yml`) use `environment: release`, so GitHub waits for his approval. They also share the `release-tag`
   concurrency group, check the image and both platforms before retagging, and refuse to overwrite an existing `vX.Y.Z` tag.
   Nothing here touches GitHub from the work laptop.
+
+## Evidence redaction
+
+Evidence redacted 2026-11-29: local user names and the local folder path replaced with placeholders; nothing else changed.
+`scripts/check-no-local-identity.sh` (run by `check-repo-hygiene.sh` and by CI) fails if a tracked text file carries a user path or a
+build-tool name again. The PNG screenshots are not text and were not scanned.

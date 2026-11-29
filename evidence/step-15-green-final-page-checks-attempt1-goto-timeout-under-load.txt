@@ -19,8 +19,8 @@ page.goto: Timeout 30000ms exceeded.
 Call log:
 [2m  - navigating to "http://127.0.0.1:15173/?boardId=reference", waiting until "load"[22m
 
-    at layoutChecks (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/own/page-checks.mjs:172:14)
-    at async file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Web/browser-checks/own/page-checks.mjs:297:7 {
+    at layoutChecks (<base>/Golden-Fleece-Quest-Web/browser-checks/own/page-checks.mjs:172:14)
+    at async file://<base>/Golden-Fleece-Quest-Web/browser-checks/own/page-checks.mjs:297:7 {
   log: [
     '  - navigating to "http://127.0.0.1:15173/?boardId=reference", waiting until "load"'
   ],

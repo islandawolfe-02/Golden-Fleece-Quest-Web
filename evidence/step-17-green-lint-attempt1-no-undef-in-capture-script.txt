@@ -5,7 +5,7 @@ command: npm run lint
 > eslint .
 
 
-/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs
+<base>/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs
   128:16  error  'document' is not defined  no-undef
   129:26  error  'fetch' is not defined     no-undef
   188:67  error  'URL' is not defined       no-undef

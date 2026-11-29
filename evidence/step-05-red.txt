@@ -1,6 +1,6 @@
 executed on work laptop (WSL, 2026-11-29), parent SHA 8e8d572 (pre-fix commit 2a3dc84 on the branch), step-5 tests written, src/game missing
 tested commit: 2a3dc8496f272ea37e4c0ae2a17c13735d8de497 (dirty: uncommitted changes are included)
-temp dir: /home/bp-173lq/unit-tests.ghCVMY
+temp dir: /home/<wsl-user>/unit-tests.ghCVMY
 npm WARN EBADENGINE Unsupported engine {
 npm WARN EBADENGINE   package: 'jsdom@31.0.1',
 npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
@@ -18,7 +18,7 @@ added 223 packages in 2s
 > vitest run
 
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.ghCVMY[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/<wsl-user>/unit-tests.ghCVMY[39m
 
  [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
  [31m❯[39m tests/unit/moveHooks.test.tsx [2m([22m[2m0 test[22m[2m)[22m
@@ -32,7 +32,7 @@ added 223 packages in 2s
 [41m[1m FAIL [22m[49m tests/unit/moveHooks.test.tsx[2m [ tests/unit/moveHooks.test.tsx ][22m
 [31m[1mError[22m: Failed to resolve import "../../src/game/useMove" from "tests/unit/moveHooks.test.tsx". Does the file exist?[39m
   Plugin: [35mvite:import-analysis[39m
-  File: [36m/home/bp-173lq/unit-tests.ghCVMY/tests/unit/moveHooks.test.tsx[39m:6:24
+  File: [36m/home/<wsl-user>/unit-tests.ghCVMY/tests/unit/moveHooks.test.tsx[39m:6:24
 [33m  2  |  import { afterEach, describe, expect, test, vi } from "vitest";
   3  |  import { sessionKey } from "../../src/api/queryKeys";
   4  |  import { useMove } from "../../src/game/useMove";
@@ -52,7 +52,7 @@ added 223 packages in 2s
 [41m[1m FAIL [22m[49m tests/unit/queryClientAndBusy.test.tsx[2m [ tests/unit/queryClientAndBusy.test.tsx ][22m
 [31m[1mError[22m: Failed to resolve import "../../src/game/queryClient" from "tests/unit/queryClientAndBusy.test.tsx". Does the file exist?[39m
   Plugin: [35mvite:import-analysis[39m
-  File: [36m/home/bp-173lq/unit-tests.ghCVMY/tests/unit/queryClientAndBusy.test.tsx[39m:4:52
+  File: [36m/home/<wsl-user>/unit-tests.ghCVMY/tests/unit/queryClientAndBusy.test.tsx[39m:4:52
 [33m  2  |  import { describe, expect, test } from "vitest";
   3  |  import { ApiRequestError } from "../../src/api/errors";
   4  |  import { createQueryClient, shouldRetryQuery } from "../../src/game/queryClient";
