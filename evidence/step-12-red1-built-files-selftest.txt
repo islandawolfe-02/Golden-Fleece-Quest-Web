@@ -1,0 +1,13 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 02678c9 (main after step 11); step 12 RED 1 (tests only, no theme files yet)
+FAIL a clean dist passes (expected exit 0, got 127)
+FAIL an inline script fails (expected exit 1, got 127)
+FAIL an inline style tag fails (expected exit 1, got 127)
+FAIL an inline style attribute fails (expected exit 1, got 127)
+FAIL an inline event handler fails (expected exit 1, got 127)
+FAIL an absolute API URL fails (expected exit 1, got 127)
+FAIL an http:// link fails (expected exit 1, got 127)
+FAIL a font from another host fails (expected exit 1, got 127)
+FAIL a protocol-relative font fails (expected exit 1, got 127)
+FAIL a font from our own origin passes (expected exit 0, got 127)
+FAIL a missing folder is a setup problem (exit 2) (expected exit 2, got 127)
+FAILED 11

@@ -43,7 +43,10 @@ export function useArrowKeys(canMove: boolean, onMove: (direction: Direction) =>
       // The page scrolls with the arrow keys, so only a key that really sails is taken from it.
       if (direction !== null && canMove) {
         event.preventDefault();
-        onMove(direction);
+        // A held key sends repeat events: one press is one move, or one long press could spend the whole budget.
+        if (!event.repeat) {
+          onMove(direction);
+        }
       }
     }
     window.addEventListener('keydown', onKeyDown);

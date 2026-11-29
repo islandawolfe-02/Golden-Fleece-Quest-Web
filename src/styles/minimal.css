@@ -1,9 +1,0 @@
-/* Step 6 only: just enough that every cell and button is visible and can be clicked. The real look is step 12. */
-.chart-row { display: flex; }
-.cell { width: 2.5rem; height: 2.5rem; border: 1px solid currentColor; box-sizing: border-box; font-size: 0.7rem; }
-.cell.wall { background: repeating-linear-gradient(45deg, #666, #666 4px, #999 4px, #999 8px); }
-.cell.player { font-weight: bold; }
-/* A button that cannot be used right now (aria-disabled keeps keyboard focus on it, unlike disabled). */
-button[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
-/* Live regions stay mounted while empty; this keeps them out of sight without removing them from the page. */
-.sr-empty { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

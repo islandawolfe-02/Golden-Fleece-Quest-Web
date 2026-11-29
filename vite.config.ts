@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
@@ -9,7 +10,7 @@ const DEV_SERVER_HOST = '127.0.0.1';
 
 // One config for the dev server, the build and the tests.
 export default defineConfig(({ mode }) => ({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   server: {
     host: DEV_SERVER_HOST,
     // The page and the API share one origin, as behind the NGINX edge: the checker fetches /api/... from the page.

@@ -1,0 +1,288 @@
+/* The look: one dark theme (wine-dark sea, one gold accent). Plain CSS over the Tailwind tokens, in this one file,
+   so the page needs no inline style (the CSP says style-src 'self'). Colour is never the only signal: rocks have a
+   hatch and an icon, treasures a glyph, errors an icon and words. Works from 320 px wide up. */
+:root {
+  color-scheme: dark;
+  /* 44 px at the browser's default size: the smallest touch target (WCAG 2.2, target size). */
+  --touch-target: 2.75rem;
+  /* The chart cell: as big as fits, so the chart stays the hero. The 3.5rem takes off the page padding, the frame and
+     the scrollbar, so 7 cells never overflow a 320 px screen (the smallest size, 2.25rem, still fits). */
+  --cell-size: clamp(2.25rem, calc((100vw - 3.5rem) / 7), 4.5rem);
+}
+
+html {
+  background: var(--color-wine-dark);
+}
+
+body {
+  margin: 0;
+  background: var(--color-wine-dark);
+  color: var(--color-sea-foam);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.9375rem; /* 31 px, the type scale's fifth step */
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 48rem) {
+  h1 {
+    font-size: 2.4375rem; /* 39 px */
+  }
+}
+
+/* The keyboard focus ring: a 3 px gold outline with a 2 px wine-dark ring inside it, so it shows on every surface
+   (on a gold button the dark ring is what makes the gold outline stand out). */
+:focus-visible {
+  outline: 3px solid var(--color-fleece-gold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-wine-dark);
+}
+
+/* Layout: the chart first and large, the quiet column beside it (below it on a narrow screen). */
+.play {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.side {
+  display: flex;
+  flex: 1 1 18rem;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.side p,
+.side ul,
+.side dl {
+  margin: 0;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.controls label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* The chart. */
+.board {
+  padding: 0.5rem;
+  border: 2px solid var(--color-rock-slate);
+  border-radius: 0.5rem;
+  background: var(--color-deep-tide);
+}
+
+.chart-row {
+  display: flex;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  box-sizing: border-box;
+  place-items: center;
+  border: 1px solid rgb(238 242 236 / 25%); /* foam gridlines, quiet */
+  background: var(--color-deep-tide);
+  color: var(--color-sea-foam);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.cell[data-kind="treasure"] {
+  color: var(--color-fleece-gold);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* The exit has a dashed frame as well as its word, so it is not told apart by colour. */
+.cell[data-kind="exit"] {
+  border: 2px dashed var(--color-sea-foam);
+}
+
+/* The Clashing Rocks: slate fill, a hatch and a dark icon. The icon is drawn by CSS, so the cell's text stays empty. */
+.cell.wall {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-rock-slate) 0 5px,
+    color-mix(in srgb, var(--color-rock-slate) 80%, var(--color-wine-dark)) 5px 10px
+  );
+}
+
+.cell.wall::after {
+  content: "\25B2"; /* a rock peak, dark on the slate (foam on this slate is only 2.9:1) */
+  color: var(--color-wine-dark);
+  font-size: 1.125rem;
+}
+
+/* The Argo: the one gold object on the chart. */
+.argo {
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.75rem;
+  background: var(--color-fleece-gold);
+  color: var(--color-wine-dark);
+  font-weight: 700;
+}
+
+/* Controls. */
+button {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-rock-slate);
+  border-radius: 0.5rem;
+  background: var(--color-deep-tide);
+  color: var(--color-sea-foam);
+  cursor: pointer;
+  font: inherit;
+}
+
+button:hover {
+  border-color: var(--color-fleece-gold);
+}
+
+/* The one primary action. */
+#new-game {
+  border-color: var(--color-fleece-gold);
+  background: var(--color-fleece-gold);
+  color: var(--color-wine-dark);
+  font-weight: 700;
+}
+
+/* A button that cannot be used right now (aria-disabled keeps keyboard focus on it, unlike disabled). */
+button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input#session-id {
+  box-sizing: border-box;
+  width: min(100%, 24rem);
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-rock-slate);
+  border-radius: 0.5rem;
+  background: var(--color-wine-dark);
+  color: var(--color-sea-foam);
+  font: inherit;
+}
+
+/* The compass rose: north above, west and east beside, south below (the DOM order stays north, west, east, south). */
+.moves {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 0.5rem;
+  justify-content: start;
+}
+
+.moves [data-direction="north"] { grid-column: 2; grid-row: 1; }
+.moves [data-direction="west"] { grid-column: 1; grid-row: 2; }
+.moves [data-direction="east"] { grid-column: 3; grid-row: 2; }
+.moves [data-direction="south"] { grid-column: 2; grid-row: 3; }
+
+.keys-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-rock-slate);
+  font-size: 0.875rem;
+}
+
+summary {
+  display: flex;
+  min-height: var(--touch-target);
+  align-items: center;
+  cursor: pointer;
+}
+
+.fail {
+  display: flex;
+  min-height: var(--touch-target);
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#fail-next {
+  flex: none; /* a narrow screen must not squeeze the box */
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: var(--color-fleece-gold);
+}
+
+/* Readouts and messages. */
+dl.state {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+}
+
+dl.state dt {
+  color: var(--color-rock-slate);
+  font-size: 0.875rem;
+}
+
+dl.state dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.busy,
+.status-line {
+  color: var(--color-sea-foam);
+}
+
+.hint {
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--color-fleece-gold);
+}
+
+/* An error: storm-signal words with a frame and an icon, so colour is not the only sign. */
+.error {
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-storm-signal);
+  border-radius: 0.5rem;
+  color: var(--color-storm-signal);
+}
+
+.error::before {
+  content: "\26A0\FE0E  ";
+}
+
+/* Live regions stay mounted while empty; this keeps them out of sight without removing them from the page. */
+.sr-empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

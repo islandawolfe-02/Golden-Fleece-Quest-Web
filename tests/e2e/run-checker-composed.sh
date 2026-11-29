@@ -44,4 +44,9 @@ for _ in $(seq 1 30); do
 done
 curl -fs "http://127.0.0.1:$web_port/" >/dev/null || { echo "Vite did not answer:"; cat "$workspace/web.log"; exit 2; }
 
+# Own page checks (layout, focus ring, motion) run instead of the supplied checker when PAGE_CHECK_SCRIPT names a file.
+if [ -n "${PAGE_CHECK_SCRIPT:-}" ]; then
+  node "$PAGE_CHECK_SCRIPT" "http://127.0.0.1:$web_port/?boardId=reference" "$mode"
+  exit $?
+fi
 bash scripts/run-supplied-checker.sh "http://127.0.0.1:$web_port/?boardId=reference" "$mode"

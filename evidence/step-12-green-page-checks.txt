@@ -1,0 +1,22 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 02678c9; step 12 own page checks (GREEN)
+workspace: /tmp/tmp.f7NmR582RQ
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.f7NmR582RQ
+  ok   page: 320 px wide: the harbour has no sideways scroll
+  ok   page: 320 px wide: the voyage has no sideways scroll
+  ok   page: 320 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 320 px wide: the rock cell has its icon drawn by CSS (text stays empty)
+  ok   page: 320 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 320 px wide: the focus ring has a 2 px wine-dark inner ring
+  ok   page: 320 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 320 px wide: no console errors (none)
+  ok   page: 1280 px wide: the harbour has no sideways scroll
+  ok   page: 1280 px wide: the voyage has no sideways scroll
+  ok   page: 1280 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 1280 px wide: the rock cell has its icon drawn by CSS (text stays empty)
+  ok   page: 1280 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 1280 px wide: the focus ring has a 2 px wine-dark inner ring
+  ok   page: 1280 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 1280 px wide: no console errors (none)
+PASS page checks
+stopped; logs kept in /tmp/tmp.f7NmR582RQ

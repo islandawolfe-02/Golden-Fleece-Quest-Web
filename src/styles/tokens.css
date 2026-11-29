@@ -1,0 +1,10 @@
+/* The colour tokens (Tailwind v4 @theme: each one becomes a --color-* variable). The same hex values are in
+   tokens.ts, and tests/unit/theme.test.ts fails if the two files disagree or a pair misses its contrast target. */
+@theme {
+  --color-wine-dark: #26183A; /* page background */
+  --color-deep-tide: #3A2756; /* the chart's water and raised surfaces */
+  --color-fleece-gold: #E6B530; /* the one accent: the Argo, focus rings, the primary action */
+  --color-sea-foam: #EEF2EC; /* text and gridlines */
+  --color-rock-slate: #8E8A9E; /* the Clashing Rocks, always with a hatch and an icon */
+  --color-storm-signal: #F07A6A; /* errors only, always with an icon and text */
+}

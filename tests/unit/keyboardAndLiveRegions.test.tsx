@@ -164,7 +164,9 @@ describe('the polite status line and the log say the same words', () => {
 
 describe('Tab order and focus', () => {
   test('the first Tab stops are the compass, then the seer, then the session controls', async () => {
-    renderApp([]);
+    // Once a voyage is open (in the harbour the controls come first: tests/unit/step12Prefix.test.tsx).
+    await startVoyage([]);
+    element('[data-direction="north"]').blur();
     const user = userEvent.setup();
     const stops: string[] = [];
 
