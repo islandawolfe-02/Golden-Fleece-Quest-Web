@@ -6,6 +6,7 @@ import type { GameState, HintAdvice } from '../api/types';
 import type { BumpCue } from '../motion/bump';
 import { describeOpened } from './announce';
 import type { BusyControl } from './useBusy';
+import { useCelebration } from '../motion/useCelebration';
 import { useMove, type MoveHook } from './useMove';
 import { useRetryWait } from './useRetryWait';
 import { useSeer, type SeerResult } from './useSeer';
@@ -92,7 +93,7 @@ export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRe
   const [openedText, setOpenedText] = useState('');
   const [failNext, setFailNext] = useState(false);
   const [compassFocusTick, setCompassFocusTick] = useState(0);
-  const move = useMove(sessionId, busy);
+  const move = useMove(sessionId, busy, { onWon: useCelebration() });
   const seer = useSeer(sessionId, busy);
   const error = errorOf(actor, openError, move, seer);
   // The wait follows the errors themselves, not the one on screen: New game cannot shorten a 429 wait.

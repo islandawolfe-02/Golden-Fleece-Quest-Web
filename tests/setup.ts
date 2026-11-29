@@ -9,4 +9,4 @@ afterEach(() => {
 
 // jsdom has no canvas, and any test that wins a game would start the real confetti animation and fail later with an
 // uncaught error. Every test file gets a library that draws nothing; tests that count bursts replace this again.
-vi.mock('canvas-confetti', () => ({ default: { create: () => (): null => null } }));
+vi.mock('canvas-confetti', () => ({ default: { create: () => Object.assign((): null => null, { reset: (): void => undefined }) } }));

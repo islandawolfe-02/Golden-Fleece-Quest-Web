@@ -5,11 +5,14 @@ import { useRef, useState, type MutableRefObject } from 'react';
 import { ApiRequestError, asApiRequestError } from '../api/errors';
 import type { Direction, MoveResult } from '../api/sessionApi';
 import { isAppBug } from '../copy/messages';
-import { bumpCueOf, type BumpCue } from '../motion/bump';
+import type { BumpCue } from '../motion/bump';
 import { describeMove } from './announce';
+import { makeSender, type Tracking } from './moveSender';
 import {
+  bumpFor,
   confirmedState,
   isResultUnknown,
+  isWinningMove,
   keepMoveResult,
   newMoveRequest,
   recoverFromMoveError,
@@ -43,13 +46,13 @@ export interface MoveHook {
   announcement: string;
 }
 
-/** What useMove remembers between clicks. Refs, because both are read in the same tick as the click. */
-interface Tracking {
-  /** The request Try again would re-send. Cleared whenever re-sending could repeat or contradict a move. */
-  lastRequest: MoveRequest | null;
-  /** Set synchronously, so a double click in one tick sends one move (mutation.isPending lags a render). */
-  inFlight: boolean;
+/** What a move tells the rest of the page. The default tells nobody (tests of the hook alone). */
+export interface MoveListeners {
+  /** Called once when a move accepted on this page takes the voyage to won. */
+  onWon: () => void;
 }
+
+const NO_LISTENERS: MoveListeners = { onWon: (): void => undefined };
 
 type MoveMutation = UseMutationResult<MoveResult, Error, MoveRequest>;
 
@@ -64,6 +67,7 @@ function useMoveMutation(
   sessionId: string,
   tracking: MutableRefObject<Tracking>,
   setters: MoveOutcomeSetters,
+  listeners: MoveListeners,
 ): MoveMutation {
   const client = useQueryClient();
   return useMutation<MoveResult, Error, MoveRequest>({
@@ -71,10 +75,13 @@ function useMoveMutation(
     onSuccess: async (result, request) => {
       tracking.current.lastRequest = null; // an accepted move is never re-sent
       setters.setAnnouncement(describeMove(request.direction, request.before, result.snapshot.session.state));
+      if (isWinningMove(request.before, result.snapshot.session.state)) {
+        listeners.onWon();
+      }
       setters.setRefreshFailed(!(await keepMoveResult(client, sessionId, result)));
     },
     onError: async (error, request) => {
-      setters.setBump(bumpCueOf(error, request.direction, request.key));
+      setters.setBump(bumpFor(client, sessionId, request, error));
       if (error instanceof ApiRequestError && isAppBug(error)) {
         reportAppBug(error);
       }
@@ -89,27 +96,7 @@ function useMoveMutation(
   });
 }
 
-/** Sends one request unless another is in flight. Returns true when it was sent. */
-function useSender(
-  tracking: MutableRefObject<Tracking>,
-  mutation: MoveMutation,
-  busy: BusyControl,
-  clearLastOutcome: () => void,
-): (request: MoveRequest) => boolean {
-  return (request) => {
-    if (tracking.current.inFlight) {
-      return false;
-    }
-    tracking.current.inFlight = true;
-    tracking.current.lastRequest = request;
-    clearLastOutcome(); // a new move starts clean: no refresh notice and no nudge; its own outcome sets them again
-    busy.begin();
-    mutation.mutate(request);
-    return true;
-  };
-}
-
-export function useMove(sessionId: string, busy: BusyControl): MoveHook {
+export function useMove(sessionId: string, busy: BusyControl, listeners: MoveListeners = NO_LISTENERS): MoveHook {
   const client = useQueryClient();
   const tracking = useRef<Tracking>({ lastRequest: null, inFlight: false });
   const [refreshFailed, setRefreshFailed] = useState(false);
@@ -117,9 +104,9 @@ export function useMove(sessionId: string, busy: BusyControl): MoveHook {
   const [bump, setBump] = useState<BumpCue | null>(null);
   // The ref alone does not redraw the screen, so forgetting it also bumps this counter.
   const [, setForgotten] = useState(0);
-  const mutation = useMoveMutation(sessionId, tracking, { setRefreshFailed, setAnnouncement, setBump });
+  const mutation = useMoveMutation(sessionId, tracking, { setRefreshFailed, setAnnouncement, setBump }, listeners);
   useEndBusyWhenSettled(mutation, busy.end);
-  const send = useSender(tracking, mutation, busy, () => {
+  const send = makeSender(tracking, mutation.mutate, busy, () => {
     setRefreshFailed(false);
     setBump(null);
   });

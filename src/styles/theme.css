@@ -314,3 +314,13 @@ dl.state dd {
 .bump {
   display: inline-block;
 }
+
+/* The confetti canvas (made by celebrate.ts on the first win): over the whole page, decoration only, never catches a click. */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

@@ -19,6 +19,11 @@ vi.mock('motion/react', async (importOriginal) => {
   return { ...actual, motion: { span: RecordedSpan }, useReducedMotion: () => setting.reduced };
 });
 
+// The token also has a bump wrapper (a motion.span without a layoutId); only the two glyphs matter here.
+function glyphs() {
+  return seen.filter((entry) => entry.text === 'you' || entry.text === 'Argo');
+}
+
 describe('the Argo shared element', () => {
   afterEach(() => {
     setting.reduced = false;
@@ -30,7 +35,7 @@ describe('the Argo shared element', () => {
     render(<Quay />);
     render(<ArgoToken />);
 
-    expect(seen.map((entry) => entry.layoutId)).toEqual(['argo', 'argo']);
+    expect(glyphs().map((entry) => entry.layoutId)).toEqual(['argo', 'argo']);
   });
 
   test('with reduced motion the glyphs are not shared, so nothing can morph', () => {
@@ -40,7 +45,7 @@ describe('the Argo shared element', () => {
     render(<Quay />);
     render(<ArgoToken />);
 
-    expect(seen.map((entry) => entry.layoutId)).toEqual([undefined, undefined]);
+    expect(glyphs().map((entry) => entry.layoutId)).toEqual([undefined, undefined]);
   });
 
   test('the quay glyph and the board token are both marked as the ship for the eye only', () => {

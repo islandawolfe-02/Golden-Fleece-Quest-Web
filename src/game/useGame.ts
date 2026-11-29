@@ -1,7 +1,6 @@
 // The whole game screen's state in one place: the active session, the server snapshot, busy, and the voyage actions.
 import { useState } from 'react';
 import type { Board, GameState, SessionSnapshot } from '../api/types';
-import { useCelebrateOnWin } from '../motion/useCelebrateOnWin';
 import { boardIdFromUrl } from './boardIdFromUrl';
 import { useBusy } from './useBusy';
 import { makeOpenActions } from './openActions';
@@ -42,10 +41,6 @@ function partsOf(snapshot: SessionSnapshot | null): { board: Board | null; state
   return { board: snapshot.session.board, state: snapshot.session.state };
 }
 
-function statusOf(state: GameState | null): string | null {
-  return state === null ? null : state.status;
-}
-
 /** True only for the voyage New game just made (two nulls are not a voyage). */
 function isTheNewVoyage(activeId: string | null, newVoyageId: string | null): boolean {
   return activeId !== null && activeId === newVoyageId;
@@ -69,7 +64,6 @@ export function useGame(): Game {
   const voyage = useVoyage(activeId ?? '', busy, open.error);
   const { newGame, load } = makeOpenActions(open, voyage, activeId, idText, setIdText);
   const previewBoard = usePreviewBoard(boardId);
-  useCelebrateOnWin(activeId, statusOf(state));
   return {
     // The session's own board wins; the preview only fills the chart before a voyage.
     board: board ?? previewBoard,

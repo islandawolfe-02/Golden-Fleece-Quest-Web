@@ -35,6 +35,8 @@ const PANEL_LEAVES_WITHIN_MS = 1500;
 const CONFETTI_APPEARS_WITHIN_MS = 1500;
 const QUIET_MS = 1000;
 const MINIMUM_CLASSIC_SCROLLBAR_PX = 8;
+// Longer than the panel exit (350 ms), the chart unfold (350 ms), the rock slide (250 ms + 10 x 40 ms + 350 ms) and the morph.
+const SETTLE_MS = 2500;
 let failures = 0;
 
 // The two pages. The real game is the address without boardId; the reference board is the supplied checker's.
@@ -44,8 +46,8 @@ const randomUrl = (() => {
   return address.href;
 })();
 const PAGES = [
-  { label: '3x3', url: referenceUrl, cells: 9, knownMoves: true },
-  { label: '7x7', url: randomUrl, cells: 49, knownMoves: false },
+  { label: '3x3', url: referenceUrl, cells: 9, walls: 1, knownMoves: true },
+  { label: '7x7', url: randomUrl, cells: 49, walls: 10, knownMoves: false },
 ];
 
 function check(condition, message) {
@@ -93,10 +95,13 @@ const sideways = (page) => page.evaluate(() => document.documentElement.scrollWi
 async function rockBumpAndWinChecks(page, label, reducedMotion, knownMoves) {
   const reduced = reducedMotion === 'reduce';
   const slideMark = () => page.getAttribute('.cell.wall', 'data-rock-slide');
+  await page.evaluate(() => { window.__firstRock = document.querySelector('.cell.wall'); });
   check((await slideMark()) === (reduced ? null : 'in'), `${label} ${reducedMotion}: the rocks slide in after New game only when motion is allowed`);
   await page.click('#load-session');
   await page.waitForSelector('#busy', { state: 'hidden' });
-  check((await slideMark()) === null, `${label} ${reducedMotion}: Load session never slides the rocks`);
+  // Loading the id that is already open keeps the same chart, so the same rock cells stay and nothing slides again.
+  const sameRocks = await page.evaluate(() => document.querySelector('.cell.wall') === window.__firstRock);
+  check(sameRocks, `${label} ${reducedMotion}: Load session of the open voyage does not redraw the chart, so the rocks do not slide again`);
   if (!knownMoves) return;
 
   await playMoves(page, ['east', 'south']); // (1,0), then the rock at (1,1): ILLEGAL_ACTION
@@ -113,6 +118,41 @@ async function rockBumpAndWinChecks(page, label, reducedMotion, knownMoves) {
     check(canvasSoon, `${label} full motion (control): a confetti canvas appears after the win, so the check can see one`);
   }
   await page.screenshot({ path: `${SHOTS}step-15-${label}-${reducedMotion}-won.png` });
+}
+
+// After every animation has ended, what a player sees on a voyage: every rock drawn inside the chart, the Argo on its
+// square, and nothing left of the harbour. (A first look at the 7 by 7 screenshot was taken mid-animation.)
+async function settledBoardChecks(tab, { label, walls }, reducedMotion) {
+  await tab.waitForTimeout(SETTLE_MS);
+  const seen = await tab.evaluate(() => {
+    const boardBox = document.querySelector('#board').getBoundingClientRect();
+    const inside = (box) => box.left >= boardBox.left - 1 && box.right <= boardBox.right + 1 && box.top >= boardBox.top - 1 && box.bottom <= boardBox.bottom + 1;
+    const rocks = [...document.querySelectorAll('.cell.wall')].map((cell) => {
+      const style = getComputedStyle(cell);
+      const box = cell.getBoundingClientRect();
+      return { opacity: style.opacity, hatch: style.backgroundImage.includes('gradient'), icon: getComputedStyle(cell, '::after').content.includes('▲'), inside: inside(box), size: box.width > 0 && box.height > 0 };
+    });
+    const player = document.querySelector('.cell.player');
+    const glyph = player === null ? null : player.querySelector('.argo');
+    const position = document.querySelector('[data-field="position"]').textContent;
+    const glyphBox = glyph === null ? null : glyph.getBoundingClientRect();
+    const playerBox = player === null ? null : player.getBoundingClientRect();
+    return {
+      rocks,
+      position,
+      playerAt: player === null ? null : `(${player.dataset.x},${player.dataset.y})`,
+      glyphVisible: glyph !== null && getComputedStyle(glyph).opacity === '1' && glyphBox.width > 0 && glyphBox.left >= playerBox.left - 1 && glyphBox.right <= playerBox.right + 1,
+      harbourPanels: document.querySelectorAll('.panel-harbour, .quay').length,
+      pageText: document.body.innerText,
+    };
+  });
+  const where = `${label} ${reducedMotion}, settled`;
+  const good = seen.rocks.filter((rock) => rock.opacity === '1' && rock.hatch && rock.icon && rock.inside && rock.size);
+  check(seen.rocks.length === walls && good.length === walls, `${where}: exactly ${walls} rock cells, all visible with hatch and icon inside the chart (${seen.rocks.length} found, ${good.length} drawn)`);
+  check(seen.playerAt === seen.position && seen.glyphVisible, `${where}: the Argo glyph is visible on the square the position names (${seen.position}, cell ${seen.playerAt})`);
+  const snapshot = await tab.locator('body').ariaSnapshot();
+  check(seen.harbourPanels === 0 && !/waits at the quay|Press Set sail/i.test(seen.pageText) && !/waits at the quay|Press Set sail|Harbour/i.test(snapshot), `${where}: no harbour text in the page or in the accessibility tree`);
+  await tab.screenshot({ path: `${SHOTS}step-15-${label}-${reducedMotion}-settled.png` });
 }
 
 // The layout checks at one width: no sideways scroll, 44 px targets, the rock icon, the focus ring, clean loading.
@@ -140,6 +180,7 @@ async function layoutChecks(browser, { label, url, cells }, name, size) {
   const shown = await page.locator('#board .cell').count();
   check(shown === cells, `${where}: the board shows ${cells} cells (${shown} found)`);
   check(!(await sideways(page)), `${where}: the voyage has no sideways scroll`);
+  await page.waitForTimeout(SETTLE_MS); // the voyage screenshot shows the settled board, not a frame of the animation
 
   const small = await page.evaluate((minimum) => {
     const found = [];
@@ -235,6 +276,7 @@ async function motionChecks(browser, page) {
     const panelLeft = await tab.waitForSelector('.panel-harbour', { state: 'detached', timeout: PANEL_LEAVES_WITHIN_MS }).then(() => true, () => false);
     check(panelLeft, `${label} ${reducedMotion}: the harbour panel finishes its exit and leaves (within ${PANEL_LEAVES_WITHIN_MS} ms)`);
     check((await tab.locator('.panel-voyage').count()) === 1, `${label} ${reducedMotion}: the voyage panel enters after it`);
+    await settledBoardChecks(tab, page, reducedMotion);
     const moved = transforms.filter((transform) => transform !== 'none');
     if (reducedMotion === 'reduce') {
       check(moved.length === 0, `${label} reduced motion: no transform ever runs on the chart or the Argo (${moved.join('; ') || 'none'})`);
