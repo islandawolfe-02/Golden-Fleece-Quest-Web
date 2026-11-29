@@ -16,3 +16,9 @@ export const REFERENCE_SESSION_JSON = JSON.stringify({
   },
   id: 'a1b2c3d4e5f60718293a4b5c6d7e8f90',
 });
+
+// The same session after one East move (api-endpoints.md: the position moves and one day of provisions is used).
+export const MOVED_SESSION_JSON = REFERENCE_SESSION_JSON.replace(
+  '"position":{"x":0,"y":0},"movesRemaining":6',
+  '"position":{"x":1,"y":0},"movesRemaining":5',
+);

@@ -55,9 +55,14 @@ function toApiError(response: Response, body: unknown): ApiRequestError {
   return new ApiRequestError(response.status, body.code, body.message, requestId, retryAfter);
 }
 
+/** True for the error of a cancelled fetch. By name, not instanceof: the real fetch, jsdom and undici each have their own DOMException class. */
+function isAbortError(error: unknown): boolean {
+  return typeof error === 'object' && error !== null && 'name' in error && error.name === ABORT_ERROR_NAME;
+}
+
 /** A cancelled request (AbortError) is the caller's own doing, so it passes through; anything else is a lost answer. */
 function rethrowAbortOrNetworkError(error: unknown): never {
-  if (error instanceof DOMException && error.name === ABORT_ERROR_NAME) {
+  if (isAbortError(error)) {
     throw error;
   }
   // No usable answer: for a move the outcome is unknown, so the UI must not guess.

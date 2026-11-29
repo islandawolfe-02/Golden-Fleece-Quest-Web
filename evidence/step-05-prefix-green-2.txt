@@ -1,0 +1,44 @@
+executed on work laptop (WSL, 2026-11-29), parent SHA 8e8d572, pre-fix source changed (abort check by name), tree uncommitted
+tested commit: 8e8d57294e38e58e2aae890317eb28e1ec1373cd (dirty: uncommitted changes are included)
+temp dir: /home/bp-173lq/unit-tests.3iWalP
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 223 packages in 4s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.3iWalP[39m
+
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m tests/unit/client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m tests/unit/sessionApi.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m38 passed[39m[22m[90m (38)[39m
+[2m   Start at [22m 05:02:56
+[2m   Duration [22m 1.58s[2m (environment 73%, setup 14%, transform 9%, tests 3%, import 1%)[22m
+
+npm test exit code: 0
+exit 0
+
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+lint exit 0
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck exit 0

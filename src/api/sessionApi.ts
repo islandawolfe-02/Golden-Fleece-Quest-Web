@@ -1,5 +1,6 @@
 // The game's API calls (api-endpoints.md). Each one returns what the server said; nothing here decides game rules.
-import { request } from './client';
+import { request, type ApiResponse } from './client';
+import { ApiRequestError, HTTP_ERROR_CODE, INVALID_SESSION_ID_CODE, NO_STATUS } from './errors';
 import { parseSessionEnvelope } from './parse';
 import type { HintAdvice, SessionSnapshot } from './types';
 
@@ -22,9 +23,18 @@ const TRAINING_FAILURE_VALUE = 'after-write';
 
 type FetchFunction = typeof fetch;
 
+// The backend's safe-id rule (LabHeaders.IsSafeId): 1 to 64 letters, digits, dot, underscore or dash.
+const SAFE_ID = /^[A-Za-z0-9._-]{1,64}$/;
+// "." and "..": allowed by the rule above, but a browser would read them as path steps and leave /api/sessions.
+const DOT_SEGMENTS = ['.', '..'];
+const INVALID_SESSION_ID_MESSAGE = 'That voyage id is not valid.';
+
 function sessionPath(sessionId: string): string {
-  // encodeURIComponent: an id typed into Load session can never add path parts.
-  return `/api/sessions/${encodeURIComponent(sessionId)}`;
+  // The check is the protection (no id can add path parts); encodeURIComponent would not stop "..".
+  if (!SAFE_ID.test(sessionId) || DOT_SEGMENTS.includes(sessionId)) {
+    throw new ApiRequestError(NO_STATUS, INVALID_SESSION_ID_CODE, INVALID_SESSION_ID_MESSAGE, null, null);
+  }
+  return `/api/sessions/${sessionId}`;
 }
 
 function toSnapshot(response: { body: unknown; headers: Headers }): SessionSnapshot {
@@ -42,7 +52,7 @@ export async function getSession(sessionId: string, fetchFunction?: FetchFunctio
   return toSnapshot(await request(sessionPath(sessionId), { method: 'GET' }, fetchFunction));
 }
 
-/** POST /api/sessions/{id}/actions: one move. The ETag is sent exactly as received (quotes kept), or left out if unknown. */
+/** POST /api/sessions/{id}/actions: one move. The ETag is sent exactly as received (quotes kept). With no ETag known the header is left out on purpose: plan 3.3 allows it (an older backend), and the server then applies its supplied no-check behaviour. */
 export async function sendMove(
   sessionId: string,
   direction: Direction,
@@ -63,13 +73,16 @@ export async function sendMove(
   return { snapshot: toSnapshot(response), replayed: response.headers.get(REPLAYED_HEADER) === 'true' };
 }
 
-function toAdvice(body: unknown): HintAdvice {
-  if (typeof body !== 'object' || body === null) {
-    throw new Error('Unexpected hint response: the body must be an object');
-  }
-  const candidate = body as Record<string, unknown>;
+const REQUEST_ID_HEADER = 'X-Request-Id';
+const BAD_HINT_MESSAGE = 'The hint answer was not in the expected shape.';
+
+/** A malformed hint is an HTTP_ERROR (like any answer we do not understand), so the request id is kept for the notice. */
+function toAdvice(response: ApiResponse): HintAdvice {
+  const body = response.body;
+  const candidate = typeof body === 'object' && body !== null ? (body as Record<string, unknown>) : {};
   if (typeof candidate['source'] !== 'string' || typeof candidate['requestId'] !== 'string') {
-    throw new Error('Unexpected hint response: "source" and "requestId" must be text');
+    const headerRequestId = response.headers.get(REQUEST_ID_HEADER);
+    throw new ApiRequestError(response.status, HTTP_ERROR_CODE, BAD_HINT_MESSAGE, headerRequestId, null);
   }
   // hint stays unknown until the hint step (owner, 2026-11-29): it is shown, never used as game state.
   return { hint: candidate['hint'], source: candidate['source'], requestId: candidate['requestId'] };
@@ -79,5 +92,5 @@ function toAdvice(body: unknown): HintAdvice {
 export async function askSeer(sessionId: string, fetchFunction?: FetchFunction): Promise<HintAdvice> {
   const init = { method: 'POST', headers: JSON_HEADERS, body: '{}' };
   const response = await request(`${sessionPath(sessionId)}/hint`, init, fetchFunction);
-  return toAdvice(response.body);
+  return toAdvice(response);
 }

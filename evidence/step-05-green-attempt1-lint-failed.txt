@@ -1,0 +1,74 @@
+executed on work laptop (WSL, 2026-11-29), parent SHA 8e8d572 (branch has pre-fix commit 2a3dc84), step 5 tree uncommitted when run
+tested commit: 2a3dc8496f272ea37e4c0ae2a17c13735d8de497 (dirty: uncommitted changes are included)
+temp dir: /home/bp-173lq/unit-tests.eCa82q
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 223 packages in 2s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.eCa82q[39m
+
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m tests/unit/client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m tests/unit/sessionApi.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m tests/unit/queryClientAndBusy.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m tests/unit/moveHooks.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 698[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m52 passed[39m[22m[90m (52)[39m
+[2m   Start at [22m 05:09:08
+[2m   Duration [22m 1.73s[2m (environment 60%, tests 15%, setup 14%, transform 9%, import 2%)[22m
+
+npm test exit code: 0
+unit exit 0
+
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+
+/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/src/game/useMove.ts
+  38:8  error  Function 'useMove' has too many lines (43). Maximum allowed is 40  max-lines-per-function
+
+✖ 1 problem (1 error, 0 warnings)
+
+lint exit 1
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+typecheck exit 0
+transforming...
+✓ 15 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.33 kB │ gzip:  0.23 kB
+dist/assets/index-Cab7h1-j.js  219.14 kB │ gzip: 68.53 kB
+
+✓ built in 679ms
+build exit 0
+PASS check-repo-hygiene (4 checks)
+hygiene exit 0
+OK   run-unit-tests prints the tested commit
+OK   run-unit-tests exits 0 when the tests pass
+OK   run-unit-tests leaves no temp dir behind
+OK   run-unit-tests refuses a temp root under /mnt/ with exit 2
+PASS harness-selftest
+harness-selftest exit 0
+OK   exhaustive-deps-probe.tsx: failed with react-hooks/exhaustive-deps
+OK   allowed-type-literal-ok.ts: passed as required
+OK   implicit-any-probe.ts: failed with TS7006
+PASS probes (18 probes behaved as required)
+probes exit 0

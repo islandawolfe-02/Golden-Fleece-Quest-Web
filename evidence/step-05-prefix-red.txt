@@ -1,0 +1,135 @@
+executed on work laptop (WSL, 2026-11-29), parent SHA 8e8d572, pre-fix tests written, src not yet changed
+tested commit: 8e8d57294e38e58e2aae890317eb28e1ec1373cd (dirty: uncommitted changes are included)
+temp dir: /home/bp-173lq/unit-tests.0Sh8hb
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 223 packages in 5s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.0Sh8hb[39m
+
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [31m❯[39m tests/unit/client.test.ts [2m([22m[2m11 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 30[2mms[22m[39m
+   [32m✓[39m request [2m(5)[22m
+     [32m✓[39m request throws ApiRequestError with code, message and requestId from the body[32m 8[2mms[22m[39m
+     [32m✓[39m request reads the request id from the X-Request-Id header when the body is not JSON[32m 1[2mms[22m[39m
+     [32m✓[39m a thrown fetch becomes NETWORK_ERROR[32m 1[2mms[22m[39m
+     [32m✓[39m a non-JSON error page becomes HTTP_ERROR[32m 1[2mms[22m[39m
+     [32m✓[39m request returns the parsed JSON and headers on success[32m 1[2mms[22m[39m
+   [32m✓[39m Retry-After [2m(3)[22m
+     [32m✓[39m Retry-After seconds are read[32m 1[2mms[22m[39m
+     [32m✓[39m a missing Retry-After gives null[32m 0[2mms[22m[39m
+     [32m✓[39m an odd Retry-After value (a date) gives null[32m 0[2mms[22m[39m
+   [31m❯[39m request failures that are not an HTTP answer [2m(3)[22m
+     [32m✓[39m an AbortError from a cancelled request is rethrown, not turned into NETWORK_ERROR[32m 1[2mms[22m[39m
+[31m     [31m×[31m a really aborted fetch is rethrown as an AbortError, not turned into NETWORK_ERROR[39m[32m 11[2mms[22m[39m
+     [32m✓[39m a body that fails while it is being read becomes NETWORK_ERROR, not a raw TypeError[32m 1[2mms[22m[39m
+ [31m❯[39m tests/unit/sessionApi.test.ts [2m([22m[2m20 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[32m 37[2mms[22m[39m
+   [32m✓[39m startSession [2m(1)[22m
+     [32m✓[39m startSession posts the board id and returns the envelope with its ETag[32m 6[2mms[22m[39m
+   [32m✓[39m getSession [2m(1)[22m
+     [32m✓[39m getSession reads the session and its ETag with a GET[32m 1[2mms[22m[39m
+   [32m✓[39m sendMove [2m(6)[22m
+     [32m✓[39m sendMove sends only type and direction in the body[32m 1[2mms[22m[39m
+     [32m✓[39m sendMove sends If-Match with the stored ETag, quotes kept[32m 1[2mms[22m[39m
+     [32m✓[39m sendMove omits If-Match when no ETag is known[32m 3[2mms[22m[39m
+     [32m✓[39m sendMove sends the given Idempotency-Key[32m 1[2mms[22m[39m
+     [32m✓[39m X-Training-Failure is sent only when requested[32m 2[2mms[22m[39m
+     [32m✓[39m Idempotent-Replayed is reported as replayed[32m 2[2mms[22m[39m
+   [31m❯[39m session id check [2m(9)[22m
+[31m     [31m×[31m getSession refuses the id "." and makes no request[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m getSession refuses the id ".." and makes no request[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m getSession refuses the id "" and makes no request[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m getSession refuses the id "a/../b" and makes no request[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m getSession refuses the id "a b" and makes no request[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m getSession refuses the id "a?b" and makes no request[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m getSession refuses the id "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" and makes no request[39m[32m 0[2mms[22m[39m
+[31m     [31m×[31m sendMove and askSeer refuse a bad id too[39m[32m 5[2mms[22m[39m
+     [32m✓[39m an id with dots, dashes and underscores is accepted[32m 1[2mms[22m[39m
+   [31m❯[39m askSeer [2m(2)[22m
+     [32m✓[39m askSeer posts an empty object[32m 1[2mms[22m[39m
+[31m     [31m×[31m a malformed hint body becomes an HTTP_ERROR that keeps the request id[39m[32m 2[2mms[22m[39m
+   [32m✓[39m query keys [2m(1)[22m
+     [32m✓[39m the session key holds the word session and the id[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 10 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/client.test.ts[2m > [22mrequest failures that are not an HTTP answer[2m > [22ma really aborted fetch is rethrown as an AbortError, not turned into NETWORK_ERROR
+[31m[1mAssertionError[22m: expected ApiRequestError: The server could not be … { …(4) } to not be an instance of ApiRequestError[39m
+[36m [2m❯[22m tests/unit/client.test.ts:[2m115:25[22m[39m
+    [90m113|[39m     const failure = await request('http://127.0.0.1:9/never', { signal…
+    [90m114|[39m
+    [90m115|[39m     [34mexpect[39m(failure)[33m.[39mnot[33m.[39m[34mtoBeInstanceOf[39m([33mApiRequestError[39m)[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m116|[39m     [34mexpect[39m((failure [35mas[39m [33mError[39m)[33m.[39mname)[33m.[39m[34mtoBe[39m([32m'AbortError'[39m)[33m;[39m
+    [90m117|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/sessionApi.test.ts[2m > [22msession id check[2m > [22mgetSession refuses the id "." and makes no request
+[41m[1m FAIL [22m[49m tests/unit/sessionApi.test.ts[2m > [22msession id check[2m > [22mgetSession refuses the id ".." and makes no request
+[41m[1m FAIL [22m[49m tests/unit/sessionApi.test.ts[2m > [22msession id check[2m > [22mgetSession refuses the id "" and makes no request
+[41m[1m FAIL [22m[49m tests/unit/sessionApi.test.ts[2m > [22msession id check[2m > [22mgetSession refuses the id "a/../b" and makes no request
+[41m[1m FAIL [22m[49m tests/unit/sessionApi.test.ts[2m > [22msession id check[2m > [22mgetSession refuses the id "a b" and makes no request
+[41m[1m FAIL [22m[49m tests/unit/sessionApi.test.ts[2m > [22msession id check[2m > [22mgetSession refuses the id "a?b" and makes no request
+[41m[1m FAIL [22m[49m tests/unit/sessionApi.test.ts[2m > [22msession id check[2m > [22mgetSession refuses the id "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" and makes no request
+[31m[1mAssertionError[22m: expected { session: { …(5) }, etag: null } to be an instance of ApiRequestError[39m
+[36m [2m❯[22m tests/unit/sessionApi.test.ts:[2m113:21[22m[39m
+    [90m111|[39m     const failure = await getSession(badId, fake.fetch).catch((error: …
+    [90m112|[39m
+    [90m113|[39m     [34mexpect[39m(failure)[33m.[39m[34mtoBeInstanceOf[39m([33mApiRequestError[39m)[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m114|[39m     expect((failure as ApiRequestError).code).toBe('INVALID_SESSION_ID…
+    [90m115|[39m     [34mexpect[39m(fake[33m.[39mrequests)[33m.[39m[34mtoHaveLength[39m([34m0[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/sessionApi.test.ts[2m > [22msession id check[2m > [22msendMove and askSeer refuse a bad id too
+[31m[1mAssertionError[22m: expected 'NETWORK_ERROR' to be 'INVALID_SESSION_ID' // Object.is equality[39m
+
+Expected: [32m"INVALID_SESSION_ID"[39m
+Received: [31m"NETWORK_ERROR"[39m
+
+[36m [2m❯[22m tests/unit/sessionApi.test.ts:[2m124:51[22m[39m
+    [90m122|[39m     const seerFailure = await askSeer('..', fake.fetch).catch((error: …
+    [90m123|[39m
+    [90m124|[39m     expect((moveFailure as ApiRequestError).code).toBe('INVALID_SESSIO…
+    [90m   |[39m                                                   [31m^[39m
+    [90m125|[39m     expect((seerFailure as ApiRequestError).code).toBe('INVALID_SESSIO…
+    [90m126|[39m     [34mexpect[39m(fake[33m.[39mrequests)[33m.[39m[34mtoHaveLength[39m([34m0[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/sessionApi.test.ts[2m > [22maskSeer[2m > [22ma malformed hint body becomes an HTTP_ERROR that keeps the request id
+[31m[1mAssertionError[22m: expected Error: Unexpected hint response: "source"… to be an instance of ApiRequestError[39m
+[36m [2m❯[22m tests/unit/sessionApi.test.ts:[2m157:21[22m[39m
+    [90m155|[39m     const failure = await askSeer(SESSION_ID, fake.fetch).catch((error…
+    [90m156|[39m
+    [90m157|[39m     [34mexpect[39m(failure)[33m.[39m[34mtoBeInstanceOf[39m([33mApiRequestError[39m)[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m158|[39m     [34mexpect[39m((failure [35mas[39m [33mApiRequestError[39m)[33m.[39mcode)[33m.[39m[34mtoBe[39m([32m'HTTP_ERROR'[39m)[33m;[39m
+    [90m159|[39m     [34mexpect[39m((failure [35mas[39m [33mApiRequestError[39m)[33m.[39mrequestId)[33m.[39m[34mtoBe[39m([32m'req-77'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[31m10 failed[39m[22m[2m | [22m[1m[32m28 passed[39m[22m[90m (38)[39m
+[2m   Start at [22m 05:00:55
+[2m   Duration [22m 1.49s[2m (environment 75%, setup 14%, transform 7%, tests 3%, import 1%)[22m
+
+npm test exit code: 1
+exit 1
