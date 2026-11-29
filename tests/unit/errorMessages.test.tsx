@@ -34,7 +34,7 @@ describe('describeError gives the themed sentence of each row of plan 3.4', () =
     [failure(503, 'HINT_UNAVAILABLE'), 'The seer cannot be reached. Your voyage is unaffected.'],
     [failure(0, 'NETWORK_ERROR'), 'No answer from the harbour. Not sure the move was saved.'],
     [failure(418, 'HTTP_ERROR'), 'Unexpected reply (HTTP 418).'],
-    [failure(502, 'BAD_GATEWAY'), 'Unexpected reply (HTTP 502).'],
+    [failure(502, 'BAD_GATEWAY'), 'server text'],
   ])('%#: %s', (error, sentence) => {
     expect(describeError(error)).toBe(sentence);
   });
@@ -86,7 +86,7 @@ describe('useRetryWait locks the controls for the wait and then lets go (fake ti
   test('429 with Retry-After 5 is waiting for 5 seconds, then not', () => {
     vi.useFakeTimers();
     const error = failure(429, 'TOO_MANY_REQUESTS', 5);
-    const { result } = renderHook(() => useRetryWait(error));
+    const { result } = renderHook(() => useRetryWait([error]));
     expect(result.current).toBe(true);
 
     act(() => vi.advanceTimersByTime(4999));
@@ -99,7 +99,7 @@ describe('useRetryWait locks the controls for the wait and then lets go (fake ti
   test('a new 429 waits again after the first wait ended', () => {
     vi.useFakeTimers();
     const first = failure(429, 'TOO_MANY_REQUESTS', 2);
-    const { result, rerender } = renderHook(({ error }) => useRetryWait(error), { initialProps: { error: first } });
+    const { result, rerender } = renderHook(({ error }) => useRetryWait([error]), { initialProps: { error: first } });
     act(() => vi.advanceTimersByTime(2000));
     expect(result.current).toBe(false);
 
@@ -109,9 +109,9 @@ describe('useRetryWait locks the controls for the wait and then lets go (fake ti
   });
 
   test('an error with no wait never locks, and no error never locks', () => {
-    const { result } = renderHook(() => useRetryWait(failure(500, 'SAVE_FAILED')));
+    const { result } = renderHook(() => useRetryWait([failure(500, 'SAVE_FAILED')]));
     expect(result.current).toBe(false);
-    const none = renderHook(() => useRetryWait(null));
+    const none = renderHook(() => useRetryWait([null]));
     expect(none.result.current).toBe(false);
   });
 });

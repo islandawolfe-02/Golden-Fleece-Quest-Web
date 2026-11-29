@@ -73,6 +73,7 @@ function makeOpenHandlers(
       setOpenedText(describeOpened(openedState));
       seer.clear();
       move.clearRefreshFailed();
+      move.forgetLastRequest(); // an old session's request must never be re-sent into the new one
     },
   };
 }
@@ -85,7 +86,8 @@ export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRe
   const move = useMove(sessionId, busy);
   const seer = useSeer(sessionId, busy);
   const error = errorOf(actor, openError, move, seer);
-  const isWaiting = useRetryWait(error);
+  // The wait follows the errors themselves, not the one on screen: New game cannot shorten a 429 wait.
+  const isWaiting = useRetryWait([move.error, seer.error, openError]);
 
   return {
     moveTo: (direction) => {

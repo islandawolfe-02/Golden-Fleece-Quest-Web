@@ -5,11 +5,12 @@
 set -u
 cd "$(dirname "$0")/../.." || exit 2
 failures=0
-# Spare ports, far from the services repo's 5055-5057.
+# Spare ports, far from the services repo's 5055-5058.
 busy_port=15990
 spare_api=15055
 spare_hint=15056
 spare_store=15057
+spare_service=15058
 
 check() { # check <name> <condition exit code>
   if [ "$2" -eq 0 ]; then echo "OK   $1"; else echo "FAIL $1"; failures=$((failures + 1)); fi
@@ -23,18 +24,18 @@ check "run-supplied-checker rejects an unknown hint mode with exit 2" "$([ $? -e
 python3 -m http.server "$busy_port" --bind 127.0.0.1 >/dev/null 2>&1 &
 listener=$!
 sleep 1
-output=$(PORT_API=$busy_port PORT_HINT=$spare_hint PORT_STORE=$spare_store bash tests/e2e/composed-up.sh check-ports 2>&1)
+output=$(PORT_API=$busy_port PORT_HINT=$spare_hint PORT_STORE=$spare_store PORT_HINT_SERVICE=$spare_service bash tests/e2e/composed-up.sh check-ports 2>&1)
 code=$?
 kill "$listener" 2>/dev/null
 check "composed-up check-ports exits 1 when a port is busy" "$([ $code -eq 1 ]; echo $?)"
 check "composed-up names the busy port in its message" "$(grep -q "Port $busy_port is already in use" <<<"$output"; echo $?)"
 
 # 3. Free ports pass.
-PORT_API=$spare_api PORT_HINT=$spare_hint PORT_STORE=$spare_store bash tests/e2e/composed-up.sh check-ports >/dev/null 2>&1
+PORT_API=$spare_api PORT_HINT=$spare_hint PORT_STORE=$spare_store PORT_HINT_SERVICE=$spare_service bash tests/e2e/composed-up.sh check-ports >/dev/null 2>&1
 check "composed-up check-ports exits 0 when the ports are free" "$?"
 
 # 4. Start the real backend on the spare ports, ask /health, stop it, and see the port close.
-start_output=$(PORT_API=$spare_api PORT_HINT=$spare_hint PORT_STORE=$spare_store bash tests/e2e/composed-up.sh start 2>&1)
+start_output=$(PORT_API=$spare_api PORT_HINT=$spare_hint PORT_STORE=$spare_store PORT_HINT_SERVICE=$spare_service bash tests/e2e/composed-up.sh start 2>&1)
 start_code=$?
 check "composed-up start succeeds on spare ports" "$start_code"
 workspace=$(sed -n 's/^workspace: //p' <<<"$start_output")

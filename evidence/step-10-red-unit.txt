@@ -1,0 +1,134 @@
+executed on work laptop (WSL, 2026-11-29); parent main 9f04024; branch feat/step-10-ask-the-seer; step 10 RED (tests only)
+tested commit: 9b52ed01fdc189c094417655ea330beccb5cad5d (dirty: uncommitted changes are included)
+temp dir: /home/bp-173lq/unit-tests.c3RhEq
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 223 packages in 6s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.c3RhEq[39m
+
+[90mstderr[2m | tests/unit/moveHooks.test.tsx[2m > [22m[2museMove keys[2m > [22m[2ma 422 sets a bug notice and the next click gets a new key
+[22m[39mApp bug: the server refused our request. IDEMPOTENCY_KEY_REUSED req-1
+
+ [32m✓[39m tests/unit/moveHooksFixes.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 553[2mms[22m[39m
+ [32m✓[39m tests/unit/moveHooks.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 828[2mms[22m[39m
+ [32m✓[39m tests/unit/step10Prefix.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1043[2mms[22m[39m
+   [32m✓[39m the wait is its own state [2m(4)[22m
+     [33m[2m✓[22m[39m the compass stays locked after New game while the 30 second wait runs[33m 466[2mms[22m[39m
+ [32m✓[39m tests/unit/step07Review.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1600[2mms[22m[39m
+   [32m✓[39m 1: a failed action is announced once [2m(1)[22m
+     [33m[2m✓[22m[39m a rejected move shows its message in #error only; the status line stays empty[33m 621[2mms[22m[39m
+ [32m✓[39m tests/unit/gameScreen.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 2231[2mms[22m[39m
+   [32m✓[39m the supplied ids and attributes [2m(3)[22m
+     [33m[2m✓[22m[39m data fields show exactly (0,0), 6, 0, none, playing after New game[33m 363[2mms[22m[39m
+   [32m✓[39m after a win [2m(1)[22m
+     [33m[2m✓[22m[39m controls stay present and Load session works after a win[33m 318[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewScreen.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 2358[2mms[22m[39m
+   [32m✓[39m focus stays on the button that was clicked [2m(2)[22m
+     [33m[2m✓[22m[39m after a move the East button still has keyboard focus[33m 464[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m puts the active session id back in the box[33m 394[2mms[22m[39m
+ [32m✓[39m tests/unit/sessionApi.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 110[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewHooks.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 417[2mms[22m[39m
+ [32m✓[39m tests/unit/errorScreen.test.tsx [2m([22m[2m21 tests[22m[2m)[22m[33m 5160[2mms[22m[39m
+   [32m✓[39m the notice always shows the code and the request id [2m(7)[22m
+     [33m[2m✓[22m[39m 0[33m 514[2mms[22m[39m
+   [32m✓[39m 429 and 503 STORE_UNAVAILABLE [2m(4)[22m
+     [33m[2m✓[22m[39m 503 STORE_UNAVAILABLE Try again keeps the same Idempotency-Key[33m 1274[2mms[22m[39m
+   [32m✓[39m what happens after a failed save or an unknown result [2m(7)[22m
+     [33m[2m✓[22m[39m a rejected move (409 ILLEGAL_ACTION) offers no Try again[33m 338[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m 404 says there is no voyage with that id[33m 313[2mms[22m[39m
+ [32m✓[39m tests/unit/errorMessages.test.tsx [2m([22m[2m23 tests[22m[2m)[22m[32m 153[2mms[22m[39m
+ [31m❯[39m tests/unit/askTheSeer.test.tsx [2m([22m[2m7 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 1581[2mms[22m[39m
+   [31m❯[39m the seer panel [2m(1)[22m
+[31m     [31m×[31m the hint button reads Ask the seer and sits in a labelled region[39m[32m 271[2mms[22m[39m
+   [32m✓[39m advice from the seer [2m(4)[22m
+     [33m[2m✓[22m[39m success advice shows (model) and the direction[33m 352[2mms[22m[39m
+     [32m✓[39m fallback advice shows (fallback) and says the seer is unsure[32m 290[2mms[22m[39m
+     [32m✓[39m hint null shows no permitted move[32m 169[2mms[22m[39m
+     [32m✓[39m the hint request is a POST to the hint route of the active session with an empty body[32m 129[2mms[22m[39m
+   [31m❯[39m the seer never changes the voyage [2m(2)[22m
+[31m     [31m×[31m 503 HINT_UNAVAILABLE leaves the voyage untouched and the controls usable[39m[32m 195[2mms[22m[39m
+     [32m✓[39m state before and after a hint is identical (readouts and the cached session)[32m 174[2mms[22m[39m
+ [32m✓[39m tests/unit/client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m tests/unit/phases.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 1070[2mms[22m[39m
+   [32m✓[39m phase [2m(2)[22m
+     [33m[2m✓[22m[39m the page starts in the harbour and moves to the voyage when New game succeeds[33m 409[2mms[22m[39m
+ [32m✓[39m tests/unit/boardPreview.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 808[2mms[22m[39m
+   [32m✓[39m the chart before a voyage [2m(4)[22m
+     [33m[2m✓[22m[39m the board comes from the envelope once a voyage starts[33m 424[2mms[22m[39m
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m tests/unit/seaChart.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 239[2mms[22m[39m
+ [32m✓[39m tests/unit/seerTextAndBoardId.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m tests/unit/idempotencyKey.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m tests/unit/queryClientAndBusy.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 126[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/askTheSeer.test.tsx[2m > [22mthe seer panel[2m > [22mthe hint button reads Ask the seer and sits in a labelled region
+[31m[1mAssertionError[22m: expected 'Hint' to be 'Ask the seer' // Object.is equality[39m
+
+Expected: [32m"Ask the seer"[39m
+Received: [31m"Hint"[39m
+
+[36m [2m❯[22m tests/unit/askTheSeer.test.tsx:[2m68:42[22m[39m
+    [90m 66|[39m     )[33m;[39m
+    [90m 67|[39m
+    [90m 68|[39m     [34mexpect[39m([34melement[39m([32m'#hint'[39m)[33m.[39mtextContent)[33m.[39m[34mtoBe[39m([32m'Ask the seer'[39m)[33m;[39m
+    [90m   |[39m                                          [31m^[39m
+    [90m 69|[39m     expect(element('#hint').closest('section')?.getAttribute('aria-lab…
+    [90m 70|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/askTheSeer.test.tsx[2m > [22mthe seer never changes the voyage[2m > [22m503 HINT_UNAVAILABLE leaves the voyage untouched and the controls usable
+[31m[1mAssertionError[22m: expected [ '(0,0)', 'missing', '0', …(2) ] to deeply equal [ Array(5) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "(0,0)",[22m
+[32m-   "6",[39m
+[31m+   "missing",[39m
+[2m    "0",[22m
+[2m    "none",[22m
+[2m    "playing",[22m
+[2m  ][22m
+
+[36m [2m❯[22m tests/unit/askTheSeer.test.tsx:[2m110:24[22m[39m
+    [90m108|[39m
+    [90m109|[39m     expect(element('#error').textContent).toBe('The seer cannot be rea…
+    [90m110|[39m     [34mexpect[39m([34mreadouts[39m())[33m.[39m[34mtoEqual[39m([[32m'(0,0)'[39m[33m,[39m [32m'6'[39m[33m,[39m [32m'0'[39m[33m,[39m [32m'none'[39m[33m,[39m [32m'playing'[39m])[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m111|[39m     expect(element('[data-direction="east"]').getAttribute('aria-disab…
+    [90m112|[39m     expect(element('#hint').getAttribute('aria-disabled')).toBe('false…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m19 passed[39m[22m[90m (20)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m192 passed[39m[22m[90m (194)[39m
+[2m   Start at [22m 07:24:27
+[2m   Duration [22m 13.12s[2m (environment 53%, tests 23%, setup 12%, transform 7%, import 3%)[22m
+
+[2m    Isolate [22m [33m20 workers spawned[39m[2m · ~2.54s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~4.72s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 1
+exit: 1
