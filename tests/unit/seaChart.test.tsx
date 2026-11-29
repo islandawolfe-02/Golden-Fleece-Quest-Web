@@ -50,19 +50,19 @@ describe('SeaChart', () => {
 
   test('a treasure cell says collected after it is in collected', () => {
     const before = render(<SeaChart board={REFERENCE_BOARD} position={START} collected={[]} />);
-    expect(labelAt(before.container, 2, 0)).toBe('Row 1, column 3: Treasure');
+    expect(labelAt(before.container, 2, 0)).toBe('Row 1, column 3: the Golden Fleece');
     before.unmount();
 
     const after = render(<SeaChart board={REFERENCE_BOARD} position={START} collected={['t1']} />);
 
-    expect(labelAt(after.container, 2, 0)).toBe('Row 1, column 3: Treasure collected');
+    expect(labelAt(after.container, 2, 0)).toBe('Row 1, column 3: the Golden Fleece, collected');
   });
 
   test('the ship, the exit and open sea each have their own label', () => {
     const { container } = render(<SeaChart board={REFERENCE_BOARD} position={START} collected={[]} />);
 
-    expect(labelAt(container, 0, 0)).toBe('Row 1, column 1: The Argo');
-    expect(labelAt(container, 2, 2)).toBe('Row 3, column 3: Exit');
+    expect(labelAt(container, 0, 0)).toBe('Row 1, column 1: The Argo, at Pagasae');
+    expect(labelAt(container, 2, 2)).toBe('Row 3, column 3: Iolcus, the exit');
     expect(labelAt(container, 0, 2)).toBe('Row 3, column 1: Open sea');
   });
 });
