@@ -3,7 +3,7 @@
 // (the same composed backend and dev server as the end-to-end tests).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { clickMove, REFERENCE_PAGE, startReferenceGame } from '../e2e/support';
+import { clickMove, pressMoveKey, REFERENCE_PAGE, startReferenceGame } from '../e2e/support';
 
 // WCAG 2.2 AA is the target, so the A and AA rule sets of 2.0, 2.1 and 2.2 are checked.
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -91,13 +91,14 @@ test.describe('keyboard only', () => {
     await page.keyboard.press('Tab'); // the first stop in the harbour is New game
     await expect(page.locator('#new-game')).toBeFocused();
 
+    const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
     await page.keyboard.press('Enter');
+    await created;
     await page.waitForSelector('#busy', { state: 'hidden' });
     await expect(page.locator('[data-direction="north"]')).toBeFocused(); // focus moves to the compass
 
     for (const key of ['ArrowRight', 'ArrowRight', 'ArrowDown', 'ArrowDown']) {
-      await page.keyboard.press(key);
-      await page.waitForSelector('#busy', { state: 'hidden' });
+      await pressMoveKey(page, key);
     }
 
     await expect(page.locator('[data-field="status"]')).toHaveText('won');

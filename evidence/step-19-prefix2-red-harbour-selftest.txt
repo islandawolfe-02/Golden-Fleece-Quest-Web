@@ -1,0 +1,21 @@
+parent 3f2781d; executed on work laptop (WSL, 2026-11-29)
+command: bash tests/e2e/check-harbour-selftest.sh | grep -v '^OK'; exit ${PIPESTATUS[0]}
+sed: -e expression #1, char 45: unterminated `s' command
+FAIL no .dockerignore (expected exit 1 and rule=dockerignore-missing, got exit 3)
+FAIL .dockerignore does not list .env files (expected exit 1 and rule=dockerignore-incomplete, got exit 3)
+FAIL .dockerignore does not list node_modules (expected exit 1 and rule=dockerignore-incomplete, got exit 3)
+FAIL the smoke script has no PENDING exit for a skipped check (expected exit 1 and rule=smoke-skip-reads-as-pass, got exit 3)
+FAIL entrypoint refuses a URL with a path (entrypoint exit 2)
+FAIL entrypoint refuses a URL with a trailing slash (entrypoint exit 2)
+FAIL entrypoint refuses a URL with no scheme (entrypoint exit 2)
+FAIL entrypoint refuses a URL with a space (entrypoint exit 2)
+FAIL Retry-After is added to every 429, even the service's own (expected exit 1 and rule=edge-header-doubles-upstream, got exit 3)
+FAIL Cache-Control is added to /api answers too (expected exit 1 and rule=edge-header-doubles-upstream, got exit 3)
+FAIL no JSON page for 403 (expected exit 1 and rule=json-error-missing, got exit 3)
+FAIL no limit_req inside location /api/ (expected exit 1 and rule=api-limit-req-missing, got exit 3)
+FAIL the test itself: sed failed on /tmp/tmp.yWPGmvI4Fl/case.SFyMrU/harbour/nginx.conf.template
+FAIL an add_header inside a location drops the server headers (expected exit 1 and rule=add-header-in-location, got exit 3)
+FAIL client_max_body_size 0 (no limit) (expected exit 1 and rule=limits-missing, got exit 3)
+FAIL a key file in the repo root, outside harbour/ (expected exit 1 and rule=key-file-committed, got exit 3)
+FAIL check-harbour-selftest (16)
+exit: 1

@@ -1,0 +1,11 @@
+# The harbour image is built from the repo root (`COPY . .` after `npm ci`). Nothing below may reach the build: the
+# host's node_modules hold the wrong native binaries, and the others are history, evidence, secrets or key files.
+node_modules
+.git
+evidence
+test-results
+playwright-report
+dist
+.env*
+*.pem
+*.key

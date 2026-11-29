@@ -20,7 +20,9 @@ interface StoredSession {
 export async function startReferenceGame(page: Page): Promise<string> {
   await page.goto(REFERENCE_PAGE);
   await page.waitForSelector('.cell');
+  const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
   await page.click('#new-game');
+  await created;
   await page.waitForSelector('#busy', { state: 'hidden' });
   await expect(page.locator('[data-field="position"]')).toHaveText('(0,0)');
   return page.locator('#session-id').inputValue();
@@ -30,6 +32,15 @@ export async function startReferenceGame(page: Page): Promise<string> {
 export async function clickMove(page: Page, direction: string): Promise<Response> {
   const answer = page.waitForResponse((response) => response.url().endsWith('/actions') && response.request().method() === 'POST');
   await page.click(`[data-direction="${direction}"]`);
+  const response = await answer;
+  await page.waitForSelector('#busy', { state: 'hidden' });
+  return response;
+}
+
+/** Presses one key and waits for the server's answer to that move, so a fast loop never drops a key. */
+export async function pressMoveKey(page: Page, key: string): Promise<Response> {
+  const answer = page.waitForResponse((response) => response.url().endsWith('/actions') && response.request().method() === 'POST');
+  await page.keyboard.press(key);
   const response = await answer;
   await page.waitForSelector('#busy', { state: 'hidden' });
   return response;
