@@ -5,9 +5,9 @@
   color-scheme: dark;
   /* 44 px at the browser's default size: the smallest touch target (WCAG 2.2, target size). */
   --touch-target: 2.75rem;
-  /* The chart cell: as big as fits, so the chart stays the hero. The 3.5rem takes off the page padding, the frame and
-     the scrollbar, so 7 cells never overflow a 320 px screen (the smallest size, 2.25rem, still fits). */
-  --cell-size: clamp(2.25rem, calc((100vw - 3.5rem) / 7), 4.5rem);
+  /* The chart cell: as big as fits, so the chart stays the hero. The 4.5rem takes off the page padding, the frame and
+     a classic scrollbar (about 1 rem, which 100vw still counts), so 7 cells never overflow a 320 px screen. */
+  --cell-size: clamp(2.25rem, calc((100vw - 4.5rem) / 7), 4.5rem);
 }
 
 html {
@@ -214,10 +214,12 @@ input#session-id {
   font-size: 0.875rem;
 }
 
+/* A list item keeps the disclosure triangle (display: flex removed it). The padding makes the 44 px target. */
 summary {
-  display: flex;
+  display: list-item;
   min-height: var(--touch-target);
-  align-items: center;
+  box-sizing: border-box;
+  padding-block: 0.625rem;
   cursor: pointer;
 }
 

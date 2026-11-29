@@ -1,0 +1,549 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA b755189; step 15 pre-fix RED (tests only, no fix yet); command: bash scripts/run-unit-tests.sh
+tested commit: b75518983c94f64efc4e7e62d9055dd30f7f70a8 (dirty: uncommitted changes are included)
+temp dir: /home/bp-173lq/unit-tests.NmyjcV
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 241 packages in 6s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.NmyjcV[39m
+
+[90mstderr[2m | tests/unit/moveHooks.test.tsx[2m > [22m[2museMove keys[2m > [22m[2ma 422 sets a bug notice and the next click gets a new key
+[22m[39mApp bug: the server refused our request. IDEMPOTENCY_KEY_REUSED req-1
+
+ [32m✓[39m tests/unit/moveHooks.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 751[2mms[22m[39m
+ [32m✓[39m tests/unit/step07Review.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 2752[2mms[22m[39m
+   [32m✓[39m 1: a failed action is announced once [2m(1)[22m
+     [33m[2m✓[22m[39m a rejected move shows its message in #error only; the status line stays empty[33m 797[2mms[22m[39m
+   [32m✓[39m 2: advice goes only when an open succeeds [2m(2)[22m
+     [33m[2m✓[22m[39m a failed New game leaves the advice on screen[33m 599[2mms[22m[39m
+     [33m[2m✓[22m[39m a successful New game clears the advice[33m 694[2mms[22m[39m
+ [32m✓[39m tests/unit/gameScreen.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 3114[2mms[22m[39m
+   [32m✓[39m the supplied ids and attributes [2m(3)[22m
+     [33m[2m✓[22m[39m data fields show exactly (0,0), 6, 0, none, playing after New game[33m 359[2mms[22m[39m
+   [32m✓[39m what the checker reads after a click [2m(4)[22m
+     [33m[2m✓[22m[39m busy shows before the click handler returns and hides only after the new position is rendered[33m 476[2mms[22m[39m
+     [33m[2m✓[22m[39m error holds ILLEGAL_ACTION and request <id> as text, and the display is unchanged[33m 314[2mms[22m[39m
+   [32m✓[39m after a win [2m(1)[22m
+     [33m[2m✓[22m[39m controls stay present and Load session works after a win[33m 339[2mms[22m[39m
+ [32m✓[39m tests/unit/step10Prefix.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 2046[2mms[22m[39m
+   [32m✓[39m the wait is its own state [2m(4)[22m
+     [33m[2m✓[22m[39m the compass stays locked after New game while the 30 second wait runs[33m 1348[2mms[22m[39m
+ [32m✓[39m tests/unit/keyboardAndLiveRegions.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 4051[2mms[22m[39m
+   [32m✓[39m arrow keys sail [2m(14)[22m
+     [33m[2m✓[22m[39m an arrow key sends exactly one move[33m 678[2mms[22m[39m
+     [33m[2m✓[22m[39m ArrowDown sails south[33m 307[2mms[22m[39m
+   [32m✓[39m Tab order and focus [2m(3)[22m
+     [33m[2m✓[22m[39m the first Tab stops are the compass, then the seer, then the session controls[33m 419[2mms[22m[39m
+ [32m✓[39m tests/unit/rocksBumpAndWin.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 4918[2mms[22m[39m
+   [32m✓[39m the rocks [2m(2)[22m
+     [33m[2m✓[22m[39m the rocks slide in after New game and not after Load session[33m 626[2mms[22m[39m
+   [32m✓[39m the bump [2m(4)[22m
+     [33m[2m✓[22m[39m a blocked move marks the Argo with the direction, and the next move clears it[33m 376[2mms[22m[39m
+   [32m✓[39m the win on screen [2m(3)[22m
+     [33m[2m✓[22m[39m a winning move throws confetti once, with the worker off[33m 306[2mms[22m[39m
+     [33m[2m✓[22m[39m loading a session that is already won throws no confetti[33m 1457[2mms[22m[39m
+     [33m[2m✓[22m[39m the won panel holds the Fleece glyph[33m 1816[2mms[22m[39m
+ [32m✓[39m tests/unit/errorScreen.test.tsx [2m([22m[2m21 tests[22m[2m)[22m[33m 6480[2mms[22m[39m
+   [32m✓[39m the notice always shows the code and the request id [2m(7)[22m
+     [33m[2m✓[22m[39m 0[33m 723[2mms[22m[39m
+     [33m[2m✓[22m[39m 1[33m 332[2mms[22m[39m
+   [32m✓[39m 429 and 503 STORE_UNAVAILABLE [2m(4)[22m
+     [33m[2m✓[22m[39m 503 STORE_UNAVAILABLE Try again keeps the same Idempotency-Key[33m 1240[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m 404 says there is no voyage with that id[33m 544[2mms[22m[39m
+ [32m✓[39m tests/unit/sessionApi.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+ [32m✓[39m tests/unit/moveHooksFixes.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 624[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewScreen.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 3557[2mms[22m[39m
+   [32m✓[39m focus stays on the button that was clicked [2m(2)[22m
+     [33m[2m✓[22m[39m after a move the East button still has keyboard focus[33m 941[2mms[22m[39m
+   [32m✓[39m every result is announced in one polite status line [2m(6)[22m
+     [33m[2m✓[22m[39m a move says where the ship is and how many moves are left[33m 465[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m puts the active session id back in the box[33m 751[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewHooks.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 436[2mms[22m[39m
+ [32m✓[39m tests/unit/errorMessages.test.tsx [2m([22m[2m23 tests[22m[2m)[22m[32m 121[2mms[22m[39m
+ [32m✓[39m tests/unit/client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 95[2mms[22m[39m
+ [32m✓[39m tests/unit/askTheSeer.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 2426[2mms[22m[39m
+   [32m✓[39m the seer panel [2m(1)[22m
+     [33m[2m✓[22m[39m the hint button reads Ask the seer and sits in a labelled region[33m 320[2mms[22m[39m
+   [32m✓[39m advice from the seer [2m(4)[22m
+     [33m[2m✓[22m[39m success advice shows (model) and the direction[33m 555[2mms[22m[39m
+     [33m[2m✓[22m[39m the hint request is a POST to the hint route of the active session with an empty body[33m 316[2mms[22m[39m
+   [32m✓[39m the seer never changes the voyage [2m(2)[22m
+     [33m[2m✓[22m[39m 503 HINT_UNAVAILABLE leaves the voyage untouched and the controls usable[33m 310[2mms[22m[39m
+     [33m[2m✓[22m[39m state before and after a hint is identical (readouts and the cached session)[33m 313[2mms[22m[39m
+ [32m✓[39m tests/unit/theme.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m tests/unit/step12Prefix.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 1629[2mms[22m[39m
+   [32m✓[39m a held arrow key is one move [2m(2)[22m
+     [33m[2m✓[22m[39m a repeat event sends nothing, even after the first move has settled[33m 674[2mms[22m[39m
+   [32m✓[39m Tab order by phase [2m(3)[22m
+     [33m[2m✓[22m[39m once a voyage opens the order is compass, seer, then the session controls[33m 541[2mms[22m[39m
+ [31m❯[39m tests/unit/step15Prefix.test.tsx [2m([22m[2m6 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[33m 375[2mms[22m[39m
+   [31m❯[39m the rocks never start outside the chart [2m(1)[22m
+[31m     [31m×[31m a rock slides in from the nearer side edge, by whole columns, so it never leaves the chart[39m[32m 27[2mms[22m[39m
+   [31m❯[39m lists keep their meaning [2m(1)[22m
+[31m     [31m×[31m the treasure list says role list, because Tailwind removes the bullets and Safari then drops the list[39m[32m 97[2mms[22m[39m
+   [31m❯[39m the panel that is leaving [2m(2)[22m
+[31m     [31m×[31m is inert and hidden from screen readers while it exits, and the new panel is neither[39m[32m 154[2mms[22m[39m
+     [32m✓[39m no live region sits in any phase panel, so nothing inside the animated wrapper is announced twice[32m 39[2mms[22m[39m
+   [31m❯[39m the style sheet [2m(2)[22m
+[31m     [31m×[31m the rehearsal tools summary keeps a visible open and closed sign (a list item, not flex)[39m[32m 13[2mms[22m[39m
+[31m     [31m×[31m the chart cell leaves room for a classic scrollbar: 4.5rem is taken off 100vw[39m[32m 42[2mms[22m[39m
+ [32m✓[39m tests/unit/phases.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 5136[2mms[22m[39m
+   [32m✓[39m phase [2m(2)[22m
+     [33m[2m✓[22m[39m the page starts in the harbour and moves to the voyage when New game succeeds[33m 669[2mms[22m[39m
+   [32m✓[39m controls [2m(2)[22m
+     [33m[2m✓[22m[39m the UI sends no move after won (button disabled)[33m 855[2mms[22m[39m
+   [32m✓[39m panels [2m(5)[22m
+     [33m[2m✓[22m[39m win panel shows score 30 on the random board[33m 879[2mms[22m[39m
+     [33m[2m✓[22m[39m win panel shows score 10 on the reference board (from the server value)[33m 882[2mms[22m[39m
+     [33m[2m✓[22m[39m lost panel shows what happened[33m 802[2mms[22m[39m
+     [33m[2m✓[22m[39m the voyage panel shows provisions from the server and treasures from collected, not computed[33m 889[2mms[22m[39m
+ [32m✓[39m tests/unit/seaChart.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 405[2mms[22m[39m
+ [32m✓[39m tests/unit/boardPreview.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 922[2mms[22m[39m
+   [32m✓[39m the chart before a voyage [2m(4)[22m
+     [33m[2m✓[22m[39m reference mode draws the 9-cell reference board from GET /api/boards/reference[33m 308[2mms[22m[39m
+     [33m[2m✓[22m[39m the board comes from the envelope once a voyage starts[33m 472[2mms[22m[39m
+ [32m✓[39m tests/unit/queryClientAndBusy.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 119[2mms[22m[39m
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m tests/unit/motion.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 880[2mms[22m[39m
+   [32m✓[39m PhaseTransition [2m(2)[22m
+     [33m[2m✓[22m[39m the old panel stays until its exit finishes[33m 754[2mms[22m[39m
+ [32m✓[39m tests/unit/idempotencyKey.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m tests/unit/seerTextAndBoardId.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m tests/unit/argoLayoutId.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 217[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step15Prefix.test.tsx[2m > [22mthe rocks never start outside the chart[2m > [22ma rock slides in from the nearer side edge, by whole columns, so it never leaves the chart
+[31m[1mAssertionError[22m: expected -48 to be '-200%' // Object.is equality[39m
+
+[32m- Expected:[39m
+"-200%"
+
+[31m+ Received:[39m
+-48
+
+[36m [2m❯[22m tests/unit/step15Prefix.test.tsx:[2m23:40[22m[39m
+    [90m 21|[39m   test('a rock slides in from the nearer side edge, by whole columns, …
+    [90m 22|[39m     // 7 columns: x 0 to 2 are the left half (a rock at x 2 starts at …
+    [90m 23|[39m     [34mexpect[39m([34mrockSlideOf[39m([34m2[39m[33m,[39m [34m7[39m[33m,[39m [34m0[39m)[33m.[39mfromX)[33m.[39m[34mtoBe[39m([32m'-200%'[39m)[33m;[39m
+    [90m   |[39m                                        [31m^[39m
+    [90m 24|[39m     [34mexpect[39m([34mrockSlideOf[39m([34m0[39m[33m,[39m [34m7[39m[33m,[39m [34m0[39m)[33m.[39mfromX)[33m.[39m[34mtoBe[39m([32m'0%'[39m)[33m;[39m
+    [90m 25|[39m     // x 3 to 6 are the right half; the edge column is 6, so x 5 start…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step15Prefix.test.tsx[2m > [22mlists keep their meaning[2m > [22mthe treasure list says role list, because Tailwind removes the bullets and Safari then drops the list
+[31m[1mAssertionError[22m: expected null to be 'list' // Object.is equality[39m
+
+[32m- Expected:[39m
+"list"
+
+[31m+ Received:[39m
+null
+
+[36m [2m❯[22m tests/unit/step15Prefix.test.tsx:[2m35:65[22m[39m
+    [90m 33|[39m     const { container } = render(<Treasures treasures={BOARD.treasures…
+    [90m 34|[39m
+    [90m 35|[39m     expect(container.querySelector('ul')?.getAttribute('role')).toBe('…
+    [90m   |[39m                                                                 [31m^[39m
+    [90m 36|[39m   })[33m;[39m
+    [90m 37|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step15Prefix.test.tsx[2m > [22mthe panel that is leaving[2m > [22mis inert and hidden from screen readers while it exits, and the new panel is neither
+[31m[1mAssertionError[22m: expected null not to be null[39m
+[36m [2m❯[22m tests/unit/step15Prefix.test.tsx:[2m54:25[22m[39m
+    [90m 52|[39m
+    [90m 53|[39m     [35mconst[39m leaving [33m=[39m [34mgetByText[39m([32m'Old panel'[39m)[33m.[39m[34mclosest[39m([32m'[inert]'[39m)[33m;[39m
+    [90m 54|[39m     [34mexpect[39m(leaving)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m 55|[39m     [34mexpect[39m(leaving[33m?.[39m[34mgetAttribute[39m([32m'aria-hidden'[39m))[33m.[39m[34mtoBe[39m([32m'true'[39m)[33m;[39m
+    [90m 56|[39m     await waitFor(() => expect(getByText('New panel')).not.toBeNull(),…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step15Prefix.test.tsx[2m > [22mthe style sheet[2m > [22mthe rehearsal tools summary keeps a visible open and closed sign (a list item, not flex)
+[31m[1mAssertionError[22m: expected 'summary {\n  display: flex;\n  min-he…' to contain 'display: list-item'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- display: list-item[39m
+[31m+ summary {[39m
+[31m+   display: flex;[39m
+[31m+   min-height: var(--touch-target);[39m
+[31m+   align-items: center;[39m
+[31m+   cursor: pointer;[39m
+[31m+ }[39m
+
+[36m [2m❯[22m tests/unit/step15Prefix.test.tsx:[2m81:25[22m[39m
+    [90m 79|[39m     const summaryRule = /summary\s*\{[^}]*\}/.exec(themeCss)?.[0] ?? '…
+    [90m 80|[39m
+    [90m 81|[39m     [34mexpect[39m(summaryRule)[33m.[39m[34mtoContain[39m([32m'display: list-item'[39m)[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m 82|[39m     [34mexpect[39m(summaryRule)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'display: flex'[39m)[33m;[39m
+    [90m 83|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/step15Prefix.test.tsx[2m > [22mthe style sheet[2m > [22mthe chart cell leaves room for a classic scrollbar: 4.5rem is taken off 100vw
+[31m[1mAssertionError[22m: expected '/* The look: one dark theme (wine-dar…' to contain '--cell-size: clamp(2.25rem, calc((100…'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- --cell-size: clamp(2.25rem, calc((100vw - 4.5rem) / 7), 4.5rem);[39m
+[31m+ /* The look: one dark theme (wine-dark sea, one gold accent). Plain CSS over the Tailwind tokens, in this one file,[39m
+[31m+    so the page needs no inline style (the CSP says style-src 'self'). Colour is never the only signal: rocks have a[39m
+[31m+    hatch and an icon, treasures a glyph, errors an icon and words. Works from 320 px wide up. */[39m
+[31m+ :root {[39m
+[31m+   color-scheme: dark;[39m
+[31m+   /* 44 px at the browser's default size: the smallest touch target (WCAG 2.2, target size). */[39m
+[31m+   --touch-target: 2.75rem;[39m
+[31m+   /* The chart cell: as big as fits, so the chart stays the hero. The 3.5rem takes off the page padding, the frame and[39m
+[31m+      the scrollbar, so 7 cells never overflow a 320 px screen (the smallest size, 2.25rem, still fits). */[39m
+[31m+   --cell-size: clamp(2.25rem, calc((100vw - 3.5rem) / 7), 4.5rem);[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ html {[39m
+[31m+   background: var(--color-wine-dark);[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ body {[39m
+[31m+   margin: 0;[39m
+[31m+   background: var(--color-wine-dark);[39m
+[31m+   color: var(--color-sea-foam);[39m
+[31m+   font-family: var(--font-text);[39m
+[31m+   font-size: 1rem;[39m
+[31m+   line-height: 1.5;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ main {[39m
+[31m+   max-width: 72rem;[39m
+[31m+   margin: 0 auto;[39m
+[31m+   padding: 1rem;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ h1 {[39m
+[31m+   margin: 0 0 1rem;[39m
+[31m+   font-family: var(--font-display);[39m
+[31m+   font-size: 1.9375rem; /* 31 px, the type scale's fifth step */[39m
+[31m+   font-weight: 400;[39m
+[31m+   line-height: 1.2;[39m
+[31m+   letter-spacing: -0.01em;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ @media (min-width: 48rem) {[39m
+[31m+   h1 {[39m
+[31m+     font-size: 2.4375rem; /* 39 px */[39m
+[31m+   }[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* The keyboard focus ring: a 3 px gold outline with a 2 px wine-dark ring inside it, so it shows on every surface[39m
+[31m+    (on a gold button the dark ring is what makes the gold outline stand out). */[39m
+[31m+ :focus-visible {[39m
+[31m+   outline: 3px solid var(--color-fleece-gold);[39m
+[31m+   outline-offset: 2px;[39m
+[31m+   box-shadow: 0 0 0 2px var(--color-wine-dark);[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* Layout: the chart first and large, the quiet column beside it (below it on a narrow screen). */[39m
+[31m+ .play {[39m
+[31m+   display: flex;[39m
+[31m+   flex-wrap: wrap;[39m
+[31m+   gap: 1.5rem;[39m
+[31m+   align-items: flex-start;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .side {[39m
+[31m+   display: flex;[39m
+[31m+   flex: 1 1 18rem;[39m
+[31m+   flex-direction: column;[39m
+[31m+   gap: 0.75rem;[39m
+[31m+   min-width: 0;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .side p,[39m
+[31m+ .side ul,[39m
+[31m+ .side dl {[39m
+[31m+   margin: 0;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .controls {[39m
+[31m+   display: flex;[39m
+[31m+   flex-wrap: wrap;[39m
+[31m+   gap: 0.75rem 1rem;[39m
+[31m+   align-items: center;[39m
+[31m+   margin: 1rem 0;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .controls label {[39m
+[31m+   display: flex;[39m
+[31m+   flex-wrap: wrap;[39m
+[31m+   gap: 0.5rem;[39m
+[31m+   align-items: center;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* The chart. */[39m
+[31m+ .board {[39m
+[31m+   padding: 0.5rem;[39m
+[31m+   border: 2px solid var(--color-rock-slate);[39m
+[31m+   border-radius: 0.5rem;[39m
+[31m+   background: var(--color-deep-tide);[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .chart-row {[39m
+[31m+   display: flex;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .cell {[39m
+[31m+   position: relative;[39m
+[31m+   display: grid;[39m
+[31m+   width: var(--cell-size);[39m
+[31m+   height: var(--cell-size);[39m
+[31m+   box-sizing: border-box;[39m
+[31m+   place-items: center;[39m
+[31m+   border: 1px solid rgb(238 242 236 / 25%); /* foam gridlines, quiet */[39m
+[31m+   background: var(--color-deep-tide);[39m
+[31m+   color: var(--color-sea-foam);[39m
+[31m+   font-size: 0.875rem;[39m
+[31m+   line-height: 1;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .cell[data-kind="treasure"] {[39m
+[31m+   color: var(--color-fleece-gold);[39m
+[31m+   font-size: 1.25rem;[39m
+[31m+   font-weight: 700;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* The exit has a dashed frame as well as its word, so it is not told apart by colour. */[39m
+[31m+ .cell[data-kind="exit"] {[39m
+[31m+   border: 2px dashed var(--color-sea-foam);[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* The Clashing Rocks: slate fill, a hatch and a dark icon. The icon is drawn by CSS, so the cell's text stays empty. */[39m
+[31m+ .cell.wall {[39m
+[31m+   background: repeating-linear-gradient([39m
+[31m+     45deg,[39m
+[31m+     var(--color-rock-slate) 0 5px,[39m
+[31m+     color-mix(in srgb, var(--color-rock-slate) 80%, var(--color-wine-dark)) 5px 10px[39m
+[31m+   );[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .cell.wall::after {[39m
+[31m+   content: "\25B2"; /* a rock peak, dark on the slate (foam on this slate is only 2.9:1) */[39m
+[31m+   color: var(--color-wine-dark);[39m
+[31m+   font-size: 1.125rem;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* The Argo: the one gold object on the chart. */[39m
+[31m+ .argo {[39m
+[31m+   padding: 0.125rem 0.375rem;[39m
+[31m+   border-radius: 0.75rem;[39m
+[31m+   background: var(--color-fleece-gold);[39m
+[31m+   color: var(--color-wine-dark);[39m
+[31m+   font-weight: 700;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* Controls. */[39m
+[31m+ button {[39m
+[31m+   min-width: var(--touch-target);[39m
+[31m+   min-height: var(--touch-target);[39m
+[31m+   padding: 0.5rem 1rem;[39m
+[31m+   border: 2px solid var(--color-rock-slate);[39m
+[31m+   border-radius: 0.5rem;[39m
+[31m+   background: var(--color-deep-tide);[39m
+[31m+   color: var(--color-sea-foam);[39m
+[31m+   cursor: pointer;[39m
+[31m+   font: inherit;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ button:hover {[39m
+[31m+   border-color: var(--color-fleece-gold);[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* The one primary action. */[39m
+[31m+ #new-game {[39m
+[31m+   border-color: var(--color-fleece-gold);[39m
+[31m+   background: var(--color-fleece-gold);[39m
+[31m+   color: var(--color-wine-dark);[39m
+[31m+   font-weight: 700;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* A button that cannot be used right now (aria-disabled keeps keyboard focus on it, unlike disabled). */[39m
+[31m+ button[aria-disabled="true"] {[39m
+[31m+   opacity: 0.5;[39m
+[31m+   cursor: not-allowed;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ input#session-id {[39m
+[31m+   box-sizing: border-box;[39m
+[31m+   width: min(100%, 24rem);[39m
+[31m+   min-width: var(--touch-target);[39m
+[31m+   min-height: var(--touch-target);[39m
+[31m+   padding: 0.5rem 0.75rem;[39m
+[31m+   border: 2px solid var(--color-rock-slate);[39m
+[31m+   border-radius: 0.5rem;[39m
+[31m+   background: var(--color-wine-dark);[39m
+[31m+   color: var(--color-sea-foam);[39m
+[31m+   font: inherit;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* The compass rose: north above, west and east beside, south below (the DOM order stays north, west, east, south). */[39m
+[31m+ .moves {[39m
+[31m+   display: grid;[39m
+[31m+   grid-template-columns: repeat(3, auto);[39m
+[31m+   gap: 0.5rem;[39m
+[31m+   justify-content: start;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .moves [data-direction="north"] { grid-column: 2; grid-row: 1; }[39m
+[31m+ .moves [data-direction="west"] { grid-column: 1; grid-row: 2; }[39m
+[31m+ .moves [data-direction="east"] { grid-column: 3; grid-row: 2; }[39m
+[31m+ .moves [data-direction="south"] { grid-column: 2; grid-row: 3; }[39m
+[31m+[39m
+[31m+ .keys-hint {[39m
+[31m+   grid-column: 1 / -1;[39m
+[31m+   margin: 0;[39m
+[31m+   color: var(--color-rock-slate);[39m
+[31m+   font-size: 0.875rem;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ summary {[39m
+[31m+   display: flex;[39m
+[31m+   min-height: var(--touch-target);[39m
+[31m+   align-items: center;[39m
+[31m+   cursor: pointer;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .fail {[39m
+[31m+   display: flex;[39m
+[31m+   min-height: var(--touch-target);[39m
+[31m+   align-items: center;[39m
+[31m+   gap: 0.5rem;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ #fail-next {[39m
+[31m+   flex: none; /* a narrow screen must not squeeze the box */[39m
+[31m+   width: 1.5rem;[39m
+[31m+   height: 1.5rem;[39m
+[31m+   accent-color: var(--color-fleece-gold);[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* Readouts and messages. */[39m
+[31m+ dl.state {[39m
+[31m+   display: grid;[39m
+[31m+   grid-template-columns: auto 1fr;[39m
+[31m+   gap: 0.25rem 1rem;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ dl.state dt {[39m
+[31m+   color: var(--color-rock-slate);[39m
+[31m+   font-size: 0.875rem;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ dl.state dd {[39m
+[31m+   margin: 0;[39m
+[31m+   font-weight: 700;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .busy,[39m
+[31m+ .status-line {[39m
+[31m+   color: var(--color-sea-foam);[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .hint {[39m
+[31m+   padding-left: 0.75rem;[39m
+[31m+   border-left: 4px solid var(--color-fleece-gold);[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* An error: storm-signal words with a frame and an icon, so colour is not the only sign. */[39m
+[31m+ .error {[39m
+[31m+   padding: 0.5rem 0.75rem;[39m
+[31m+   border: 2px solid var(--color-storm-signal);[39m
+[31m+   border-radius: 0.5rem;[39m
+[31m+   color: var(--color-storm-signal);[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .error::before {[39m
+[31m+   content: "\26A0\FE0E  ";[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* Live regions stay mounted while empty; this keeps them out of sight without removing them from the page. */[39m
+[31m+ .sr-empty {[39m
+[31m+   position: absolute;[39m
+[31m+   width: 1px;[39m
+[31m+   height: 1px;[39m
+[31m+   margin: -1px;[39m
+[31m+   padding: 0;[39m
+[31m+   overflow: hidden;[39m
+[31m+   border: 0;[39m
+[31m+   clip-path: inset(50%);[39m
+[31m+   white-space: nowrap;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* The wrapper that lets the chart unfold (src/motion/ChartUnfold.tsx). It must not shrink or stretch the chart. */[39m
+[31m+ .chart-frame {[39m
+[31m+   flex: none;[39m
+[31m+   max-width: 100%;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* The win: a static gold glow, always there (it is all a player who asked for less motion sees), and the Fleece glyph. */[39m
+[31m+ .panel-won {[39m
+[31m+   padding: 1rem;[39m
+[31m+   border: 2px solid var(--color-fleece-gold);[39m
+[31m+   border-radius: 0.5rem;[39m
+[31m+   box-shadow: 0 0 1.5rem color-mix(in srgb, var(--color-fleece-gold) 45%, transparent);[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .fleece {[39m
+[31m+   display: inline-block;[39m
+[31m+   color: var(--color-fleece-gold);[39m
+[31m+   font-size: 2.5rem;[39m
+[31m+   line-height: 1;[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ /* A bumping Argo is a wrapper around the glyph, so it must not change the glyph's own box. */[39m
+[31m+ .bump {[39m
+[31m+   display: inline-block;[39m
+[31m+ }[39m
+[31m+[39m
+
+[36m [2m❯[22m tests/unit/step15Prefix.test.tsx:[2m86:22[22m[39m
+    [90m 84|[39m
+    [90m 85|[39m   test('the chart cell leaves room for a classic scrollbar: 4.5rem is …
+    [90m 86|[39m     expect(themeCss).toContain('--cell-size: clamp(2.25rem, calc((100v…
+    [90m   |[39m                      [31m^[39m
+    [90m 87|[39m   })[33m;[39m
+    [90m 88|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (27)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m261 passed[39m[22m[90m (266)[39m
+[2m   Start at [22m 11:28:11
+[2m   Duration [22m 21.52s[2m (environment 40%, tests 33%, setup 10%, transform 9%, import 8%)[22m
+
+[2m    Isolate [22m [33m27 workers spawned[39m[2m · ~2.28s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~6.51s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 1
+exit code: 1

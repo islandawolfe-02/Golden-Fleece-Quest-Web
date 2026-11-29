@@ -47,9 +47,6 @@ export const ROCK_STAGGER_MS = 40;
 /** The rocks wait for the chart to open (the unfold takes PHASE_DURATION_MS) before the first one moves. */
 export const ROCK_FIRST_DELAY_MS = 250;
 
-/** Each rock starts this far outside its square, on the nearer side edge of the chart. */
-export const ROCK_SLIDE_FROM_PX = 48;
-
 /** A treasure's check starts small and pops to full size. 1 is full size. */
 export const TREASURE_POP_FROM_SCALE = 0.4;
 
