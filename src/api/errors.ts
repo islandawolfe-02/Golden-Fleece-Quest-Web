@@ -1,0 +1,43 @@
+// The one error type the whole UI shows. The server's error body is { code, message, requestId } (api-endpoints.md).
+
+/** Code used when fetch itself failed: no answer came back, so a move's outcome is unknown. */
+export const NETWORK_ERROR_CODE = 'NETWORK_ERROR';
+/** Code used when the answer was not our JSON error shape (for example an NGINX error page). */
+export const HTTP_ERROR_CODE = 'HTTP_ERROR';
+/** Status stored when there was no HTTP answer at all. */
+export const NO_STATUS = 0;
+
+export class ApiRequestError extends Error {
+  readonly status: number;
+  readonly code: string;
+  readonly requestId: string | null;
+  readonly retryAfterSeconds: number | null;
+
+  constructor(
+    status: number,
+    code: string,
+    message: string,
+    requestId: string | null,
+    retryAfterSeconds: number | null,
+  ) {
+    super(message);
+    this.name = 'ApiRequestError';
+    this.status = status;
+    this.code = code;
+    this.requestId = requestId;
+    this.retryAfterSeconds = retryAfterSeconds;
+  }
+}
+
+/** Reads a Retry-After header as whole seconds. A missing value or a date gives null (the caller uses a default wait). */
+export function parseRetryAfterSeconds(headerValue: string | null): number | null {
+  if (headerValue === null) {
+    return null;
+  }
+  const trimmed = headerValue.trim();
+  const wholeSecondsOnly = /^\d+$/;
+  if (!wholeSecondsOnly.test(trimmed)) {
+    return null;
+  }
+  return Number(trimmed);
+}

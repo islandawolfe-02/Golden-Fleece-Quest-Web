@@ -1,0 +1,72 @@
+parent SHA e864ddc; executed on work laptop (WSL, 2026-11-29); GREEN attempt 2 (after lint fix), tree uncommitted
+=== bash scripts/run-unit-tests.sh
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.7Fn3im[39m
+
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m tests/unit/client.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 78[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m   Start at [22m 04:22:04
+[2m   Duration [22m 1.14s[2m (environment 64%, setup 22%, transform 9%, tests 4%, import 1%)[22m
+
+npm test exit code: 0
+exit: 0
+=== npm run lint
+
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+exit: 0
+=== npm run typecheck
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+exit: 0
+=== npm run build
+> golden-fleece-quest-web@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 15 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.33 kB │ gzip:  0.23 kB
+dist/assets/index-Cab7h1-j.js  219.14 kB │ gzip: 68.53 kB
+
+✓ built in 773ms
+exit: 0
+=== bash scripts/check-repo-hygiene.sh
+PASS check-repo-hygiene (4 checks)
+exit: 0
+=== bash tests/e2e/harness-selftest.sh
+OK   run-supplied-checker exits non-zero when the checker exits 1 even after a PASS line
+OK   run-supplied-checker exits 0 when the checker exits 0
+OK   run-supplied-checker accepts a relative CHECKER_STUB
+OK   run-supplied-checker writes the log into the relative CHECKER_LOG_DIR
+OK   run-unit-tests passes a failing test exit code (3) through
+OK   run-unit-tests printed its temp dir
+OK   run-unit-tests deleted its temp dir after failing tests
+OK   run-unit-tests prints the tested commit
+OK   run-unit-tests exits 0 when the tests pass
+OK   run-unit-tests leaves no temp dir behind
+OK   run-unit-tests refuses a temp root under /mnt/ with exit 2
+PASS harness-selftest
+exit: 0
+=== bash scripts/run-tests.sh probes
+OK   console-probe.ts: failed with no-console
+OK   eval-probe.ts: failed with no-eval
+OK   implied-eval-probe.ts: failed with no-implied-eval
+OK   new-func-probe.ts: failed with no-new-func
+OK   complexity-probe.ts: failed with complexity
+OK   max-lines-per-function-probe.ts: failed with max-lines-per-function
+OK   max-lines-probe.ts: failed with max-lines
+OK   rules-of-hooks-probe.tsx: failed with react-hooks/rules-of-hooks
+OK   exhaustive-deps-probe.tsx: failed with react-hooks/exhaustive-deps
+OK   allowed-type-literal-ok.ts: passed as required
+OK   implicit-any-probe.ts: failed with TS7006
+PASS probes (18 probes behaved as required)
+exit: 0
