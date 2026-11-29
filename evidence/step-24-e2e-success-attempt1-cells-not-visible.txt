@@ -1,0 +1,444 @@
+parent 9cbc927; HEAD 3851df7612e90ffc27166e6d4c346d4719791d17; executed on work laptop (WSL, 2026-11-29)
+$ bash tests/e2e/run-e2e-composed.sh success
+workspace: /tmp/tmp.fa4YcPaUFl
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.fa4YcPaUFl
+
+Running 21 tests using 1 worker
+
+  ✘   1 tests/a11y/accessibility.spec.ts:35:3 › axe finds no serious or critical violations › on the title screen (30.8s)
+  ✘   2 tests/a11y/accessibility.spec.ts:42:3 › axe finds no serious or critical violations › on the voyage (30.6s)
+  ✘   3 tests/a11y/accessibility.spec.ts:48:3 › axe finds no serious or critical violations › after a refused move (the error notice is showing) (30.6s)
+  ✘   4 tests/a11y/accessibility.spec.ts:56:3 › axe finds no serious or critical violations › when the voyage is won (30.7s)
+  ✘   5 tests/a11y/accessibility.spec.ts:66:3 › axe finds no serious or critical violations › when the voyage is lost (30.7s)
+  ✘   6 tests/a11y/accessibility.spec.ts:74:3 › axe finds no serious or critical violations › with the Ship's papers drawer open (30.6s)
+  ✘   7 tests/a11y/accessibility.spec.ts:81:3 › axe finds no serious or critical violations › with the Reset question open (30.6s)
+  ✘   8 tests/a11y/accessibility.spec.ts:89:3 › axe finds no serious or critical violations › when the Argo is wrecked on the 7 by 7 board (30.6s)
+  ✘   9 tests/a11y/accessibility.spec.ts:97:3 › axe finds no serious or critical violations › on the random 7 by 7 board, on the title and on the voyage (30.6s)
+  ✘  10 tests/a11y/accessibility.spec.ts:111:3 › keyboard only › a keyboard-only playthrough wins the reference board (30.6s)
+  ✘  11 tests/a11y/accessibility.spec.ts:139:3 › a narrow screen › no horizontal scroll at 320 px on the title, on the voyage and after the win (30.5s)
+  ✓  12 tests/a11y/accessibility.spec.ts:157:3 › a narrow screen › no horizontal scroll at 320 px on the 7 by 7 board (4.1s)
+  ✘  13 tests/e2e/game.spec.ts:24:3 › criterion 1: a won game › completed game: East, East, South, South on reference wins with score 10 and a later GET agrees (30.5s)
+  ✘  14 tests/e2e/game.spec.ts:43:3 › criterion 2: refused moves › a wall move shows ILLEGAL_ACTION and request id and an independent GET is unchanged (30.6s)
+  ✓  15 tests/e2e/game.spec.ts:62:3 › criterion 2: refused moves › a move after the win sent directly with the API is rejected GAME_COMPLETE and the GET is unchanged (410ms)
+  ✓  16 tests/e2e/game.spec.ts:81:3 › retries and other tabs › the same Idempotency-Key sent twice gives one move and an identical body (65ms)
+  ✘  17 tests/e2e/game.spec.ts:97:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message (30.7s)
+  ✘  18 tests/e2e/game.spec.ts:119:3 › retries and other tabs › reload restores the voyage (30.6s)
+  ✘  19 tests/e2e/game.spec.ts:133:3 › criterion 5, the browser half: a failed save › Fail next save shows SAVE_FAILED and the request id equals the response X-Request-Id and the stored state is unchanged (30.7s)
+  ✘  20 tests/e2e/game.spec.ts:158:3 › owner decision D6: a crash ends the voyage on a generated board › North from the start wrecks the Argo: 200 lost, an independent GET agrees, the wreck scene shows (30.6s)
+  ✘  21 tests/e2e/game.spec.ts:177:3 › criterion 4: the seer › the hint comes from the model or the fallback, and the state does not change (30.7s)
+
+
+  1) tests/a11y/accessibility.spec.ts:35:3 › axe finds no serious or critical violations › on the title screen 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        - locator resolved to 49 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="sea" aria-label="Row 1, column 1: Open sea"></div>
+        62 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+      35 |   test('on the title screen', async ({ page }) => {
+      36 |     await page.goto(REFERENCE_PAGE);
+    > 37 |     await page.waitForSelector('.cell');
+         |                ^
+      38 |
+      39 |     expect(await blockingViolations(page)).toEqual([]);
+      40 |   });
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:37:16
+
+    Error Context: test-results/a11y-accessibility-axe-fin-d850e-lations-on-the-title-screen/error-context.md
+
+  2) tests/a11y/accessibility.spec.ts:42:3 › axe finds no serious or critical violations › on the voyage 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        - locator resolved to 49 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="sea" aria-label="Row 1, column 1: Open sea"></div>
+        62 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+       at e2e/support.ts:24
+
+      22 | async function playFrom(page: Page, address: string): Promise<string> {
+      23 |   await page.goto(address);
+    > 24 |   await page.waitForSelector('.cell');
+         |              ^
+      25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
+      26 |   await page.click('#new-game');
+      27 |   await created;
+        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:43:5
+
+    Error Context: test-results/a11y-accessibility-axe-fin-b3ab9-al-violations-on-the-voyage/error-context.md
+
+  3) tests/a11y/accessibility.spec.ts:48:3 › axe finds no serious or critical violations › after a refused move (the error notice is showing) 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        63 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+       at e2e/support.ts:24
+
+      22 | async function playFrom(page: Page, address: string): Promise<string> {
+      23 |   await page.goto(address);
+    > 24 |   await page.waitForSelector('.cell');
+         |              ^
+      25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
+      26 |   await page.click('#new-game');
+      27 |   await created;
+        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:49:5
+
+    Error Context: test-results/a11y-accessibility-axe-fin-ffe71-he-error-notice-is-showing-/error-context.md
+
+  4) tests/a11y/accessibility.spec.ts:56:3 › axe finds no serious or critical violations › when the voyage is won 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        63 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+       at e2e/support.ts:24
+
+      22 | async function playFrom(page: Page, address: string): Promise<string> {
+      23 |   await page.goto(address);
+    > 24 |   await page.waitForSelector('.cell');
+         |              ^
+      25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
+      26 |   await page.click('#new-game');
+      27 |   await created;
+        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:57:5
+
+    Error Context: test-results/a11y-accessibility-axe-fin-150a4-ions-when-the-voyage-is-won/error-context.md
+
+  5) tests/a11y/accessibility.spec.ts:66:3 › axe finds no serious or critical violations › when the voyage is lost 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        - locator resolved to 49 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="sea" aria-label="Row 1, column 1: Open sea"></div>
+        62 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+       at e2e/support.ts:24
+
+      22 | async function playFrom(page: Page, address: string): Promise<string> {
+      23 |   await page.goto(address);
+    > 24 |   await page.waitForSelector('.cell');
+         |              ^
+      25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
+      26 |   await page.click('#new-game');
+      27 |   await created;
+        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:67:5
+
+    Error Context: test-results/a11y-accessibility-axe-fin-788b5-ons-when-the-voyage-is-lost/error-context.md
+
+  6) tests/a11y/accessibility.spec.ts:74:3 › axe finds no serious or critical violations › with the Ship's papers drawer open 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        - locator resolved to 49 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="sea" aria-label="Row 1, column 1: Open sea"></div>
+        62 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+       at e2e/support.ts:24
+
+      22 | async function playFrom(page: Page, address: string): Promise<string> {
+      23 |   await page.goto(address);
+    > 24 |   await page.waitForSelector('.cell');
+         |              ^
+      25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
+      26 |   await page.click('#new-game');
+      27 |   await created;
+        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:75:5
+
+    Error Context: test-results/a11y-accessibility-axe-fin-e8751-e-Ship-s-papers-drawer-open/error-context.md
+
+  7) tests/a11y/accessibility.spec.ts:81:3 › axe finds no serious or critical violations › with the Reset question open 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        - locator resolved to 49 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="sea" aria-label="Row 1, column 1: Open sea"></div>
+        62 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+       at e2e/support.ts:24
+
+      22 | async function playFrom(page: Page, address: string): Promise<string> {
+      23 |   await page.goto(address);
+    > 24 |   await page.waitForSelector('.cell');
+         |              ^
+      25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
+      26 |   await page.click('#new-game');
+      27 |   await created;
+        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:82:5
+
+    Error Context: test-results/a11y-accessibility-axe-fin-f6550-ith-the-Reset-question-open/error-context.md
+
+  8) tests/a11y/accessibility.spec.ts:89:3 › axe finds no serious or critical violations › when the Argo is wrecked on the 7 by 7 board 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        63 × locator resolved to 49 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="sea" aria-label="Row 1, column 1: Open sea"></div>
+
+
+       at e2e/support.ts:24
+
+      22 | async function playFrom(page: Page, address: string): Promise<string> {
+      23 |   await page.goto(address);
+    > 24 |   await page.waitForSelector('.cell');
+         |              ^
+      25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
+      26 |   await page.click('#new-game');
+      27 |   await created;
+        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:90:5
+
+    Error Context: test-results/a11y-accessibility-axe-fin-8ac06-wrecked-on-the-7-by-7-board/error-context.md
+
+  9) tests/a11y/accessibility.spec.ts:97:3 › axe finds no serious or critical violations › on the random 7 by 7 board, on the title and on the voyage 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        63 × locator resolved to 49 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="sea" aria-label="Row 1, column 1: Open sea"></div>
+
+
+       97 |   test('on the random 7 by 7 board, on the title and on the voyage', async ({ page }) => {
+       98 |     await page.goto(REAL_PAGE);
+    >  99 |     await page.waitForSelector('.cell');
+          |                ^
+      100 |     expect(await blockingViolations(page)).toEqual([]);
+      101 |
+      102 |     await page.click('#new-game');
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:99:16
+
+    Error Context: test-results/a11y-accessibility-axe-fin-a98a9-the-title-and-on-the-voyage/error-context.md
+
+  10) tests/a11y/accessibility.spec.ts:111:3 › keyboard only › a keyboard-only playthrough wins the reference board 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        63 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+      111 |   test('a keyboard-only playthrough wins the reference board', async ({ page }) => {
+      112 |     await page.goto(REFERENCE_PAGE);
+    > 113 |     await page.waitForSelector('.cell');
+          |                ^
+      114 |     await page.keyboard.press('Tab'); // the first stop on the title is Play
+      115 |     await expect(page.locator('#new-game')).toBeFocused();
+      116 |
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:113:16
+
+    Error Context: test-results/a11y-accessibility-keyboar-8161d-gh-wins-the-reference-board/error-context.md
+
+  11) tests/a11y/accessibility.spec.ts:139:3 › a narrow screen › no horizontal scroll at 320 px on the title, on the voyage and after the win 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        63 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+      139 |   test('no horizontal scroll at 320 px on the title, on the voyage and after the win', async ({ page }) => {
+      140 |     await page.goto(REFERENCE_PAGE);
+    > 141 |     await page.waitForSelector('.cell');
+          |                ^
+      142 |     await page.waitForTimeout(SETTLE_MS);
+      143 |     expect(await hasSidewaysScroll(page)).toBe(false);
+      144 |
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/a11y/accessibility.spec.ts:141:16
+
+    Error Context: test-results/a11y-accessibility-a-narro-b12b7-he-voyage-and-after-the-win/error-context.md
+
+  12) tests/e2e/game.spec.ts:24:3 › criterion 1: a won game › completed game: East, East, South, South on reference wins with score 10 and a later GET agrees 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        63 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+       at e2e/support.ts:24
+
+      22 | async function playFrom(page: Page, address: string): Promise<string> {
+      23 |   await page.goto(address);
+    > 24 |   await page.waitForSelector('.cell');
+         |              ^
+      25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
+      26 |   await page.click('#new-game');
+      27 |   await created;
+        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:25:23
+
+    Error Context: test-results/e2e-game-criterion-1-a-won-af074-e-10-and-a-later-GET-agrees/error-context.md
+
+  13) tests/e2e/game.spec.ts:43:3 › criterion 2: refused moves › a wall move shows ILLEGAL_ACTION and request id and an independent GET is unchanged 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        63 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+       at e2e/support.ts:24
+
+      22 | async function playFrom(page: Page, address: string): Promise<string> {
+      23 |   await page.goto(address);
+    > 24 |   await page.waitForSelector('.cell');
+         |              ^
+      25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
+      26 |   await page.click('#new-game');
+      27 |   await created;
+        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:44:23
+
+    Error Context: test-results/e2e-game-criterion-2-refus-79089-ndependent-GET-is-unchanged/error-context.md
+
+  14) tests/e2e/game.spec.ts:97:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        63 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+       at e2e/support.ts:24
+
+      22 | async function playFrom(page: Page, address: string): Promise<string> {
+      23 |   await page.goto(address);
+    > 24 |   await page.waitForSelector('.cell');
+         |              ^
+      25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
+      26 |   await page.click('#new-game');
+      27 |   await created;
+        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:99:23
+
+    Error Context: test-results/e2e-game-retries-and-other-72c4f-shows-the-other-tab-message/error-context.md
+
+  15) tests/e2e/game.spec.ts:119:3 › retries and other tabs › reload restores the voyage ───────────
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        - locator resolved to 49 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="sea" aria-label="Row 1, column 1: Open sea"></div>
+        62 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+       at e2e/support.ts:24
+
+      22 | async function playFrom(page: Page, address: string): Promise<string> {
+      23 |   await page.goto(address);
+    > 24 |   await page.waitForSelector('.cell');
+         |              ^
+      25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
+      26 |   await page.click('#new-game');
+      27 |   await created;
+        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:120:23
+
+    Error Context: test-results/e2e-game-retries-and-other-tabs-reload-restores-the-voyage/error-context.md
+
+  16) tests/e2e/game.spec.ts:133:3 › criterion 5, the browser half: a failed save › Fail next save shows SAVE_FAILED and the request id equals the response X-Request-Id and the stored state is unchanged 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        63 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+       at e2e/support.ts:24
+
+      22 | async function playFrom(page: Page, address: string): Promise<string> {
+      23 |   await page.goto(address);
+    > 24 |   await page.waitForSelector('.cell');
+         |              ^
+      25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
+      26 |   await page.click('#new-game');
+      27 |   await created;
+        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:137:23
+
+    Error Context: test-results/e2e-game-criterion-5-the-b-49d59-e-stored-state-is-unchanged/error-context.md
+
+  17) tests/e2e/game.spec.ts:158:3 › owner decision D6: a crash ends the voyage on a generated board › North from the start wrecks the Argo: 200 lost, an independent GET agrees, the wreck scene shows 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        63 × locator resolved to 49 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="sea" aria-label="Row 1, column 1: Open sea"></div>
+
+
+       at e2e/support.ts:24
+
+      22 | async function playFrom(page: Page, address: string): Promise<string> {
+      23 |   await page.goto(address);
+    > 24 |   await page.waitForSelector('.cell');
+         |              ^
+      25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
+      26 |   await page.click('#new-game');
+      27 |   await created;
+        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:159:23
+
+    Error Context: test-results/e2e-game-owner-decision-D6-4af3f-grees-the-wreck-scene-shows/error-context.md
+
+  18) tests/e2e/game.spec.ts:177:3 › criterion 4: the seer › the hint comes from the model or the fallback, and the state does not change 
+
+    TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.cell') to be visible
+        - locator resolved to 49 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="sea" aria-label="Row 1, column 1: Open sea"></div>
+        62 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+
+       at e2e/support.ts:24
+
+      22 | async function playFrom(page: Page, address: string): Promise<string> {
+      23 |   await page.goto(address);
+    > 24 |   await page.waitForSelector('.cell');
+         |              ^
+      25 |   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
+      26 |   await page.click('#new-game');
+      27 |   await created;
+        at playFrom (/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/support.ts:24:14)
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:180:23
+
+    Error Context: test-results/e2e-game-criterion-4-the-s-d820a-d-the-state-does-not-change/error-context.md
+
+  18 failed
+    tests/a11y/accessibility.spec.ts:35:3 › axe finds no serious or critical violations › on the title screen 
+    tests/a11y/accessibility.spec.ts:42:3 › axe finds no serious or critical violations › on the voyage 
+    tests/a11y/accessibility.spec.ts:48:3 › axe finds no serious or critical violations › after a refused move (the error notice is showing) 
+    tests/a11y/accessibility.spec.ts:56:3 › axe finds no serious or critical violations › when the voyage is won 
+    tests/a11y/accessibility.spec.ts:66:3 › axe finds no serious or critical violations › when the voyage is lost 
+    tests/a11y/accessibility.spec.ts:74:3 › axe finds no serious or critical violations › with the Ship's papers drawer open 
+    tests/a11y/accessibility.spec.ts:81:3 › axe finds no serious or critical violations › with the Reset question open 
+    tests/a11y/accessibility.spec.ts:89:3 › axe finds no serious or critical violations › when the Argo is wrecked on the 7 by 7 board 
+    tests/a11y/accessibility.spec.ts:97:3 › axe finds no serious or critical violations › on the random 7 by 7 board, on the title and on the voyage 
+    tests/a11y/accessibility.spec.ts:111:3 › keyboard only › a keyboard-only playthrough wins the reference board 
+    tests/a11y/accessibility.spec.ts:139:3 › a narrow screen › no horizontal scroll at 320 px on the title, on the voyage and after the win 
+    tests/e2e/game.spec.ts:24:3 › criterion 1: a won game › completed game: East, East, South, South on reference wins with score 10 and a later GET agrees 
+    tests/e2e/game.spec.ts:43:3 › criterion 2: refused moves › a wall move shows ILLEGAL_ACTION and request id and an independent GET is unchanged 
+    tests/e2e/game.spec.ts:97:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message 
+    tests/e2e/game.spec.ts:119:3 › retries and other tabs › reload restores the voyage ─────────────
+    tests/e2e/game.spec.ts:133:3 › criterion 5, the browser half: a failed save › Fail next save shows SAVE_FAILED and the request id equals the response X-Request-Id and the stored state is unchanged 
+    tests/e2e/game.spec.ts:158:3 › owner decision D6: a crash ends the voyage on a generated board › North from the start wrecks the Argo: 200 lost, an independent GET agrees, the wreck scene shows 
+    tests/e2e/game.spec.ts:177:3 › criterion 4: the seer › the hint comes from the model or the fallback, and the state does not change 
+  3 passed (10.5m)
+stopped; logs kept in /tmp/tmp.fa4YcPaUFl
+exit code: 1

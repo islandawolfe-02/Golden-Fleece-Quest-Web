@@ -8,9 +8,12 @@
 import { expect, test } from '@playwright/test';
 import {
   clickMove,
+  closePapers,
   moveByApi,
+  openPapers,
   REFERENCE_PAGE,
   requestIdOf,
+  startRandomGame,
   startReferenceGame,
   startSessionByApi,
   storedSession,
@@ -132,8 +135,9 @@ test.describe('criterion 5, the browser half: a failed save', () => {
     request,
   }) => {
     const sessionId = await startReferenceGame(page);
-    await page.click('summary');
+    await openPapers(page); // the rehearsal tools sit in the Ship's papers drawer
     await page.check('#fail-next');
+    await closePapers(page);
 
     const failed = await clickMove(page, 'east');
 
@@ -146,6 +150,26 @@ test.describe('criterion 5, the browser half: a failed save', () => {
     const stored = await storedSession(request, sessionId);
     expect(stored.state.position).toEqual({ x: 0, y: 0 });
     expect(stored.state.movesRemaining).toBe(6);
+  });
+});
+
+test.describe('owner decision D6: a crash ends the voyage on a generated board', () => {
+  // Added 2026-11-29 for the redesign. The start is always (0,0), so North is always the top edge on the 7 by 7 board.
+  test('North from the start wrecks the Argo: 200 lost, an independent GET agrees, the wreck scene shows', async ({ page, request }) => {
+    const sessionId = await startRandomGame(page);
+    const before = await storedSession(request, sessionId);
+
+    const answer = await clickMove(page, 'north');
+
+    expect(answer.status()).toBe(200);
+    const stored = await storedSession(request, sessionId);
+    expect(stored.state.status).toBe('lost');
+    expect(stored.state.position).toEqual(before.state.position);
+    expect(stored.state.movesRemaining).toBe(before.state.movesRemaining);
+    await expect(page.locator('[data-field="status"]')).toHaveText('lost');
+    await expect(page.locator('.panel-lost')).toHaveAttribute('data-scene', 'wreck');
+    await expect(page.locator('.panel-lost')).toContainText('The Argo sailed past the edge of the known world.');
+    await expect(page.locator('.ships-log li')).toContainText('The Argo rows north and is wrecked.');
   });
 });
 

@@ -16,16 +16,41 @@ interface StoredSession {
   state: StoredState;
 }
 
-/** Opens the reference page and presses New game. Returns the session id the page shows. */
-export async function startReferenceGame(page: Page): Promise<string> {
-  await page.goto(REFERENCE_PAGE);
-  await page.waitForSelector('.cell');
+export const RANDOM_PAGE = '/';
+
+/** Opens a page and presses Play on the title. Returns the session id the page holds (it sits in the Ship's papers drawer). */
+async function playFrom(page: Page, address: string): Promise<string> {
+  await page.goto(address);
+  await page.waitForSelector('.title-screen');
   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
   await page.click('#new-game');
   await created;
   await page.waitForSelector('#busy', { state: 'hidden' });
   await expect(page.locator('[data-field="position"]')).toHaveText('(0,0)');
+  await page.waitForSelector('.title-screen', { state: 'detached' }); // the title has finished lifting away
   return page.locator('#session-id').inputValue();
+}
+
+/** Opens the reference page (3 by 3) and presses Play. Returns the session id. */
+export function startReferenceGame(page: Page): Promise<string> {
+  return playFrom(page, REFERENCE_PAGE);
+}
+
+/** Opens the real game's page (a random 7 by 7 board) and presses Play. Returns the session id. */
+export function startRandomGame(page: Page): Promise<string> {
+  return playFrom(page, RANDOM_PAGE);
+}
+
+/** Opens the Ship's papers drawer from the menu button (it is closed by default). */
+export async function openPapers(page: Page): Promise<void> {
+  await page.click('#papers-toggle');
+  await expect(page.locator('#papers')).toHaveAttribute('data-open', 'true');
+}
+
+/** Closes the drawer with Escape, as a keyboard player would. */
+export async function closePapers(page: Page): Promise<void> {
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#papers')).toHaveAttribute('data-open', 'false');
 }
 
 /** Clicks one compass button and returns the server's answer to that click. */

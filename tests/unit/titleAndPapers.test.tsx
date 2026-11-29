@@ -176,3 +176,17 @@ describe('the words', () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe('Load session from the drawer', () => {
+  test('shuts the drawer as it starts, so the loaded voyage or an error is not hidden behind it', async () => {
+    const fake = renderApp([START, { status: 200, body: REFERENCE_SESSION_JSON, headers: { ETag: '"1"' } }]);
+    const user = await pressPlay();
+    await user.click(element('#papers-toggle'));
+
+    await user.click(element('#load-session'));
+
+    expect(element('#papers').hasAttribute('inert')).toBe(true);
+    await waitFor(() => expect(fake.requests).toHaveLength(2));
+    expect(fake.requests[1]?.init.method).toBe('GET');
+  });
+});

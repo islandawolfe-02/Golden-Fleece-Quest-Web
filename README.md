@@ -1,6 +1,26 @@
 # Golden-Fleece-Quest-Web
 
-Frontend for the Golden Fleece Quest. Scaffold only (step 0).
+Frontend for the Golden Fleece Quest: the voyage of the Argo, drawn as a navigator's chart.
+
+## The screens (redesign, rows 20 to 24)
+
+- **Title:** a Play button only (`#new-game`). Play lifts the title away and opens the game screen (a 150 ms fade for reduced motion).
+  A reload with a saved voyage skips the title and resumes it.
+- **Game screen:** the chart in the centre with fog of war, the compass, the seer, Reset (`#reset-voyage`: a new voyage on a new
+  board; while a voyage is being played it asks first) and the menu button (`#papers-toggle`) for the **Ship's papers** drawer.
+  The drawer is closed by default and holds the session id, Load session, the ship's log and the rehearsal tools.
+- **Scenes:** the win, running out of provisions, and the wreck (on a generated board a move into a rock or off the edge ends
+  the voyage as lost, owner decision D6; the 3 by 3 reference board keeps the 409 `ILLEGAL_ACTION` rule).
+- All art is inline SVG drawn for this game; there are no picture files and no external fonts.
+
+## The supplied browser checker fails, by the owner's decision
+
+The supplied checker (`browser-checks/supplied/`) needs cells on the first screen and clicks Load session without opening a
+menu. The redesign has a Play-only title and puts Load session in a closed drawer, so **the supplied checker prints FAIL.** The owner
+chose this knowingly (decision D3, 2026-11-29): "my design everywhere, checker fails". The checker is not edited, hidden or
+removed from any gate; its FAIL is recorded as the owner's decision. Criterion 1's browser evidence rests on our own end-to-end
+tests (`tests/e2e/game.spec.ts`, run with `tests/e2e/run-e2e-composed.sh`) and on the page checks in `browser-checks/own/`.
+The pre-redesign backup is the tag `pre-redesign-2026-11-29`.
 
 ## Running the unit tests
 

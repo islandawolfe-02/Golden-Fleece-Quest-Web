@@ -3,7 +3,7 @@
 // (the same composed backend and dev server as the end-to-end tests).
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { clickMove, pressMoveKey, REFERENCE_PAGE, startReferenceGame } from '../e2e/support';
+import { clickMove, openPapers, pressMoveKey, REFERENCE_PAGE, startRandomGame, startReferenceGame } from '../e2e/support';
 
 // WCAG 2.2 AA is the target, so the A and AA rule sets of 2.0, 2.1 and 2.2 are checked.
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -32,9 +32,9 @@ async function sailUntilLost(page: Page): Promise<void> {
 }
 
 test.describe('axe finds no serious or critical violations', () => {
-  test('in the harbour', async ({ page }) => {
+  test('on the title screen', async ({ page }) => {
     await page.goto(REFERENCE_PAGE);
-    await page.waitForSelector('.cell');
+    await page.waitForSelector('.title-screen');
 
     expect(await blockingViolations(page)).toEqual([]);
   });
@@ -71,9 +71,32 @@ test.describe('axe finds no serious or critical violations', () => {
     expect(await blockingViolations(page)).toEqual([]);
   });
 
-  test('on the random 7 by 7 board, in the harbour and on the voyage', async ({ page }) => {
+  test("with the Ship's papers drawer open", async ({ page }) => {
+    await startReferenceGame(page);
+    await openPapers(page);
+
+    expect(await blockingViolations(page)).toEqual([]);
+  });
+
+  test('with the Reset question open', async ({ page }) => {
+    await startReferenceGame(page);
+    await page.click('#reset-voyage');
+    await expect(page.locator('#reset-confirm')).toBeVisible();
+
+    expect(await blockingViolations(page)).toEqual([]);
+  });
+
+  test('when the Argo is wrecked on the 7 by 7 board', async ({ page }) => {
+    await startRandomGame(page);
+    await clickMove(page, 'north'); // the top edge: a crash on a generated board
+
+    await expect(page.locator('.panel-lost')).toHaveAttribute('data-scene', 'wreck');
+    expect(await blockingViolations(page)).toEqual([]);
+  });
+
+  test('on the random 7 by 7 board, on the title and on the voyage', async ({ page }) => {
     await page.goto(REAL_PAGE);
-    await page.waitForSelector('.cell');
+    await page.waitForSelector('.title-screen');
     expect(await blockingViolations(page)).toEqual([]);
 
     await page.click('#new-game');
@@ -87,8 +110,8 @@ test.describe('axe finds no serious or critical violations', () => {
 test.describe('keyboard only', () => {
   test('a keyboard-only playthrough wins the reference board', async ({ page }) => {
     await page.goto(REFERENCE_PAGE);
-    await page.waitForSelector('.cell');
-    await page.keyboard.press('Tab'); // the first stop in the harbour is New game
+    await page.waitForSelector('.title-screen');
+    await page.keyboard.press('Tab'); // the first stop on the title is Play
     await expect(page.locator('#new-game')).toBeFocused();
 
     const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
@@ -113,9 +136,9 @@ test.describe('a narrow screen', () => {
     return page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   }
 
-  test('no horizontal scroll at 320 px in the harbour, on the voyage and after the win', async ({ page }) => {
+  test('no horizontal scroll at 320 px on the title, on the voyage and after the win', async ({ page }) => {
     await page.goto(REFERENCE_PAGE);
-    await page.waitForSelector('.cell');
+    await page.waitForSelector('.title-screen');
     await page.waitForTimeout(SETTLE_MS);
     expect(await hasSidewaysScroll(page)).toBe(false);
 
