@@ -3,12 +3,12 @@
 // Expected values are literals from the plan (section 3.5) and the API fixtures.
 import { QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { App } from '../../src/App';
 import { createQueryClient } from '../../src/game/queryClient';
 import { appendCapped, loadShipLog, MAXIMUM_LOG_ENTRIES, shipLogKey, type ShipLogEntry } from '../../src/game/shipLog';
 import { SESSION_STORAGE_KEY } from '../../src/game/storage';
+import { startNewVoyage } from '../support/appScreen';
 import { createFakeApi, type FakeAnswer, type FakeApi } from '../support/fakeApi';
 import { MOVED_SESSION_JSON, REFERENCE_SESSION_JSON } from '../support/sessions';
 
@@ -53,7 +53,7 @@ function element(selector: string): HTMLElement {
 const logLines = (): string[] => [...document.querySelectorAll('.ships-log li')].map((line) => line.textContent ?? '');
 
 async function openVoyage(): Promise<void> {
-  await userEvent.setup().click(element('#new-game'));
+  await startNewVoyage();
   await waitFor(() => expect(element('#busy').hidden).toBe(true));
 }
 

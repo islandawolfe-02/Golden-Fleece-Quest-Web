@@ -25,7 +25,7 @@ export function ArgoToken({ bump = null }: { bump?: BumpCue | null }) {
       animate={cue === null ? AT_REST : { x: [0, x, 0], y: [0, y, 0] }}
       transition={{ duration: BUMP_MS / MS_PER_SECOND, times: BUMP_TIMES, ease: 'easeOut' }}
     >
-      <ArgoGlyph text="you" />
+      <ArgoGlyph text="Argo" />
     </motion.span>
   );
 }

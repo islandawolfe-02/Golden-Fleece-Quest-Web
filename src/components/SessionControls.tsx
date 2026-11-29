@@ -1,25 +1,15 @@
-// New game, the session id box and Load session (supplied ids). Always on the page, in every phase.
-// An aria-disabled button still receives the click, so the handler must ignore it while busy.
-function guard(isBusy: boolean, action: () => void): void {
-  if (!isBusy) {
-    action();
-  }
-}
-
+// The session id box and Load session (supplied ids), inside the Ship's papers drawer. They stay in the page while the
+// drawer is closed. An aria-disabled button still receives the click, so the handler must ignore it while busy.
 interface SessionControlsProps {
   idText: string;
   isBusy: boolean;
   onIdChange: (text: string) => void;
-  onNewGame: () => void;
   onLoad: () => void;
 }
 
-export function SessionControls({ idText, isBusy, onIdChange, onNewGame, onLoad }: SessionControlsProps) {
+export function SessionControls({ idText, isBusy, onIdChange, onLoad }: SessionControlsProps) {
   return (
     <section className="controls" aria-label="Session">
-      <button id="new-game" type="button" aria-disabled={isBusy} onClick={() => guard(isBusy, onNewGame)}>
-        New game
-      </button>
       <label>
         Session ID{' '}
         <input
@@ -31,7 +21,16 @@ export function SessionControls({ idText, isBusy, onIdChange, onNewGame, onLoad 
           onChange={(event) => onIdChange(event.target.value)}
         />
       </label>
-      <button id="load-session" type="button" aria-disabled={isBusy} onClick={() => guard(isBusy, onLoad)}>
+      <button
+        id="load-session"
+        type="button"
+        aria-disabled={isBusy}
+        onClick={() => {
+          if (!isBusy) {
+            onLoad();
+          }
+        }}
+      >
         Load session
       </button>
     </section>

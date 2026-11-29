@@ -38,3 +38,21 @@ export async function pressPlay(): Promise<ReturnType<typeof userEvent.setup>> {
   await waitFor(() => expect(element('#busy').hidden).toBe(true));
   return user;
 }
+
+/**
+ * Starts a voyage the way a player does: Play on the title, or Reset (and Abandon, when it asks) once a voyage is open.
+ * Waits until the page is no longer busy.
+ */
+export async function startNewVoyage(): Promise<void> {
+  const user = userEvent.setup();
+  if (field('status') === '-') {
+    await user.click(element('#new-game'));
+  } else {
+    await user.click(element('#reset-voyage'));
+    const abandon = document.querySelector<HTMLElement>('#reset-abandon');
+    if (abandon !== null) {
+      await user.click(abandon);
+    }
+  }
+  await waitFor(() => expect(element('#busy').hidden).toBe(true));
+}

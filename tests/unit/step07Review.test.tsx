@@ -17,6 +17,7 @@ import { useBusy } from '../../src/game/useBusy';
 import { useMove } from '../../src/game/useMove';
 import { useOpenSession } from '../../src/game/useOpenSession';
 import { usePreviewBoard } from '../../src/game/usePreviewBoard';
+import { startNewVoyage } from '../support/appScreen';
 import { createFakeApi, type FakeAnswer } from '../support/fakeApi';
 import { NO_BUSY, SESSION_ID, createSeededClient, wrapperFor } from '../support/hookHarness';
 import { REFERENCE_BOARD_JSON, REFERENCE_SESSION_JSON } from '../support/sessions';
@@ -93,7 +94,7 @@ describe('2: advice goes only when an open succeeds', () => {
     await waitFor(() => expect(element('#hint-result').textContent).toContain('(model)'));
     const adviceText = element('#hint-result').textContent;
 
-    await user.click(element('#new-game'));
+    await startNewVoyage();
     await waitFor(() => expect(element('#error').textContent).toContain('SAVE_FAILED'));
 
     expect(element('#hint-result').textContent).toBe(adviceText);
@@ -106,7 +107,7 @@ describe('2: advice goes only when an open succeeds', () => {
     await user.click(element('#hint'));
     await waitFor(() => expect(element('#hint-result').textContent).toContain('(model)'));
 
-    await user.click(element('#new-game'));
+    await startNewVoyage();
 
     await waitFor(() => expect(element('#hint-result').textContent).toBe(''));
   });
@@ -141,7 +142,7 @@ describe('4: the ship label names the cell under it', () => {
     const { container } = render(<SeaChart board={REFERENCE_BOARD} position={{ x: 2, y: 2 }} collected={['t1']} />);
 
     expect(container.querySelector('.cell[data-x="2"][data-y="2"]')?.getAttribute('aria-label')).toBe(
-      'Row 3, column 3: You, aboard the Argo, on the Exit',
+      'Row 3, column 3: The Argo, on the Exit',
     );
   });
 
@@ -150,10 +151,10 @@ describe('4: the ship label names the cell under it', () => {
     const notYet = render(<SeaChart board={REFERENCE_BOARD} position={{ x: 2, y: 0 }} collected={[]} />);
 
     expect(done.container.querySelector('.cell[data-x="2"][data-y="0"]')?.getAttribute('aria-label')).toBe(
-      'Row 1, column 3: You, aboard the Argo, on a collected treasure',
+      'Row 1, column 3: The Argo, on a collected treasure',
     );
     expect(notYet.container.querySelector('.cell[data-x="2"][data-y="0"]')?.getAttribute('aria-label')).toBe(
-      'Row 1, column 3: You, aboard the Argo, on a treasure',
+      'Row 1, column 3: The Argo, on a treasure',
     );
   });
 });

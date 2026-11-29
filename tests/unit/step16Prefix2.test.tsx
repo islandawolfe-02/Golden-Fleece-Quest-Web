@@ -10,6 +10,7 @@ import { shouldLogMove } from '../../src/game/moveOutcome';
 import { loadShipLog, MAXIMUM_LOG_ENTRIES, shipLogKey, type ShipLogEntry } from '../../src/game/shipLog';
 import { SESSION_STORAGE_KEY } from '../../src/game/storage';
 import { readSavedVoyageId, rememberOpened } from '../../src/game/useSavedVoyage';
+import { startNewVoyage } from '../support/appScreen';
 import { createFakeApi, type FakeAnswer, type FakeApi } from '../support/fakeApi';
 import { MOVED_SESSION_JSON, REFERENCE_SESSION_JSON } from '../support/sessions';
 
@@ -54,7 +55,7 @@ const logLines = (): string[] => [...document.querySelectorAll('.ships-log li')]
 const settled = (): Promise<void> => waitFor(() => expect(element('#busy').hidden).toBe(true));
 
 async function newGame(): Promise<void> {
-  await userEvent.setup().click(element('#new-game'));
+  await startNewVoyage();
   await settled();
 }
 

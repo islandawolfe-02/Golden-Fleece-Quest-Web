@@ -21,7 +21,7 @@ export function WonPanel({ board, state }: WonPanelProps) {
       >
         ✦
       </motion.span>
-      <p>You brought home the Golden Fleece.</p>
+      <p>The Argo brought home the Golden Fleece.</p>
       <p>
         Score {state.score}, {board.initialMoves - state.movesRemaining} days used.
       </p>

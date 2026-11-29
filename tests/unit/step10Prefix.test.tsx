@@ -12,6 +12,7 @@ import { describeError, retryWaitSeconds } from '../../src/copy/messages';
 import { createQueryClient } from '../../src/game/queryClient';
 import { useMove } from '../../src/game/useMove';
 import { useRetryWait } from '../../src/game/useRetryWait';
+import { startNewVoyage } from '../support/appScreen';
 import { createFakeApi, type FakeAnswer, type FakeApi } from '../support/fakeApi';
 import { NO_BUSY, SESSION_ID, createSeededClient, wrapperFor } from '../support/hookHarness';
 import { MOVED_SESSION_JSON, REFERENCE_SESSION_JSON } from '../support/sessions';
@@ -92,7 +93,7 @@ describe('the wait is its own state', () => {
     await waitFor(() => expect(element('#error').textContent).toContain('TOO_MANY_REQUESTS'));
     await waitFor(() => expect(element('#busy').hidden).toBe(true));
 
-    await user.click(element('#new-game'));
+    await startNewVoyage();
     await waitFor(() => expect(element('#move-status').textContent).toContain('Voyage ready'));
     await waitFor(() => expect(element('#busy').hidden).toBe(true));
 

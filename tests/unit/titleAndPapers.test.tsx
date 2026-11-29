@@ -38,7 +38,7 @@ describe('the title screen', () => {
 
     await pressPlay();
 
-    await waitFor(() => expect(document.querySelector('.title-screen')).toBeNull());
+    await waitFor(() => expect(document.querySelector('.title-screen')).toBeNull(), { timeout: 3000 });
     expect(element('[data-field="position"]').textContent).toBe('(0,0)');
   });
 

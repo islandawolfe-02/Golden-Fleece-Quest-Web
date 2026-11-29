@@ -27,7 +27,7 @@ export function describeOpened(state: GameState | null): string {
 /** What to say after the server accepted a move. `before` is the confirmed state the click started from. */
 export function describeMove(direction: Direction, before: GameState | null, after: GameState): string {
   if (after.status === WON_STATUS) {
-    return `You won with score ${after.score}.`;
+    return `The Golden Fleece is won, with score ${after.score}.`;
   }
   if (after.status !== PLAYING_STATUS) {
     return `The voyage is over: ${after.status}.`;

@@ -106,7 +106,7 @@ describe('the seer never changes the voyage', () => {
     };
     const { client } = await startAndAsk(unavailable);
 
-    expect(element('#error').textContent).toBe('The seer cannot be reached. Your voyage is unaffected. HINT_UNAVAILABLE, request req-77');
+    expect(element('#error').textContent).toBe('The seer cannot be reached. The voyage is unaffected. HINT_UNAVAILABLE, request req-77');
     expect(readouts()).toEqual(['(0,0)', '6', '0', 'none', 'playing']);
     expect(element('[data-direction="east"]').getAttribute('aria-disabled')).toBe('false');
     expect(element('#hint').getAttribute('aria-disabled')).toBe('false');

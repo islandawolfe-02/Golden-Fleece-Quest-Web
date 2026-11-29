@@ -76,7 +76,7 @@ describe('the chart before a voyage', () => {
     renderApp([BOARD, { status: 201, body: REFERENCE_SESSION_JSON, headers: { ETag: '"1"' } }]);
     await waitFor(() => expect(document.querySelectorAll('.cell')).toHaveLength(9));
 
-    await userEvent.click(screen.getByRole('button', { name: 'New game' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Play' }));
 
     await waitFor(() => expect(document.querySelector('.cell.player')).not.toBeNull());
     expect(document.querySelectorAll('.cell')).toHaveLength(9);

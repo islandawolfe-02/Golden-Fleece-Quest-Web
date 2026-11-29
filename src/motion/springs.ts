@@ -52,3 +52,12 @@ export const TREASURE_POP_FROM_SCALE = 0.4;
 
 /** The Fleece glyph on the win panel starts small and scales in. 1 is full size. */
 export const FLEECE_FROM_SCALE = 0.5;
+
+/** The title screen lifts away over this long (owner decision D1: about 600 ms for the one big moment). */
+export const TITLE_EXIT_MS = 600;
+
+/** The title lifts by this share of its own height, as it fades: a horizon rising, not a curtain flung off. */
+export const TITLE_LIFT_PERCENT = -12;
+
+/** The game screen opens from this size to full size while the title leaves. 1 is full size. */
+export const GAME_OPEN_FROM_SCALE = 0.94;
