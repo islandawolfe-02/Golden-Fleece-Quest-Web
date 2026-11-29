@@ -93,6 +93,14 @@ function toBoard(value: JsonObject): Board {
   };
 }
 
+/** Checks a board body (GET /api/boards/{id}) and returns it typed, or throws an Error that names the bad field. */
+export function parseBoard(body: unknown): Board {
+  if (!isObject(body)) {
+    return fail('the board must be an object');
+  }
+  return toBoard(body);
+}
+
 /** Checks a session body from the API and returns it typed, or throws an Error that names the bad field. */
 export function parseSessionEnvelope(body: unknown): SessionEnvelope {
   if (!isObject(body)) {

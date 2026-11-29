@@ -1,6 +1,7 @@
 // The grid. Same id, role and class names as the supplied page (#board, .cell, .wall, .player, data-x, data-y).
 // Rows are role="row" wrappers and cells role="gridcell", which is valid ARIA (the supplied cells sat in the grid directly).
 import type { Board, Position } from '../api/types';
+import { ChartCell, type CellKind } from './ChartCell';
 
 // Before a voyage there is no board from the server: a blank chart of this size is drawn, decorative only.
 const PREVIEW_BOARD_SIZE = 7;
@@ -17,25 +18,23 @@ function samePlace(a: Position, x: number, y: number): boolean {
   return a.x === x && a.y === y;
 }
 
-/** The short text inside one cell (minimal for step 6; the look comes in step 7). */
-function cellText(board: Board | null, position: Position | null, collected: string[], x: number, y: number): string {
-  if (position !== null && samePlace(position, x, y)) {
-    return 'you';
-  }
+/** What the board says is at this square (the ship is not part of the board). */
+function kindAt(board: Board | null, x: number, y: number): CellKind {
   if (board === null) {
-    return '';
+    return 'sea';
   }
-  if (board.treasures.some((t) => samePlace(t, x, y) && !collected.includes(t.id))) {
-    return 'T';
+  if (board.walls.some((wall) => samePlace(wall, x, y))) {
+    return 'wall';
   }
-  return samePlace(board.exit, x, y) ? 'exit' : '';
+  if (board.treasures.some((treasure) => samePlace(treasure, x, y))) {
+    return 'treasure';
+  }
+  return samePlace(board.exit, x, y) ? 'exit' : 'sea';
 }
 
-function cellClass(board: Board | null, position: Position | null, x: number, y: number): string {
-  if (board?.walls.some((wall) => samePlace(wall, x, y))) {
-    return 'cell wall';
-  }
-  return position !== null && samePlace(position, x, y) ? 'cell player' : 'cell';
+function isCollectedAt(board: Board | null, collected: string[], x: number, y: number): boolean {
+  const treasure = board?.treasures.find((item) => samePlace(item, x, y));
+  return treasure !== undefined && collected.includes(treasure.id);
 }
 
 export function SeaChart({ board, position, collected }: SeaChartProps) {
@@ -46,9 +45,14 @@ export function SeaChart({ board, position, collected }: SeaChartProps) {
     const cells = [];
     for (let x = 0; x < width; x += 1) {
       cells.push(
-        <div key={x} role="gridcell" className={cellClass(board, position, x, y)} data-x={x} data-y={y}>
-          {cellText(board, position, collected, x, y)}
-        </div>,
+        <ChartCell
+          key={x}
+          x={x}
+          y={y}
+          kind={kindAt(board, x, y)}
+          hasShip={position !== null && samePlace(position, x, y)}
+          isCollected={isCollectedAt(board, collected, x, y)}
+        />,
       );
     }
     rows.push(

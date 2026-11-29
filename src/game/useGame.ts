@@ -4,6 +4,7 @@ import type { Board, GameState, SessionSnapshot } from '../api/types';
 import { boardIdFromUrl } from './boardIdFromUrl';
 import { useBusy } from './useBusy';
 import { useOpenSession } from './useOpenSession';
+import { usePreviewBoard } from './usePreviewBoard';
 import { useSessionSnapshot } from './useSessionSnapshot';
 import { useVoyage, type Voyage } from './useVoyage';
 
@@ -44,8 +45,10 @@ export function useGame(): Game {
   // '' is never sent: the compass and the seer stay disabled until a session exists.
   const voyage = useVoyage(activeId ?? '', busy, open.error, state);
 
+  const previewBoard = usePreviewBoard(boardId);
   return {
-    board,
+    // The session's own board wins; the preview only fills the chart before a voyage.
+    board: board ?? previewBoard,
     state,
     isBusy: busy.isBusy,
     canMove: state?.status === PLAYING,

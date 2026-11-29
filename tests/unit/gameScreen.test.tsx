@@ -7,7 +7,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { App } from '../../src/App';
 import { createQueryClient } from '../../src/game/queryClient';
 import { createFakeApi, type FakeAnswer, type FakeApi } from '../support/fakeApi';
-import { MOVED_SESSION_JSON, REFERENCE_SESSION_JSON } from '../support/sessions';
+import { MOVED_SESSION_JSON, REFERENCE_BOARD_JSON, REFERENCE_SESSION_JSON } from '../support/sessions';
 
 const START = { status: 201, body: REFERENCE_SESSION_JSON, headers: { ETag: '"1"' } };
 const MOVED = { status: 200, body: MOVED_SESSION_JSON, headers: { ETag: '"2"' } };
@@ -91,12 +91,13 @@ describe('the supplied ids and attributes', () => {
 describe('reference mode', () => {
   test('?boardId=reference starts the reference board', async () => {
     window.history.pushState({}, '', '/?boardId=reference');
-    const fake = renderApp([START]);
+    // The first request is the chart preview (GET /api/boards/reference, step 7); the second starts the voyage.
+    const fake = renderApp([{ status: 200, body: REFERENCE_BOARD_JSON }, START]);
 
     await userEvent.setup().click(element('#new-game'));
 
-    await waitFor(() => expect(fake.requests).toHaveLength(1));
-    expect(fake.requests[0]?.init.body).toBe('{"boardId":"reference"}');
+    await waitFor(() => expect(fake.requests).toHaveLength(2));
+    expect(fake.requests[1]?.init.body).toBe('{"boardId":"reference"}');
   });
 
   test('without the parameter New game starts the random board', async () => {
