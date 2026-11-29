@@ -1,0 +1,34 @@
+parent 9cbc927; HEAD 7093c1edcd3a0f55a3217803363acd411d780209; executed on work laptop (WSL, 2026-11-29)
+$ bash tests/e2e/run-checker-composed.sh validation
+workspace: /tmp/tmp.diJ3q9VNUD
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.diJ3q9VNUD
+
+added 2 packages in 4s
+supplied checker against: http://127.0.0.1:15173/?boardId=reference (hint mode validation)
+playwright: Version 1.61.0
+chromium: 149.0.7827.55
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.cell') to be visible
+    - locator resolved to 49 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="sea" aria-label="Row 1, column 1: Open sea"></div>
+    62 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>
+
+    at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:30:14 {
+  log: [
+    "  - waiting for locator('.cell') to be visible",
+    '    - locator resolved to 49 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="sea" aria-label="Row 1, column 1: Open sea"></div>',
+    '    62 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.1
+checker exit code: 1
+log kept: /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/evidence/supplied-checker-validation-20261129T200620Z.txt
+stopped; logs kept in /tmp/tmp.diJ3q9VNUD
+exit code: 1

@@ -1,0 +1,24 @@
+parent 9cbc927; HEAD 7093c1edcd3a0f55a3217803363acd411d780209; executed on work laptop (WSL, 2026-11-29)
+$ npm run build
+
+> golden-fleece-quest-web@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 570 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.27 kB
+dist/assets/index-BQYNK-6v.css   21.92 kB │ gzip:   5.67 kB
+dist/assets/index-B7AfAxxN.js   454.58 kB │ gzip: 146.34 kB
+
+✓ built in 9.73s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 9.4s of the 9.7s build (97%).
+
+  total  %build  calls   avg   max  callback
+   9.1s     94%      1  9.1s  9.1s  plugin @tailwindcss/vite:generate:build · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+exit code: 0
