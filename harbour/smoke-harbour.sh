@@ -72,7 +72,7 @@ check "/api/sessions proxies without a rewrite (201 and an id)" "grep -q ' 201' 
 edge_id=$(grep -i '^x-request-id:' "$work/created.headers" | head -n 1 | cut -d' ' -f2 | tr -d '\r')
 check "a client-sent X-Request-Id is replaced" "[ -n '$edge_id' ] && [ '$edge_id' != 'spoofed-by-client' ]"
 sleep 1 # the access log line is written when the request ends
-check "the id the client got is in the JSON access log" "grep -q '\"request_id\":\"$edge_id\"' '$work/logs/access.log'"
+check "the id the client got is in the JSON access log" "grep -q '\"requestId\":\"$edge_id\"' '$work/logs/access.log'"
 if [ -n "${API_LOG:-}" ]; then
   trace_id="0af7651916cd43dd8448eb211c80319c"
   curl -ks -H "traceparent: 00-$trace_id-b7ad6b7169203331-01" "$base/api/sessions/$session_id" >/dev/null

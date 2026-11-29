@@ -23,10 +23,10 @@ http {
     uwsgi_temp_path /tmp/uwsgi_temp;
     scgi_temp_path /tmp/scgi_temp;
 
-    # One JSON line per request (ADR 0009). The id is written under two names: request_id (this plan) and requestId
-    # (the key the services log), so one Grafana filter finds the edge line and the service line. No bodies, no
-    # client headers, no query string ($uri has none).
-    log_format harbour_json escape=json '{"time":"$time_iso8601","request_id":"$request_id","requestId":"$request_id",'
+    # One JSON line per request (ADR 0009). The id is written under one key, requestId, the same key the services
+    # log, so one Grafana search finds the edge line and the service line. No bodies, no client headers, no query
+    # string ($uri has none).
+    log_format harbour_json escape=json '{"time":"$time_iso8601","requestId":"$request_id",'
         '"method":"$request_method","path":"$uri","status":$status,"bytes":$body_bytes_sent,'
         '"request_time":$request_time,"upstream_status":"$upstream_status"}';
     access_log /dev/stdout harbour_json;

@@ -137,8 +137,10 @@ dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/limit_req_zone/d'
 expect_rule "no rate limit" limits-missing "$dir"
 dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/client_max_body_size/d'
 expect_rule "no size limit" limits-missing "$dir"
-dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/"request_id":"\$request_id",//'
-expect_rule "the access log has no request_id" access-log-request-id "$dir"
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/"requestId":"\$request_id",//'
+expect_rule "the access log has no requestId" access-log-request-id "$dir"
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/{"time":/{"request_id":"$request_id","time":/'
+expect_rule "the access log also writes the second key request_id" access-log-request-id "$dir"
 
 # Files that must not hold a wildcard address, and key material.
 dir=$(fresh_copy); echo 'listen 0.0.0.0:8443;' >> "$dir/entrypoint.sh"

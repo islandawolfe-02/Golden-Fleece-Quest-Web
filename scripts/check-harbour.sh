@@ -21,7 +21,7 @@
 #   tls-protocols / tls-certificate-missing
 #   json-error-missing / json-error-code  JSON pages for 429, 413, 502 and 504 with the services' codes
 #   limits-missing                        a rate limit and a size limit exist
-#   access-log-request-id                 the JSON access log has the field request_id
+#   access-log-request-id                 the JSON access log has the one key requestId (never request_id)
 #   wildcard-outside-allowed-files        0.0.0.0, --host, host: true or a listen setting outside the Containerfile and the template
 #   key-file-committed / key-material-committed
 # A placeholder (the word TBD in a base image) is not a failure and not a pass: it is PENDING until the network can give the
@@ -181,8 +181,8 @@ check_errors_limits_log() {
     fail "$file" "json-error-code" "the 429 and 413 answers must use the services' codes TOO_MANY_REQUESTS and PAYLOAD_TOO_LARGE"
   matches '^[[:space:]]*limit_req_zone[[:space:]]' "$conf" && matches '^[[:space:]]*client_max_body_size[[:space:]]' "$conf" ||
     fail "$file" "limits-missing" "limit_req_zone and client_max_body_size must both be set"
-  matches 'log_format[[:space:]]+[a-z_]+[[:space:]]+escape=json' "$conf" && matches '"request_id":"\$request_id"' "$conf" ||
-    fail "$file" "access-log-request-id" "the JSON access log needs escape=json and the field request_id"
+  matches 'log_format[[:space:]]+[a-z_]+[[:space:]]+escape=json' "$conf" && matches '"requestId":"\$request_id"' "$conf" && ! matches '"request_id"' "$conf" ||
+    fail "$file" "access-log-request-id" "the JSON access log needs escape=json and the one key requestId (ADR 0009), not request_id"
 }
 
 check_template() {
