@@ -1,0 +1,40 @@
+executed on work laptop (WSL, 2026-11-29), parent SHA fb0b36e, working tree uncommitted. GREEN: other gates
+=== bash scripts/run-tests.sh selftest
+OK   selftest: a bad probe reporting its rule passes
+OK   selftest: an -ok probe reporting nothing passes
+OK   selftest: an -ok probe missing from the report fails
+PASS probes (7 probes behaved as required)
+exit: 0
+=== bash scripts/run-tests.sh probes
+OK   exhaustive-deps-probe.tsx: failed with react-hooks/exhaustive-deps
+OK   allowed-type-literal-ok.ts: passed as required
+OK   implicit-any-probe.ts: failed with TS7006
+PASS probes (18 probes behaved as required)
+exit: 0
+=== bash scripts/run-tests.sh unit
+[2m   Start at [22m 04:02:49
+[2m   Duration [22m 2.28s[2m (environment 66%, setup 19%, tests 7%, transform 6%, import 1%, worker 1%)[22m
+
+npm test exit code: 0
+exit: 0
+=== npm run lint
+
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+exit: 0
+=== npm run typecheck
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+exit: 0
+=== npm run build
+dist/index.html                  0.33 kB │ gzip:  0.23 kB
+dist/assets/index-Cab7h1-j.js  219.14 kB │ gzip: 68.53 kB
+
+✓ built in 1.27s
+exit: 0
+=== bash scripts/check-repo-hygiene.sh
+PASS check-repo-hygiene (4 checks)
+exit: 0

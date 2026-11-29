@@ -61,7 +61,30 @@ CHECKER_STUB="$stub_dir/pass-line-then-fail.sh" CHECKER_LOG_DIR="$stub_dir"   ba
 check "run-supplied-checker exits non-zero when the checker exits 1 even after a PASS line" "$([ $? -eq 1 ]; echo $?)"
 CHECKER_STUB="$stub_dir/pass.sh" CHECKER_LOG_DIR="$stub_dir"   bash scripts/run-supplied-checker.sh "http://127.0.0.1:1/" success >/dev/null 2>&1
 check "run-supplied-checker exits 0 when the checker exits 0" "$?"
+# 5b. A RELATIVE stub and log folder are resolved against the folder the script was run from (not the repo).
+repo_dir=$(pwd)
+(cd "$stub_dir" && CHECKER_STUB=pass.sh CHECKER_LOG_DIR=rel-logs bash "$repo_dir/scripts/run-supplied-checker.sh" "http://127.0.0.1:1/" success >/dev/null 2>&1)
+check "run-supplied-checker accepts a relative CHECKER_STUB" "$?"
+ls "$stub_dir"/rel-logs/supplied-checker-success-*.txt >/dev/null 2>&1
+check "run-supplied-checker writes the log into the relative CHECKER_LOG_DIR" "$?"
 rm -rf "$stub_dir"
+
+# 6. run-unit-tests.sh: passes the test exit code through, deletes its temp dir even on failure, and refuses /mnt/.
+unit_root=$(mktemp -d)
+printf 'exit 3\n' >"$unit_root/failing-tests.sh"
+printf 'exit 0\n' >"$unit_root/passing-tests.sh"
+unit_output=$(UNIT_TEST_TMP_ROOT="$unit_root" UNIT_TEST_STUB="$unit_root/failing-tests.sh" bash scripts/run-unit-tests.sh 2>&1)
+check "run-unit-tests passes a failing test exit code (3) through" "$([ $? -eq 3 ]; echo $?)"
+unit_temp=$(sed -n 's/^temp dir: //p' <<<"$unit_output")
+check "run-unit-tests printed its temp dir" "$([ -n "$unit_temp" ]; echo $?)"
+check "run-unit-tests deleted its temp dir after failing tests" "$([ ! -e "$unit_temp" ]; echo $?)"
+check "run-unit-tests prints the tested commit" "$(grep -q '^tested commit: ' <<<"$unit_output"; echo $?)"
+UNIT_TEST_TMP_ROOT="$unit_root" UNIT_TEST_STUB="$unit_root/passing-tests.sh" bash scripts/run-unit-tests.sh >/dev/null 2>&1
+check "run-unit-tests exits 0 when the tests pass" "$?"
+check "run-unit-tests leaves no temp dir behind" "$([ -z "$(ls "$unit_root" | grep unit-tests)" ]; echo $?)"
+UNIT_TEST_TMP_ROOT=/mnt/c/anything UNIT_TEST_STUB="$unit_root/passing-tests.sh" bash scripts/run-unit-tests.sh >/dev/null 2>&1
+check "run-unit-tests refuses a temp root under /mnt/ with exit 2" "$([ $? -eq 2 ]; echo $?)"
+rm -rf "$unit_root"
 
 if [ "$failures" -eq 0 ]; then echo "PASS harness-selftest"; else echo "FAILED $failures"; fi
 exit "$failures"

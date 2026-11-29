@@ -1,0 +1,26 @@
+executed on work laptop (WSL, 2026-11-29), parent SHA fb0b36e. RED: npm test directly on /mnt/c
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Error [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: [vitest-pool]: Failed to start threads worker for test files /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/unit/App.test.tsx.[39m
+[90m [2m❯[22m node_modules/vitest/dist/chunks/index.6pLw0FLK.js:[2m6039:94[22m[39m
+[90m [2m❯[22m Pool.schedule node_modules/vitest/dist/chunks/index.6pLw0FLK.js:[2m6039:5[22m[39m
+
+[31m[1mCaused by: Error[22m: [vitest-pool-runner]: Timeout waiting for worker to respond[39m
+[90m [2m❯[22m Timeout.<anonymous> node_modules/vitest/dist/chunks/index.6pLw0FLK.js:[2m5477:58[22m[39m
+[90m [2m❯[22m listOnTimeout node:internal/timers:[2m585:17[22m[39m
+[90m [2m❯[22m process.processTimers node:internal/timers:[2m521:7[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+
+
+[2m Test Files [22m [2mno tests[22m
+[2m      Tests [22m [2mno tests[22m
+[2m     Errors [22m [1m[31m1 error[39m[22m
+[2m   Start at [22m 03:57:55
+[2m   Duration [22m 60.11s
+
+
+real	1m18.141s
+user	0m4.736s
+sys	0m3.980s
+npm test exit: 1
