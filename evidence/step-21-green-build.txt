@@ -1,0 +1,8 @@
+parent 9cbc927; HEAD 232e1b863a93fab1e4e0d4c99c505039bd136f61 (dirty: uncommitted changes included); executed on work laptop (WSL, 2026-11-29)
+$ npm run build
+
+> golden-fleece-quest-web@0.0.0 build
+> tsc --noEmit && vite build
+
+tests/unit/chartArt.test.tsx(4,1): error TS6133: 'userEvent' is declared but its value is never read.
+exit code: 2

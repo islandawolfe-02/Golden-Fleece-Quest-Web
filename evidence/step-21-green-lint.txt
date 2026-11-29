@@ -1,0 +1,15 @@
+parent 9cbc927; HEAD 232e1b863a93fab1e4e0d4c99c505039bd136f61 (dirty: uncommitted changes included); executed on work laptop (WSL, 2026-11-29)
+$ npx eslint . --quiet
+
+/home/<wsl-user>/gates.74MwEf/src/components/ChartCell.tsx
+  66:8  error  Function 'ChartCell' has a complexity of 11. Maximum allowed is 8  complexity
+
+/home/<wsl-user>/gates.74MwEf/src/components/GameScreen.tsx
+  22:1  error  Function 'Chart' has a complexity of 9. Maximum allowed is 8  complexity
+
+/home/<wsl-user>/gates.74MwEf/tests/unit/chartArt.test.tsx
+  4:8  error  'userEvent' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 3 problems (3 errors, 0 warnings)
+
+exit code: 1

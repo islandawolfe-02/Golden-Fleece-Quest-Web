@@ -1,11 +1,17 @@
 // One square of the chart. What it is comes from the stored board; where the ship is comes from the confirmed state.
 import { motion } from 'motion/react';
+import type { Facing } from '../game/facing';
+import type { TreasureLook } from '../game/treasureArt';
 import type { BumpCue } from '../motion/bump';
 import type { RockSlide } from '../motion/rocks';
 import { SCREEN_SPRING, TREASURE_POP_FROM_SCALE } from '../motion/springs';
+import { HarbourMark, Lighthouse } from './art/PlaceMarks';
+import { RocksArt } from './art/RocksArt';
+import { TreasureIcon } from './art/TreasureIcons';
 import { ArgoToken } from './ArgoToken';
+import { labelOf, type CellKind } from './cellLabel';
 
-export type CellKind = 'wall' | 'treasure' | 'exit' | 'sea';
+export type { CellKind };
 
 interface ChartCellProps {
   x: number;
@@ -14,36 +20,14 @@ interface ChartCellProps {
   hasShip: boolean;
   /** Only meaningful for a treasure cell. */
   isCollected: boolean;
-  /** Only used by the cell the ship is on. */
-  bump?: BumpCue | null;
-  /** Only used by a wall: set when the rocks slide in on a new voyage. */
-  rockSlide?: RockSlide | null;
-}
-
-/** What the ship sits on, so a screen reader still hears about the exit or the treasure under it. */
-function underShip(kind: CellKind, isCollected: boolean): string {
-  if (kind === 'exit') {
-    return ', on the Exit';
-  }
-  if (kind === 'treasure') {
-    return isCollected ? ', on a collected treasure' : ', on a treasure';
-  }
-  return '';
-}
-
-/** "Row 3, column 5: Clashing Rocks". Rows and columns count from 1 for people; data-x and data-y count from 0. */
-function labelOf({ x, y, kind, hasShip, isCollected }: ChartCellProps): string {
-  const place = `Row ${y + 1}, column ${x + 1}: `;
-  if (kind === 'wall') {
-    return `${place}Clashing Rocks`;
-  }
-  if (hasShip) {
-    return `${place}The Argo${underShip(kind, isCollected)}`;
-  }
-  if (kind === 'treasure') {
-    return isCollected ? `${place}Treasure collected` : `${place}Treasure`;
-  }
-  return kind === 'exit' ? `${place}Exit` : `${place}Open sea`;
+  /** Only for a treasure cell: its picture and name (null elsewhere). */
+  treasure: TreasureLook | null;
+  /** Only used by the cell the ship is on (null elsewhere). */
+  bump: BumpCue | null;
+  facing: Facing;
+  strokes: number;
+  /** Only used by a wall: set when the rocks slide in on a new voyage (null otherwise). */
+  rockSlide: RockSlide | null;
 }
 
 function classOf(kind: CellKind, hasShip: boolean): string {
@@ -53,37 +37,44 @@ function classOf(kind: CellKind, hasShip: boolean): string {
   return hasShip ? 'cell player' : 'cell';
 }
 
-/** The words or glyph in a cell. A collected treasure's check pops in (Motion drops the pop for reduced motion). */
-function CellSymbol({ kind, isCollected }: { kind: CellKind; isCollected: boolean }) {
-  if (kind === 'treasure' && isCollected) {
-    return (
-      <motion.span
-        className="treasure-check"
-        initial={{ scale: TREASURE_POP_FROM_SCALE }}
-        animate={{ scale: 1 }}
-        transition={SCREEN_SPRING}
-      >
-        ✓
-      </motion.span>
-    );
+/** The picture in a square without the ship. A collected treasure keeps its picture, dimmed, with a check that pops in. */
+function CellArt({ kind, isCollected, treasure }: Pick<ChartCellProps, 'kind' | 'isCollected' | 'treasure'>) {
+  if (kind === 'wall') {
+    return <RocksArt />;
   }
-  if (kind === 'treasure') {
-    return <>T</>;
+  if (kind === 'exit') {
+    return <Lighthouse />;
   }
-  return <>{kind === 'exit' ? 'exit' : ''}</>;
+  if (kind === 'start') {
+    return <HarbourMark />;
+  }
+  if (kind !== 'treasure' || treasure === null) {
+    return null;
+  }
+  return (
+    <>
+      <TreasureIcon art={treasure.art} />
+      {isCollected && (
+        <motion.span className="treasure-check" initial={{ scale: TREASURE_POP_FROM_SCALE }} animate={{ scale: 1 }} transition={SCREEN_SPRING}>
+          ✓
+        </motion.span>
+      )}
+    </>
+  );
 }
 
 export function ChartCell(props: ChartCellProps) {
-  const { x, y, kind, hasShip, isCollected, bump = null, rockSlide = null } = props;
+  const { x, y, kind, hasShip, isCollected, treasure, bump, facing, strokes, rockSlide } = props;
   const common = {
     role: 'gridcell',
     className: classOf(kind, hasShip),
     'data-kind': kind,
+    'data-collected': kind === 'treasure' && isCollected ? 'true' : undefined,
     'data-x': x,
     'data-y': y,
-    'aria-label': labelOf(props),
+    'aria-label': labelOf({ x, y, kind, hasShip, isCollected, treasure }),
   };
-  const content = hasShip ? <ArgoToken bump={bump} /> : <CellSymbol kind={kind} isCollected={isCollected} />;
+  const content = hasShip ? <ArgoToken bump={bump} facing={facing} strokes={strokes} /> : <CellArt kind={kind} isCollected={isCollected} treasure={treasure} />;
   if (kind === 'wall' && rockSlide !== null) {
     return (
       <motion.div
