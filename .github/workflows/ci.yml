@@ -55,6 +55,8 @@ jobs:
           bash tests/e2e/check-harbour-selftest.sh
           bash tests/ci/ci-selftest.sh
       - run: npm run build
+      - name: No local user path or tool name in any tracked text file
+        run: bash scripts/check-no-local-identity.sh
       - name: The built files obey the edge CSP
         run: bash scripts/check-built-files.sh dist
 

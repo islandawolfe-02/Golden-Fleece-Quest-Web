@@ -31,9 +31,14 @@ gitattributes_forces_lf() {
   if ! grep -q 'eol=lf' .gitattributes 2>/dev/null; then fail "gitattributes_forces_lf: eol=lf is missing"; fi
 }
 
+no_local_identity_or_tool_names() {
+  if ! bash scripts/check-no-local-identity.sh >/dev/null; then fail "no_local_identity_or_tool_names: run scripts/check-no-local-identity.sh for the files"; fi
+}
+
 supplied_checker_files_are_unchanged
 repo_has_no_remote
 evidence_is_not_ignored
 gitattributes_forces_lf
-if [ "$failures" -eq 0 ]; then echo "PASS check-repo-hygiene (4 checks)"; else echo "FAILED $failures"; fi
+no_local_identity_or_tool_names
+if [ "$failures" -eq 0 ]; then echo "PASS check-repo-hygiene (5 checks)"; else echo "FAILED $failures"; fi
 exit "$failures"

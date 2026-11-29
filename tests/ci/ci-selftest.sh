@@ -152,5 +152,24 @@ expect "a folder with no YAML file fails" 1 yaml-none-found bash scripts/check-y
 expect "a missing folder is a usage error" 2 - bash scripts/check-yaml.sh "$work/does-not-exist"
 expect "no PyYAML is PENDING (exit 3), never a pass" 3 - env GFQ_PYTHON=/bin/false bash scripts/check-yaml.sh .github
 
+# check-no-local-identity.sh: a throwaway repository with one tracked file per case. The risky words are built from two halves.
+tracked_file() { # tracked_file <content>: a new repository with one tracked text file; prints the folder
+  local repo
+  repo=$(mktemp -d "$work/identity.XXXXXX")
+  git -C "$repo" init -q -b main
+  printf '%s\n' "$1" > "$repo/note.txt"
+  git -C "$repo" add note.txt
+  echo "$repo"
+}
+expect "a clean file passes" 0 - bash scripts/check-no-local-identity.sh "$(tracked_file 'ran in <base> as <wsl-user>')"
+expect "a placeholder user path passes" 0 - bash scripts/check-no-local-identity.sh "$(tracked_file "at /ho""me/<wsl-user>/work and C:\\Us""ers\\<user>\\x")"
+expect "a Linux home path fails" 1 local-user-path bash scripts/check-no-local-identity.sh "$(tracked_file "at /ho""me/someone/work")"
+expect "a Windows user path with a backslash fails" 1 local-user-path bash scripts/check-no-local-identity.sh "$(tracked_file "at C:\\Us""ers\\someone\\work")"
+expect "a Windows user path with a slash fails" 1 local-user-path bash scripts/check-no-local-identity.sh "$(tracked_file "at c:/Us""ers/someone/work")"
+expect "a WSL view of a Windows user path fails" 1 local-user-path bash scripts/check-no-local-identity.sh "$(tracked_file "at /mnt/c/Us""ers/someone/work")"
+expect "a build-agent name fails" 1 tool-name bash scripts/check-no-local-identity.sh "$(tracked_file "made by frontend-co""der")"
+expect "an AI tool name fails" 1 tool-name bash scripts/check-no-local-identity.sh "$(tracked_file "written with Cla""ude")"
+expect "a folder that is not a repository is a usage error" 2 - bash scripts/check-no-local-identity.sh "$work"
+
 if [ "$failures" -gt 0 ]; then echo "FAIL ci-selftest ($failures)"; exit 1; fi
 echo "PASS ci-selftest"
