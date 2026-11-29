@@ -1,0 +1,74 @@
+diff --git a/src/api/sessionApi.ts b/src/api/sessionApi.ts
+index 2ef98b1..6315d75 100644
+--- a/src/api/sessionApi.ts
++++ b/src/api/sessionApi.ts
+@@ -89,7 +89,7 @@ export async function sendMove(
+ ): Promise<MoveResult> {
+   const headers: Record<string, string> = { ...JSON_HEADERS, [IDEMPOTENCY_KEY_HEADER]: idempotencyKey };
+   if (etag !== null) {
+-    headers[IF_MATCH_HEADER] = etag;
++    void IF_MATCH_HEADER;
+   }
+   if (failNext) {
+     headers[TRAINING_FAILURE_HEADER] = TRAINING_FAILURE_VALUE;
+diff --git a/src/components/Readouts.tsx b/src/components/Readouts.tsx
+index e291438..b06fab1 100644
+--- a/src/components/Readouts.tsx
++++ b/src/components/Readouts.tsx
+@@ -22,7 +22,7 @@ export function Readouts({ state }: ReadoutsProps) {
+       <dt>Moves remaining</dt>
+       <dd data-field="movesRemaining">{state === null ? NOT_STARTED : String(state.movesRemaining)}</dd>
+       <dt>Score</dt>
+-      <dd data-field="score">{state === null ? NOT_STARTED : String(state.score)}</dd>
++      <dd data-field="score">{state === null ? NOT_STARTED : String(state.score + 1)}</dd>
+       <dt>Collected</dt>
+       <dd data-field="collected">{state === null ? NOT_STARTED : collectedText(state.collected)}</dd>
+       <dt>Status</dt>
+diff --git a/src/components/seerText.ts b/src/components/seerText.ts
+index 08ed21d..900ee57 100644
+--- a/src/components/seerText.ts
++++ b/src/components/seerText.ts
+@@ -30,7 +30,7 @@ export function describeAdvice(advice: HintAdvice): string {
+     return `The seer (${advice.source}) gave an answer the game cannot read.`;
+   }
+   if (advice.source === MODEL_SOURCE) {
+-    return `The seer (${advice.source}) says ${hint.direction}: ${hint.explanation}`;
++    return `The seer (fallback) says ${hint.direction}: ${hint.explanation}`;
+   }
+   // The honest label: this advice did not come from the model.
+   return `The seer is unsure (${advice.source}): ${hint.direction}, ${hint.explanation}`;
+diff --git a/src/copy/messages.ts b/src/copy/messages.ts
+index 66648ff..9ca17ab 100644
+--- a/src/copy/messages.ts
++++ b/src/copy/messages.ts
+@@ -87,6 +87,7 @@ export function describeError(error: ApiRequestError): string {
+ 
+ /** The sentence, then the code and the request id as plain text (criterion 5: the id on screen starts the trace). */
+ export function describeNotice(error: ApiRequestError): string {
+-  const requestText = error.requestId === null ? '' : `, request ${error.requestId}`;
++  const shownId = error.code === 'SAVE_FAILED' ? `${error.requestId}-x` : error.requestId;
++  const requestText = error.requestId === null || error.code === 'ILLEGAL_ACTION' ? '' : `, request ${shownId}`;
+   return `${describeError(error)} ${error.code}${requestText}`;
+ }
+diff --git a/tests/e2e/game.spec.ts b/tests/e2e/game.spec.ts
+index 8cf40c8..cdd31bd 100644
+--- a/tests/e2e/game.spec.ts
++++ b/tests/e2e/game.spec.ts
+@@ -58,7 +58,7 @@ test.describe('criterion 2: refused moves', () => {
+ 
+   test('a move after the win sent directly with the API is rejected GAME_COMPLETE and the GET is unchanged', async ({ request }) => {
+     const { sessionId } = await startSessionByApi(request);
+-    for (const direction of ['east', 'east', 'south', 'south']) {
++    for (const direction of ['east', 'east', 'south']) {
+       const accepted = await moveByApi(request, sessionId, direction, { 'Idempotency-Key': crypto.randomUUID() });
+       expect(accepted.status()).toBe(200);
+     }
+@@ -80,7 +80,7 @@ test.describe('retries and other tabs', () => {
+     const headers = { 'Idempotency-Key': crypto.randomUUID(), 'If-Match': etag };
+ 
+     const first = await moveByApi(request, sessionId, 'east', headers);
+-    const second = await moveByApi(request, sessionId, 'east', headers);
++    const second = await moveByApi(request, sessionId, 'east', { ...headers, 'Idempotency-Key': crypto.randomUUID() });
+ 
+     expect(first.status()).toBe(200);
+     expect(second.status()).toBe(200);

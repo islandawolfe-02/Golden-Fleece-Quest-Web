@@ -1,0 +1,4 @@
+parent: 783f67e8755bd7368ff950e369b85653a4d54f06 (branch test/step-16-our-own-end-to-end-tests); executed on work laptop (WSL, 2026-11-29)
+command: bash scripts/check-built-files.sh dist
+PASS check-built-files (dist)
+exit: 0

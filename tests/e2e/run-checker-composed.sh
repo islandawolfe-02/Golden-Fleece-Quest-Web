@@ -50,4 +50,10 @@ if [ -n "${PAGE_CHECK_SCRIPT:-}" ]; then
   node "$PAGE_CHECK_SCRIPT" "http://127.0.0.1:$web_port/?boardId=reference" "$mode"
   exit $?
 fi
+# Our own Playwright specs (row 16) run instead of the supplied checker when E2E_PLAYWRIGHT is set; E2E_PLAYWRIGHT_ARGS go to `playwright test`.
+if [ -n "${E2E_PLAYWRIGHT:-}" ]; then
+  # shellcheck disable=SC2086 # the arguments are meant to split into words
+  E2E_BASE_URL="http://127.0.0.1:$web_port" E2E_HINT_MODE="$mode" ./node_modules/.bin/playwright test ${E2E_PLAYWRIGHT_ARGS:-}
+  exit $?
+fi
 bash scripts/run-supplied-checker.sh "http://127.0.0.1:$web_port/?boardId=reference" "$mode"

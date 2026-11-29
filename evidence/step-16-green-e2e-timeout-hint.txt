@@ -1,0 +1,13 @@
+parent: 783f67e8755bd7368ff950e369b85653a4d54f06 (branch test/step-16-our-own-end-to-end-tests); executed on work laptop (WSL, 2026-11-29)
+command: bash tests/e2e/run-e2e-composed.sh timeout --grep seer
+workspace: /tmp/tmp.Xexmli7uts
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.Xexmli7uts
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/e2e/game.spec.ts:153:3 › criterion 4: the seer › the hint comes from the model or the fallback, and the state does not change (4.2s)
+
+  1 passed (8.6s)
+stopped; logs kept in /tmp/tmp.Xexmli7uts
+exit: 0

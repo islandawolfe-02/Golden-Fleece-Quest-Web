@@ -1,0 +1,13 @@
+diff --git a/src/copy/messages.ts b/src/copy/messages.ts
+index 66648ff..89f2722 100644
+--- a/src/copy/messages.ts
++++ b/src/copy/messages.ts
+@@ -87,6 +87,7 @@ export function describeError(error: ApiRequestError): string {
+ 
+ /** The sentence, then the code and the request id as plain text (criterion 5: the id on screen starts the trace). */
+ export function describeNotice(error: ApiRequestError): string {
+-  const requestText = error.requestId === null ? '' : `, request ${error.requestId}`;
++  const shownId = error.code === 'SAVE_FAILED' ? `${error.requestId}-x` : error.requestId;
++  const requestText = error.requestId === null ? '' : `, request ${shownId}`;
+   return `${describeError(error)} ${error.code}${requestText}`;
+ }

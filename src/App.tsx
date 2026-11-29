@@ -55,6 +55,11 @@ function PlayArea({ game }: { game: Game }) {
         <ErrorNotice error={voyage.error} />
         <TryAgain visible={voyage.canTryAgain} locked={game.tryAgainLocked} onTryAgain={voyage.tryAgain} />
         {game.savedVoyageGone && <p className="resume-note">{SAVED_VOYAGE_GONE_TEXT}</p>}
+        {game.savedVoyageKept && (
+          <button id="forget-voyage" type="button" onClick={game.forgetSavedVoyage}>
+            Forget this voyage
+          </button>
+        )}
         {voyage.refreshFailed && <p role="status">{REFRESH_FAILED_TEXT}</p>}
       </div>
     </section>

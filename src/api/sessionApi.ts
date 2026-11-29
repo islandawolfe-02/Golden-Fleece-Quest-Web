@@ -30,9 +30,14 @@ const DOT_SEGMENTS = ['.', '..'];
 const INVALID_SESSION_ID_MESSAGE = 'That voyage id is not valid.';
 const INVALID_BOARD_ID_MESSAGE = 'That board id is not valid.';
 
+/** True for an id that can be put in a path: the backend's rule, and not a dot segment. */
+export function isSafeId(id: string): boolean {
+  return SAFE_ID.test(id) && !DOT_SEGMENTS.includes(id);
+}
+
 // The check is the protection (no id can add path parts); encodeURIComponent would not stop "..".
 function checkSafeId(id: string, code: string, message: string): void {
-  if (!SAFE_ID.test(id) || DOT_SEGMENTS.includes(id)) {
+  if (!isSafeId(id)) {
     throw new ApiRequestError(NO_STATUS, code, message, null, null);
   }
 }

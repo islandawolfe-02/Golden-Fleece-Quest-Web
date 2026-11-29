@@ -2,23 +2,16 @@
 // result of the first try is unknown (ADR-0007).
 import { useMutation, useQueryClient, type UseMutationResult } from '@tanstack/react-query';
 import { useRef, useState, type MutableRefObject } from 'react';
-import { ApiRequestError, asApiRequestError } from '../api/errors';
+import { asApiRequestError, type ApiRequestError } from '../api/errors';
 import type { Direction, MoveResult } from '../api/sessionApi';
 import { isAppBug } from '../copy/messages';
 import type { BumpCue } from '../motion/bump';
-import { describeMove } from './announce';
+import { handleMoveError, handleMoveSuccess, type MoveListeners, type MoveOutcomeSetters } from './moveOutcome';
 import { makeSender, type Tracking } from './moveSender';
-import { acceptedEntry, type ShipLogEntry } from './shipLog';
 import {
-  bumpFor,
   confirmedState,
   isResultUnknown,
-  isWinningMove,
-  keepMoveResult,
   newMoveRequest,
-  recoverFromMoveError,
-  rejectionEntryFor,
-  reportAppBug,
   retryOf,
   sendGuardedMove,
   type MoveRequest,
@@ -48,24 +41,13 @@ export interface MoveHook {
   announcement: string;
 }
 
-/** What a move tells the rest of the page. The default tells nobody (tests of the hook alone). */
-export interface MoveListeners {
-  /** Called once when a move accepted on this page takes the voyage to won. */
-  onWon: () => void;
-  /** Called with the log line of an accepted move (never a replay) or of a move the game rules refused. */
-  onLog: (entry: ShipLogEntry) => void;
-}
-
-const NO_LISTENERS: MoveListeners = { onWon: (): void => undefined, onLog: (): void => undefined };
+const NO_LISTENERS: MoveListeners = {
+  onWon: (): void => undefined,
+  onLog: (): void => undefined,
+  onSessionGone: (): void => undefined,
+};
 
 type MoveMutation = UseMutationResult<MoveResult, Error, MoveRequest>;
-
-/** What the mutation tells the screen when a move is accepted. */
-interface MoveOutcomeSetters {
-  setRefreshFailed: (failed: boolean) => void;
-  setAnnouncement: (text: string) => void;
-  setBump: (cue: BumpCue | null) => void;
-}
 
 function useMoveMutation(
   sessionId: string,
@@ -74,33 +56,12 @@ function useMoveMutation(
   listeners: MoveListeners,
 ): MoveMutation {
   const client = useQueryClient();
+  const loggedKeys = useRef<Set<string>>(new Set());
+  const context = { client, sessionId, tracking, setters, listeners, loggedKeys };
   return useMutation<MoveResult, Error, MoveRequest>({
     mutationFn: (request) => sendGuardedMove(client, sessionId, request),
-    onSuccess: async (result, request) => {
-      tracking.current.lastRequest = null; // an accepted move is never re-sent
-      setters.setAnnouncement(describeMove(request.direction, request.before, result.snapshot.session.state));
-      if (!result.replayed) {
-        listeners.onLog(acceptedEntry(request, result.snapshot.session));
-      }
-      if (isWinningMove(request.before, result.snapshot.session.state)) {
-        listeners.onWon();
-      }
-      setters.setRefreshFailed(!(await keepMoveResult(client, sessionId, result)));
-    },
-    onError: async (error, request) => {
-      setters.setBump(bumpFor(client, sessionId, request, error));
-      const entry = rejectionEntryFor(client, sessionId, request, error);
-      if (entry !== null) {
-        listeners.onLog(entry);
-      }
-      if (error instanceof ApiRequestError && isAppBug(error)) {
-        reportAppBug(error);
-      }
-      if (!isResultUnknown(error)) {
-        tracking.current.lastRequest = null; // a definite answer: the next click is a new move with a new key
-      }
-      await recoverFromMoveError(client, sessionId, error);
-    },
+    onSuccess: (result, request) => handleMoveSuccess(context, result, request),
+    onError: (error, request) => handleMoveError(context, error, request),
     onSettled: () => {
       tracking.current.inFlight = false;
     },

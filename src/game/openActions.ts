@@ -1,13 +1,14 @@
 // What the New game and Load session buttons do once the server has answered (the request itself is in useOpenSession).
 // The same code resumes a voyage that was saved in this browser before a reload.
 import { dayOf } from './shipLog';
+import type { SavedVoyageNotes } from './useSavedVoyage';
 import type { OpenResult, OpenSession } from './useOpenSession';
 import type { Voyage } from './useVoyage';
 
 export interface OpenActions {
   newGame: () => void;
   load: () => void;
-  /** Opens the session id that was saved before a reload. If the server no longer knows it, `onGone` is called. */
+  /** Opens the session id that was saved before a reload (see SavedVoyageNotes for what happens when it will not open). */
   resume: (savedId: string) => void;
 }
 
@@ -30,13 +31,36 @@ function isGone(result: OpenResult): boolean {
   return result.outcome === 'failed' && result.error !== null && GONE_CODES.includes(result.error.code);
 }
 
+/** Opens the voyage saved before a reload and tells the player what became of it. */
+function resumeSaved(
+  open: OpenSession,
+  voyage: Voyage,
+  savedId: string,
+  setIdText: (text: string) => void,
+  saved: Pick<SavedVoyageNotes, 'onGone' | 'onKept'>,
+): void {
+  setIdText(savedId);
+  voyage.markOpen();
+  // A voyage the server forgot is told by the note alone, so its error is not shown as well.
+  void open.load(savedId, GONE_CODES).then((result) => {
+    afterOpen(voyage, result, true);
+    if (isGone(result)) {
+      setIdText('');
+      saved.onGone();
+    } else if (result.outcome === 'failed') {
+      // Any other failure (an outage) must not forget the voyage: it is kept, and the player may drop it.
+      saved.onKept();
+    }
+  });
+}
+
 export function makeOpenActions(
   open: OpenSession,
   voyage: Voyage,
   activeId: string | null,
   idText: string,
   setIdText: (text: string) => void,
-  onGone: () => void,
+  saved: Pick<SavedVoyageNotes, 'onGone' | 'onKept'>,
 ): OpenActions {
   return {
     newGame: () => {
@@ -54,16 +78,6 @@ export function makeOpenActions(
         }
       });
     },
-    resume: (savedId) => {
-      setIdText(savedId);
-      voyage.markOpen();
-      void open.load(savedId).then((result) => {
-        afterOpen(voyage, result, true);
-        if (isGone(result)) {
-          setIdText('');
-          onGone();
-        }
-      });
-    },
+    resume: (savedId) => resumeSaved(open, voyage, savedId, setIdText, saved),
   };
 }

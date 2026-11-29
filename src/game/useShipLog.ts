@@ -18,19 +18,28 @@ export interface ShipLog {
   markResumed: (sessionId: string, day: number) => void;
 }
 
+/** The saved log of a session, read from localStorage once. */
+function readLog(sessionId: string): Stored {
+  return { sessionId, entries: loadShipLog(sessionId), resumedDay: null };
+}
+
 export function useShipLog(sessionId: string): ShipLog {
   const [stored, setStored] = useState<Stored>({ sessionId, entries: [], resumedDay: null });
-  // When the active session changes, its saved log is read; until something is added there is nothing to keep in memory.
-  const isCurrent = stored.sessionId === sessionId;
-  const current = isCurrent ? stored : { sessionId, entries: loadShipLog(sessionId), resumedDay: null };
+  // When the active session changes, the memory is read again from localStorage, once. Nothing of the old session stays
+  // in memory, so a log that New game removed can never come back (and never be written back by the next move).
+  // Setting state while rendering is the documented way to reset state when an input changes.
+  if (stored.sessionId !== sessionId) {
+    setStored(readLog(sessionId));
+  }
 
+  /** The memory for the session an update is about. It is the active one, except when an old move answers late. */
   function base(previous: Stored, id: string): Stored {
-    return previous.sessionId === id ? previous : { sessionId: id, entries: loadShipLog(id), resumedDay: null };
+    return previous.sessionId === id ? previous : readLog(id);
   }
 
   return {
-    entries: current.entries,
-    resumedDay: current.resumedDay,
+    entries: stored.sessionId === sessionId ? stored.entries : [],
+    resumedDay: stored.sessionId === sessionId ? stored.resumedDay : null,
     add: (id, entry) => {
       setStored((previous) => {
         const entries = appendCapped(base(previous, id).entries, entry);

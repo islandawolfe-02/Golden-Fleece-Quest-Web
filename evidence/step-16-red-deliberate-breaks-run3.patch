@@ -1,0 +1,13 @@
+diff --git a/src/game/useSavedVoyage.ts b/src/game/useSavedVoyage.ts
+index 90bfaa7..2053019 100644
+--- a/src/game/useSavedVoyage.ts
++++ b/src/game/useSavedVoyage.ts
+@@ -25,7 +25,7 @@ export function readSavedVoyageId(): string | null {
+   if (saved === null || saved.trim() === '') {
+     return null;
+   }
+-  return saved.trim();
++  return null;
+ }
+ 
+ /** Once, when the page loads: opens the saved voyage, if there is one. */

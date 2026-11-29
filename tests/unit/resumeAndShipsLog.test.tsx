@@ -21,7 +21,6 @@ const OTHER_START: FakeAnswer = {
   headers: { ETag: '"1"' },
 };
 const MOVED: FakeAnswer = { status: 200, body: MOVED_SESSION_JSON, headers: { ETag: '"2"' } };
-const REPLAYED: FakeAnswer = { status: 200, body: MOVED_SESSION_JSON, headers: { ETag: '"2"', 'Idempotent-Replayed': 'true' } };
 const ILLEGAL: FakeAnswer = {
   status: 409,
   body: JSON.stringify({ code: 'ILLEGAL_ACTION', message: 'That way is blocked.', requestId: 'req-4f2a' }),
@@ -96,7 +95,7 @@ describe('the stored session id', () => {
 
     await waitFor(() => expect(element('.resume-note').textContent).toContain('was forgotten'));
     expect(localStorage.getItem(SESSION_STORAGE_KEY)).toBeNull();
-    expect(element('#error').textContent).toContain('NOT_FOUND');
+    expect(element('#error').textContent).toBe(''); // the note alone: no second message (step 16 pre-fix 2)
     expect((element('#session-id') as HTMLInputElement).value).toBe('');
   });
 
@@ -113,17 +112,14 @@ describe('the stored session id', () => {
 });
 
 describe('the ship\'s log', () => {
-  test('the log gets one entry per accepted or rejected move and none for a replay', async () => {
-    // start, east (accepted), south into the rock (rejected), east again answered as a replay, then the live read.
-    renderApp([START, MOVED, ILLEGAL, REPLAYED, MOVED]);
+  test('the log gets one entry per accepted or rejected move', async () => {
+    // start, east (accepted), south into the rock (rejected). Replays are covered in step16Prefix2.test.tsx.
+    renderApp([START, MOVED, ILLEGAL]);
     await openVoyage();
 
     await moveAndSettle('east');
     await moveAndSettle('south');
     expect(logLines()).toEqual(['Day 1: Moved east to (1,0). 5 moves left.', 'Day 1: That way is blocked. ref req-4f2a']);
-
-    await moveAndSettle('east');
-    expect(logLines()).toHaveLength(2);
   });
 
   test('the polite status line says the same words as the log', async () => {

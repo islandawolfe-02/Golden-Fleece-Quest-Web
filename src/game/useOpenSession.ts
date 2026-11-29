@@ -15,7 +15,8 @@ const IGNORED: OpenResult = { outcome: 'ignored' };
 export interface OpenSession {
   newGame: () => Promise<OpenResult>;
   /** Always sends a GET, even for the id that is already active (plan 2.1). */
-  load: (sessionId: string) => Promise<OpenResult>;
+  /** Error codes in quietCodes are returned in the result but not shown (the caller tells the player another way). */
+  load: (sessionId: string, quietCodes?: string[]) => Promise<OpenResult>;
   error: ApiRequestError | null;
 }
 
@@ -34,7 +35,7 @@ export function useOpenSession(boardId: string, busy: OpenBusyControl, onOpened:
   // A ref, so a second call in the same tick (a double click) is seen before the first render.
   const isOpening = useRef(false);
 
-  async function open(work: () => Promise<SessionSnapshot>, isNewGame: boolean): Promise<OpenResult> {
+  async function open(work: () => Promise<SessionSnapshot>, isNewGame: boolean, quietCodes: string[] = []): Promise<OpenResult> {
     if (isOpening.current) {
       return IGNORED;
     }
@@ -50,7 +51,7 @@ export function useOpenSession(boardId: string, busy: OpenBusyControl, onOpened:
       return { outcome: 'opened', snapshot };
     } catch (failure) {
       const failureError = asApiRequestError(failure);
-      setError(failureError);
+      setError(failureError !== null && quietCodes.includes(failureError.code) ? null : failureError);
       busy.end();
       return { outcome: 'failed', error: failureError };
     } finally {
@@ -60,7 +61,7 @@ export function useOpenSession(boardId: string, busy: OpenBusyControl, onOpened:
 
   return {
     newGame: () => open(() => startSession(boardId), true),
-    load: (sessionId) => open(() => getSession(sessionId.trim()), false),
+    load: (sessionId, quietCodes) => open(() => getSession(sessionId.trim()), false, quietCodes),
     error,
   };
 }

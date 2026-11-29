@@ -1,0 +1,33 @@
+parent: 783f67e8755bd7368ff950e369b85653a4d54f06 (branch test/step-16-our-own-end-to-end-tests); executed on work laptop (WSL, 2026-11-29)
+command: bash tests/e2e/run-e2e-composed.sh success --grep Fail
+workspace: /tmp/tmp.9RiFiP4dgk
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.9RiFiP4dgk
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/e2e/game.spec.ts:130:3 › criterion 5, the browser half: a failed save › Fail next save shows SAVE_FAILED and the request id equals the response X-Request-Id and the stored state is unchanged (3.5s)
+
+
+  1) tests/e2e/game.spec.ts:130:3 › criterion 5, the browser half: a failed save › Fail next save shows SAVE_FAILED and the request id equals the response X-Request-Id and the stored state is unchanged 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      143 |     const shown = await page.locator('#error').innerText();
+      144 |     expect(shown).toContain('SAVE_FAILED');
+    > 145 |     expect(shown.endsWith(`request ${requestId}`)).toBe(true); // the id, and nothing after it
+          |                                                    ^
+      146 |     const stored = await storedSession(request, sessionId);
+      147 |     expect(stored.state.position).toEqual({ x: 0, y: 0 });
+      148 |     expect(stored.state.movesRemaining).toBe(6);
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:145:52
+
+    Error Context: test-results/game-criterion-5-the-brows-61f2e-e-stored-state-is-unchanged/error-context.md
+
+  1 failed
+    tests/e2e/game.spec.ts:130:3 › criterion 5, the browser half: a failed save › Fail next save shows SAVE_FAILED and the request id equals the response X-Request-Id and the stored state is unchanged 
+stopped; logs kept in /tmp/tmp.9RiFiP4dgk
+exit: 1
