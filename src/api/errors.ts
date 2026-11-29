@@ -44,3 +44,16 @@ export function parseRetryAfterSeconds(headerValue: string | null): number | nul
 
 /** Code used when a session id fails the safe-id rule, so no request is made (api-endpoints.md: letters, digits, . _ -). */
 export const INVALID_SESSION_ID_CODE = 'INVALID_SESSION_ID';
+
+const UNKNOWN_FAILURE_MESSAGE = 'The server sent an answer the game does not understand.';
+
+/** Gives the UI one error type: an ApiRequestError stays as it is; anything else (a parse failure) becomes HTTP_ERROR. */
+export function asApiRequestError(error: unknown): ApiRequestError | null {
+  if (error === null || error === undefined) {
+    return null;
+  }
+  if (error instanceof ApiRequestError) {
+    return error;
+  }
+  return new ApiRequestError(NO_STATUS, HTTP_ERROR_CODE, UNKNOWN_FAILURE_MESSAGE, null, null);
+}
