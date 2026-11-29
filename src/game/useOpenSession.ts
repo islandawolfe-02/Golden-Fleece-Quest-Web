@@ -8,10 +8,9 @@ import type { SessionSnapshot } from '../api/types';
 import type { OpenBusyControl } from './useBusy';
 
 /** opened: the session is now active. failed: the server or network said no. ignored: another open was already running. */
-export type OpenResult = { outcome: 'opened'; snapshot: SessionSnapshot } | { outcome: 'failed' | 'ignored' };
+export type OpenResult = { outcome: 'opened'; snapshot: SessionSnapshot } | { outcome: 'failed'; error: ApiRequestError | null } | { outcome: 'ignored' };
 
 const IGNORED: OpenResult = { outcome: 'ignored' };
-const FAILED: OpenResult = { outcome: 'failed' };
 
 export interface OpenSession {
   newGame: () => Promise<OpenResult>;
@@ -50,9 +49,10 @@ export function useOpenSession(boardId: string, busy: OpenBusyControl, onOpened:
       endBusyWhenRendered(busy, client.getQueryState(key)?.dataUpdatedAt);
       return { outcome: 'opened', snapshot };
     } catch (failure) {
-      setError(asApiRequestError(failure));
+      const failureError = asApiRequestError(failure);
+      setError(failureError);
       busy.end();
-      return FAILED;
+      return { outcome: 'failed', error: failureError };
     } finally {
       isOpening.current = false;
     }

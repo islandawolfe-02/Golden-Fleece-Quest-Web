@@ -8,7 +8,7 @@ interface TreasuresProps {
 
 export function Treasures({ treasures, collected }: TreasuresProps) {
   return (
-    <ul className="treasures" aria-label="Treasures">
+    <ul className="treasures" role="list" aria-label="Treasures">
       {treasures.map((treasure) => (
         <li key={treasure.id}>
           {treasure.id}: {collected.includes(treasure.id) ? 'collected' : 'not yet found'}

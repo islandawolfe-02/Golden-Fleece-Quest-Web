@@ -1,12 +1,12 @@
 // The whole game screen's state in one place: the active session, the server snapshot, busy, and the voyage actions.
 import { useState } from 'react';
 import type { Board, GameState, SessionSnapshot } from '../api/types';
-import { useCelebrateOnWin } from '../motion/useCelebrateOnWin';
 import { boardIdFromUrl } from './boardIdFromUrl';
 import { useBusy } from './useBusy';
 import { makeOpenActions } from './openActions';
 import { phaseOf, type Phase } from './phase';
 import { useOpenSession } from './useOpenSession';
+import { forgetSavedId, rememberOpened, useResumeOnLoad } from './useSavedVoyage';
 import { usePreviewBoard } from './usePreviewBoard';
 import { useSessionSnapshot } from './useSessionSnapshot';
 import { useVoyage, type Voyage } from './useVoyage';
@@ -20,6 +20,8 @@ export interface Game {
   sessionId: string | null;
   /** The voyage on screen was just made by New game (not loaded): the rocks slide in. */
   isNewVoyage: boolean;
+  /** The voyage saved before a reload was not found on the server, so it was forgotten (a notice says so). */
+  savedVoyageGone: boolean;
   isBusy: boolean;
   /** The server says the voyage is still going (never worked out here) and no 429 or 503 wait is running. */
   canMove: boolean;
@@ -42,40 +44,51 @@ function partsOf(snapshot: SessionSnapshot | null): { board: Board | null; state
   return { board: snapshot.session.board, state: snapshot.session.state };
 }
 
-function statusOf(state: GameState | null): string | null {
-  return state === null ? null : state.status;
-}
-
 /** True only for the voyage New game just made (two nulls are not a voyage). */
 function isTheNewVoyage(activeId: string | null, newVoyageId: string | null): boolean {
   return activeId !== null && activeId === newVoyageId;
+}
+
+/** What the page notes each time a session becomes active, and the notice for a saved voyage the server forgot. */
+function useOpenedNotes(activeId: string | null, setActiveId: (id: string) => void, setIdText: (text: string) => void) {
+  // The id of the voyage that New game made, so only that one plays the rock slide; a Load session clears it.
+  const [newVoyageId, setNewVoyageId] = useState<string | null>(null);
+  const [savedVoyageGone, setSavedVoyageGone] = useState(false);
+  function onOpened(sessionId: string, isNewGame: boolean): void {
+    setActiveId(sessionId);
+    setNewVoyageId(isNewGame ? sessionId : null);
+    setIdText(sessionId);
+    setSavedVoyageGone(false);
+    rememberOpened(sessionId, isNewGame, activeId);
+  }
+  function onSavedVoyageGone(): void {
+    forgetSavedId();
+    setSavedVoyageGone(true);
+  }
+  return { newVoyageId, savedVoyageGone, onOpened, onSavedVoyageGone };
 }
 
 export function useGame(): Game {
   const boardId = boardIdFromUrl(window.location.search);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [idText, setIdText] = useState('');
-  // The id of the voyage that New game made, so only that one plays the rock slide; a Load session clears it.
-  const [newVoyageId, setNewVoyageId] = useState<string | null>(null);
+  const { newVoyageId, savedVoyageGone, onOpened, onSavedVoyageGone } = useOpenedNotes(activeId, setActiveId, setIdText);
   const snapshot = useSessionSnapshot(activeId);
   const busy = useBusy(snapshot.dataUpdatedAt);
-  const open = useOpenSession(boardId, busy, (sessionId, isNewGame) => {
-    setActiveId(sessionId);
-    setNewVoyageId(isNewGame ? sessionId : null);
-    setIdText(sessionId);
-  });
+  const open = useOpenSession(boardId, busy, onOpened);
   const { board, state } = partsOf(snapshot.snapshot);
   // '' is never sent: the compass and the seer stay disabled until a session exists.
   const voyage = useVoyage(activeId ?? '', busy, open.error);
-  const { newGame, load } = makeOpenActions(open, voyage, activeId, idText, setIdText);
+  const { newGame, load, resume } = makeOpenActions(open, voyage, activeId, idText, setIdText, onSavedVoyageGone);
+  useResumeOnLoad(resume);
   const previewBoard = usePreviewBoard(boardId);
-  useCelebrateOnWin(activeId, statusOf(state));
   return {
     // The session's own board wins; the preview only fills the chart before a voyage.
     board: board ?? previewBoard,
     state,
     sessionId: activeId,
     isNewVoyage: isTheNewVoyage(activeId, newVoyageId),
+    savedVoyageGone,
     isBusy: busy.isBusy,
     canMove: state?.status === PLAYING && !voyage.isWaiting,
     tryAgainLocked: busy.isBusy || voyage.isWaiting,

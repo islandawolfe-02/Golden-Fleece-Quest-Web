@@ -5,9 +5,9 @@
   color-scheme: dark;
   /* 44 px at the browser's default size: the smallest touch target (WCAG 2.2, target size). */
   --touch-target: 2.75rem;
-  /* The chart cell: as big as fits, so the chart stays the hero. The 3.5rem takes off the page padding, the frame and
-     the scrollbar, so 7 cells never overflow a 320 px screen (the smallest size, 2.25rem, still fits). */
-  --cell-size: clamp(2.25rem, calc((100vw - 3.5rem) / 7), 4.5rem);
+  /* The chart cell: as big as fits, so the chart stays the hero. The 4.5rem takes off the page padding, the frame and
+     a classic scrollbar (about 1 rem, which 100vw still counts), so 7 cells never overflow a 320 px screen. */
+  --cell-size: clamp(2.25rem, calc((100vw - 4.5rem) / 7), 4.5rem);
 }
 
 html {
@@ -214,10 +214,12 @@ input#session-id {
   font-size: 0.875rem;
 }
 
+/* A list item keeps the disclosure triangle (display: flex removed it). The padding makes the 44 px target. */
 summary {
-  display: flex;
+  display: list-item;
   min-height: var(--touch-target);
-  align-items: center;
+  box-sizing: border-box;
+  padding-block: 0.625rem;
   cursor: pointer;
 }
 
@@ -311,4 +313,47 @@ dl.state dd {
 /* A bumping Argo is a wrapper around the glyph, so it must not change the glyph's own box. */
 .bump {
   display: inline-block;
+}
+
+/* The confetti canvas (made by celebrate.ts on the first win): over the whole page, decoration only, never catches a click. */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The ship's log: the one ruled, numbered list. Rules between the lines, no cards. */
+.ships-log h2 {
+  margin: 1rem 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.ships-log ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ships-log li {
+  padding: 0.375rem 0;
+  border-top: 1px solid rgb(238 242 236 / 25%);
+  font-size: 0.9375rem;
+}
+
+.log-empty,
+.log-resumed,
+.resume-note {
+  margin: 0.25rem 0;
+  color: var(--color-sea-foam);
+  font-size: 0.9375rem;
+}
+
+.log-resumed {
+  border-top: 1px solid var(--color-fleece-gold);
+  padding-top: 0.375rem;
 }
