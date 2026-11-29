@@ -96,3 +96,27 @@ describe('Retry-After', () => {
     expect(error.retryAfterSeconds).toBeNull();
   });
 });
+
+describe('request failures that are not an HTTP answer', () => {
+  test('an AbortError from a cancelled request is rethrown, not turned into NETWORK_ERROR', async () => {
+    const cancelled = new DOMException('The operation was aborted.', 'AbortError');
+    const abortingFetch = (): Promise<Response> => Promise.reject(cancelled);
+
+    await expect(request('/api/sessions/s1', {}, abortingFetch as typeof fetch)).rejects.toBe(cancelled);
+  });
+
+  test('a body that fails while it is being read becomes NETWORK_ERROR, not a raw TypeError', async () => {
+    const brokenBody = {
+      ok: true,
+      status: 200,
+      headers: new Headers(),
+      text: () => Promise.reject(new TypeError('terminated')),
+    };
+    const brokenFetch = (): Promise<Response> => Promise.resolve(brokenBody as unknown as Response);
+
+    const error = await failureOf(brokenFetch as typeof fetch);
+
+    expect(error.code).toBe('NETWORK_ERROR');
+    expect(error.status).toBe(0);
+  });
+});

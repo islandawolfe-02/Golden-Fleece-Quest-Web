@@ -4,6 +4,8 @@ import { ApiRequestError, HTTP_ERROR_CODE, NETWORK_ERROR_CODE, NO_STATUS, parseR
 const REQUEST_ID_HEADER = 'X-Request-Id';
 const RETRY_AFTER_HEADER = 'Retry-After';
 const NETWORK_ERROR_MESSAGE = 'The server could not be reached. The result of your last action is unknown.';
+// The name a browser gives the error of a cancelled fetch.
+const ABORT_ERROR_NAME = 'AbortError';
 const HTTP_ERROR_MESSAGE = 'The server sent an answer the game does not understand.';
 
 export interface ApiResponse {
@@ -21,7 +23,12 @@ interface ErrorBody {
 
 /** Reads the body as JSON, or returns undefined when it is not JSON (an HTML error page, an empty body). */
 async function readJsonBody(response: Response): Promise<unknown> {
-  const text = await response.text();
+  let text: string;
+  try {
+    text = await response.text();
+  } catch (error) {
+    return rethrowAbortOrNetworkError(error);
+  }
   try {
     return JSON.parse(text);
   } catch {
@@ -48,6 +55,15 @@ function toApiError(response: Response, body: unknown): ApiRequestError {
   return new ApiRequestError(response.status, body.code, body.message, requestId, retryAfter);
 }
 
+/** A cancelled request (AbortError) is the caller's own doing, so it passes through; anything else is a lost answer. */
+function rethrowAbortOrNetworkError(error: unknown): never {
+  if (error instanceof DOMException && error.name === ABORT_ERROR_NAME) {
+    throw error;
+  }
+  // No usable answer: for a move the outcome is unknown, so the UI must not guess.
+  throw new ApiRequestError(NO_STATUS, NETWORK_ERROR_CODE, NETWORK_ERROR_MESSAGE, null, null);
+}
+
 /** Sends one request. Returns status, headers and parsed JSON on success; throws ApiRequestError otherwise. */
 export async function request(
   path: string,
@@ -57,9 +73,8 @@ export async function request(
   let response: Response;
   try {
     response = await fetchFunction(path, init);
-  } catch {
-    // No answer at all: for a move the outcome is unknown, so the UI must not guess.
-    throw new ApiRequestError(NO_STATUS, NETWORK_ERROR_CODE, NETWORK_ERROR_MESSAGE, null, null);
+  } catch (error) {
+    rethrowAbortOrNetworkError(error);
   }
   const body = await readJsonBody(response);
   // A 2xx answer that is not JSON is as unusable as an error page, so it is an HTTP_ERROR too.

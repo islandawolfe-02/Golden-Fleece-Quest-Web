@@ -37,8 +37,8 @@ export interface SessionEnvelope {
   boardId: string;
   state: GameState;
   id: string;
-  // The built backend always sends it (step 5); the plan keeps it optional so an older backend still parses.
-  board?: Board;
+  // Required (owner, 2026-11-29): the backend has always sent the session's own board since backend step 5.
+  board: Board;
 }
 
 /** The envelope plus the ETag the server sent with it (sent back as If-Match on the next move). */

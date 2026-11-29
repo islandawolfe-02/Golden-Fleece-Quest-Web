@@ -67,6 +67,11 @@ repo_dir=$(pwd)
 check "run-supplied-checker accepts a relative CHECKER_STUB" "$?"
 ls "$stub_dir"/rel-logs/supplied-checker-success-*.txt >/dev/null 2>&1
 check "run-supplied-checker writes the log into the relative CHECKER_LOG_DIR" "$?"
+# 5c. A CHECKER_STUB that does not exist is a setup problem: exit 2 with a clear message (not a silent pass or 127).
+missing_output=$(CHECKER_STUB="$stub_dir/no-such-checker.sh" CHECKER_LOG_DIR="$stub_dir" bash scripts/run-supplied-checker.sh "http://127.0.0.1:1/" success 2>&1)
+missing_code=$?
+check "run-supplied-checker exits 2 when CHECKER_STUB does not exist" "$([ $missing_code -eq 2 ]; echo $?)"
+check "run-supplied-checker names the missing stub" "$(grep -q 'CHECKER_STUB not found' <<<"$missing_output"; echo $?)"
 rm -rf "$stub_dir"
 
 # 6. run-unit-tests.sh: passes the test exit code through, deletes its temp dir even on failure, and refuses /mnt/.

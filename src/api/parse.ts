@@ -98,14 +98,11 @@ export function parseSessionEnvelope(body: unknown): SessionEnvelope {
   if (!isObject(body)) {
     return fail('the body must be an object');
   }
-  const envelope: SessionEnvelope = {
+  return {
     sessionId: readString(body, 'sessionId'),
     boardId: readString(body, 'boardId'),
     state: toGameState(readObject(body, 'state')),
+    board: toBoard(readObject(body, 'board')),
     id: readString(body, 'id'),
   };
-  if (body['board'] !== undefined) {
-    envelope.board = toBoard(readObject(body, 'board'));
-  }
-  return envelope;
 }
