@@ -140,7 +140,7 @@ describe('useSeer and useSessionSnapshot', () => {
     useFake([{ status: 200, body: JSON.stringify(advice) }]);
     const client = createSeededClient();
     const before = cachedSnapshot(client);
-    const { result } = renderHook(() => useSeer(SESSION_ID), { wrapper: wrapperFor(client) });
+    const { result } = renderHook(() => useSeer(SESSION_ID, NO_BUSY), { wrapper: wrapperFor(client) });
 
     act(() => result.current.ask());
     await waitFor(() => expect(result.current.advice?.source).toBe('model'));

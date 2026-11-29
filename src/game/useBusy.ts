@@ -25,3 +25,18 @@ export function useBusy(snapshotUpdatedAt: number): Busy {
 
   return { isBusy, begin, end };
 }
+
+/**
+ * For a mutation (a move or a hint): busy ends in the render that shows its outcome, the new snapshot, the advice or
+ * the error, whatever the outcome was. Ending it from a callback would be one render too early.
+ */
+export function useEndBusyWhenSettled(mutation: { status: string; submittedAt: number }, endBusy: () => void): void {
+  const { status, submittedAt } = mutation;
+  useEffect(() => {
+    // Only a FINISHED mutation ends busy. A reset (status idle, for example when old advice is cleared at the start
+    // of a move) must not: it would end the busy flag the click has just set.
+    if (status === 'success' || status === 'error') {
+      endBusy();
+    }
+  }, [status, submittedAt, endBusy]);
+}

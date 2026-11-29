@@ -1,0 +1,27 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA c4f9c42; command: bash tests/e2e/run-checker-composed.sh success
+workspace: /tmp/tmp.HOCHym3i6b
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.HOCHym3i6b
+
+added 2 packages in 5s
+supplied checker against: http://127.0.0.1:15173/?boardId=reference (hint mode success)
+playwright: Version 1.61.0
+chromium: 149.0.7827.55
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.cell') to be visible[22m
+
+    at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:30:14 {
+  log: [ "  - waiting for locator('.cell') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.1
+checker exit code: 1
+log kept: /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/evidence/supplied-checker-success-20261129T052720Z.txt
+stopped; logs kept in /tmp/tmp.HOCHym3i6b
+EXIT=1

@@ -1,7 +1,7 @@
 // One move at a time. Each click makes its own Idempotency-Key; Try again re-sends the same one only when the
 // result of the first try is unknown (ADR-0007).
 import { useMutation, useQueryClient, type UseMutationResult } from '@tanstack/react-query';
-import { useEffect, useRef, useState, type MutableRefObject } from 'react';
+import { useRef, useState, type MutableRefObject } from 'react';
 import { ApiRequestError, asApiRequestError } from '../api/errors';
 import type { Direction, MoveResult } from '../api/sessionApi';
 import { newIdempotencyKey } from './idempotencyKey';
@@ -13,7 +13,7 @@ import {
   sendGuardedMove,
   type MoveRequest,
 } from './moveSupport';
-import type { BusyControl } from './useBusy';
+import { useEndBusyWhenSettled, type BusyControl } from './useBusy';
 
 // Errors that mean the app itself sent a bad request (plan 3.4): one key per click, so these should never happen.
 const BUG_CODES = ['IDEMPOTENCY_KEY_REUSED', 'INVALID_REQUEST', 'PAYLOAD_TOO_LARGE'];
@@ -61,16 +61,6 @@ function useMoveMutation(
       tracking.current.inFlight = false;
     },
   });
-}
-
-/** Busy ends in the render that shows the outcome (the new snapshot, or the error), whatever the outcome was. */
-function useEndBusyWhenSettled(mutation: MoveMutation, endBusy: () => void): void {
-  const { status, submittedAt } = mutation;
-  useEffect(() => {
-    if (status !== 'pending') {
-      endBusy();
-    }
-  }, [status, submittedAt, endBusy]);
 }
 
 export function useMove(sessionId: string, busy: BusyControl): MoveHook {

@@ -1,9 +1,21 @@
 import react from '@vitejs/plugin-react';
+import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
 
+// Where the dev server forwards /api. Default: the services repo's own game-api port (run-local.sh).
+const DEFAULT_API_TARGET = 'http://127.0.0.1:5055';
+// Bound to the loopback address only (owner network rule for the work laptop): never 0.0.0.0, never host: true.
+const DEV_SERVER_HOST = '127.0.0.1';
+
 // One config for the dev server, the build and the tests.
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react()],
+  server: {
+    host: DEV_SERVER_HOST,
+    // The page and the API share one origin, as behind the NGINX edge: the checker fetches /api/... from the page.
+    proxy: { '/api': loadEnv(mode, '.', 'API_PROXY').API_PROXY_TARGET ?? DEFAULT_API_TARGET },
+  },
+  preview: { host: DEV_SERVER_HOST },
   test: {
     environment: 'jsdom',
     // Why threads: on the slow /mnt/c disk in WSL one run once hit vitest's fixed 60 s worker start limit
@@ -14,4 +26,4 @@ export default defineConfig({
     setupFiles: ['tests/setup.ts'],
     include: ['tests/unit/**/*.test.{ts,tsx}', 'tests/component/**/*.test.{ts,tsx}'],
   },
-});
+}));
