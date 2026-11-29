@@ -16,8 +16,10 @@ export interface Game {
   board: Board | null;
   state: GameState | null;
   isBusy: boolean;
-  /** The server says the voyage is still going (never worked out here). */
+  /** The server says the voyage is still going (never worked out here) and no 429 or 503 wait is running. */
   canMove: boolean;
+  /** Try again must stay locked: a request is running or a wait is on. */
+  tryAgainLocked: boolean;
   /** Which part of the voyage the page is in, from the server's status. */
   phase: Phase;
   idText: string;
@@ -55,7 +57,8 @@ export function useGame(): Game {
     board: board ?? previewBoard,
     state,
     isBusy: busy.isBusy,
-    canMove: state?.status === PLAYING,
+    canMove: state?.status === PLAYING && !voyage.isWaiting,
+    tryAgainLocked: busy.isBusy || voyage.isWaiting,
     idText,
     setIdText,
     phase: phaseOf(state),

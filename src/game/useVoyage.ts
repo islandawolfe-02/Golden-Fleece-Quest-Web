@@ -6,6 +6,7 @@ import type { GameState, HintAdvice } from '../api/types';
 import { describeOpened } from './announce';
 import type { BusyControl } from './useBusy';
 import { useMove, type MoveHook } from './useMove';
+import { useRetryWait } from './useRetryWait';
 import { useSeer, type SeerResult } from './useSeer';
 
 /** Whose answer the notice shows: the most recent action wins, so an old error never outlives a newer click. */
@@ -22,6 +23,12 @@ export interface Voyage {
   setFailNext: (failNext: boolean) => void;
   advice: HintAdvice | null;
   error: ApiRequestError | null;
+  /** A 429 or 503 wait is running: the compass, the seer and Try again stay locked until it ends. */
+  isWaiting: boolean;
+  /** The last move's result is unknown (the notice offers Try again). Only while a move's error is the one on screen. */
+  canTryAgain: boolean;
+  /** Re-sends the last move with the same Idempotency-Key. */
+  tryAgain: () => void;
   /** An accepted move that could not be confirmed by a fresh read. */
   refreshFailed: boolean;
   /** One short sentence for the polite status line: the latest action's result, or its error message. */
@@ -50,6 +57,26 @@ function statusOf(actor: Actor, error: ApiRequestError | null, move: MoveHook, o
   return actor === 'open' ? openedText : '';
 }
 
+/** What New game and Load session tell the voyage: whose error to show, and what to forget once the open worked. */
+function makeOpenHandlers(
+  setActor: (actor: Actor) => void,
+  setOpenedText: (text: string) => void,
+  seer: SeerResult,
+  move: MoveHook,
+): Pick<Voyage, 'markOpen' | 'openSucceeded'> {
+  return {
+    markOpen: () => {
+      setActor('open');
+      setOpenedText('');
+    },
+    openSucceeded: (openedState) => {
+      setOpenedText(describeOpened(openedState));
+      seer.clear();
+      move.clearRefreshFailed();
+    },
+  };
+}
+
 export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRequestError | null): Voyage {
   const [actor, setActor] = useState<Actor>(null);
   // Said once when an open succeeds; a later refetch of the session must not announce it again.
@@ -58,6 +85,7 @@ export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRe
   const move = useMove(sessionId, busy);
   const seer = useSeer(sessionId, busy);
   const error = errorOf(actor, openError, move, seer);
+  const isWaiting = useRetryWait(error);
 
   return {
     moveTo: (direction) => {
@@ -73,15 +101,10 @@ export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRe
       setActor('seer');
       seer.ask();
     },
-    markOpen: () => {
-      setActor('open');
-      setOpenedText('');
-    },
-    openSucceeded: (openedState) => {
-      setOpenedText(describeOpened(openedState));
-      seer.clear();
-      move.clearRefreshFailed();
-    },
+    ...makeOpenHandlers(setActor, setOpenedText, seer, move),
+    isWaiting,
+    canTryAgain: actor === 'move' && move.canTryAgain,
+    tryAgain: move.tryAgain,
     failNext,
     setFailNext,
     advice: seer.advice,

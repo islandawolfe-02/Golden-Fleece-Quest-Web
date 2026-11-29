@@ -8,6 +8,7 @@ import { RehearsalTools } from './components/RehearsalTools';
 import { SeaChart } from './components/SeaChart';
 import { Seer } from './components/Seer';
 import { SessionControls } from './components/SessionControls';
+import { TryAgain } from './components/TryAgain';
 import { useGame } from './game/useGame';
 import { PhasePanel } from './panels/PhasePanel';
 
@@ -38,6 +39,7 @@ export function App() {
           <BusyIndicator isBusy={game.isBusy} />
           <MoveStatus text={voyage.statusText} />
           <ErrorNotice error={voyage.error} />
+          <TryAgain visible={voyage.canTryAgain} locked={game.tryAgainLocked} onTryAgain={voyage.tryAgain} />
           {voyage.refreshFailed && <p role="status">{REFRESH_FAILED_TEXT}</p>}
         </div>
       </section>
