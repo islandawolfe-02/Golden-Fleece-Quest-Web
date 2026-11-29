@@ -4,3 +4,8 @@
 export function sessionKey(sessionId: string): readonly ['session', string] {
   return ['session', sessionId];
 }
+
+/** The cache key of one fixed board (a board never changes, so it is never refetched). */
+export function boardKey(boardId: string): readonly ['board', string] {
+  return ['board', boardId];
+}

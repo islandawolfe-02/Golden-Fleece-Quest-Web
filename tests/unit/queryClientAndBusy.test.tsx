@@ -27,11 +27,11 @@ describe('QueryClient defaults (plan 3.2)', () => {
 });
 
 describe('useBusy', () => {
-  test('busy is true as soon as begin is called and stays until a newer snapshot is rendered', () => {
+  test('busy is true as soon as beginOpen is called and stays until a newer snapshot is rendered', () => {
     const { result, rerender } = renderHook(({ updatedAt }) => useBusy(updatedAt), { initialProps: { updatedAt: 100 } });
     expect(result.current.isBusy).toBe(false);
 
-    act(() => result.current.begin());
+    act(() => result.current.beginOpen());
     expect(result.current.isBusy).toBe(true);
     rerender({ updatedAt: 100 });
     expect(result.current.isBusy).toBe(true);

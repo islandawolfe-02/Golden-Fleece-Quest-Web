@@ -3,7 +3,10 @@
 import { useMutation, useQueryClient, type UseMutationResult } from '@tanstack/react-query';
 import { useRef, useState, type MutableRefObject } from 'react';
 import { ApiRequestError, asApiRequestError } from '../api/errors';
+import { sessionKey } from '../api/queryKeys';
 import type { Direction, MoveResult } from '../api/sessionApi';
+import type { SessionSnapshot } from '../api/types';
+import { describeMove } from './announce';
 import { newIdempotencyKey } from './idempotencyKey';
 import {
   isResultUnknown,
@@ -19,7 +22,8 @@ import { useEndBusyWhenSettled, type BusyControl } from './useBusy';
 const BUG_CODES = ['IDEMPOTENCY_KEY_REUSED', 'INVALID_REQUEST', 'PAYLOAD_TOO_LARGE'];
 
 export interface MoveHook {
-  move: (direction: Direction, failNext: boolean) => void;
+  /** Returns false when nothing was sent (another move is still in flight). */
+  move: (direction: Direction, failNext: boolean) => boolean;
   tryAgain: () => void;
   isPending: boolean;
   error: ApiRequestError | null;
@@ -27,6 +31,10 @@ export interface MoveHook {
   bugNotice: boolean;
   /** True when an accepted move could not be confirmed by a fresh read: the screen may be one move behind. */
   refreshFailed: boolean;
+  /** Clears the refresh notice (called by New game and Load session). */
+  clearRefreshFailed: () => void;
+  /** Words for the status line after the last accepted move ("" until one is accepted). */
+  announcement: string;
 }
 
 /** What useMove remembers between clicks. Refs, because both are read in the same tick as the click. */
@@ -39,17 +47,26 @@ interface Tracking {
 
 type MoveMutation = UseMutationResult<MoveResult, Error, MoveRequest>;
 
+/** What the mutation tells the screen when a move is accepted. */
+interface MoveOutcomeSetters {
+  setRefreshFailed: (failed: boolean) => void;
+  setAnnouncement: (text: string) => void;
+}
+
 function useMoveMutation(
   sessionId: string,
   tracking: MutableRefObject<Tracking>,
-  setRefreshFailed: (failed: boolean) => void,
+  setters: MoveOutcomeSetters,
 ): MoveMutation {
   const client = useQueryClient();
   return useMutation<MoveResult, Error, MoveRequest>({
     mutationFn: (request) => sendGuardedMove(client, sessionId, request),
-    onSuccess: async (result) => {
+    onSuccess: async (result, request) => {
       tracking.current.lastRequest = null; // an accepted move is never re-sent
-      setRefreshFailed(!(await keepMoveResult(client, sessionId, result)));
+      // Read before the answer replaces the cache entry: the announcement compares the two states.
+      const before = client.getQueryData<SessionSnapshot>(sessionKey(sessionId))?.session.state ?? null;
+      setters.setAnnouncement(describeMove(request.direction, before, result.snapshot.session.state));
+      setters.setRefreshFailed(!(await keepMoveResult(client, sessionId, result)));
     },
     onError: async (error) => {
       if (!isResultUnknown(error)) {
@@ -67,17 +84,21 @@ export function useMove(sessionId: string, busy: BusyControl): MoveHook {
   const client = useQueryClient();
   const tracking = useRef<Tracking>({ lastRequest: null, inFlight: false });
   const [refreshFailed, setRefreshFailed] = useState(false);
-  const mutation = useMoveMutation(sessionId, tracking, setRefreshFailed);
+  const [announcement, setAnnouncement] = useState('');
+  const mutation = useMoveMutation(sessionId, tracking, { setRefreshFailed, setAnnouncement });
   useEndBusyWhenSettled(mutation, busy.end);
 
-  function send(request: MoveRequest): void {
+  /** Returns true when the request was sent. */
+  function send(request: MoveRequest): boolean {
     if (tracking.current.inFlight) {
-      return;
+      return false;
     }
     tracking.current.inFlight = true;
     tracking.current.lastRequest = request;
+    setRefreshFailed(false); // a new move starts clean; its own outcome sets the notice again
     busy.begin();
     mutation.mutate(request);
+    return true;
   }
 
   const error = asApiRequestError(mutation.error);
@@ -93,5 +114,7 @@ export function useMove(sessionId: string, busy: BusyControl): MoveHook {
     error,
     bugNotice: error !== null && BUG_CODES.includes(error.code),
     refreshFailed,
+    clearRefreshFailed: () => setRefreshFailed(false),
+    announcement,
   };
 }

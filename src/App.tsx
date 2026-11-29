@@ -2,6 +2,7 @@
 import { BusyIndicator } from './components/BusyIndicator';
 import { Compass } from './components/Compass';
 import { ErrorNotice } from './components/ErrorNotice';
+import { MoveStatus } from './components/MoveStatus';
 import { Readouts } from './components/Readouts';
 import { RehearsalTools } from './components/RehearsalTools';
 import { SeaChart } from './components/SeaChart';
@@ -32,6 +33,7 @@ export function App() {
           <RehearsalTools failNext={voyage.failNext} onChange={voyage.setFailNext} />
           <Readouts state={game.state} />
           <BusyIndicator isBusy={game.isBusy} />
+          <MoveStatus text={voyage.statusText} />
           <ErrorNotice error={voyage.error} />
           {voyage.refreshFailed && <p role="status">{REFRESH_FAILED_TEXT}</p>}
         </div>

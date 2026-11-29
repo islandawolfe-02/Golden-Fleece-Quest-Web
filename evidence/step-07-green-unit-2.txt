@@ -1,0 +1,49 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 1d45a58; command: bash scripts/run-unit-tests.sh
+tested commit: 1d45a58a07468492aae6169d3c1a71b8113674c7 (dirty: uncommitted changes are included)
+temp dir: /home/bp-173lq/unit-tests.mDk9oW
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 223 packages in 4s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.mDk9oW[39m
+
+ [32m✓[39m tests/unit/client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m tests/unit/sessionApi.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewHooks.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 293[2mms[22m[39m
+ [32m✓[39m tests/unit/moveHooksFixes.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 510[2mms[22m[39m
+ [32m✓[39m tests/unit/moveHooks.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 745[2mms[22m[39m
+ [32m✓[39m tests/unit/gameScreen.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1087[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewScreen.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1226[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m puts the active session id back in the box[33m 371[2mms[22m[39m
+ [32m✓[39m tests/unit/seaChart.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 148[2mms[22m[39m
+ [32m✓[39m tests/unit/queryClientAndBusy.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m tests/unit/boardPreview.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 466[2mms[22m[39m
+ [32m✓[39m tests/unit/seerTextAndBoardId.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m tests/unit/idempotencyKey.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 124[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[32m110 passed[39m[22m[90m (110)[39m
+[2m   Start at [22m 06:04:29
+[2m   Duration [22m 4.67s[2m (environment 57%, tests 19%, setup 13%, transform 7%, import 4%)[22m
+
+[2m    Isolate [22m [33m14 workers spawned[39m[2m · ~1.23s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.23s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 0
+EXIT=0

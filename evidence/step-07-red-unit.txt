@@ -1,0 +1,82 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 4deb13e; command: bash scripts/run-unit-tests.sh
+[36m [2m❯[22m tests/unit/boardPreview.test.tsx:[2m77:68[22m[39m
+    [90m 75|[39m     window[33m.[39mhistory[33m.[39m[34mpushState[39m({}[33m,[39m [32m''[39m[33m,[39m [32m'/?boardId=reference'[39m)[33m;[39m
+    [90m 76|[39m     renderApp([BOARD, { status: 201, body: REFERENCE_SESSION_JSON, hea…
+    [90m 77|[39m     await waitFor(() => expect(document.querySelectorAll('.cell')).toH…
+    [90m   |[39m                                                                    [31m^[39m
+    [90m 78|[39m
+    [90m 79|[39m     await userEvent.click(screen.getByRole('button', { name: 'New game…
+[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2m❯[22m checkCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2m❯[22m Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/seaChart.test.tsx[2m > [22mSeaChart[2m > [22mcell label says Row 3, column 5: Clashing Rocks for a wall
+[31m[1mAssertionError[22m: expected null to be 'Row 3, column 5: Clashing Rocks' // Object.is equality[39m
+
+[32m- Expected:[39m
+"Row 3, column 5: Clashing Rocks"
+
+[31m+ Received:[39m
+null
+
+[36m [2m❯[22m tests/unit/seaChart.test.tsx:[2m48:38[22m[39m
+    [90m 46|[39m     const { container } = render(<SeaChart board={SEVEN_BY_SEVEN_BOARD…
+    [90m 47|[39m
+    [90m 48|[39m     expect(labelAt(container, 4, 2)).toBe('Row 3, column 5: Clashing R…
+    [90m   |[39m                                      [31m^[39m
+    [90m 49|[39m   })[33m;[39m
+    [90m 50|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/seaChart.test.tsx[2m > [22mSeaChart[2m > [22ma treasure cell says collected after it is in collected
+[31m[1mAssertionError[22m: expected null to be 'Row 1, column 3: Treasure' // Object.is equality[39m
+
+[32m- Expected:[39m
+"Row 1, column 3: Treasure"
+
+[31m+ Received:[39m
+null
+
+[36m [2m❯[22m tests/unit/seaChart.test.tsx:[2m53:45[22m[39m
+    [90m 51|[39m   test('a treasure cell says collected after it is in collected', () =…
+    [90m 52|[39m     const before = render(<SeaChart board={REFERENCE_BOARD} position={…
+    [90m 53|[39m     expect(labelAt(before.container, 2, 0)).toBe('Row 1, column 3: Tre…
+    [90m   |[39m                                             [31m^[39m
+    [90m 54|[39m     before[33m.[39m[34munmount[39m()[33m;[39m
+    [90m 55|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/seaChart.test.tsx[2m > [22mSeaChart[2m > [22mthe ship, the exit and open sea each have their own label
+[31m[1mAssertionError[22m: expected null to be 'Row 1, column 1: Your ship, the Argo' // Object.is equality[39m
+
+[32m- Expected:[39m
+"Row 1, column 1: Your ship, the Argo"
+
+[31m+ Received:[39m
+null
+
+[36m [2m❯[22m tests/unit/seaChart.test.tsx:[2m64:38[22m[39m
+    [90m 62|[39m     const { container } = render(<SeaChart board={REFERENCE_BOARD} pos…
+    [90m 63|[39m
+    [90m 64|[39m     expect(labelAt(container, 0, 0)).toBe('Row 1, column 1: Your ship,…
+    [90m   |[39m                                      [31m^[39m
+    [90m 65|[39m     [34mexpect[39m([34mlabelAt[39m(container[33m,[39m [34m2[39m[33m,[39m [34m2[39m))[33m.[39m[34mtoBe[39m([32m'Row 3, column 3: Exit'[39m)[33m;[39m
+    [90m 66|[39m     [34mexpect[39m([34mlabelAt[39m(container[33m,[39m [34m0[39m[33m,[39m [34m2[39m))[33m.[39m[34mtoBe[39m([32m'Row 3, column 1: Open sea'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m10 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m85 passed[39m[22m[90m (92)[39m
+[2m   Start at [22m 05:50:07
+[2m   Duration [22m 4.68s[2m (environment 47%, tests 30%, setup 12%, transform 7%, import 3%, worker 1%)[22m
+
+[2m    Isolate [22m [33m12 workers spawned[39m[2m · ~899ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~642ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 1
+EXIT=1

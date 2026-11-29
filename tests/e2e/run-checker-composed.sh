@@ -14,16 +14,26 @@ export PORT_API="${PORT_API:-15055}" PORT_HINT="${PORT_HINT:-15056}" PORT_STORE=
 web_port="${PORT_WEB:-15173}"
 if (exec 3<>"/dev/tcp/127.0.0.1/$web_port") 2>/dev/null; then echo "Port $web_port is already in use. Not starting."; exit 2; fi
 
-up_log=$(mktemp)
-HINT_MODE="$mode" bash tests/e2e/composed-up.sh start >"$up_log" 2>&1 || { cat "$up_log"; exit 2; }
-cat "$up_log"
-workspace=$(sed -n 's/^workspace: //p' "$up_log")
+# The cleanup is installed BEFORE anything is started, so an interrupt at any point still stops what was started.
+workspace=""
 web_pid=""
 stop_all() {
-  if [ -n "$web_pid" ]; then kill "$web_pid" 2>/dev/null; fi
-  bash tests/e2e/composed-up.sh stop "$workspace"
+  if [ -n "$web_pid" ]; then
+    kill "$web_pid" 2>/dev/null
+    wait "$web_pid" 2>/dev/null # so the dev server is really gone before the backend goes
+  fi
+  # No workspace yet (the start failed or never printed one): nothing recorded, nothing to stop.
+  if [ -n "$workspace" ]; then
+    bash tests/e2e/composed-up.sh stop "$workspace"
+  fi
 }
 trap stop_all EXIT
+
+up_log=$(mktemp)
+HINT_MODE="$mode" bash tests/e2e/composed-up.sh start >"$up_log" 2>&1 || { cat "$up_log"; workspace=$(sed -n 's/^workspace: //p' "$up_log"); exit 2; }
+cat "$up_log"
+workspace=$(sed -n 's/^workspace: //p' "$up_log")
+[ -n "$workspace" ] || { echo "composed-up printed no workspace; not starting the web server."; exit 2; }
 
 API_PROXY_TARGET="http://127.0.0.1:$PORT_API" ./node_modules/.bin/vite --port "$web_port" --strictPort \
   >"$workspace/web.log" 2>&1 &

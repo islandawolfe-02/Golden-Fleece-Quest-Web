@@ -1,0 +1,3 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 4deb13e; command: bash scripts/check-repo-hygiene.sh
+PASS check-repo-hygiene (4 checks)
+EXIT=0

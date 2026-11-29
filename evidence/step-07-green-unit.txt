@@ -1,0 +1,82 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 4deb13e; command: bash scripts/run-unit-tests.sh
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"movesRemaining"[39m
+              [36m>[39m
+                [0m-[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mScore[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"score"[39m
+              [36m>[39m
+                [0m-[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mCollected[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"collected"[39m
+              [36m>[39m
+                [0m-[0m
+              [36m</dd>[39m
+              [36m<dt>[39m
+                [0mStatus[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mdata-field[39m=[32m"status"[39m
+              [36m>[39m
+                [0m-[0m
+              [36m</dd>[39m
+            [36m</dl>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"busy"[39m
+              [33mhidden[39m=[32m""[39m
+              [33mid[39m=[32m"busy"[39m
+            [36m>[39m
+              [0mWaiting for the server...[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"error"[39m
+              [33mid[39m=[32m"error"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [0mNETWORK_ERROR: The server could not be reached. The result of your last action is unknown.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+[36m [2m❯[22m tests/unit/gameScreen.test.tsx:[2m98:47[22m[39m
+    [90m 96|[39m     [35mawait[39m userEvent[33m.[39m[34msetup[39m()[33m.[39m[34mclick[39m([34melement[39m([32m'#new-game'[39m))[33m;[39m
+    [90m 97|[39m
+    [90m 98|[39m     [35mawait[39m [34mwaitFor[39m(() [33m=>[39m [34mexpect[39m(fake[33m.[39mrequests)[33m.[39m[34mtoHaveLength[39m([34m1[39m))[33m;[39m
+    [90m   |[39m                                               [31m^[39m
+    [90m 99|[39m     expect(fake.requests[0]?.init.body).toBe('{"boardId":"reference"}'…
+    [90m100|[39m   })[33m;[39m
+[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2m❯[22m checkCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2m❯[22m Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m11 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m91 passed[39m[22m[90m (92)[39m
+[2m   Start at [22m 05:51:15
+[2m   Duration [22m 2.83s[2m (environment 56%, tests 22%, setup 12%, transform 7%, import 2%)[22m
+
+[2m    Isolate [22m [33m12 workers spawned[39m[2m · ~812ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~580ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 1
+EXIT=1

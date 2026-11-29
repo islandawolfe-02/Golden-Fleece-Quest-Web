@@ -1,29 +1,48 @@
 // The busy flag the supplied checker waits on (plan 4.3). It is set synchronously in the click handler, so it is
-// already true when click() returns, and it clears only after a newer snapshot has been rendered.
-import { useCallback, useEffect, useState } from 'react';
+// already true when click() returns, and it clears only after the outcome has been rendered.
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-/** What useMove needs from the busy flag. */
+/** What a move or a hint needs: busy ends when the mutation settles (see useEndBusyWhenSettled). */
 export interface BusyControl {
   begin: () => void;
   end: () => void;
 }
 
-export interface Busy extends BusyControl {
+/** What New game and Load session need: busy ends when a newer snapshot has been rendered. */
+export interface OpenBusyControl {
+  beginOpen: () => void;
+  end: () => void;
+}
+
+export interface Busy extends BusyControl, OpenBusyControl {
   isBusy: boolean;
 }
 
 /** snapshotUpdatedAt is the session query dataUpdatedAt: a new value means a new snapshot was rendered. */
 export function useBusy(snapshotUpdatedAt: number): Busy {
   const [isBusy, setIsBusy] = useState(false);
-  const begin = useCallback((): void => setIsBusy(true), []);
+  // Only an open (New game, Load session) ends on a new snapshot. A move must not: its read of the live ETag
+  // before the send also changes the snapshot time, while the POST is still in flight.
+  const endsOnSnapshot = useRef(false);
+  const begin = useCallback((): void => {
+    endsOnSnapshot.current = false;
+    setIsBusy(true);
+  }, []);
+  const beginOpen = useCallback((): void => {
+    endsOnSnapshot.current = true;
+    setIsBusy(true);
+  }, []);
   const end = useCallback((): void => setIsBusy(false), []);
 
   // The effect runs after the render that shows the new snapshot, so busy never hides before the new position.
   useEffect(() => {
-    setIsBusy(false);
+    if (endsOnSnapshot.current) {
+      endsOnSnapshot.current = false;
+      setIsBusy(false);
+    }
   }, [snapshotUpdatedAt]);
 
-  return { isBusy, begin, end };
+  return { isBusy, begin, beginOpen, end };
 }
 
 /**

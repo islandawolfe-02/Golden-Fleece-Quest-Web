@@ -1,4 +1,5 @@
-// Ask the seer: the supplied #hint button and #hint-result text (hidden until there is advice).
+// Ask the seer: the supplied #hint button and #hint-result text. The result is a polite live region that stays
+// mounted (empty and visually hidden until there is advice), so a screen reader announces the text when it arrives.
 import type { HintAdvice } from '../api/types';
 import { describeAdvice } from './seerText';
 
@@ -11,10 +12,19 @@ interface SeerProps {
 export function Seer({ advice, canAsk, onAsk }: SeerProps) {
   return (
     <>
-      <button id="hint" type="button" disabled={!canAsk} onClick={onAsk}>
+      <button
+        id="hint"
+        type="button"
+        aria-disabled={!canAsk}
+        onClick={() => {
+          if (canAsk) {
+            onAsk();
+          }
+        }}
+      >
         Hint
       </button>
-      <p id="hint-result" className="hint" hidden={advice === null}>
+      <p id="hint-result" className={advice === null ? 'sr-empty' : 'hint'} aria-live="polite">
         {advice === null ? '' : describeAdvice(advice)}
       </p>
     </>

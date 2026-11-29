@@ -1,8 +1,8 @@
 // The game's API calls (api-endpoints.md). Each one returns what the server said; nothing here decides game rules.
 import { request, type ApiResponse } from './client';
 import { ApiRequestError, HTTP_ERROR_CODE, INVALID_SESSION_ID_CODE, NO_STATUS } from './errors';
-import { parseSessionEnvelope } from './parse';
-import type { HintAdvice, SessionSnapshot } from './types';
+import { parseBoard, parseSessionEnvelope } from './parse';
+import type { Board, HintAdvice, SessionSnapshot } from './types';
 
 export type Direction = 'north' | 'east' | 'south' | 'west';
 
@@ -29,12 +29,23 @@ const SAFE_ID = /^[A-Za-z0-9._-]{1,64}$/;
 const DOT_SEGMENTS = ['.', '..'];
 const INVALID_SESSION_ID_MESSAGE = 'That voyage id is not valid.';
 
-function sessionPath(sessionId: string): string {
-  // The check is the protection (no id can add path parts); encodeURIComponent would not stop "..".
-  if (!SAFE_ID.test(sessionId) || DOT_SEGMENTS.includes(sessionId)) {
+// The check is the protection (no id can add path parts); encodeURIComponent would not stop "..".
+function checkSafeId(id: string): void {
+  if (!SAFE_ID.test(id) || DOT_SEGMENTS.includes(id)) {
     throw new ApiRequestError(NO_STATUS, INVALID_SESSION_ID_CODE, INVALID_SESSION_ID_MESSAGE, null, null);
   }
+}
+
+function sessionPath(sessionId: string): string {
+  checkSafeId(sessionId);
   return `/api/sessions/${sessionId}`;
+}
+
+/** GET /api/boards/{id}: a fixed board (the server serves only the reference board; random boards come inside a session). */
+export async function getBoard(boardId: string, fetchFunction?: FetchFunction): Promise<Board> {
+  checkSafeId(boardId);
+  const response = await request(`/api/boards/${boardId}`, { method: 'GET' }, fetchFunction);
+  return parseBoard(response.body);
 }
 
 function toSnapshot(response: { body: unknown; headers: Headers }): SessionSnapshot {
