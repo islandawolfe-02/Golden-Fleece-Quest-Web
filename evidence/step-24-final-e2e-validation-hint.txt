@@ -1,0 +1,19 @@
+parent 9cbc927; HEAD 7093c1edcd3a0f55a3217803363acd411d780209; executed on work laptop (WSL, 2026-11-29)
+$ bash tests/e2e/run-e2e-composed.sh validation tests/e2e -g the seer
+workspace: /tmp/tmp.n61mULuTra
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.n61mULuTra
+
+Running 7 tests using 1 worker
+
+  ✓  1 tests/e2e/game.spec.ts:62:3 › criterion 2: refused moves › a move after the win sent directly with the API is rejected GAME_COMPLETE and the GET is unchanged (1.0s)
+  ✓  2 tests/e2e/game.spec.ts:81:3 › retries and other tabs › the same Idempotency-Key sent twice gives one move and an identical body (82ms)
+  ✓  3 tests/e2e/game.spec.ts:97:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message (3.0s)
+  ✓  4 tests/e2e/game.spec.ts:119:3 › retries and other tabs › reload restores the voyage (2.3s)
+  ✓  5 tests/e2e/game.spec.ts:133:3 › criterion 5, the browser half: a failed save › Fail next save shows SAVE_FAILED and the request id equals the response X-Request-Id and the stored state is unchanged (2.4s)
+  ✓  6 tests/e2e/game.spec.ts:158:3 › owner decision D6: a crash ends the voyage on a generated board › North from the start wrecks the Argo: 200 lost, an independent GET agrees, the wreck scene shows (3.1s)
+  ✓  7 tests/e2e/game.spec.ts:177:3 › criterion 4: the seer › the hint comes from the model or the fallback, and the state does not change (2.5s)
+
+  7 passed (18.7s)
+stopped; logs kept in /tmp/tmp.n61mULuTra
+exit code: 0
