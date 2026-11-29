@@ -1,0 +1,6 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA df17e38; command: npm run typecheck
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+EXIT=0

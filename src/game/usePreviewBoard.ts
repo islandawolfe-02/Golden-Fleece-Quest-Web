@@ -12,6 +12,9 @@ export function usePreviewBoard(boardId: string): Board | null {
     queryKey: boardKey(boardId),
     queryFn: () => getBoard(boardId),
     enabled: boardId === REFERENCE_BOARD_ID,
+    // The reference board never changes: read it once, and never again on focus or remount.
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
   });
   return query.data ?? null;
 }

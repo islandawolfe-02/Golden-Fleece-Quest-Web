@@ -1,6 +1,6 @@
 // The busy flag the supplied checker waits on (plan 4.3). It is set synchronously in the click handler, so it is
 // already true when click() returns, and it clears only after the outcome has been rendered.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 /** What a move or a hint needs: busy ends when the mutation settles (see useEndBusyWhenSettled). */
 export interface BusyControl {
@@ -8,9 +8,11 @@ export interface BusyControl {
   end: () => void;
 }
 
-/** What New game and Load session need: busy ends when a newer snapshot has been rendered. */
+/** What New game and Load session need: busy ends when the open's own snapshot has been rendered. */
 export interface OpenBusyControl {
   beginOpen: () => void;
+  /** The open has answered and its snapshot was stored with this time: busy ends when THAT snapshot is rendered. */
+  endOpenAt: (snapshotUpdatedAt: number) => void;
   end: () => void;
 }
 
@@ -21,28 +23,29 @@ export interface Busy extends BusyControl, OpenBusyControl {
 /** snapshotUpdatedAt is the session query dataUpdatedAt: a new value means a new snapshot was rendered. */
 export function useBusy(snapshotUpdatedAt: number): Busy {
   const [isBusy, setIsBusy] = useState(false);
-  // Only an open (New game, Load session) ends on a new snapshot. A move must not: its read of the live ETag
-  // before the send also changes the snapshot time, while the POST is still in flight.
-  const endsOnSnapshot = useRef(false);
+  // The exact snapshot time an open is waiting to see. Matching the exact time (not "any newer one") means a
+  // refetch of the old session cannot end busy early. A move never waits for a snapshot: its read of the live
+  // ETag before the send also changes the snapshot time, while the POST is still in flight.
+  const [waitingFor, setWaitingFor] = useState<number | null>(null);
   const begin = useCallback((): void => {
-    endsOnSnapshot.current = false;
+    setWaitingFor(null);
     setIsBusy(true);
   }, []);
-  const beginOpen = useCallback((): void => {
-    endsOnSnapshot.current = true;
-    setIsBusy(true);
+  const end = useCallback((): void => {
+    setWaitingFor(null);
+    setIsBusy(false);
   }, []);
-  const end = useCallback((): void => setIsBusy(false), []);
+  const endOpenAt = useCallback((updatedAt: number): void => setWaitingFor(updatedAt), []);
 
-  // The effect runs after the render that shows the new snapshot, so busy never hides before the new position.
+  // The effect runs after the render that shows the snapshot, so busy never hides before the new position.
   useEffect(() => {
-    if (endsOnSnapshot.current) {
-      endsOnSnapshot.current = false;
+    if (waitingFor !== null && snapshotUpdatedAt === waitingFor) {
+      setWaitingFor(null);
       setIsBusy(false);
     }
-  }, [snapshotUpdatedAt]);
+  }, [waitingFor, snapshotUpdatedAt]);
 
-  return { isBusy, begin, beginOpen, end };
+  return { isBusy, begin, beginOpen: begin, endOpenAt, end };
 }
 
 /**

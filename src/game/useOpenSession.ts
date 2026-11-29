@@ -7,11 +7,26 @@ import { getSession, startSession } from '../api/sessionApi';
 import type { SessionSnapshot } from '../api/types';
 import type { OpenBusyControl } from './useBusy';
 
+/** opened: the session is now active. failed: the server or network said no. ignored: another open was already running. */
+export type OpenResult = { outcome: 'opened'; snapshot: SessionSnapshot } | { outcome: 'failed' | 'ignored' };
+
+const IGNORED: OpenResult = { outcome: 'ignored' };
+const FAILED: OpenResult = { outcome: 'failed' };
+
 export interface OpenSession {
-  newGame: () => void;
-  /** Always sends a GET, even for the id that is already active (plan 2.1). Resolves true when the session opened. */
-  load: (sessionId: string) => Promise<boolean>;
+  newGame: () => Promise<OpenResult>;
+  /** Always sends a GET, even for the id that is already active (plan 2.1). */
+  load: (sessionId: string) => Promise<OpenResult>;
   error: ApiRequestError | null;
+}
+
+/** Busy ends in the render that shows THIS snapshot: it is matched by the time setQueryData stored it. */
+function endBusyWhenRendered(busy: OpenBusyControl, storedAt: number | undefined): void {
+  if (storedAt === undefined) {
+    busy.end();
+    return;
+  }
+  busy.endOpenAt(storedAt);
 }
 
 export function useOpenSession(boardId: string, busy: OpenBusyControl, onOpened: (sessionId: string) => void): OpenSession {
@@ -20,30 +35,31 @@ export function useOpenSession(boardId: string, busy: OpenBusyControl, onOpened:
   // A ref, so a second call in the same tick (a double click) is seen before the first render.
   const isOpening = useRef(false);
 
-  async function open(work: () => Promise<SessionSnapshot>): Promise<boolean> {
+  async function open(work: () => Promise<SessionSnapshot>): Promise<OpenResult> {
     if (isOpening.current) {
-      return false;
+      return IGNORED;
     }
     isOpening.current = true;
     busy.beginOpen();
     setError(null);
     try {
       const snapshot = await work();
-      // Busy ends in the render that shows this snapshot (useBusy watches the snapshot time).
-      client.setQueryData(sessionKey(snapshot.session.sessionId), snapshot);
+      const key = sessionKey(snapshot.session.sessionId);
+      client.setQueryData(key, snapshot);
       onOpened(snapshot.session.sessionId);
-      return true;
+      endBusyWhenRendered(busy, client.getQueryState(key)?.dataUpdatedAt);
+      return { outcome: 'opened', snapshot };
     } catch (failure) {
       setError(asApiRequestError(failure));
       busy.end();
-      return false;
+      return FAILED;
     } finally {
       isOpening.current = false;
     }
   }
 
   return {
-    newGame: () => void open(() => startSession(boardId)),
+    newGame: () => open(() => startSession(boardId)),
     load: (sessionId) => open(() => getSession(sessionId.trim())),
     error,
   };

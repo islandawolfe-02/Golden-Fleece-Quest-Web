@@ -3,15 +3,12 @@
 import { useMutation, useQueryClient, type UseMutationResult } from '@tanstack/react-query';
 import { useRef, useState, type MutableRefObject } from 'react';
 import { ApiRequestError, asApiRequestError } from '../api/errors';
-import { sessionKey } from '../api/queryKeys';
 import type { Direction, MoveResult } from '../api/sessionApi';
-import type { SessionSnapshot } from '../api/types';
 import { describeMove } from './announce';
-import { newIdempotencyKey } from './idempotencyKey';
 import {
   isResultUnknown,
   keepMoveResult,
-  latestEtag,
+  newMoveRequest,
   recoverFromMoveError,
   sendGuardedMove,
   type MoveRequest,
@@ -63,9 +60,7 @@ function useMoveMutation(
     mutationFn: (request) => sendGuardedMove(client, sessionId, request),
     onSuccess: async (result, request) => {
       tracking.current.lastRequest = null; // an accepted move is never re-sent
-      // Read before the answer replaces the cache entry: the announcement compares the two states.
-      const before = client.getQueryData<SessionSnapshot>(sessionKey(sessionId))?.session.state ?? null;
-      setters.setAnnouncement(describeMove(request.direction, before, result.snapshot.session.state));
+      setters.setAnnouncement(describeMove(request.direction, request.before, result.snapshot.session.state));
       setters.setRefreshFailed(!(await keepMoveResult(client, sessionId, result)));
     },
     onError: async (error) => {
@@ -103,8 +98,7 @@ export function useMove(sessionId: string, busy: BusyControl): MoveHook {
 
   const error = asApiRequestError(mutation.error);
   return {
-    move: (direction, failNext) =>
-      send({ direction, key: newIdempotencyKey(), failNext, etag: latestEtag(client, sessionId) }),
+    move: (direction, failNext) => send(newMoveRequest(client, sessionId, direction, failNext)),
     tryAgain: () => {
       if (tracking.current.lastRequest !== null) {
         send(tracking.current.lastRequest);

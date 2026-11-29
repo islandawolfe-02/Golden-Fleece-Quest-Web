@@ -14,8 +14,10 @@ type Actor = 'open' | 'move' | 'seer' | null;
 export interface Voyage {
   moveTo: (direction: Direction) => void;
   ask: () => void;
-  /** Call when New game or Load session is clicked: their error is the one to show, and old advice goes. */
+  /** Call when New game or Load session is clicked: their error is the one to show from now on. */
   markOpen: () => void;
+  /** Call when the open succeeded: old advice and the refresh notice go, and the opened text is worked out once. */
+  openSucceeded: (state: GameState) => void;
   failNext: boolean;
   setFailNext: (failNext: boolean) => void;
   advice: HintAdvice | null;
@@ -36,19 +38,22 @@ function errorOf(actor: Actor, openError: ApiRequestError | null, move: MoveHook
   return actor === 'seer' ? seer.error : null;
 }
 
-function statusOf(actor: Actor, error: ApiRequestError | null, move: MoveHook, state: GameState | null): string {
+function statusOf(actor: Actor, error: ApiRequestError | null, move: MoveHook, openedText: string): string {
+  // An error is announced once, by the alert in #error; the polite line stays empty so it is not said twice.
   if (error !== null) {
-    return error.message;
+    return '';
   }
   if (actor === 'move') {
     return move.announcement;
   }
   // The seer's words are in #hint-result, which is a live region itself.
-  return actor === 'open' ? describeOpened(state) : '';
+  return actor === 'open' ? openedText : '';
 }
 
-export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRequestError | null, state: GameState | null): Voyage {
+export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRequestError | null): Voyage {
   const [actor, setActor] = useState<Actor>(null);
+  // Said once when an open succeeds; a later refetch of the session must not announce it again.
+  const [openedText, setOpenedText] = useState('');
   const [failNext, setFailNext] = useState(false);
   const move = useMove(sessionId, busy);
   const seer = useSeer(sessionId, busy);
@@ -70,6 +75,10 @@ export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRe
     },
     markOpen: () => {
       setActor('open');
+      setOpenedText('');
+    },
+    openSucceeded: (openedState) => {
+      setOpenedText(describeOpened(openedState));
       seer.clear();
       move.clearRefreshFailed();
     },
@@ -78,6 +87,6 @@ export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRe
     advice: seer.advice,
     error,
     refreshFailed: move.refreshFailed,
-    statusText: statusOf(actor, error, move, state),
+    statusText: statusOf(actor, error, move, openedText),
   };
 }
