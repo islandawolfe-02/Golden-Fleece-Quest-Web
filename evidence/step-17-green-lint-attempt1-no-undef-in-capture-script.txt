@@ -1,0 +1,16 @@
+parent: ccce458510fbc2dbd57652881a5c6dfadeb39e1d (branch test/step-17-accessibility-and-screenshot-evidence); executed on work laptop (WSL, 2026-11-29)
+command: npm run lint
+
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+
+/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs
+  128:16  error  'document' is not defined  no-undef
+  129:26  error  'fetch' is not defined     no-undef
+  188:67  error  'URL' is not defined       no-undef
+  199:23  error  'URL' is not defined       no-undef
+
+✖ 4 problems (4 errors, 0 warnings)
+
+exit: 1

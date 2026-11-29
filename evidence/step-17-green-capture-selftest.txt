@@ -1,0 +1,9 @@
+parent: ccce458510fbc2dbd57652881a5c6dfadeb39e1d (branch test/step-17-accessibility-and-screenshot-evidence); executed on work laptop (WSL, 2026-11-29)
+command: bash tests/e2e/capture-evidence-selftest.sh
+OK   a folder with every planned screenshot passes
+OK   a folder missing one screenshot fails
+OK   the failure names the missing file
+OK   a folder with an empty screenshot fails
+OK   an empty folder fails
+PASS capture-evidence-selftest
+exit: 0

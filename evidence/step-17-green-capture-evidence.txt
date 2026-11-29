@@ -1,0 +1,22 @@
+parent: ccce458510fbc2dbd57652881a5c6dfadeb39e1d (branch test/step-17-accessibility-and-screenshot-evidence); executed on work laptop (WSL, 2026-11-29)
+command: PAGE_CHECK_SCRIPT=scripts/capture-evidence.mjs bash tests/e2e/run-checker-composed.sh success
+workspace: /tmp/tmp.wrzCB0v8gA
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.wrzCB0v8gA
+  wrote step-17-3x3-harbour.png
+  wrote step-17-3x3-voyage.png
+  wrote step-17-3x3-rejection.png
+  wrote step-17-3x3-won.png
+  wrote step-17-3x3-lost.png
+  wrote step-17-3x3-mobile.png
+  wrote step-17-3x3-reduced-motion.png
+  wrote step-17-7x7-harbour.png
+  wrote step-17-7x7-voyage.png
+  wrote step-17-7x7-rejection.png
+  wrote step-17-7x7-won.png
+  wrote step-17-7x7-lost.png
+  wrote step-17-7x7-mobile.png
+  wrote step-17-7x7-reduced-motion.png
+PASS all 14 screenshots are in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/evidence/screenshots/
+stopped; logs kept in /tmp/tmp.wrzCB0v8gA
+exit: 0

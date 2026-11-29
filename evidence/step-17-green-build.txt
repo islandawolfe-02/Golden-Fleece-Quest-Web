@@ -1,0 +1,24 @@
+parent: ccce458510fbc2dbd57652881a5c6dfadeb39e1d (branch test/step-17-accessibility-and-screenshot-evidence); executed on work laptop (WSL, 2026-11-29)
+command: npm run build
+
+> golden-fleece-quest-web@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 552 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.27 kB
+dist/assets/index-NvNM7dkp.css   13.62 kB │ gzip:   3.81 kB
+dist/assets/index-BMGuHT3b.js   439.62 kB │ gzip: 142.17 kB
+
+✓ built in 7.60s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 7.3s of the 7.6s build (96%).
+
+  total  %build  calls   avg   max  callback
+   7.0s     92%      1  7.0s  7.0s  plugin @tailwindcss/vite:generate:build · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+exit: 0

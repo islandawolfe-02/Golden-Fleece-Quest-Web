@@ -1,0 +1,29 @@
+parent: ccce458510fbc2dbd57652881a5c6dfadeb39e1d (branch test/step-17-accessibility-and-screenshot-evidence); executed on work laptop (WSL, 2026-11-29)
+command: bash tests/e2e/run-e2e-composed.sh success
+workspace: /tmp/tmp.KNAlXOMhW9
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.KNAlXOMhW9
+
+Running 17 tests using 1 worker
+
+  ✓   1 tests/a11y/accessibility.spec.ts:35:3 › axe finds no serious or critical violations › in the harbour (5.8s)
+  ✓   2 tests/a11y/accessibility.spec.ts:42:3 › axe finds no serious or critical violations › on the voyage (7.0s)
+  ✓   3 tests/a11y/accessibility.spec.ts:48:3 › axe finds no serious or critical violations › after a refused move (the error notice is showing) (6.7s)
+  ✓   4 tests/a11y/accessibility.spec.ts:56:3 › axe finds no serious or critical violations › when the voyage is won (7.1s)
+  ✓   5 tests/a11y/accessibility.spec.ts:66:3 › axe finds no serious or critical violations › when the voyage is lost (6.9s)
+  ✓   6 tests/a11y/accessibility.spec.ts:74:3 › axe finds no serious or critical violations › on the random 7 by 7 board, in the harbour and on the voyage (9.8s)
+  ✓   7 tests/a11y/accessibility.spec.ts:88:3 › keyboard only › a keyboard-only playthrough wins the reference board (3.7s)
+  ✓   8 tests/a11y/accessibility.spec.ts:115:3 › a narrow screen › no horizontal scroll at 320 px in the harbour, on the voyage and after the win (10.6s)
+  ✓   9 tests/a11y/accessibility.spec.ts:133:3 › a narrow screen › no horizontal scroll at 320 px on the 7 by 7 board (5.7s)
+  ✓  10 tests/e2e/game.spec.ts:21:3 › criterion 1: a won game › completed game: East, East, South, South on reference wins with score 10 and a later GET agrees (3.6s)
+  ✓  11 tests/e2e/game.spec.ts:40:3 › criterion 2: refused moves › a wall move shows ILLEGAL_ACTION and request id and an independent GET is unchanged (3.3s)
+  ✓  12 tests/e2e/game.spec.ts:59:3 › criterion 2: refused moves › a move after the win sent directly with the API is rejected GAME_COMPLETE and the GET is unchanged (170ms)
+  ✓  13 tests/e2e/game.spec.ts:78:3 › retries and other tabs › the same Idempotency-Key sent twice gives one move and an identical body (48ms)
+  ✓  14 tests/e2e/game.spec.ts:94:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message (3.7s)
+  ✓  15 tests/e2e/game.spec.ts:116:3 › retries and other tabs › reload restores the voyage (3.6s)
+  ✓  16 tests/e2e/game.spec.ts:130:3 › criterion 5, the browser half: a failed save › Fail next save shows SAVE_FAILED and the request id equals the response X-Request-Id and the stored state is unchanged (2.9s)
+  ✓  17 tests/e2e/game.spec.ts:153:3 › criterion 4: the seer › the hint comes from the model or the fallback, and the state does not change (4.2s)
+
+  17 passed (1.5m)
+stopped; logs kept in /tmp/tmp.KNAlXOMhW9
+exit: 0

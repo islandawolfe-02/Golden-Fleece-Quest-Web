@@ -7,8 +7,8 @@ const SLOW_MACHINE_MS = 120_000; // the dev server and the backend can be slow w
 const SLOW_ACTION_MS = 30_000; // one click or one expectation; the whole test may take up to SLOW_MACHINE_MS
 
 export default defineConfig({
-  testDir: 'tests/e2e',
-  testMatch: '**/*.spec.ts',
+  testDir: 'tests',
+  testMatch: '{e2e,a11y}/*.spec.ts',
   // One worker: every test starts its own session, but the backend holds one SQLite file and the laptop is small.
   workers: 1,
   fullyParallel: false,
