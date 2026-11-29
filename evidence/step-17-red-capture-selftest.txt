@@ -1,0 +1,21 @@
+parent: ccce458510fbc2dbd57652881a5c6dfadeb39e1d (branch test/step-17-accessibility-and-screenshot-evidence); executed on work laptop (WSL, 2026-11-29)
+command: bash tests/e2e/capture-evidence-selftest.sh
+node:internal/modules/esm/resolve:275
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs' imported from /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/[eval1]
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:861:10)
+    at defaultResolve (node:internal/modules/esm/resolve:985:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:731:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:708:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:310:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone%20Project/Golden-Fleece-Quest-Web/scripts/capture-evidence.mjs'
+}
+
+Node.js v22.22.1
+FAIL cannot read the planned files from scripts/capture-evidence.mjs
+exit: 1

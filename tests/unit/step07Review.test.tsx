@@ -141,7 +141,7 @@ describe('4: the ship label names the cell under it', () => {
     const { container } = render(<SeaChart board={REFERENCE_BOARD} position={{ x: 2, y: 2 }} collected={['t1']} />);
 
     expect(container.querySelector('.cell[data-x="2"][data-y="2"]')?.getAttribute('aria-label')).toBe(
-      'Row 3, column 3: Your ship, the Argo, on the Exit',
+      'Row 3, column 3: You, aboard the Argo, on the Exit',
     );
   });
 
@@ -150,10 +150,10 @@ describe('4: the ship label names the cell under it', () => {
     const notYet = render(<SeaChart board={REFERENCE_BOARD} position={{ x: 2, y: 0 }} collected={[]} />);
 
     expect(done.container.querySelector('.cell[data-x="2"][data-y="0"]')?.getAttribute('aria-label')).toBe(
-      'Row 1, column 3: Your ship, the Argo, on a collected treasure',
+      'Row 1, column 3: You, aboard the Argo, on a collected treasure',
     );
     expect(notYet.container.querySelector('.cell[data-x="2"][data-y="0"]')?.getAttribute('aria-label')).toBe(
-      'Row 1, column 3: Your ship, the Argo, on a treasure',
+      'Row 1, column 3: You, aboard the Argo, on a treasure',
     );
   });
 });
