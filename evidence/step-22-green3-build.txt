@@ -1,0 +1,17 @@
+parent 9cbc927; HEAD 90e4cc59c69b392b47c5e73c42ce19e05c630f39 (dirty: uncommitted changes included); executed on work laptop (WSL, 2026-11-29)
+$ npm run build
+
+> golden-fleece-quest-web@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 568 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.27 kB
+dist/assets/index-CZ-K2MWl.css   21.27 kB │ gzip:   5.48 kB
+dist/assets/index-jAIBRE4e.js   452.98 kB │ gzip: 145.84 kB
+
+✓ built in 353ms
+exit code: 0

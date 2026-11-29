@@ -1,0 +1,245 @@
+parent 9cbc927; HEAD 90e4cc59c69b392b47c5e73c42ce19e05c630f39 (dirty: uncommitted changes included); executed on work laptop (WSL, 2026-11-29)
+$ npm test
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/<wsl-user>/gates.ZKNj1S
+
+ ✓ tests/unit/step10Prefix.test.tsx (12 tests) 2145ms
+   ✓ the wait is its own state (4)
+     ✓ the compass stays locked after New game while the 30 second wait runs 1403ms
+ ✓ tests/unit/step07Review.test.tsx (12 tests) 3548ms
+   ✓ 1: a failed action is announced once (1)
+     ✓ a rejected move shows its message in #error only; the status line stays empty 1077ms
+   ✓ 2: advice goes only when an open succeeds (2)
+     ✓ a failed New game leaves the advice on screen 1188ms
+     ✓ a successful New game clears the advice 563ms
+   ✓ 6: "Voyage ready" is worked out once (1)
+     ✓ a later change in the cached state does not rewrite the opened text 341ms
+ ✓ tests/unit/gameScreen.test.tsx (11 tests) 4211ms
+   ✓ the supplied ids and attributes (3)
+     ✓ data fields show exactly (0,0), 6, 0, none, playing after New game 770ms
+   ✓ what the checker reads after a click (4)
+     ✓ busy shows before the click handler returns and hides only after the new position is rendered 616ms
+     ✓ error holds ILLEGAL_ACTION and request <id> as text, and the display is unchanged 367ms
+     ✓ hint text holds (model) for a model answer and the result is shown only after busy ends 398ms
+   ✓ busy after a hint (1)
+     ✓ busy stays on for the first move after a hint, until the new position is rendered 517ms
+   ✓ after a win (1)
+     ✓ controls stay present and Load session works after a win 422ms
+ ✓ tests/unit/step16Prefix2.test.tsx (17 tests) 5303ms
+   ✓ item 1: a replayed move is logged unless its key was logged already (2)
+     ✓ a lost answer, then Try again answered as a replay, gives exactly one log entry 1270ms
+   ✓ items 2 and 3: the in-memory log follows the active session (2)
+     ✓ play A, New game (B), Load A: the log is empty and nothing is written back 2507ms
+     ✓ the saved log of a session is read once, not on every render 313ms
+   ✓ item 7 (a guard: it passed before the fix): New game removes the log of the session it leaves (1)
+     ✓ A, New game B, move on B, New game C: the saved logs of A and B are gone 706ms
+ ❯ tests/unit/resumeAndShipsLog.test.tsx (0 test)
+stderr | tests/unit/moveHooks.test.tsx > useMove keys > a 422 sets a bug notice and the next click gets a new key
+App bug: the server refused our request. IDEMPOTENCY_KEY_REUSED req-1
+
+ ✓ tests/unit/moveHooks.test.tsx (10 tests) 932ms
+ ✓ tests/unit/rocksBumpAndWin.test.tsx (21 tests) 7710ms
+   ✓ the rocks (3)
+     ✓ the rocks slide in after New game and not after Load session 1217ms
+   ✓ the bump (7)
+     ✓ a blocked move marks the Argo with the direction, and the next move clears it 1226ms
+     ✓ a blocked move at the edge shows the error but no bump 315ms
+     ✓ another error code leaves no bump 388ms
+   ✓ the win on screen (6)
+     ✓ a winning move made on this page throws confetti exactly once, with the worker off 365ms
+     ✓ a win made in another tab, then Load session on the same id, throws no confetti 306ms
+     ✓ a refetch after GAME_COMPLETE shows the finished voyage and throws no confetti 399ms
+     ✓ a recovery after STALE_VERSION that shows a won voyage throws no confetti 302ms
+     ✓ loading a session that is already won throws no confetti 1210ms
+     ✓ the won panel holds the Fleece glyph 1753ms
+ ✓ tests/unit/errorScreen.test.tsx (21 tests) 8995ms
+   ✓ the notice always shows the code and the request id (7)
+     ✓ 0 971ms
+     ✓ 1 446ms
+     ✓ 2 472ms
+     ✓ 3 320ms
+     ✓ 4 377ms
+     ✓ the request id in the notice is the one in the X-Request-Id header when the body has none 558ms
+   ✓ 429 and 503 STORE_UNAVAILABLE (4)
+     ✓ 429 says the wait and locks the compass and the seer, and sends no second request 382ms
+     ✓ 429 with no Retry-After header waits the default 2 seconds 321ms
+     ✓ 503 STORE_UNAVAILABLE Try again keeps the same Idempotency-Key 1414ms
+   ✓ what happens after a failed save or an unknown result (7)
+     ✓ SAVE_FAILED refetches the session and says the position is unchanged 306ms
+     ✓ SAVE_FAILED Try again re-sends the same key and the same If-Match 415ms
+     ✓ INTERNAL_ERROR refetches, offers no Try again, and the next click gets a new key 401ms
+     ✓ a lost answer says the move may not be saved, and Try again re-sends the same key 362ms
+   ✓ bugs of ours (2)
+     ✓ a rejected move that is not a bug writes nothing to the console 304ms
+   ✓ a failed Load session (1)
+     ✓ 404 says there is no voyage with that id 555ms
+ ✓ tests/unit/moveHooksFixes.test.tsx (9 tests) 660ms
+ ✓ tests/unit/sessionApi.test.ts (20 tests) 79ms
+ ✓ tests/unit/step06ReviewScreen.test.tsx (12 tests) 4343ms
+   ✓ focus stays on the button that was clicked (2)
+     ✓ after a move the East button still has keyboard focus 1042ms
+   ✓ every result is announced in one polite status line (6)
+     ✓ a move says where the ship is and how many moves are left 336ms
+     ✓ a move onto a treasure says Treasure collected 391ms
+     ✓ the winning move says the Fleece is won with score 10 433ms
+     ✓ a rejected move leaves the status line empty: the alert in #error says the reason once 459ms
+   ✓ a failed Load session (1)
+     ✓ puts the active session id back in the box 1006ms
+ ✓ tests/unit/scenes.test.tsx (8 tests) 1685ms
+   ✓ a wreck on the page (1)
+     ✓ North from the start on a generated board: the server says lost, and the wreck scene and the log say why 1311ms
+ ✓ tests/unit/titleAndPapers.test.tsx (13 tests) 4266ms
+   ✓ the title screen (4)
+     ✓ shows the name and one Play button (#new-game) and nothing else to press 463ms
+     ✓ Play starts a voyage and the title leaves 976ms
+   ✓ the Ships papers drawer (4)
+     ✓ opens from the menu button as a modal dialog, and Escape closes it and returns the focus 473ms
+     ✓ keeps the focus inside: Tab from the last control goes to the first 417ms
+   ✓ Reset (4)
+     ✓ while the voyage is playing it asks first, and Keep sailing sends nothing and returns the focus 313ms
+     ✓ Escape means Keep sailing 352ms
+     ✓ Abandon starts a new voyage on a new board (a second POST to the server) 439ms
+ ✓ tests/unit/keyboardAndLiveRegions.test.tsx (18 tests) 14129ms
+   ✓ arrow keys sail (14)
+     ✓ an arrow key sends exactly one move 1493ms
+     ✓ ArrowUp sails north 1197ms
+     ✓ ArrowLeft sails west 925ms
+     ✓ ArrowRight sails east 1003ms
+     ✓ ArrowDown sails south 910ms
+     ✓ arrow keys are ignored while typing in #session-id 720ms
+     ✓ Enter with {} sends nothing 766ms
+     ✓ a with {} sends nothing 735ms
+     ✓ ArrowLeft with {"altKey":true} sends nothing 770ms
+     ✓ ArrowRight with {"ctrlKey":true} sends nothing 852ms
+     ✓ ArrowRight with {"metaKey":true} sends nothing 822ms
+     ✓ ArrowRight with {"shiftKey":true} sends nothing 752ms
+     ✓ holding a key does not send while busy 312ms
+   ✓ the polite status line and the log say the same words (1)
+     ✓ after an arrow key the status line holds the words of describeMove 804ms
+   ✓ Tab order and focus (3)
+     ✓ the first Tab stops are the menu and Reset, then the compass, then the seer 1067ms
+     ✓ focus returns to the compass after Reset starts a new voyage 909ms
+ ✓ tests/unit/chartArt.test.tsx (10 tests) 1733ms
+   ✓ the Argo on the chart (2)
+     ✓ faces east at the start, and turns after each accepted move, rowing only after a move 1047ms
+ ✓ tests/unit/step06ReviewHooks.test.tsx (6 tests) 425ms
+ ✓ tests/unit/errorMessages.test.tsx (23 tests) 116ms
+ ✓ tests/unit/client.test.ts (11 tests) 88ms
+ ✓ tests/unit/askTheSeer.test.tsx (7 tests) 2886ms
+   ✓ advice from the seer (4)
+     ✓ success advice shows (model) and the direction 750ms
+     ✓ fallback advice shows (fallback) and says the seer is unsure 455ms
+     ✓ hint null shows no permitted move 339ms
+     ✓ the hint request is a POST to the hint route of the active session with an empty body 510ms
+   ✓ the seer never changes the voyage (2)
+     ✓ state before and after a hint is identical (readouts and the cached session) 306ms
+ ✓ tests/unit/theme.test.ts (19 tests) 68ms
+ ✓ tests/unit/phases.test.tsx (9 tests) 5774ms
+   ✓ phase (2)
+     ✓ the page starts in the harbour and moves to the voyage when New game succeeds 862ms
+   ✓ controls (2)
+     ✓ the UI sends no move after won (button disabled) 913ms
+   ✓ panels (5)
+     ✓ win panel shows score 30 on the random board 993ms
+     ✓ win panel shows score 10 on the reference board (from the server value) 964ms
+     ✓ lost panel shows what happened 894ms
+     ✓ the voyage panel shows provisions from the server and treasures from collected, not computed 930ms
+ ❯ tests/unit/step15Prefix.test.tsx (6 tests | 1 failed) 1063ms
+   ✓ the rocks never start outside the chart (1)
+     ✓ a rock slides in from the nearer side edge, by whole columns, so it never leaves the chart 3ms
+   ✓ lists keep their meaning (1)
+     ✓ the treasure list says role list, because Tailwind removes the bullets and Safari then drops the list 94ms
+   ❯ the panel that is leaving (2)
+     ✓ is inert and hidden from screen readers while it exits, and the new panel is neither 873ms
+     × no live region sits in any phase panel, so nothing inside the animated wrapper is announced twice 76ms
+   ✓ the style sheet (2)
+     ✓ the rehearsal tools summary keeps a visible open and closed sign (a list item, not flex) 1ms
+     ✓ the chart cell leaves room for a classic scrollbar: 7rem (page padding, the meander frame and a scrollbar) is taken off 100vw 1ms
+ ✓ tests/unit/step12Prefix.test.tsx (5 tests) 2652ms
+   ✓ a held arrow key is one move (2)
+     ✓ a repeat event sends nothing, even after the first move has settled 959ms
+   ✓ Tab order by phase (3)
+     ✓ once a voyage opens the order is the menu, Reset, the compass, then the seer 1252ms
+ ✓ tests/unit/seaChart.test.tsx (6 tests) 622ms
+ ✓ tests/unit/boardPreview.test.tsx (5 tests) 1212ms
+   ✓ the chart before a voyage (4)
+     ✓ reference mode draws the 9-cell reference board from GET /api/boards/reference 365ms
+     ✓ the board comes from the envelope once a voyage starts 629ms
+ ✓ tests/unit/motion.test.tsx (6 tests) 931ms
+   ✓ PhaseTransition (2)
+     ✓ the old panel stays until its exit finishes 770ms
+ ✓ tests/unit/step16Prefix.test.tsx (2 tests) 1313ms
+   ✓ a move on a session the server does not know (2)
+     ✓ NOT_FOUND on a move forgets the stored id and shows the resume note 887ms
+     ✓ ILLEGAL_ACTION on a move keeps the stored id and shows no note 413ms
+ ✓ tests/unit/queryClientAndBusy.test.tsx (4 tests) 70ms
+ ✓ tests/unit/parse.test.ts (5 tests) 19ms
+ ✓ tests/unit/seerTextAndBoardId.test.ts (7 tests) 11ms
+ ✓ tests/unit/idempotencyKey.test.ts (2 tests) 7ms
+ ✓ tests/unit/App.test.tsx (2 tests) 177ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/resumeAndShipsLog.test.tsx [ tests/unit/resumeAndShipsLog.test.tsx ]
+Error: Transform failed with 1 error:
+
+[PARSE_ERROR] Expected `}` but found `EOF`
+     ╭─[ tests/unit/resumeAndShipsLog.test.tsx:188:5 ]
+     │
+ 114 │ describe('the ship\'s log', () => {
+     │                                   ┬  
+     │                                   ╰── Opened here
+     │ 
+ 188 │ });
+     │     │ 
+     │     ╰─ `}` expected
+─────╯
+
+  Plugin: vite:oxc
+  File: /home/<wsl-user>/gates.ZKNj1S/tests/unit/resumeAndShipsLog.test.tsx
+ ❯ transformWithOxc node_modules/vite/dist/node/chunks/node.js:7249:19
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:7323:26
+ ❯ TransformPluginContext.<anonymous> node_modules/vite/dist/node/chunks/node.js:34813:27
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8764:51
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19302:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/step15Prefix.test.tsx > the panel that is leaving > no live region sits in any phase panel, so nothing inside the animated wrapper is announced twice
+TypeError: Cannot read properties of undefined (reading 'x')
+ ❯ wreckCauseOf src/game/wreck.ts:21:31
+     19|   }
+     20|   const step = STEP_OF[direction];
+     21|   const x = position.x + step.x;
+       |                               ^
+     22|   const y = position.y + step.y;
+     23|   if (x < 0 || y < 0 || x >= board.width || y >= board.height) {
+ ❯ LostPanel src/panels/LostPanel.tsx:31:17
+ ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 30 passed (32)
+      Tests  1 failed | 318 passed (319)
+   Start at  19:10:01
+   Duration  28.44s (tests 44%, environment 36%, import 8%, setup 8%, transform 5%)
+
+    Isolate  32 workers spawned · ~2.39s startup each (spawn + environment, per file)
+             at least ~8.55s faster with isolate: false — reuses workers across files instead of one per file
+
+exit code: 1

@@ -3,7 +3,7 @@
 import type { ApiRequestError } from '../api/errors';
 import type { SessionEnvelope } from '../api/types';
 import { describeError } from '../copy/messages';
-import { describeMove } from './announce';
+import { narrateMove } from './narrate';
 import type { MoveRequest } from './moveSupport';
 import { readStored, removeStored, writeStored } from './storage';
 
@@ -18,6 +18,9 @@ export const MAXIMUM_LOG_ENTRIES = 50;
 
 /** The server's own status for a refused move: 409 means a game rule said no (ILLEGAL_ACTION, GAME_COMPLETE). */
 const RULE_REFUSAL_STATUS = 409;
+
+/** The narrator's words before the reason when the game rules refuse a move. */
+const TURNS_BACK = 'The Argo turns back.';
 
 export interface ShipLogEntry {
   /** Days used so far: board.initialMoves minus movesRemaining. Display arithmetic, not a rule. */
@@ -95,7 +98,7 @@ export function acceptedEntry(request: MoveRequest, session: SessionEnvelope): S
   return {
     day: dayOf(session),
     direction: request.direction,
-    text: describeMove(request.direction, request.before, session.state),
+    text: narrateMove(request.direction, request.before, session.state, session.board),
     requestId: null,
   };
 }
@@ -105,5 +108,5 @@ export function rejectedEntry(request: MoveRequest, error: ApiRequestError, sess
   if (error.status !== RULE_REFUSAL_STATUS || session === null) {
     return null;
   }
-  return { day: dayOf(session), direction: request.direction, text: describeError(error), requestId: error.requestId };
+  return { day: dayOf(session), direction: request.direction, text: `${TURNS_BACK} ${describeError(error)}`, requestId: error.requestId };
 }

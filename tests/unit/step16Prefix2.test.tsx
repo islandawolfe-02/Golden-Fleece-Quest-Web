@@ -87,7 +87,7 @@ describe('item 1: a replayed move is logged unless its key was logged already', 
 
     fireEvent.click(element('#try-again'));
 
-    await waitFor(() => expect(logLines()).toEqual(['Day 1: Moved east to (1,0). 5 moves left.']));
+    await waitFor(() => expect(logLines()).toEqual(['Day 1: The Argo rows east past the Clashing Rocks.']));
     await settled();
     expect(logLines()).toHaveLength(1);
   });

@@ -61,7 +61,7 @@ describe('the panel that is leaving', () => {
     const panels = [
       <VoyagePanel key="voyage" board={BOARD} state={STATE} />,
       <WonPanel key="won" board={BOARD} state={{ ...STATE, status: 'won', score: 10 }} />,
-      <LostPanel key="lost" state={{ ...STATE, status: 'lost' }} />,
+      <LostPanel key="lost" board={BOARD} state={{ ...STATE, status: 'lost' }} lastDirection={null} />,
     ];
 
     for (const panel of panels) {

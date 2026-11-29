@@ -114,7 +114,7 @@ export function GameScreen({ game, showTitle }: { game: Game; showTitle: boolean
         <div className="stage-right">
           <Compass canMove={canMove} isBusy={game.isBusy} focusTick={voyage.compassFocusTick} onMove={voyage.moveTo} />
           <PhaseTransition phase={game.phase}>
-            <PhasePanel phase={game.phase} board={game.board} state={game.state} />
+            <PhasePanel phase={game.phase} board={game.board} state={game.state} lastDirection={voyage.lastDirection} />
           </PhaseTransition>
         </div>
         <div className="stage-left">

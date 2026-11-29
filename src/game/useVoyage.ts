@@ -4,16 +4,11 @@ import type { ApiRequestError } from '../api/errors';
 import type { Direction } from '../api/sessionApi';
 import type { GameState, HintAdvice } from '../api/types';
 import type { BumpCue } from '../motion/bump';
-import { describeOpened } from './announce';
 import type { BusyControl } from './useBusy';
-import { useCelebration } from '../motion/useCelebration';
-import { useMove, type MoveHook } from './useMove';
-import { useShipLog, type ShipLog } from './useShipLog';
+import type { ShipLog } from './useShipLog';
 import { useRetryWait } from './useRetryWait';
-import { useSeer, type SeerResult } from './useSeer';
-
-/** Whose answer the notice shows: the most recent action wins, so an old error never outlives a newer click. */
-type Actor = 'open' | 'move' | 'seer' | null;
+import { useSeer } from './useSeer';
+import { errorOf, makeOpenHandlers, statusOf, useLoggedMove, useVoyageFlags, type Actor } from './voyageParts';
 
 export interface Voyage {
   moveTo: (direction: Direction) => void;
@@ -36,73 +31,14 @@ export interface Voyage {
   tryAgain: () => void;
   /** The ship's log of the active session (saved in this browser). */
   log: ShipLog;
+  /** The last direction sailed on this page, or null for a voyage that was only opened (used to say what wrecked the Argo). */
+  lastDirection: Direction | null;
   /** The Argo nudges toward the rock after a blocked move; null otherwise. */
   bump: BumpCue | null;
   /** An accepted move that could not be confirmed by a fresh read. */
   refreshFailed: boolean;
   /** One short sentence for the polite status line: the latest action's result, or its error message. */
   statusText: string;
-}
-
-function errorOf(actor: Actor, openError: ApiRequestError | null, move: MoveHook, seer: SeerResult): ApiRequestError | null {
-  if (actor === 'open') {
-    return openError;
-  }
-  if (actor === 'move') {
-    return move.error;
-  }
-  return actor === 'seer' ? seer.error : null;
-}
-
-function statusOf(actor: Actor, error: ApiRequestError | null, move: MoveHook, openedText: string): string {
-  // An error is announced once, by the alert in #error; the polite line stays empty so it is not said twice.
-  if (error !== null) {
-    return '';
-  }
-  if (actor === 'move') {
-    return move.announcement;
-  }
-  // The seer's words are in #hint-result, which is a live region itself.
-  return actor === 'open' ? openedText : '';
-}
-
-/** What New game and Load session tell the voyage: whose error to show, and what to forget once the open worked. */
-function makeOpenHandlers(
-  setActor: (actor: Actor) => void,
-  setOpenedText: (text: string) => void,
-  seer: SeerResult,
-  move: MoveHook,
-  requestCompassFocus: () => void,
-): Pick<Voyage, 'markOpen' | 'openSucceeded'> {
-  return {
-    markOpen: () => {
-      setActor('open');
-      setOpenedText('');
-    },
-    openSucceeded: (openedState) => {
-      setOpenedText(describeOpened(openedState));
-      seer.clear();
-      move.clearRefreshFailed();
-      move.clearBump();
-      move.forgetLastRequest(); // an old session's request must never be re-sent into the new one
-      requestCompassFocus();
-    },
-  };
-}
-
-/** The two small switches of a voyage: the "fail next save" tick, and the counter that sends keyboard focus to the compass. */
-function useVoyageFlags() {
-  const [failNext, setFailNext] = useState(false);
-  const [compassFocusTick, setCompassFocusTick] = useState(0);
-  return { failNext, setFailNext, compassFocusTick, requestCompassFocus: () => setCompassFocusTick((tick) => tick + 1) };
-}
-
-/** The move hook, wired to the confetti (a win made on this page) and to the ship's log. */
-function useLoggedMove(sessionId: string, busy: BusyControl, onSessionGone: () => void): { move: MoveHook; log: ShipLog } {
-  const log = useShipLog(sessionId);
-  const celebrateWin = useCelebration();
-  const move = useMove(sessionId, busy, { onWon: celebrateWin, onLog: (entry) => log.add(sessionId, entry), onSessionGone });
-  return { move, log };
 }
 
 export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRequestError | null, onSessionGone: () => void): Voyage {
@@ -124,6 +60,7 @@ export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRe
       }
       setActor('move');
       seer.clear(); // advice is for the position it was asked at
+      flags.setLastDirection(direction);
       flags.setFailNext(false); // the failure hook applies to one request only (supplied rule)
     },
     ask: () => {

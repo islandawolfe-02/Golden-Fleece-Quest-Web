@@ -1,0 +1,8 @@
+parent 9cbc927; HEAD 90e4cc59c69b392b47c5e73c42ce19e05c630f39 (dirty: uncommitted changes included); executed on work laptop (WSL, 2026-11-29)
+$ npm run build
+
+> golden-fleece-quest-web@0.0.0 build
+> tsc --noEmit && vite build
+
+tests/unit/resumeAndShipsLog.test.tsx(189,1): error TS1005: '}' expected.
+exit code: 2
