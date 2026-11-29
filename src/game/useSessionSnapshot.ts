@@ -16,7 +16,7 @@ export interface SessionSnapshotResult {
 export function useSessionSnapshot(sessionId: string | null): SessionSnapshotResult {
   const query = useQuery({
     queryKey: sessionKey(sessionId ?? ''),
-    queryFn: () => getSession(sessionId ?? ''),
+    queryFn: ({ signal }) => getSession(sessionId ?? '', undefined, signal),
     enabled: sessionId !== null,
   });
   return {

@@ -1,0 +1,82 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA de0a9a8; command: bash scripts/run-unit-tests.sh
+ [32m✓[39m tests/unit/client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m tests/unit/idempotencyKey.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m tests/unit/sessionApi.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m tests/unit/queryClientAndBusy.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m tests/unit/moveHooks.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 681[2mms[22m[39m
+ [31m❯[39m tests/unit/moveHooksFixes.test.tsx [2m([22m[2m9 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 1453[2mms[22m[39m
+   [31m❯[39m busy never sticks [2m(1)[22m
+[31m     [31m×[31m busy ends even when the refetch after a 412 fails[39m[32m 33[2mms[22m[39m
+   [31m❯[39m an accepted move stays accepted [2m(2)[22m
+[31m     [31m×[31m a replayed move whose refetch fails is a success with a refresh notice and no ETag[39m[33m 1024[2mms[22m[39m
+     [32m✓[39m the replayed body is never rendered: only the live snapshot is written[32m 68[2mms[22m[39m
+   [32m✓[39m keys and ETags on Try again [2m(2)[22m
+     [32m✓[39m after a 412 Try again sends nothing and the next move gets a new key[32m 122[2mms[22m[39m
+     [32m✓[39m Try again after a network failure re-sends the ETag of the first attempt[32m 126[2mms[22m[39m
+   [32m✓[39m one move at a time and never unguarded [2m(2)[22m
+     [32m✓[39m a double click sends one move[32m 16[2mms[22m[39m
+     [32m✓[39m with no cached ETag the session is read first and its ETag guards the move[32m 61[2mms[22m[39m
+   [32m✓[39m cancelled requests [2m(2)[22m
+     [32m✓[39m a cancelled request is not shown as an error[32m 1[2mms[22m[39m
+     [32m✓[39m getSession passes the abort signal to fetch[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/moveHooksFixes.test.tsx[2m > [22mbusy never sticks[2m > [22mbusy ends even when the refetch after a 412 fails
+[31m[1mAssertionError[22m: expected undefined to be 'STALE_VERSION' // Object.is equality[39m
+
+[32m- Expected:[39m
+"STALE_VERSION"
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m tests/unit/moveHooksFixes.test.tsx:[2m50:40[22m[39m
+    [90m 48|[39m     [35mawait[39m [34mwaitFor[39m(() [33m=>[39m [34mexpect[39m(busy[33m.[39mend)[33m.[39m[34mtoHaveBeenCalled[39m())[33m;[39m
+    [90m 49|[39m
+    [90m 50|[39m     [34mexpect[39m(result[33m.[39mcurrent[33m.[39merror[33m?.[39mcode)[33m.[39m[34mtoBe[39m([32m'STALE_VERSION'[39m)[33m;[39m
+    [90m   |[39m                                        [31m^[39m
+    [90m 51|[39m   })[33m;[39m
+    [90m 52|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/moveHooksFixes.test.tsx[2m > [22man accepted move stays accepted[2m > [22ma replayed move whose refetch fails is a success with a refresh notice and no ETag
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m<html>[31m
+  [36m<head />[31m
+  [36m<body>[31m
+    [36m<div />[31m
+  [36m</body>[31m
+[36m</html>[31m[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/unit/moveHooksFixes.test.tsx:[2m61:62[22m[39m
+    [90m 59|[39m
+    [90m 60|[39m     [34mact[39m(() [33m=>[39m result[33m.[39mcurrent[33m.[39m[34mmove[39m([32m'east'[39m[33m,[39m [35mfalse[39m))[33m;[39m
+    [90m 61|[39m     await waitFor(() => expect(result.current.refreshFailed).toBe(true…
+    [90m   |[39m                                                              [31m^[39m
+    [90m 62|[39m
+    [90m 63|[39m     [34mexpect[39m(result[33m.[39mcurrent[33m.[39merror)[33m.[39m[34mtoBeNull[39m()[33m;[39m
+[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2m❯[22m checkCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2m❯[22m Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m61 passed[39m[22m[90m (63)[39m
+[2m   Start at [22m 05:22:04
+[2m   Duration [22m 2.60s[2m (environment 56%, tests 25%, setup 11%, transform 5%, import 2%)[22m
+
+npm test exit code: 1
+EXIT=1

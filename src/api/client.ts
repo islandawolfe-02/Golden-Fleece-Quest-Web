@@ -1,11 +1,9 @@
 // The one place that calls fetch. Every failure leaves here as an ApiRequestError the UI can show.
-import { ApiRequestError, HTTP_ERROR_CODE, NETWORK_ERROR_CODE, NO_STATUS, parseRetryAfterSeconds } from './errors';
+import { ApiRequestError, HTTP_ERROR_CODE, NETWORK_ERROR_CODE, NO_STATUS, isAbortError, parseRetryAfterSeconds } from './errors';
 
 const REQUEST_ID_HEADER = 'X-Request-Id';
 const RETRY_AFTER_HEADER = 'Retry-After';
 const NETWORK_ERROR_MESSAGE = 'The server could not be reached. The result of your last action is unknown.';
-// The name a browser gives the error of a cancelled fetch.
-const ABORT_ERROR_NAME = 'AbortError';
 const HTTP_ERROR_MESSAGE = 'The server sent an answer the game does not understand.';
 
 export interface ApiResponse {
@@ -53,11 +51,6 @@ function toApiError(response: Response, body: unknown): ApiRequestError {
   }
   const requestId = typeof body.requestId === 'string' ? body.requestId : headerRequestId;
   return new ApiRequestError(response.status, body.code, body.message, requestId, retryAfter);
-}
-
-/** True for the error of a cancelled fetch. By name, not instanceof: the real fetch, jsdom and undici each have their own DOMException class. */
-function isAbortError(error: unknown): boolean {
-  return typeof error === 'object' && error !== null && 'name' in error && error.name === ABORT_ERROR_NAME;
 }
 
 /** A cancelled request (AbortError) is the caller's own doing, so it passes through; anything else is a lost answer. */

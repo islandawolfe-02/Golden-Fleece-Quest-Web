@@ -46,10 +46,17 @@ export function parseRetryAfterSeconds(headerValue: string | null): number | nul
 export const INVALID_SESSION_ID_CODE = 'INVALID_SESSION_ID';
 
 const UNKNOWN_FAILURE_MESSAGE = 'The server sent an answer the game does not understand.';
+// The name a browser gives the error of a cancelled fetch.
+const ABORT_ERROR_NAME = 'AbortError';
 
-/** Gives the UI one error type: an ApiRequestError stays as it is; anything else (a parse failure) becomes HTTP_ERROR. */
+/** True for the error of a cancelled fetch. By name, not instanceof: the real fetch, jsdom and undici each have their own DOMException class. */
+export function isAbortError(error: unknown): boolean {
+  return typeof error === 'object' && error !== null && 'name' in error && error.name === ABORT_ERROR_NAME;
+}
+
+/** Gives the UI one error type: an ApiRequestError stays as it is; anything else (a parse failure) becomes HTTP_ERROR. A cancelled request is our own doing, so it is no error. */
 export function asApiRequestError(error: unknown): ApiRequestError | null {
-  if (error === null || error === undefined) {
+  if (error === null || error === undefined || isAbortError(error)) {
     return null;
   }
   if (error instanceof ApiRequestError) {
