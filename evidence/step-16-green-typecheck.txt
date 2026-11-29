@@ -1,0 +1,7 @@
+parent: 783f67e8755bd7368ff950e369b85653a4d54f06 (branch test/step-16-our-own-end-to-end-tests); executed on work laptop (WSL, 2026-11-29)
+command: npm run typecheck
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+exit: 0

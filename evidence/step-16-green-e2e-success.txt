@@ -1,0 +1,20 @@
+parent: 783f67e8755bd7368ff950e369b85653a4d54f06 (branch test/step-16-our-own-end-to-end-tests); executed on work laptop (WSL, 2026-11-29)
+command: bash tests/e2e/run-e2e-composed.sh success
+workspace: /tmp/tmp.FkurmjGxwl
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.FkurmjGxwl
+
+Running 8 tests using 1 worker
+
+  ✓  1 tests/e2e/game.spec.ts:21:3 › criterion 1: a won game › completed game: East, East, South, South on reference wins with score 10 and a later GET agrees (3.6s)
+  ✓  2 tests/e2e/game.spec.ts:40:3 › criterion 2: refused moves › a wall move shows ILLEGAL_ACTION and request id and an independent GET is unchanged (3.4s)
+  ✓  3 tests/e2e/game.spec.ts:59:3 › criterion 2: refused moves › a move after the win sent directly with the API is rejected GAME_COMPLETE and the GET is unchanged (190ms)
+  ✓  4 tests/e2e/game.spec.ts:78:3 › retries and other tabs › the same Idempotency-Key sent twice gives one move and an identical body (82ms)
+  ✓  5 tests/e2e/game.spec.ts:94:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message (4.1s)
+  ✓  6 tests/e2e/game.spec.ts:116:3 › retries and other tabs › reload restores the voyage (3.0s)
+  ✓  7 tests/e2e/game.spec.ts:130:3 › criterion 5, the browser half: a failed save › Fail next save shows SAVE_FAILED and the request id equals the response X-Request-Id and the stored state is unchanged (2.6s)
+  ✓  8 tests/e2e/game.spec.ts:153:3 › criterion 4: the seer › the hint comes from the model or the fallback, and the state does not change (3.3s)
+
+  8 passed (24.6s)
+stopped; logs kept in /tmp/tmp.FkurmjGxwl
+exit: 0

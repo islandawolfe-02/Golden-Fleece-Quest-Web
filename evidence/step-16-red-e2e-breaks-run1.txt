@@ -1,0 +1,154 @@
+parent: 783f67e8755bd7368ff950e369b85653a4d54f06 (branch test/step-16-our-own-end-to-end-tests); executed on work laptop (WSL, 2026-11-29)
+command: bash tests/e2e/run-e2e-composed.sh success
+workspace: /tmp/tmp.zYt9g87zN6
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.zYt9g87zN6
+
+Running 8 tests using 1 worker
+
+  ✘  1 tests/e2e/game.spec.ts:21:3 › criterion 1: a won game › completed game: East, East, South, South on reference wins with score 10 and a later GET agrees (33.8s)
+  ✘  2 tests/e2e/game.spec.ts:40:3 › criterion 2: refused moves › a wall move shows ILLEGAL_ACTION and request id and an independent GET is unchanged (2.5s)
+  ✘  3 tests/e2e/game.spec.ts:59:3 › criterion 2: refused moves › a move after the win sent directly with the API is rejected GAME_COMPLETE and the GET is unchanged (165ms)
+  ✘  4 tests/e2e/game.spec.ts:78:3 › retries and other tabs › the same Idempotency-Key sent twice gives one move and an identical body (128ms)
+  ✘  5 tests/e2e/game.spec.ts:94:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message (3.5s)
+  ✓  6 tests/e2e/game.spec.ts:116:3 › retries and other tabs › reload restores the voyage (3.6s)
+  ✓  7 tests/e2e/game.spec.ts:130:3 › criterion 5, the browser half: a failed save › Fail next save shows SAVE_FAILED and the request id equals the response X-Request-Id and the stored state is unchanged (3.8s)
+  ✘  8 tests/e2e/game.spec.ts:153:3 › criterion 4: the seer › the hint comes from the model or the fallback, and the state does not change (33.5s)
+
+
+  1) tests/e2e/game.spec.ts:21:3 › criterion 1: a won game › completed game: East, East, South, South on reference wins with score 10 and a later GET agrees 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-field="score"]')
+    Expected: "10"
+    Received: "11"
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 30000ms
+      - waiting for locator('[data-field="score"]')
+        64 × locator resolved to <dd data-field="score">11</dd>
+           - unexpected value "11"
+
+
+      27 |
+      28 |     await expect(page.locator('[data-field="status"]')).toHaveText('won');
+    > 29 |     await expect(page.locator('[data-field="score"]')).toHaveText('10');
+         |                                                        ^
+      30 |     await expect(page.locator('[data-field="position"]')).toHaveText('(2,2)');
+      31 |     const stored = await storedSession(request, sessionId);
+      32 |     expect(stored.state.status).toBe('won');
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:29:56
+
+    Error Context: test-results/game-criterion-1-a-won-gam-06327-e-10-and-a-later-GET-agrees/error-context.md
+
+  2) tests/e2e/game.spec.ts:40:3 › criterion 2: refused moves › a wall move shows ILLEGAL_ACTION and request id and an independent GET is unchanged 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "request req-14bb33cc3509"
+    Received string:    "That way is blocked. ILLEGAL_ACTION"
+
+      50 |     const shown = await page.locator('#error').innerText();
+      51 |     expect(shown).toContain('ILLEGAL_ACTION');
+    > 52 |     expect(shown).toContain(`request ${requestId}`);
+         |                   ^
+      53 |     const after = await storedSession(request, sessionId);
+      54 |     expect(after.state).toEqual(before.state);
+      55 |     expect(after.state.position).toEqual({ x: 1, y: 0 });
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:52:19
+
+    Error Context: test-results/game-criterion-2-refused-m-f4c3c-ndependent-GET-is-unchanged/error-context.md
+
+  3) tests/e2e/game.spec.ts:59:3 › criterion 2: refused moves › a move after the win sent directly with the API is rejected GAME_COMPLETE and the GET is unchanged 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "won"
+    Received: "playing"
+
+      64 |     }
+      65 |     const before = await storedSession(request, sessionId);
+    > 66 |     expect(before.state.status).toBe('won');
+         |                                 ^
+      67 |
+      68 |     const late = await moveByApi(request, sessionId, 'west', { 'Idempotency-Key': crypto.randomUUID() });
+      69 |
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:66:33
+
+    Error Context: test-results/game-criterion-2-refused-m-e36e7-TE-and-the-GET-is-unchanged/error-context.md
+
+  4) tests/e2e/game.spec.ts:78:3 › retries and other tabs › the same Idempotency-Key sent twice gives one move and an identical body 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 412
+
+      84 |
+      85 |     expect(first.status()).toBe(200);
+    > 86 |     expect(second.status()).toBe(200);
+         |                             ^
+      87 |     expect(second.headers()['idempotent-replayed']).toBe('true');
+      88 |     expect(await second.json()).toEqual(await first.json());
+      89 |     const stored = await storedSession(request, sessionId);
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:86:29
+
+    Error Context: test-results/game-retries-and-other-tab-5091f--move-and-an-identical-body/error-context.md
+
+  5) tests/e2e/game.spec.ts:94:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 412
+    Received: 200
+
+      103 |     const stale = await clickMove(second, 'east');
+      104 |
+    > 105 |     expect(stale.status()).toBe(412);
+          |                            ^
+      106 |     const shown = await second.locator('#error').innerText();
+      107 |     expect(shown).toContain('STALE_VERSION');
+      108 |     expect(shown).toContain('This voyage changed in another tab.');
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:105:28
+
+    Error Context: test-results/game-retries-and-other-tab-801c2-shows-the-other-tab-message/error-context.md
+
+  6) tests/e2e/game.spec.ts:153:3 › criterion 4: the seer › the hint comes from the model or the fallback, and the state does not change 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('#hint-result')
+    Expected substring: "(model)"
+    Received string:    "The seer (fallback) says east: Simulated model: east moves you closer to the treasure."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 30000ms
+      - waiting for locator('#hint-result')
+        64 × locator resolved to <p class="hint" id="hint-result" aria-live="polite">The seer (fallback) says east: Simulated model: e…</p>
+           - unexpected value "The seer (fallback) says east: Simulated model: east moves you closer to the treasure."
+
+
+      161 |     await page.waitForSelector('#busy', { state: 'hidden' });
+      162 |
+    > 163 |     await expect(page.locator('#hint-result')).toContainText(`(${expectedSource})`);
+          |                                                ^
+      164 |     expect((await storedSession(request, sessionId)).state).toEqual(before.state);
+      165 |     await expect(page.locator('[data-field="position"]')).toHaveText('(1,0)');
+      166 |   });
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:163:48
+
+    Error Context: test-results/game-criterion-4-the-seer--4b622-d-the-state-does-not-change/error-context.md
+
+  6 failed
+    tests/e2e/game.spec.ts:21:3 › criterion 1: a won game › completed game: East, East, South, South on reference wins with score 10 and a later GET agrees 
+    tests/e2e/game.spec.ts:40:3 › criterion 2: refused moves › a wall move shows ILLEGAL_ACTION and request id and an independent GET is unchanged 
+    tests/e2e/game.spec.ts:59:3 › criterion 2: refused moves › a move after the win sent directly with the API is rejected GAME_COMPLETE and the GET is unchanged 
+    tests/e2e/game.spec.ts:78:3 › retries and other tabs › the same Idempotency-Key sent twice gives one move and an identical body 
+    tests/e2e/game.spec.ts:94:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message 
+    tests/e2e/game.spec.ts:153:3 › criterion 4: the seer › the hint comes from the model or the fallback, and the state does not change 
+  2 passed (1.8m)
+stopped; logs kept in /tmp/tmp.zYt9g87zN6
+exit: 1

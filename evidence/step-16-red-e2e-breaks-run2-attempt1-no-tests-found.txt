@@ -1,0 +1,11 @@
+parent: 783f67e8755bd7368ff950e369b85653a4d54f06 (branch test/step-16-our-own-end-to-end-tests); executed on work laptop (WSL, 2026-11-29)
+command: bash tests/e2e/run-e2e-composed.sh success --grep "Fail next save"
+workspace: /tmp/tmp.03oRLVTp3S
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.03oRLVTp3S
+Error: No tests found.
+Make sure that arguments are regular expressions matching test files.
+You may need to escape symbols like "$" or "*" and quote the arguments.
+
+stopped; logs kept in /tmp/tmp.03oRLVTp3S
+exit: 1

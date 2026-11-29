@@ -1,0 +1,42 @@
+parent: 783f67e8755bd7368ff950e369b85653a4d54f06 (branch test/step-16-our-own-end-to-end-tests); executed on work laptop (WSL, 2026-11-29)
+command: bash tests/e2e/run-e2e-composed.sh success --grep reload
+workspace: /tmp/tmp.pYVdACgjeO
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.pYVdACgjeO
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/e2e/game.spec.ts:116:3 › retries and other tabs › reload restores the voyage (33.6s)
+
+
+  1) tests/e2e/game.spec.ts:116:3 › retries and other tabs › reload restores the voyage ────────────
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  locator('#session-id')
+    Expected: "017ed9e8b2914b60bc6ad66b4282d91a"
+    Received: ""
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveValue" with timeout 30000ms
+      - waiting for locator('#session-id')
+        63 × locator resolved to <input value="" size="34" id="session-id" autocomplete="off" spellcheck="false"/>
+           - unexpected value ""
+
+
+      120 |     await page.reload();
+      121 |
+    > 122 |     await expect(page.locator('#session-id')).toHaveValue(sessionId);
+          |                                               ^
+      123 |     await expect(page.locator('[data-field="position"]')).toHaveText('(1,0)');
+      124 |     await expect(page.locator('[data-field="movesRemaining"]')).toHaveText('5');
+      125 |     await expect(page.locator('.log-resumed')).toHaveText('Voyage resumed at day 1');
+        at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/tests/e2e/game.spec.ts:122:47
+
+    Error Context: test-results/game-retries-and-other-tabs-reload-restores-the-voyage/error-context.md
+
+  1 failed
+    tests/e2e/game.spec.ts:116:3 › retries and other tabs › reload restores the voyage ─────────────
+stopped; logs kept in /tmp/tmp.pYVdACgjeO
+exit: 1
