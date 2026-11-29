@@ -1,0 +1,6 @@
+parent 3f2781d; executed on work laptop (WSL, 2026-11-29)
+command: bash scripts/check-vulnerabilities.sh omit-dev; echo omit-dev exit $?; bash scripts/check-vulnerabilities.sh all; exit $?
+PASS: no high or critical vulnerable package (omit-dev)
+omit-dev exit 0
+PASS: no high or critical vulnerable package (all)
+exit: 0

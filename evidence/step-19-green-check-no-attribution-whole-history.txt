@@ -1,0 +1,4 @@
+parent 3f2781d; executed on work laptop (WSL, 2026-11-29)
+command: bash scripts/check-no-attribution.sh main; exit $?
+PASS: no attribution in the commit messages of main
+exit: 0

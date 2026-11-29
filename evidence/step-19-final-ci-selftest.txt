@@ -1,0 +1,47 @@
+parent 3f2781d; executed on work laptop (WSL, 2026-11-29)
+command: bash tests/ci/ci-selftest.sh
+OK   a SHA pin with a version comment passes
+OK   a SHA pin with no comment passes
+OK   a local action passes
+OK   a tag pin fails
+OK   a branch pin fails
+OK   a short SHA fails
+OK   an uppercase SHA fails
+OK   a placeholder is PENDING (exit 3)
+OK   a tag pin beside a placeholder still fails
+OK   a missing workflow file fails
+OK   a high finding fails
+OK   a critical finding fails
+OK   a high count with no names still fails
+OK   a moderate finding passes with a warning
+OK   a clean report passes
+OK   a network error is PENDING (exit 3)
+OK   an empty output is PENDING (exit 3)
+OK   output that is not JSON is PENDING (exit 3)
+OK   a missing recorded file fails
+OK   an unknown scope is a usage error
+OK   a sentence with 'generated with' in the middle passes
+OK   the trailer words in the middle of a line pass
+OK   a co-author trailer fails
+OK   a lower-case co-author trailer fails
+OK   an indented co-author trailer fails
+OK   a 'generated with' line fails
+OK   a bulleted 'generated with' line fails
+OK   a revision range git cannot read fails
+OK   no argument is a usage error
+OK   the real workflows pass every workflow rule
+OK   a workflow with no top-level permissions fails
+OK   pull_request_target fails
+OK   a github expression inside a run: line fails
+OK   a secret other than GITHUB_TOKEN fails
+OK   publish without the release environment fails
+OK   rollback without the release environment fails
+OK   rollback outside the shared release-tag queue fails
+OK   publish outside the shared release-tag queue fails
+OK   ci.yml with packages: write fails
+OK   a deploy command in a workflow fails
+OK   the e2e matrix without all three hint modes fails
+OK   ci.yml that does not run on push fails
+OK   publish that may overwrite an existing version tag fails
+PASS ci-selftest
+exit: 0

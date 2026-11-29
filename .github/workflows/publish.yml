@@ -1,0 +1,146 @@
+# Publishes the harbour image to GHCR after the gates pass (plan section 10). It never touches a cluster: Argo CD Image Updater
+# in the cluster watches GHCR (ADR 0001). Actions are pinned by SHA; the real SHAs are TBD (blocked: network).
+# The owner creates the `release` environment on GitHub (with himself as required reviewer) during the Mac setup; see the README.
+name: publish
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+# Runs of this workflow queue one after the other (never two at once, and a started run is never cancelled).
+# A published release gets its own queue, so a push to main cannot replace a waiting release run.
+concurrency:
+  group: publish-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  push-image:
+    needs: [ci]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write # the only job that may push images
+    steps:
+      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - name: Work out the image name and the tags
+        id: names
+        env:
+          OWNER: ${{ github.repository_owner }}
+          SHA: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          image="ghcr.io/${OWNER,,}/golden-fleece-quest-web/harbour"
+          tags="${image}:sha-${SHA:0:12}"
+          if [ "$EVENT" = "release" ]; then
+            if ! [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "refusing: the release tag $RELEASE_TAG is not vX.Y.Z"
+              exit 1
+            fi
+            tags="${tags},${image}:${RELEASE_TAG}"
+          fi
+          echo "image=${image}" >> "$GITHUB_OUTPUT"
+          echo "tags=${tags}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@TBD-blocked-network # version TBD (blocked: network)
+      - uses: docker/setup-buildx-action@TBD-blocked-network # version TBD (blocked: network)
+      - uses: docker/login-action@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Refuse to repoint a version tag that already exists
+        if: github.event_name == 'release'
+        env:
+          IMAGE: ${{ steps.names.outputs.image }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          # A known-good version must never be repointed: the rollback and the history rely on it. A new release gets a new number.
+          if docker buildx imagetools inspect "${IMAGE}:${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "refusing: ${IMAGE}:${RELEASE_TAG} already exists; publish a new version instead"
+            exit 1
+          fi
+      - name: Build and push both platforms
+        id: build
+        uses: docker/build-push-action@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          context: .
+          file: harbour/Containerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.names.outputs.tags }}
+          labels: |
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+      - name: Print the digest
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+          IMAGE: ${{ steps.names.outputs.image }}
+        run: echo "${IMAGE}@${DIGEST}" >> "$GITHUB_STEP_SUMMARY"
+
+  check-platforms:
+    # Needs the pushed image, so it runs here, after the push.
+    needs: [push-image]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: docker/setup-buildx-action@TBD-blocked-network # version TBD (blocked: network)
+      - uses: docker/login-action@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: The pushed image lists linux/amd64 and linux/arm64
+        env:
+          OWNER: ${{ github.repository_owner }}
+          SHA: ${{ github.sha }}
+        run: |
+          image="ghcr.io/${OWNER,,}/golden-fleece-quest-web/harbour"
+          listing="$(docker buildx imagetools inspect "${image}:sha-${SHA:0:12}")" || { echo "refusing: the image was not found"; exit 1; }
+          grep -q "linux/amd64" <<<"$listing" && grep -q "linux/arm64" <<<"$listing" || { echo "refusing: a platform is missing"; exit 1; }
+
+  move-release-tag:
+    # Only a published GitHub release moves the `release` tag that Argo CD Image Updater follows (ADR 0001 addendum M1).
+    if: github.event_name == 'release'
+    needs: [push-image, check-platforms]
+    runs-on: ubuntu-latest
+    # Waits for the owner to approve in GitHub (the owner creates the `release` environment with himself as required reviewer).
+    environment: release
+    concurrency:
+      group: release-tag
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: docker/setup-buildx-action@TBD-blocked-network # version TBD (blocked: network)
+      - uses: docker/login-action@TBD-blocked-network # version TBD (blocked: network)
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check both platforms, then move the release tag
+        env:
+          OWNER: ${{ github.repository_owner }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          # The --format value of imagetools inspect is TBD (verify on the first online run).
+          image="ghcr.io/${OWNER,,}/golden-fleece-quest-web/harbour"
+          # Check first, retag only after: a missing platform never moves the tag.
+          listing="$(docker buildx imagetools inspect "${image}:${RELEASE_TAG}")" || { echo "refusing: ${RELEASE_TAG} does not exist"; exit 1; }
+          grep -q "linux/amd64" <<<"$listing" && grep -q "linux/arm64" <<<"$listing" || { echo "refusing: ${RELEASE_TAG} is missing a platform"; exit 1; }
+          old="$(docker buildx imagetools inspect "${image}:release" --format '{{.Manifest.Digest}}' 2>/dev/null || echo none)"
+          docker buildx imagetools create -t "${image}:release" "${image}:${RELEASE_TAG}"
+          new="$(docker buildx imagetools inspect "${image}:release" --format '{{.Manifest.Digest}}')"
+          echo "| image | old digest | new digest |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          echo "| harbour | ${old} | ${new} |" >> "$GITHUB_STEP_SUMMARY"
