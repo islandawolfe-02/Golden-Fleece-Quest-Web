@@ -43,7 +43,9 @@ wait_for_health() {
 start_backend() {
   local store_dll="$services_repo/src/SessionStore/bin/Release/net10.0/SessionStore.dll"
   local api_dll="$services_repo/src/GameApi/bin/Release/net10.0/GameApi.dll"
-  local hint_server="$services_repo/hint-server/server.mjs"
+  # Backend step 17 renamed hint-server to model; the old folder name is still accepted for an older checkout.
+  local hint_server="$services_repo/model/server.mjs"
+  if [ ! -f "$hint_server" ]; then hint_server="$services_repo/hint-server/server.mjs"; fi
   local hint_service_dll="$services_repo/src/Hint/bin/Release/net10.0/Hint.dll"
   local file
   for file in "$store_dll" "$api_dll" "$hint_server" "$hint_service_dll"; do

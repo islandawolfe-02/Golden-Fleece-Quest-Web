@@ -38,7 +38,8 @@ workspace=$(sed -n 's/^workspace: //p' "$up_log")
 API_PROXY_TARGET="http://127.0.0.1:$PORT_API" ./node_modules/.bin/vite --port "$web_port" --strictPort \
   >"$workspace/web.log" 2>&1 &
 web_pid=$!
-for _ in $(seq 1 30); do
+# The dev server can need over 30 s to start on the Windows disk while another build is running (seen 2026-11-29).
+for _ in $(seq 1 "${VITE_WAIT_SECONDS:-120}"); do
   if curl -fs "http://127.0.0.1:$web_port/" >/dev/null; then break; fi
   sleep 1
 done

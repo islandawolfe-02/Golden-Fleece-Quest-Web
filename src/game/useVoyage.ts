@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { ApiRequestError } from '../api/errors';
 import type { Direction } from '../api/sessionApi';
 import type { GameState, HintAdvice } from '../api/types';
+import type { BumpCue } from '../motion/bump';
 import { describeOpened } from './announce';
 import type { BusyControl } from './useBusy';
 import { useMove, type MoveHook } from './useMove';
@@ -31,6 +32,8 @@ export interface Voyage {
   canTryAgain: boolean;
   /** Re-sends the last move with the same Idempotency-Key. */
   tryAgain: () => void;
+  /** The Argo nudges toward the rock after a blocked move; null otherwise. */
+  bump: BumpCue | null;
   /** An accepted move that could not be confirmed by a fresh read. */
   refreshFailed: boolean;
   /** One short sentence for the polite status line: the latest action's result, or its error message. */
@@ -76,6 +79,7 @@ function makeOpenHandlers(
       setOpenedText(describeOpened(openedState));
       seer.clear();
       move.clearRefreshFailed();
+      move.clearBump();
       move.forgetLastRequest(); // an old session's request must never be re-sent into the new one
       requestCompassFocus();
     },
@@ -118,6 +122,7 @@ export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRe
     advice: seer.advice,
     error,
     refreshFailed: move.refreshFailed,
+    bump: move.bump,
     statusText: statusOf(actor, error, move, openedText),
   };
 }

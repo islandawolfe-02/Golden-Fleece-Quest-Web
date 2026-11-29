@@ -1,6 +1,9 @@
 // The grid. Same id, role and class names as the supplied page (#board, .cell, .wall, .player, data-x, data-y).
 // Rows are role="row" wrappers and cells role="gridcell", which is valid ARIA (the supplied cells sat in the grid directly).
+import { useReducedMotion } from 'motion/react';
 import type { Board, Position } from '../api/types';
+import type { BumpCue } from '../motion/bump';
+import { rockSlideOf, shouldPlayRockSlide, type RockSlide } from '../motion/rocks';
 import { ChartCell, type CellKind } from './ChartCell';
 
 // Before a voyage there is no board from the server: a blank chart of this size is drawn, decorative only.
@@ -12,6 +15,10 @@ interface SeaChartProps {
   /** null before a voyage. */
   position: Position | null;
   collected: string[];
+  /** True right after New game made this voyage: the rocks slide in (never for a loaded voyage). */
+  isNewVoyage?: boolean;
+  /** Set after a blocked move: the Argo nudges toward the rock. */
+  bump?: BumpCue | null;
 }
 
 function samePlace(a: Position, x: number, y: number): boolean {
@@ -37,24 +44,50 @@ function isCollectedAt(board: Board | null, collected: string[], x: number, y: n
   return treasure !== undefined && collected.includes(treasure.id);
 }
 
-export function SeaChart({ board, position, collected }: SeaChartProps) {
+/** How this square's rock slides in, or null when it is not a rock or the slide is not playing. */
+function slideAt(board: Board | null, playSlide: boolean, x: number, y: number): RockSlide | null {
+  if (board === null || !playSlide) {
+    return null;
+  }
+  const rank = board.walls.findIndex((wall) => samePlace(wall, x, y));
+  return rank < 0 ? null : rockSlideOf(x, board.width, rank);
+}
+
+interface RowProps extends SeaChartProps {
+  y: number;
+  width: number;
+  playSlide: boolean;
+}
+
+/** The cells of one row. */
+function cellsOfRow({ board, position, collected, bump = null, y, width, playSlide }: RowProps) {
+  const cells = [];
+  for (let x = 0; x < width; x += 1) {
+    const hasShip = position !== null && samePlace(position, x, y);
+    cells.push(
+      <ChartCell
+        key={x}
+        x={x}
+        y={y}
+        kind={kindAt(board, x, y)}
+        hasShip={hasShip}
+        isCollected={isCollectedAt(board, collected, x, y)}
+        bump={hasShip ? bump : null}
+        rockSlide={slideAt(board, playSlide, x, y)}
+      />,
+    );
+  }
+  return cells;
+}
+
+export function SeaChart(props: SeaChartProps) {
+  const { board, isNewVoyage = false } = props;
   const width = board?.width ?? PREVIEW_BOARD_SIZE;
   const height = board?.height ?? PREVIEW_BOARD_SIZE;
+  const playSlide = shouldPlayRockSlide(isNewVoyage, useReducedMotion() === true);
   const rows = [];
   for (let y = 0; y < height; y += 1) {
-    const cells = [];
-    for (let x = 0; x < width; x += 1) {
-      cells.push(
-        <ChartCell
-          key={x}
-          x={x}
-          y={y}
-          kind={kindAt(board, x, y)}
-          hasShip={position !== null && samePlace(position, x, y)}
-          isCollected={isCollectedAt(board, collected, x, y)}
-        />,
-      );
-    }
+    const cells = cellsOfRow({ ...props, y, width, playSlide });
     rows.push(
       <div key={y} role="row" className="chart-row">
         {cells}

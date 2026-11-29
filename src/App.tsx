@@ -17,14 +17,27 @@ import { PhasePanel } from './panels/PhasePanel';
 
 const REFRESH_FAILED_TEXT = 'Your move was accepted, but the screen could not be refreshed. Press Load session.';
 
+/** The chart: it unfolds again for each voyage, and its rocks slide in only for a voyage New game just made. */
+function Chart({ game }: { game: Game }) {
+  return (
+    <ChartUnfold hasVoyage={game.phase !== 'harbour'} voyageKey={game.sessionId ?? ''}>
+      <SeaChart
+        board={game.board}
+        position={game.state?.position ?? null}
+        collected={game.state?.collected ?? []}
+        isNewVoyage={game.isNewVoyage}
+        bump={game.voyage.bump}
+      />
+    </ChartUnfold>
+  );
+}
+
 /** The chart and the column beside it (panel, compass, seer, readouts, messages). */
 function PlayArea({ game }: { game: Game }) {
   const { voyage, phase } = game;
   return (
     <section className="play">
-      <ChartUnfold hasVoyage={phase !== 'harbour'}>
-        <SeaChart board={game.board} position={game.state?.position ?? null} collected={game.state?.collected ?? []} />
-      </ChartUnfold>
+      <Chart game={game} />
       <div className="side">
         {phase === 'harbour' && <Quay />}
         <PhaseTransition phase={phase}>

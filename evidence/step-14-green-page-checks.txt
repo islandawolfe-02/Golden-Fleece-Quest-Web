@@ -1,0 +1,38 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA cc6900b; step 14 GREEN attempt 1 (tree uncommitted); command: PAGE_CHECK_SCRIPT=browser-checks/own/page-checks.mjs bash tests/e2e/run-checker-composed.sh success
+workspace: /tmp/tmp.rGHrZLsFUl
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.rGHrZLsFUl
+  ok   page: 320 px wide: the harbour has no sideways scroll
+  ok   page: 320 px wide: the voyage has no sideways scroll
+  ok   page: 320 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 320 px wide: the rock cell has its icon drawn by CSS (text stays empty)
+  ok   page: 320 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 320 px wide: the focus ring has a 2 px wine-dark inner ring
+  ok   page: 320 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 320 px wide: no console errors (none)
+  ok   page: 1280 px wide: the harbour has no sideways scroll
+  ok   page: 1280 px wide: the voyage has no sideways scroll
+  ok   page: 1280 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 1280 px wide: the rock cell has its icon drawn by CSS (text stays empty)
+  ok   page: 1280 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 1280 px wide: the focus ring has a 2 px wine-dark inner ring
+  ok   page: 1280 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 1280 px wide: no console errors (none)
+  ok   page: reduce: the harbour panel finishes its exit and leaves (within 1500 ms)
+  ok   page: reduce: the voyage panel enters after it
+  ok   page: reduced motion: no transform ever runs on the chart or the Argo (none)
+  ok   page: reduced motion: the chart is fully visible within 300 ms (at 9 ms)
+  ok   page: reduce: the rocks slide in after New game only when motion is allowed
+  ok   page: reduce: Load session never slides the rocks
+  ok   page: reduce: a blocked move bumps the Argo only when motion is allowed (data-bump null)
+  ok   page: reduced motion: no canvas at all after the win (no confetti)
+  ok   page: no-preference: the harbour panel finishes its exit and leaves (within 1500 ms)
+  ok   page: no-preference: the voyage panel enters after it
+  ok   page: full motion (control): the sampler sees the chart unfold (52 transforms seen: matrix(1, 0, 0, 1, 268.779, 0); matrix(1, 0, 0, 1, 253.687, 0))
+  ok   page: no-preference: the rocks slide in after New game only when motion is allowed
+  ok   page: no-preference: Load session never slides the rocks
+  ok   page: no-preference: a blocked move bumps the Argo only when motion is allowed (data-bump south)
+  ok   page: full motion (control): a confetti canvas appears after the win, so the check can see one
+PASS page checks
+stopped; logs kept in /tmp/tmp.rGHrZLsFUl
+exit code: 0

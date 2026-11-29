@@ -1,4 +1,8 @@
 // One square of the chart. What it is comes from the stored board; where the ship is comes from the confirmed state.
+import { motion } from 'motion/react';
+import type { BumpCue } from '../motion/bump';
+import type { RockSlide } from '../motion/rocks';
+import { SCREEN_SPRING, TREASURE_POP_FROM_SCALE } from '../motion/springs';
 import { ArgoToken } from './ArgoToken';
 
 export type CellKind = 'wall' | 'treasure' | 'exit' | 'sea';
@@ -10,6 +14,10 @@ interface ChartCellProps {
   hasShip: boolean;
   /** Only meaningful for a treasure cell. */
   isCollected: boolean;
+  /** Only used by the cell the ship is on. */
+  bump?: BumpCue | null;
+  /** Only used by a wall: set when the rocks slide in on a new voyage. */
+  rockSlide?: RockSlide | null;
 }
 
 /** What the ship sits on, so a screen reader still hears about the exit or the treasure under it. */
@@ -45,18 +53,49 @@ function classOf(kind: CellKind, hasShip: boolean): string {
   return hasShip ? 'cell player' : 'cell';
 }
 
-function symbolOf(kind: CellKind, isCollected: boolean): string {
-  if (kind === 'treasure') {
-    return isCollected ? '✓' : 'T';
+/** The words or glyph in a cell. A collected treasure's check pops in (Motion drops the pop for reduced motion). */
+function CellSymbol({ kind, isCollected }: { kind: CellKind; isCollected: boolean }) {
+  if (kind === 'treasure' && isCollected) {
+    return (
+      <motion.span
+        className="treasure-check"
+        initial={{ scale: TREASURE_POP_FROM_SCALE }}
+        animate={{ scale: 1 }}
+        transition={SCREEN_SPRING}
+      >
+        ✓
+      </motion.span>
+    );
   }
-  return kind === 'exit' ? 'exit' : '';
+  if (kind === 'treasure') {
+    return <>T</>;
+  }
+  return <>{kind === 'exit' ? 'exit' : ''}</>;
 }
 
 export function ChartCell(props: ChartCellProps) {
-  const { x, y, kind, hasShip, isCollected } = props;
-  return (
-    <div role="gridcell" className={classOf(kind, hasShip)} data-kind={kind} data-x={x} data-y={y} aria-label={labelOf(props)}>
-      {hasShip ? <ArgoToken /> : symbolOf(kind, isCollected)}
-    </div>
-  );
+  const { x, y, kind, hasShip, isCollected, bump = null, rockSlide = null } = props;
+  const common = {
+    role: 'gridcell',
+    className: classOf(kind, hasShip),
+    'data-kind': kind,
+    'data-x': x,
+    'data-y': y,
+    'aria-label': labelOf(props),
+  };
+  const content = hasShip ? <ArgoToken bump={bump} /> : <CellSymbol kind={kind} isCollected={isCollected} />;
+  if (kind === 'wall' && rockSlide !== null) {
+    return (
+      <motion.div
+        {...common}
+        data-rock-slide="in"
+        initial={{ opacity: 0, x: rockSlide.fromX }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ ...SCREEN_SPRING, delay: rockSlide.delaySeconds }}
+      >
+        {content}
+      </motion.div>
+    );
+  }
+  return <div {...common}>{content}</div>;
 }

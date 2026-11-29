@@ -1,0 +1,6 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA cc6900b; step 14 pre-fix GREEN (one SERVICE_UNAVAILABLE_STATUS; a refactor with no behaviour change, so no RED; tree uncommitted); command: npm run typecheck
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+exit code: 0

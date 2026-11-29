@@ -6,6 +6,8 @@ export const NETWORK_ERROR_CODE = 'NETWORK_ERROR';
 export const HTTP_ERROR_CODE = 'HTTP_ERROR';
 /** Status stored when there was no HTTP answer at all. */
 export const NO_STATUS = 0;
+/** HTTP status for a store that is briefly down (503 STORE_UNAVAILABLE): such calls may be tried again. */
+export const SERVICE_UNAVAILABLE_STATUS = 503;
 
 export class ApiRequestError extends Error {
   readonly status: number;

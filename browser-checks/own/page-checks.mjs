@@ -3,6 +3,8 @@
 // Step 12: layout from 320 px wide, 44 px touch targets, the focus ring, the rock icon, nothing failed to load.
 // Step 13: with reduced motion emulated nothing is ever transformed and the chart is visible within 300 ms;
 // with full motion the same sampler sees the chart unfold (the control, so the check can really see motion).
+// Step 14: the rocks slide in only after New game; a blocked move bumps the Argo; a win throws confetti, and with
+// reduced motion there is no confetti canvas at all, no rock slide and no bump.
 // Screenshots go to evidence/screenshots/. Exit code: 0 all passed, 1 a check failed.
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
@@ -54,6 +56,43 @@ async function sampleNewVoyage(page) {
   }, SAMPLE_MS);
   await page.click('#new-game');
   return page.evaluate(() => window.__motionSamples);
+}
+
+const CONFETTI_APPEARS_WITHIN_MS = 1500;
+const QUIET_MS = 1000;
+
+async function playMoves(page, directions) {
+  for (const direction of directions) {
+    await page.click(`[data-direction="${direction}"]`);
+    await page.waitForSelector('#busy', { state: 'hidden' });
+  }
+}
+
+const canvasCount = (page) => page.evaluate(() => document.querySelectorAll('canvas').length);
+
+// Step 14, on the reference board straight after New game: the rock slide, the bump, the win and its confetti.
+async function stepFourteenChecks(page, reducedMotion) {
+  const reduced = reducedMotion === 'reduce';
+  const slideMark = () => page.getAttribute('.cell.wall', 'data-rock-slide');
+  check((await slideMark()) === (reduced ? null : 'in'), `${reducedMotion}: the rocks slide in after New game only when motion is allowed`);
+  await page.click('#load-session');
+  await page.waitForSelector('#busy', { state: 'hidden' });
+  check((await slideMark()) === null, `${reducedMotion}: Load session never slides the rocks`);
+
+  await playMoves(page, ['east', 'south']); // (1,0), then the rock at (1,1): ILLEGAL_ACTION
+  const bump = await page.getAttribute('[data-bump]', 'data-bump', { timeout: 500 }).catch(() => null);
+  check(bump === (reduced ? null : 'south'), `${reducedMotion}: a blocked move bumps the Argo only when motion is allowed (data-bump ${bump})`);
+
+  await playMoves(page, ['east', 'south', 'south']); // (2,0), (2,1), the exit at (2,2): won
+  await page.waitForFunction(() => document.querySelector('[data-field="status"]')?.textContent === 'won');
+  const canvasSoon = await page.waitForSelector('canvas', { timeout: CONFETTI_APPEARS_WITHIN_MS }).then(() => true, () => false);
+  await page.waitForTimeout(QUIET_MS);
+  if (reduced) {
+    check(!canvasSoon && (await canvasCount(page)) === 0, 'reduced motion: no canvas at all after the win (no confetti)');
+  } else {
+    check(canvasSoon, 'full motion (control): a confetti canvas appears after the win, so the check can see one');
+  }
+  await page.screenshot({ path: `${SHOTS}step-14-${reducedMotion}-won.png` });
 }
 
 mkdirSync(SHOTS, { recursive: true });
@@ -129,6 +168,7 @@ try {
     } else {
       check(moved.length > 0, `full motion (control): the sampler sees the chart unfold (${moved.length} transforms seen: ${moved.slice(0, 2).join("; ")})`);
     }
+    await stepFourteenChecks(page, reducedMotion);
     await context.close();
   }
 } finally {
