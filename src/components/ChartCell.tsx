@@ -55,7 +55,7 @@ function symbolOf(kind: CellKind, isCollected: boolean): string {
 export function ChartCell(props: ChartCellProps) {
   const { x, y, kind, hasShip, isCollected } = props;
   return (
-    <div role="gridcell" className={classOf(kind, hasShip)} data-x={x} data-y={y} aria-label={labelOf(props)}>
+    <div role="gridcell" className={classOf(kind, hasShip)} data-kind={kind} data-x={x} data-y={y} aria-label={labelOf(props)}>
       {hasShip ? <ArgoToken /> : symbolOf(kind, isCollected)}
     </div>
   );

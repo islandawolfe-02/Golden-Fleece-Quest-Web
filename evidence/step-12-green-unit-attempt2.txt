@@ -1,0 +1,169 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 02678c9 (main after step 11); step 12 GREEN (tree uncommitted); command: bash scripts/run-unit-tests.sh
+tested commit: ce209dccbf763f69fcc00feaf6dfd63ad703d3d8 (dirty: uncommitted changes are included)
+temp dir: /home/bp-173lq/unit-tests.NcTjzH
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 234 packages in 7s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/bp-173lq/unit-tests.NcTjzH[39m
+
+[90mstderr[2m | tests/unit/moveHooks.test.tsx[2m > [22m[2museMove keys[2m > [22m[2ma 422 sets a bug notice and the next click gets a new key
+[22m[39mApp bug: the server refused our request. IDEMPOTENCY_KEY_REUSED req-1
+
+ [32m✓[39m tests/unit/moveHooks.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 791[2mms[22m[39m
+ [32m✓[39m tests/unit/step07Review.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1495[2mms[22m[39m
+   [32m✓[39m 1: a failed action is announced once [2m(1)[22m
+     [33m[2m✓[22m[39m a rejected move shows its message in #error only; the status line stays empty[33m 487[2mms[22m[39m
+ [32m✓[39m tests/unit/step10Prefix.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1075[2mms[22m[39m
+   [32m✓[39m the wait is its own state [2m(4)[22m
+     [33m[2m✓[22m[39m the compass stays locked after New game while the 30 second wait runs[33m 462[2mms[22m[39m
+ [32m✓[39m tests/unit/gameScreen.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 2086[2mms[22m[39m
+   [32m✓[39m the supplied ids and attributes [2m(3)[22m
+     [33m[2m✓[22m[39m data fields show exactly (0,0), 6, 0, none, playing after New game[33m 304[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewScreen.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 2217[2mms[22m[39m
+   [32m✓[39m focus stays on the button that was clicked [2m(2)[22m
+     [33m[2m✓[22m[39m after a move the East button still has keyboard focus[33m 519[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m puts the active session id back in the box[33m 449[2mms[22m[39m
+ [32m✓[39m tests/unit/keyboardAndLiveRegions.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 2655[2mms[22m[39m
+   [32m✓[39m arrow keys sail [2m(14)[22m
+     [33m[2m✓[22m[39m an arrow key sends exactly one move[33m 424[2mms[22m[39m
+ [32m✓[39m tests/unit/moveHooksFixes.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 676[2mms[22m[39m
+ [32m✓[39m tests/unit/sessionApi.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 72[2mms[22m[39m
+ [32m✓[39m tests/unit/errorScreen.test.tsx [2m([22m[2m21 tests[22m[2m)[22m[33m 4956[2mms[22m[39m
+   [32m✓[39m the notice always shows the code and the request id [2m(7)[22m
+     [33m[2m✓[22m[39m 0[33m 472[2mms[22m[39m
+   [32m✓[39m 429 and 503 STORE_UNAVAILABLE [2m(4)[22m
+     [33m[2m✓[22m[39m 503 STORE_UNAVAILABLE Try again keeps the same Idempotency-Key[33m 1147[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m 404 says there is no voyage with that id[33m 335[2mms[22m[39m
+ [32m✓[39m tests/unit/errorMessages.test.tsx [2m([22m[2m23 tests[22m[2m)[22m[32m 103[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewHooks.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 440[2mms[22m[39m
+ [32m✓[39m tests/unit/askTheSeer.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1745[2mms[22m[39m
+   [32m✓[39m advice from the seer [2m(4)[22m
+     [33m[2m✓[22m[39m success advice shows (model) and the direction[33m 413[2mms[22m[39m
+   [32m✓[39m the seer never changes the voyage [2m(2)[22m
+     [33m[2m✓[22m[39m 503 HINT_UNAVAILABLE leaves the voyage untouched and the controls usable[33m 333[2mms[22m[39m
+ [32m✓[39m tests/unit/phases.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 1520[2mms[22m[39m
+   [32m✓[39m phase [2m(2)[22m
+     [33m[2m✓[22m[39m the page starts in the harbour and moves to the voyage when New game succeeds[33m 505[2mms[22m[39m
+ [32m✓[39m tests/unit/client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+ [31m❯[39m tests/unit/theme.test.ts [2m([22m[2m19 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[32m 41[2mms[22m[39m
+   [32m✓[39m contrastRatio [2m(3)[22m
+     [32m✓[39m white on black is 21[32m 14[2mms[22m[39m
+     [32m✓[39m foam on wine-dark is 14.56, the design direction figure[32m 1[2mms[22m[39m
+     [32m✓[39m a colour on itself is 1[32m 0[2mms[22m[39m
+   [31m❯[39m the palette [2m(13)[22m
+     [32m✓[39m uses the six hex values of the design direction[32m 1[2mms[22m[39m
+     [32m✓[39m token pairs meet contrast targets: foam text on wine-dark[32m 0[2mms[22m[39m
+     [32m✓[39m token pairs meet contrast targets: foam text on deep tide[32m 0[2mms[22m[39m
+     [32m✓[39m token pairs meet contrast targets: gold on wine-dark[32m 0[2mms[22m[39m
+     [32m✓[39m token pairs meet contrast targets: gold on deep tide[32m 0[2mms[22m[39m
+     [32m✓[39m token pairs meet contrast targets: wine-dark text on gold buttons[32m 1[2mms[22m[39m
+     [32m✓[39m token pairs meet contrast targets: storm signal on wine-dark[32m 0[2mms[22m[39m
+     [32m✓[39m token pairs meet contrast targets: storm signal on deep tide[32m 0[2mms[22m[39m
+     [32m✓[39m token pairs meet contrast targets: rock slate on deep tide[32m 0[2mms[22m[39m
+     [32m✓[39m token pairs meet contrast targets: rock slate on wine-dark[32m 0[2mms[22m[39m
+     [32m✓[39m token pairs meet contrast targets: wine-dark icon on rock slate[32m 0[2mms[22m[39m
+     [32m✓[39m token pairs meet contrast targets: gold focus ring on wine-dark[32m 0[2mms[22m[39m
+[31m     [31m×[31m tokens.css declares the same six hex values as tokens.ts[39m[32m 16[2mms[22m[39m
+   [31m❯[39m style files [2m(3)[22m
+     [32m✓[39m fonts are loaded from our own origin: no url() points at another host[32m 1[2mms[22m[39m
+[31m     [31m×[31m the focus ring is a 3 px gold outline plus a 2 px wine-dark inner ring[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m buttons and the session box are at least 44 px high and wide[39m[32m 1[2mms[22m[39m
+ [32m✓[39m tests/unit/seaChart.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 429[2mms[22m[39m
+ [32m✓[39m tests/unit/boardPreview.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 811[2mms[22m[39m
+   [32m✓[39m the chart before a voyage [2m(4)[22m
+     [33m[2m✓[22m[39m the board comes from the envelope once a voyage starts[33m 445[2mms[22m[39m
+ [32m✓[39m tests/unit/step12Prefix.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 1439[2mms[22m[39m
+   [32m✓[39m a held arrow key is one move [2m(2)[22m
+     [33m[2m✓[22m[39m a repeat event sends nothing, even after the first move has settled[33m 709[2mms[22m[39m
+   [32m✓[39m Tab order by phase [2m(3)[22m
+     [33m[2m✓[22m[39m once a voyage opens the order is compass, seer, then the session controls[33m 341[2mms[22m[39m
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m tests/unit/queryClientAndBusy.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+ [32m✓[39m tests/unit/seerTextAndBoardId.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m tests/unit/idempotencyKey.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 135[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/theme.test.ts[2m > [22mthe palette[2m > [22mtokens.css declares the same six hex values as tokens.ts
+[31m[1mAssertionError[22m: #26183A: expected '' to contain '#26183A'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- #26183A[39m
+
+[36m [2m❯[22m tests/unit/theme.test.ts:[2m62:24[22m[39m
+    [90m 60|[39m
+    [90m 61|[39m     [35mfor[39m ([35mconst[39m hex [35mof[39m [33mObject[39m[33m.[39m[34mvalues[39m([33mPALETTE[39m)) {
+    [90m 62|[39m       [34mexpect[39m(css[33m,[39m hex)[33m.[39m[34mtoContain[39m(hex[33m.[39m[34mtoUpperCase[39m())[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m 63|[39m     }
+    [90m 64|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/theme.test.ts[2m > [22mstyle files[2m > [22mthe focus ring is a 3 px gold outline plus a 2 px wine-dark inner ring
+[31m[1mAssertionError[22m: expected '' to match /:focus-visible\s*{[^}]*outline:\s*3px…/[39m
+
+[32m- Expected:[39m
+/:focus-visible\s*{[^}]*outline:\s*3px solid var\(--color-fleece-gold\)/
+
+[31m+ Received:[39m
+""
+
+[36m [2m❯[22m tests/unit/theme.test.ts:[2m79:17[22m[39m
+    [90m 77|[39m     [35mconst[39m css [33m=[39m themeCss[33m;[39m
+    [90m 78|[39m
+    [90m 79|[39m     expect(css).toMatch(/:focus-visible\s*{[^}]*outline:\s*3px solid v…
+    [90m   |[39m                 [31m^[39m
+    [90m 80|[39m     expect(css).toMatch(/:focus-visible\s*{[^}]*box-shadow:\s*0 0 0 2p…
+    [90m 81|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/theme.test.ts[2m > [22mstyle files[2m > [22mbuttons and the session box are at least 44 px high and wide
+[31m[1mAssertionError[22m: expected '' to match /--touch-target:\s*2\.75rem/[39m
+
+[32m- Expected:[39m
+/--touch-target:\s*2\.75rem/
+
+[31m+ Received:[39m
+""
+
+[36m [2m❯[22m tests/unit/theme.test.ts:[2m86:17[22m[39m
+    [90m 84|[39m     [35mconst[39m css [33m=[39m themeCss[33m;[39m
+    [90m 85|[39m
+    [90m 86|[39m     [34mexpect[39m(css)[33m.[39m[34mtoMatch[39m([36m/--touch-target:\s*2\.75rem/[39m)[33m;[39m
+    [90m   |[39m                 [31m^[39m
+    [90m 87|[39m     [34mexpect[39m(css)[33m.[39m[34mtoMatch[39m([36m/min-height:\s*var\(--touch-target\)/[39m)[33m;[39m
+    [90m 88|[39m     [34mexpect[39m(css)[33m.[39m[34mtoMatch[39m([36m/min-width:\s*var\(--touch-target\)/[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m22 passed[39m[22m[90m (23)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m233 passed[39m[22m[90m (236)[39m
+[2m   Start at [22m 08:23:58
+[2m   Duration [22m 15.53s[2m (environment 50%, tests 25%, setup 11%, transform 9%, import 5%)[22m
+
+[2m    Isolate [22m [33m23 workers spawned[39m[2m · ~2.35s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~5.37s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 1

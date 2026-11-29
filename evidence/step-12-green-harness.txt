@@ -1,0 +1,25 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 02678c9 (main after step 11); step 12 GREEN final (tree uncommitted); command: bash tests/e2e/harness-selftest.sh
+OK   run-supplied-checker rejects an unknown hint mode with exit 2
+OK   composed-up check-ports exits 1 when a port is busy
+OK   composed-up names the busy port in its message
+OK   composed-up check-ports exits 0 when the ports are free
+OK   composed-up start succeeds on spare ports
+OK   game-api answers /health
+OK   game-api no longer answers after stop
+OK   run-supplied-checker exits non-zero when the checker exits 1 even after a PASS line
+OK   run-supplied-checker exits 0 when the checker exits 0
+OK   run-supplied-checker accepts a relative CHECKER_STUB
+OK   run-supplied-checker writes the log into the relative CHECKER_LOG_DIR
+OK   run-supplied-checker exits 2 when CHECKER_STUB does not exist
+OK   run-supplied-checker names the missing stub
+OK   run-unit-tests passes a failing test exit code (3) through
+OK   run-unit-tests printed its temp dir
+OK   run-unit-tests deleted its temp dir after failing tests
+OK   run-unit-tests prints the tested commit
+OK   run-unit-tests exits 0 when the tests pass
+OK   run-unit-tests leaves no temp dir behind
+OK   run-unit-tests refuses a temp root under /mnt/ with exit 2
+OK   run-checker-composed installs its trap before it starts the backend
+OK   run-checker-composed stops the backend only when it has a workspace
+OK   run-checker-composed waits for the vite process it killed
+PASS harness-selftest

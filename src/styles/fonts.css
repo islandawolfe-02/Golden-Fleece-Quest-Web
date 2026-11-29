@@ -1,0 +1,8 @@
+/* Font stacks. The two designed fonts (GFS Neohellenic for headings, Atkinson Hyperlegible Next for text) are first
+   in each stack, then a system font that is always there. Their files are NOT in the repo yet (the download was
+   blocked, see public/fonts/README.md), so there is no @font-face here: a rule that points at a missing file would
+   make a 404 on every page load. When the files land, the README says which @font-face block to add. */
+@theme {
+  --font-display: "GFS Neohellenic", Georgia, "Times New Roman", serif;
+  --font-text: "Atkinson Hyperlegible Next", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
