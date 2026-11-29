@@ -1,0 +1,22 @@
+/* Fog of war (row 23): a square the Argo has not been near is covered by sea mist, drawn from gradients only (no
+   picture files). The mist drifts slowly; under prefers-reduced-motion it is a still texture. */
+.cell.fogged {
+  background-color: color-mix(in srgb, var(--color-wine-dark) 70%, var(--color-deep-tide));
+  background-image:
+    radial-gradient(ellipse at 30% 40%, rgb(238 242 236 / 24%), transparent 60%),
+    radial-gradient(ellipse at 75% 70%, rgb(238 242 236 / 18%), transparent 55%),
+    radial-gradient(ellipse at 55% 15%, rgb(238 242 236 / 12%), transparent 50%);
+  background-size: 200% 200%;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 60%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell.fogged {
+    animation: none;
+  }
+}

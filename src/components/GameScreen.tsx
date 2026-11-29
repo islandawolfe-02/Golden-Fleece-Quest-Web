@@ -2,46 +2,19 @@
 // screen), the seer and the phase panel. The Ship's papers drawer and Reset sit in the bar at the top.
 import { motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
-import { useFacing } from '../game/facing';
-import type { Position } from '../api/types';
 import type { Game } from '../game/useGame';
 import { chooseGameScreen, chooseUnfold } from '../motion/transitions';
 import { PhaseTransition } from '../motion/PhaseTransition';
-import { ChartUnfold } from '../motion/ChartUnfold';
 import { PhasePanel } from '../panels/PhasePanel';
 import { Compass } from './Compass';
 import { PapersDrawer } from './PapersDrawer';
 import { Readouts } from './Readouts';
 import { RehearsalTools } from './RehearsalTools';
 import { ResetVoyage } from './ResetVoyage';
-import { SeaChart } from './SeaChart';
+import { Chart } from './Chart';
 import { Seer } from './Seer';
 import { SessionControls } from './SessionControls';
 import { ShipsLog } from './ShipsLog';
-
-function positionOf(game: Game): Position | null {
-  return game.state?.position ?? null;
-}
-
-/** The chart: it unfolds again for each voyage, and its rocks slide in only for a voyage Play or Reset just made. */
-function Chart({ game }: { game: Game }) {
-  const voyageKey = game.sessionId ?? '';
-  const position = positionOf(game);
-  const { facing, strokes } = useFacing(position, voyageKey);
-  return (
-    <ChartUnfold hasVoyage={game.phase !== 'harbour'} voyageKey={voyageKey}>
-      <SeaChart
-        board={game.board}
-        position={position}
-        collected={game.state?.collected ?? []}
-        isNewVoyage={game.isNewVoyage}
-        bump={game.voyage.bump}
-        facing={facing}
-        strokes={strokes}
-      />
-    </ChartUnfold>
-  );
-}
 
 /** What Reset does: ask first while the voyage is still being played (D13), else start a new voyage at once. */
 function useReset(game: Game) {

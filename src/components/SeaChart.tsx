@@ -8,6 +8,7 @@ import type { Facing } from '../game/facing';
 import { treasureLookAt, type TreasureLook } from '../game/treasureArt';
 import type { BumpCue } from '../motion/bump';
 import { rockSlideOf, shouldPlayRockSlide, type RockSlide } from '../motion/rocks';
+import { placeKey } from '../game/fog';
 import { CompassRose, MeanderFrame } from './art/ChartFrame';
 import { ChartCell, type CellKind } from './ChartCell';
 
@@ -27,6 +28,8 @@ interface SeaChartProps {
   /** Which way the Argo faces, and how many times it has rowed (the oars row once for each move). */
   facing?: Facing;
   strokes?: number;
+  /** The squares in sight, as "x,y". null means no fog: every square is shown (a chart drawn on its own). */
+  revealed?: ReadonlySet<string> | null;
 }
 
 function samePlace(a: Position, x: number, y: number): boolean {
@@ -76,11 +79,20 @@ interface RowProps extends SeaChartProps {
   playSlide: boolean;
 }
 
+/** True when fog covers this square. No revealed set means no fog. */
+function isCovered(revealed: ReadonlySet<string> | null, x: number, y: number): boolean {
+  return revealed !== null && !revealed.has(placeKey(x, y));
+}
+
+function isShipAt(position: Position | null, x: number, y: number): boolean {
+  return position !== null && samePlace(position, x, y);
+}
+
 /** The cells of one row. */
-function cellsOfRow({ board, position, collected, bump = null, facing = 'east', strokes = 0, y, width, playSlide }: RowProps) {
+function cellsOfRow({ board, position, collected, bump = null, facing = 'east', strokes = 0, revealed = null, y, width, playSlide }: RowProps) {
   const cells = [];
   for (let x = 0; x < width; x += 1) {
-    const hasShip = position !== null && samePlace(position, x, y);
+    const hasShip = isShipAt(position, x, y);
     cells.push(
       <ChartCell
         key={x}
@@ -94,6 +106,7 @@ function cellsOfRow({ board, position, collected, bump = null, facing = 'east', 
         facing={facing}
         strokes={strokes}
         rockSlide={slideAt(board, playSlide, x, y)}
+        isFogged={isCovered(revealed, x, y)}
       />,
     );
   }

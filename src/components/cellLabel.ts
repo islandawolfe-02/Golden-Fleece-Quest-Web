@@ -45,8 +45,18 @@ function plainName({ kind, isCollected, treasure }: CellLabelParts): string {
   return kind === 'start' ? `${START_NAME}, the start` : 'Open sea';
 }
 
+/** "Row 3, column 5: " for a square. */
+function placeOf(x: number, y: number): string {
+  return `Row ${y + 1}, column ${x + 1}: `;
+}
+
+/** A square under fog says nothing about what lies in it. */
+export function fogLabel(x: number, y: number): string {
+  return `${placeOf(x, y)}Unexplored waters`;
+}
+
 export function labelOf(parts: CellLabelParts): string {
-  const place = `Row ${parts.y + 1}, column ${parts.x + 1}: `;
+  const place = placeOf(parts.x, parts.y);
   // A rock is never under the ship (the server never lets it be), so a rock keeps its own name.
   if (parts.hasShip && parts.kind !== 'wall') {
     return `${place}The Argo${underShip(parts)}`;
