@@ -1,0 +1,82 @@
+executed on work laptop (WSL, 2026-11-29); parent SHA 4deb13e; command: bash scripts/run-unit-tests.sh
+[31m[1mAssertionError[22m: expected 'other-voyage' to be 'a1b2c3d4e5f60718293a4b5c6d7e8f90' // Object.is equality[39m
+
+Expected: [32m"a1b2c3d4e5f60718293a4b5c6d7e8f90"[39m
+Received: [31m"other-voyage"[39m
+
+[36m [2m❯[22m tests/unit/step06ReviewScreen.test.tsx:[2m192:23[22m[39m
+    [90m190|[39m     await waitFor(() => expect(element('#error').textContent).toContai…
+    [90m191|[39m
+    [90m192|[39m     [34mexpect[39m(box[33m.[39mvalue)[33m.[39m[34mtoBe[39m([33mSESSION_ID[39m)[33m;[39m
+    [90m   |[39m                       [31m^[39m
+    [90m193|[39m   })[33m;[39m
+    [90m194|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Errors [49m[22m[31m⎯⎯⎯⎯⎯⎯[39m
+[31m[1m
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.[22m[39m
+
+[31m⎯⎯⎯⎯[39m[1m[41m Unhandled Rejection [49m[22m[31m⎯⎯⎯⎯⎯[39m
+[31m[1mTypeError[22m: busy.begin is not a function[39m
+[36m [2m❯[22m open src/game/useOpenSession.ts:[2m22:10[22m[39m
+    [90m 20|[39m
+    [90m 21|[39m   async function open(work: () => Promise<SessionSnapshot>): Promise<v…
+    [90m 22|[39m     busy[33m.[39m[34mbegin[39m()[33m;[39m
+    [90m   |[39m          [31m^[39m
+    [90m 23|[39m     [34msetError[39m([35mnull[39m)[33m;[39m
+    [90m 24|[39m     [35mtry[39m {
+[90m [2m❯[22m Object.newGame src/game/useOpenSession.ts:[2m36:25[22m[39m
+[90m [2m❯[22m tests/unit/step06ReviewHooks.test.tsx:[2m117:22[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/react/dist/act-compat.js:[2m47:24[22m[39m
+[90m [2m❯[22m process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:[2m890:22[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/react/dist/act-compat.js:[2m46:25[22m[39m
+[90m [2m❯[22m tests/unit/step06ReviewHooks.test.tsx:[2m116:5[22m[39m
+[90m [2m❯[22m node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:[2m1695:35[22m[39m
+[90m [2m❯[22m node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:[2m2864:26[22m[39m
+[90m [2m❯[22m node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:[2m3402:20[22m[39m
+
+[31mThis error originated in "[1mtests/unit/step06ReviewHooks.test.tsx[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe last test to run before this error was "[1mtwo New game calls in one tick send one request[22m". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.[39m
+
+[31m⎯⎯⎯⎯[39m[1m[41m Unhandled Rejection [49m[22m[31m⎯⎯⎯⎯⎯[39m
+[31m[1mTypeError[22m: busy.begin is not a function[39m
+[36m [2m❯[22m open src/game/useOpenSession.ts:[2m22:10[22m[39m
+    [90m 20|[39m
+    [90m 21|[39m   async function open(work: () => Promise<SessionSnapshot>): Promise<v…
+    [90m 22|[39m     busy[33m.[39m[34mbegin[39m()[33m;[39m
+    [90m   |[39m          [31m^[39m
+    [90m 23|[39m     [34msetError[39m([35mnull[39m)[33m;[39m
+    [90m 24|[39m     [35mtry[39m {
+[90m [2m❯[22m Object.newGame src/game/useOpenSession.ts:[2m36:25[22m[39m
+[90m [2m❯[22m tests/unit/step06ReviewHooks.test.tsx:[2m118:22[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/react/dist/act-compat.js:[2m47:24[22m[39m
+[90m [2m❯[22m process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:[2m890:22[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/react/dist/act-compat.js:[2m46:25[22m[39m
+[90m [2m❯[22m tests/unit/step06ReviewHooks.test.tsx:[2m116:5[22m[39m
+[90m [2m❯[22m node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:[2m1695:35[22m[39m
+[90m [2m❯[22m node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:[2m2864:26[22m[39m
+[90m [2m❯[22m node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:[2m3402:20[22m[39m
+
+[31mThis error originated in "[1mtests/unit/step06ReviewHooks.test.tsx[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe last test to run before this error was "[1mtwo New game calls in one tick send one request[22m". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.[39m
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m9 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[31m17 failed[39m[22m[2m | [22m[1m[32m82 passed[39m[22m[90m (99)[39m
+[2m     Errors [22m [1m[31m2 errors[39m[22m
+[2m   Start at [22m 05:55:17
+[2m   Duration [22m 3.22s[2m (environment 56%, tests 24%, setup 11%, transform 7%, import 2%, worker 1%)[22m
+
+[2m    Isolate [22m [33m12 workers spawned[39m[2m · ~989ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~706ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 1
+EXIT=1

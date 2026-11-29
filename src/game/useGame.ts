@@ -40,10 +40,10 @@ export function useGame(): Game {
     setActiveId(sessionId);
     setIdText(sessionId);
   });
-  // '' is never sent: the compass and the seer stay disabled until a session exists.
-  const voyage = useVoyage(activeId ?? '', busy, open.error);
-
   const { board, state } = partsOf(snapshot.snapshot);
+  // '' is never sent: the compass and the seer stay disabled until a session exists.
+  const voyage = useVoyage(activeId ?? '', busy, open.error, state);
+
   return {
     board,
     state,
@@ -57,7 +57,12 @@ export function useGame(): Game {
     },
     load: () => {
       voyage.markOpen();
-      open.load(idText);
+      void open.load(idText).then((opened) => {
+        // A failed Load leaves the active voyage on screen, so the box shows its id again, not the id that failed.
+        if (!opened && activeId !== null) {
+          setIdText(activeId);
+        }
+      });
     },
     voyage,
   };

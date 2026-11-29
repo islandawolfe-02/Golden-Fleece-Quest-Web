@@ -2,7 +2,8 @@
 import { useState } from 'react';
 import type { ApiRequestError } from '../api/errors';
 import type { Direction } from '../api/sessionApi';
-import type { HintAdvice } from '../api/types';
+import type { GameState, HintAdvice } from '../api/types';
+import { describeOpened } from './announce';
 import type { BusyControl } from './useBusy';
 import { useMove, type MoveHook } from './useMove';
 import { useSeer, type SeerResult } from './useSeer';
@@ -21,6 +22,8 @@ export interface Voyage {
   error: ApiRequestError | null;
   /** An accepted move that could not be confirmed by a fresh read. */
   refreshFailed: boolean;
+  /** One short sentence for the polite status line: the latest action's result, or its error message. */
+  statusText: string;
 }
 
 function errorOf(actor: Actor, openError: ApiRequestError | null, move: MoveHook, seer: SeerResult): ApiRequestError | null {
@@ -33,17 +36,32 @@ function errorOf(actor: Actor, openError: ApiRequestError | null, move: MoveHook
   return actor === 'seer' ? seer.error : null;
 }
 
-export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRequestError | null): Voyage {
+function statusOf(actor: Actor, error: ApiRequestError | null, move: MoveHook, state: GameState | null): string {
+  if (error !== null) {
+    return error.message;
+  }
+  if (actor === 'move') {
+    return move.announcement;
+  }
+  // The seer's words are in #hint-result, which is a live region itself.
+  return actor === 'open' ? describeOpened(state) : '';
+}
+
+export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRequestError | null, state: GameState | null): Voyage {
   const [actor, setActor] = useState<Actor>(null);
   const [failNext, setFailNext] = useState(false);
   const move = useMove(sessionId, busy);
   const seer = useSeer(sessionId, busy);
+  const error = errorOf(actor, openError, move, seer);
 
   return {
     moveTo: (direction) => {
+      // A click that sends nothing (another move is in flight) must change nothing else on screen.
+      if (!move.move(direction, failNext)) {
+        return;
+      }
       setActor('move');
       seer.clear(); // advice is for the position it was asked at
-      move.move(direction, failNext);
       setFailNext(false); // the failure hook applies to one request only (supplied rule)
     },
     ask: () => {
@@ -53,11 +71,13 @@ export function useVoyage(sessionId: string, busy: BusyControl, openError: ApiRe
     markOpen: () => {
       setActor('open');
       seer.clear();
+      move.clearRefreshFailed();
     },
     failNext,
     setFailNext,
     advice: seer.advice,
-    error: errorOf(actor, openError, move, seer),
+    error,
     refreshFailed: move.refreshFailed,
+    statusText: statusOf(actor, error, move, state),
   };
 }

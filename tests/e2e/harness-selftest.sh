@@ -91,5 +91,13 @@ UNIT_TEST_TMP_ROOT=/mnt/c/anything UNIT_TEST_STUB="$unit_root/passing-tests.sh" 
 check "run-unit-tests refuses a temp root under /mnt/ with exit 2" "$([ $? -eq 2 ]; echo $?)"
 rm -rf "$unit_root"
 
+# 7. run-checker-composed.sh cleans up safely (read from its text: running it needs the whole backend).
+composed_script=tests/e2e/run-checker-composed.sh
+trap_line=$(grep -n '^trap stop_all EXIT' "$composed_script" | head -1 | cut -d: -f1)
+start_line=$(grep -n 'composed-up.sh start' "$composed_script" | head -1 | cut -d: -f1)
+check "run-checker-composed installs its trap before it starts the backend" "$([ -n "$trap_line" ] && [ -n "$start_line" ] && [ "$trap_line" -lt "$start_line" ]; echo $?)"
+check "run-checker-composed stops the backend only when it has a workspace" "$(grep -q 'if \[ -n "\$workspace" \]' "$composed_script"; echo $?)"
+check "run-checker-composed waits for the vite process it killed" "$(grep -q 'wait "\$web_pid"' "$composed_script"; echo $?)"
+
 if [ "$failures" -eq 0 ]; then echo "PASS harness-selftest"; else echo "FAILED $failures"; fi
 exit "$failures"
