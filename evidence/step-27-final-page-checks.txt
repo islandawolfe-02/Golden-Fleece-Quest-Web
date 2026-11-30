@@ -1,0 +1,124 @@
+parent 10990f9; HEAD 64e3639285f30ba72d94f3591e15d773df22d6e2; executed on work laptop (WSL, 2026-11-30)
+$ env PAGE_CHECK_SCRIPT=browser-checks/own/page-checks.mjs bash tests/e2e/run-checker-composed.sh success
+workspace: /tmp/tmp.IM62KyjEjj
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.IM62KyjEjj
+  ok   page: 3x3, 320 px wide: the title has no sideways scroll
+  ok   page: 3x3, 320 px wide: the first Tab stop on the title is Play
+  ok   page: 3x3, 320 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 3x3, 320 px wide: the focus ring has a 2 px night-navy inner ring
+  ok   page: 3x3, 320 px wide: the board shows 9 squares (9 found)
+  ok   page: 3x3, 320 px wide: the voyage has no sideways scroll
+  ok   page: 3x3, 320 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 3x3, 320 px wide: the open Ship's papers drawer has no sideways scroll
+  ok   page: 3x3, 320 px wide: focus is inside the open drawer
+  ok   page: 3x3, 320 px wide: Escape closes the drawer and focus returns to the menu button
+  ok   page: 3x3, 320 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 3x3, 320 px wide: no console errors (none)
+  ok   page: 3x3, 1280 px wide: the title has no sideways scroll
+  ok   page: 3x3, 1280 px wide: the first Tab stop on the title is Play
+  ok   page: 3x3, 1280 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 3x3, 1280 px wide: the focus ring has a 2 px night-navy inner ring
+  ok   page: 3x3, 1280 px wide: the board shows 9 squares (9 found)
+  ok   page: 3x3, 1280 px wide: the voyage has no sideways scroll
+  ok   page: 3x3, 1280 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 3x3, 1280 px wide: the open Ship's papers drawer has no sideways scroll
+  ok   page: 3x3, 1280 px wide: focus is inside the open drawer
+  ok   page: 3x3, 1280 px wide: Escape closes the drawer and focus returns to the menu button
+  ok   page: 3x3, 1280 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 3x3, 1280 px wide: no console errors (none)
+  ok   page: 3x3, 320 px wide: a classic scrollbar is really shown (15 px), so this check means something
+  ok   page: 3x3, 320 px wide with a 15 px scrollbar: the voyage has no sideways scroll
+  ok   page: 3x3: after Play by keyboard, focus is on the first compass button
+  ok   page: 3x3: after Load session by keyboard from the drawer, the drawer closes and focus is on the first compass button
+  ok   page: 3x3 reduce: the title finishes its exit and leaves (within 2000 ms)
+  ok   page: 3x3 reduce: the voyage panel enters after it
+  ok   page: 3x3 reduce, settled: the chart has 9 squares and the title is gone (9)
+  ok   page: 3x3 reduce, settled: the Argo is drawn inside the square the position names ((0,0), cell (0,0))
+  ok   page: 3x3 reduce, settled: a rock in sight has its hatch and its drawing (checked)
+  ok   page: 3x3 reduce, settled: Iolcus is in sight as a lighthouse
+  ok   page: 3x3 reduce, settled: some squares are under mist and some are in sight (4 of 9 covered)
+  ok   page: 3x3 reduce, settled: the mist drifts only when motion is allowed (animation none)
+  ok   page: 3x3 reduce: the chart is flat (no transform) (none)
+  ok   page: 3x3 reduce: the middle of every square hits that square (0 of 9 missed)
+  ok   page: 3x3 reduced motion: no transform ever runs on the title, the screen, the chart or the Argo (none)
+  ok   page: 3x3 reduced motion: the new chart is fully visible within 300 ms of appearing (174 ms)
+  ok   page: 3x3 reduce: the rocks slide in after Play only when motion is allowed
+  ok   page: 3x3 reduce: Load session of the open voyage does not redraw the chart, so the rocks do not slide again
+  ok   page: 3x3 reduce: a blocked move bumps the Argo only when motion is allowed (data-bump null)
+  ok   page: 3x3 reduced motion: no canvas at all after the win (no confetti)
+  ok   page: 3x3 no-preference: the title finishes its exit and leaves (within 2000 ms)
+  ok   page: 3x3 no-preference: the voyage panel enters after it
+  ok   page: 3x3 no-preference, settled: the chart has 9 squares and the title is gone (9)
+  ok   page: 3x3 no-preference, settled: the Argo is drawn inside the square the position names ((0,0), cell (0,0))
+  ok   page: 3x3 no-preference, settled: a rock in sight has its hatch and its drawing (checked)
+  ok   page: 3x3 no-preference, settled: Iolcus is in sight as a lighthouse
+  ok   page: 3x3 no-preference, settled: some squares are under mist and some are in sight (4 of 9 covered)
+  ok   page: 3x3 no-preference, settled: the mist drifts only when motion is allowed (animation drift)
+  ok   page: 3x3 no-preference: the chart is tilted (matrix3d(1, 0, 0, 0, 0, 0.970296, 0.241922, -0.000219929, 0, -0.241922, 0.970296, -0.000882087, 0, 0, 0, 1))
+  ok   page: 3x3 no-preference: the middle of every square hits that square (0 of 9 missed)
+  ok   page: 3x3 full motion (control): the sampler sees the screens move (105 transforms seen: matrix(0.94, 0, 0, 0.94, 0, 0); matrix(0.96, 0, 0, 0.96, 0, 0))
+  ok   page: 3x3 no-preference: the rocks slide in after Play only when motion is allowed
+  ok   page: 3x3 no-preference: Load session of the open voyage does not redraw the chart, so the rocks do not slide again
+  ok   page: 3x3 no-preference: a blocked move bumps the Argo only when motion is allowed (data-bump south)
+  ok   page: 3x3 full motion (control): a confetti canvas appears after the win, so the check can see one
+  ok   page: 7x7, 320 px wide: the title has no sideways scroll
+  ok   page: 7x7, 320 px wide: the first Tab stop on the title is Play
+  ok   page: 7x7, 320 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 7x7, 320 px wide: the focus ring has a 2 px night-navy inner ring
+  ok   page: 7x7, 320 px wide: the board shows 49 squares (49 found)
+  ok   page: 7x7, 320 px wide: the voyage has no sideways scroll
+  ok   page: 7x7, 320 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 7x7, 320 px wide: the open Ship's papers drawer has no sideways scroll
+  ok   page: 7x7, 320 px wide: focus is inside the open drawer
+  ok   page: 7x7, 320 px wide: Escape closes the drawer and focus returns to the menu button
+  ok   page: 7x7, 320 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 7x7, 320 px wide: no console errors (none)
+  ok   page: 7x7, 1280 px wide: the title has no sideways scroll
+  ok   page: 7x7, 1280 px wide: the first Tab stop on the title is Play
+  ok   page: 7x7, 1280 px wide: the focus ring is a 3 px gold outline (3px rgb(230, 181, 48))
+  ok   page: 7x7, 1280 px wide: the focus ring has a 2 px night-navy inner ring
+  ok   page: 7x7, 1280 px wide: the board shows 49 squares (49 found)
+  ok   page: 7x7, 1280 px wide: the voyage has no sideways scroll
+  ok   page: 7x7, 1280 px wide: every control is at least 44 x 44 (none smaller)
+  ok   page: 7x7, 1280 px wide: the open Ship's papers drawer has no sideways scroll
+  ok   page: 7x7, 1280 px wide: focus is inside the open drawer
+  ok   page: 7x7, 1280 px wide: Escape closes the drawer and focus returns to the menu button
+  ok   page: 7x7, 1280 px wide: nothing failed to load (no 4xx or 5xx)
+  ok   page: 7x7, 1280 px wide: no console errors (none)
+  ok   page: 7x7, 320 px wide: a classic scrollbar is really shown (15 px), so this check means something
+  ok   page: 7x7, 320 px wide with a 15 px scrollbar: the voyage has no sideways scroll
+  ok   page: 7x7: after Play by keyboard, focus is on the first compass button
+  ok   page: 7x7: after Load session by keyboard from the drawer, the drawer closes and focus is on the first compass button
+  ok   page: 7x7 reduce: the title finishes its exit and leaves (within 2000 ms)
+  ok   page: 7x7 reduce: the voyage panel enters after it
+  ok   page: 7x7 reduce, settled: the chart has 49 squares and the title is gone (49)
+  ok   page: 7x7 reduce, settled: the Argo is drawn inside the square the position names ((0,0), cell (0,0))
+  ok   page: 7x7 reduce, settled: a rock in sight has its hatch and its drawing (none in sight)
+  ok   page: 7x7 reduce, settled: Iolcus is in sight as a lighthouse
+  ok   page: 7x7 reduce, settled: some squares are under mist and some are in sight (44 of 49 covered)
+  ok   page: 7x7 reduce, settled: the mist drifts only when motion is allowed (animation none)
+  ok   page: 7x7 reduce: the chart is flat (no transform) (none)
+  ok   page: 7x7 reduce: the middle of every square hits that square (0 of 49 missed)
+  ok   page: 7x7 reduced motion: no transform ever runs on the title, the screen, the chart or the Argo (none)
+  ok   page: 7x7 reduced motion: the new chart is fully visible within 300 ms of appearing (182 ms)
+  ok   page: 7x7 reduce: Load session of the open voyage does not redraw the chart, so the rocks do not slide again
+  ok   page: 7x7 reduce: the chart shakes on a wreck only when motion is allowed (none)
+  ok   page: 7x7 reduce: the cracked-hull flash runs only when motion is allowed (none)
+  ok   page: 7x7 no-preference: the title finishes its exit and leaves (within 2000 ms)
+  ok   page: 7x7 no-preference: the voyage panel enters after it
+  ok   page: 7x7 no-preference, settled: the chart has 49 squares and the title is gone (49)
+  ok   page: 7x7 no-preference, settled: the Argo is drawn inside the square the position names ((0,0), cell (0,0))
+  ok   page: 7x7 no-preference, settled: a rock in sight has its hatch and its drawing (none in sight)
+  ok   page: 7x7 no-preference, settled: Iolcus is in sight as a lighthouse
+  ok   page: 7x7 no-preference, settled: some squares are under mist and some are in sight (44 of 49 covered)
+  ok   page: 7x7 no-preference, settled: the mist drifts only when motion is allowed (animation drift)
+  ok   page: 7x7 no-preference: the chart is tilted (matrix3d(1, 0, 0, 0, 0, 0.970296, 0.241922, -0.000219929, 0, -0.241922, 0.970296, -0.000882087, 0, 0, 0, 1))
+  ok   page: 7x7 no-preference: the middle of every square hits that square (0 of 49 missed)
+  ok   page: 7x7 full motion (control): the sampler sees the screens move (103 transforms seen: matrix(0.94, 0, 0, 0.94, 0, 0); matrix(0.96, 0, 0, 0.96, 0, 0))
+  ok   page: 7x7 no-preference: Load session of the open voyage does not redraw the chart, so the rocks do not slide again
+  ok   page: 7x7 no-preference: the chart shakes on a wreck only when motion is allowed (shake)
+  ok   page: 7x7 no-preference: the cracked-hull flash runs only when motion is allowed (flash)
+PASS page checks
+stopped; logs kept in /tmp/tmp.IM62KyjEjj
+exit 0

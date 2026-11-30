@@ -1,0 +1,24 @@
+parent 10990f9; HEAD 64e3639285f30ba72d94f3591e15d773df22d6e2; executed on work laptop (WSL, 2026-11-30)
+$ bash scripts/run-unit-tests.sh | tail -8
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+[90mstderr[2m | tests/unit/moveHooks.test.tsx[2m > [22m[2museMove keys[2m > [22m[2ma 422 sets a bug notice and the next click gets a new key
+[22m[39mApp bug: the server refused our request. IDEMPOTENCY_KEY_REUSED req-1
+
+[2m      Tests [22m [1m[32m366 passed[39m[22m[90m (366)[39m
+[2m   Start at [22m 14:08:34
+[2m   Duration [22m 20.21s[2m (tests 48%, environment 31%, import 8%, setup 7%, transform 6%)[22m
+
+[2m    Isolate [22m [33m34 workers spawned[39m[2m · ~1.41s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~5.42s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 0
+exit 0
