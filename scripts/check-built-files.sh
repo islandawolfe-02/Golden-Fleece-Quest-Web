@@ -33,6 +33,8 @@ css_files=$(find "$dist" -name '*.css')
 if [ -n "$css_files" ]; then
   # shellcheck disable=SC2086 # the names have no spaces: they are Vite's hashed file names
   if grep -ioE "url\([[:space:]]*['\"]?(https?:)?//" $css_files | grep -q .; then fail "a style file loads something from another host"; fi
+  # The edge CSP is img-src/font-src 'self', which blocks data: URLs, so an inlined asset would break in production.
+  if grep -ioE "url\([[:space:]]*['\"]?data:" $css_files | grep -q .; then fail "a style file inlines a data: URL, which the edge CSP blocks"; fi
 fi
 
 if [ "$failures" -eq 0 ]; then echo "PASS check-built-files ($dist)"; fi

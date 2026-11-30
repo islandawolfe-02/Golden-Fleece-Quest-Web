@@ -1,0 +1,6 @@
+parent SHA 6c62ac5 (main). executed on work laptop (WSL, 2026-11-30). step 29c final re-run after adding tests to .dockerignore
+OK   run-checker-composed waits for the vite process it killed
+PASS harness-selftest
+exit=0
+PASS check-harbour-selftest
+PASS check-repo-hygiene (5 checks)

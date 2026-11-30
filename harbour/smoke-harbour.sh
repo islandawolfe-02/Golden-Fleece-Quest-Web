@@ -39,7 +39,7 @@ chmod 0777 "$work/logs"
 
 "$tool" build -f harbour/Containerfile -t "$image" . || { echo "FAIL the image did not build"; exit 1; }
 # The same limits as the pod: a read-only root file system, /tmp writable, the Secret and the log folder mounted.
-container=$("$tool" run -d --read-only --tmpfs /tmp -p "127.0.0.1:$port:8443" \
+container=$("$tool" run -d --add-host=host.docker.internal:host-gateway --read-only --tmpfs /tmp -p "127.0.0.1:$port:8443" \
   -v "$work/tls:/etc/harbour/tls:ro" -v "$work/logs:/var/log/harbour" \
   -e "GAME_API_URL=$api_url" "$image") || { echo "FAIL the container did not start"; exit 1; }
 
@@ -47,6 +47,14 @@ for _ in $(seq 1 30); do
   if curl -fks "$base/healthz" >/dev/null; then break; fi
   sleep 1
 done
+
+# check() runs eval, so a value the server sent is only used after it matches this plain pattern (no quotes, no spaces).
+# asset has slashes, so it is checked after its leading /assets/ is removed.
+safe_value() {
+  if [[ "$2" =~ ^[A-Za-z0-9._-]+$ ]]; then return 0; fi
+  echo "FAIL the server sent an unexpected $1, so it is not used in a check"
+  exit 1
+}
 
 get_headers() { curl -ks -D - -o /dev/null "$@"; }
 header_of() { grep -i "^$1:" <<<"$2" | head -n 1 | tr -d '\r'; }
@@ -58,6 +66,7 @@ check "the other headers are present" "grep -qi '^x-content-type-options: nosnif
 check "HSTS has a short max-age and no includeSubDomains" "grep -qi '^strict-transport-security: max-age=300\\s*\$' <<<\"\$page_headers\""
 check "index.html is no-cache" "grep -qi '^cache-control: no-cache' <<<\"\$page_headers\""
 asset=$(curl -ks "$base/" | grep -o '/assets/[^"]*' | head -n 1)
+safe_value "asset name" "${asset#/assets/}"
 check "a hashed asset is immutable" "get_headers '$base$asset' | grep -qi '^cache-control:.*immutable'"
 check "/healthz answers 200" "[ \"\$(curl -ks -o /dev/null -w '%{http_code}' '$base/healthz')\" = 200 ]"
 check "an unknown file is 404" "[ \"\$(curl -ks -o /dev/null -w '%{http_code}' '$base/nope.txt')\" = 404 ]"
@@ -69,8 +78,10 @@ check "nginx -t passes" "\"$tool\" exec '$container' nginx -t -c /tmp/nginx.conf
 created=$(curl -ks -D "$work/created.headers" -X POST -H 'Content-Type: application/json' -H 'X-Request-Id: spoofed-by-client' \
   -d '{"boardId":"reference"}' "$base/api/sessions")
 session_id=$(grep -o '"sessionId":"[^"]*"' <<<"$created" | head -n 1 | cut -d'"' -f4)
+safe_value "session id" "$session_id"
 check "/api/sessions proxies without a rewrite (201 and an id)" "grep -q ' 201' '$work/created.headers' && [ -n '$session_id' ]"
 edge_id=$(grep -i '^x-request-id:' "$work/created.headers" | head -n 1 | cut -d' ' -f2 | tr -d '\r')
+safe_value "request id" "$edge_id"
 check "a client-sent X-Request-Id is replaced" "[ -n '$edge_id' ] && [ '$edge_id' != 'spoofed-by-client' ]"
 sleep 1 # the access log line is written when the request ends
 check "the id the client got is in the JSON access log" "grep -q '\"requestId\":\"$edge_id\"' '$work/logs/access.log'"

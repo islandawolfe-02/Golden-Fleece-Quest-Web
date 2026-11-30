@@ -53,6 +53,12 @@ expect "a font from another host fails" 1 "$dir"
 dir=$(make_dist protocol-relative-font); echo '@font-face{font-family:x;src:url(//fonts.example.com/x.woff2)}' >> "$dir/assets/app.css"
 expect "a protocol-relative font fails" 1 "$dir"
 
+dir=$(make_dist data-url); echo '.x{background:url(data:image/png;base64,AAAA)}' >> "$dir/assets/app.css"
+expect "an inlined data: url fails (the edge CSP blocks it)" 1 "$dir"
+
+dir=$(make_dist quoted-data-url); echo ".x{background:url('data:image/svg+xml,x')}" >> "$dir/assets/app.css"
+expect "a quoted data: url fails" 1 "$dir"
+
 dir=$(make_dist own-font); echo '@font-face{font-family:x;src:url(/fonts/x.woff2)}' >> "$dir/assets/app.css"
 expect "a font from our own origin passes" 0 "$dir"
 

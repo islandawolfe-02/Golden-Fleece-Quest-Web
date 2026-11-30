@@ -148,10 +148,19 @@ dir=$(fresh_copy); rm "$dir/../.dockerignore"
 expect_rule "no .dockerignore" dockerignore-missing "$dir"
 dir=$(fresh_copy); grep -v '^\.env' "$dir/../.dockerignore" > "$dir/../di.tmp"; mv "$dir/../di.tmp" "$dir/../.dockerignore"
 expect_rule ".dockerignore does not list .env files" dockerignore-incomplete "$dir"
-dir=$(fresh_copy); grep -v '^node_modules' "$dir/../.dockerignore" > "$dir/../di.tmp"; mv "$dir/../di.tmp" "$dir/../.dockerignore"
-expect_rule ".dockerignore does not list node_modules" dockerignore-incomplete "$dir"
+
+dir=$(fresh_copy); grep -v '^\*\*/node_modules' "$dir/../.dockerignore" > "$dir/../di.tmp"; mv "$dir/../di.tmp" "$dir/../.dockerignore"
+expect_rule ".dockerignore does not list **/node_modules (a nested one would be copied)" dockerignore-incomplete "$dir"
+dir=$(fresh_copy); grep -v '^\.github' "$dir/../.dockerignore" > "$dir/../di.tmp"; mv "$dir/../di.tmp" "$dir/../.dockerignore"
+expect_rule ".dockerignore does not list .github" dockerignore-incomplete "$dir"
+dir=$(fresh_copy); grep -v '^browser-checks' "$dir/../.dockerignore" > "$dir/../di.tmp"; mv "$dir/../di.tmp" "$dir/../.dockerignore"
+expect_rule ".dockerignore does not list browser-checks" dockerignore-incomplete "$dir"
 
 # The smoke script: a skipped check must end as PENDING (exit 3), never PASS.
+dir=$(fresh_copy); break_file "$dir/smoke-harbour.sh" 's/--add-host=host.docker.internal:host-gateway//'
+expect_rule "the smoke run line has no --add-host for host.docker.internal" smoke-no-add-host "$dir"
+dir=$(fresh_copy); break_file "$dir/smoke-harbour.sh" 's/\^\[A-Za-z0-9\._-\]+\$/x/'
+expect_rule "the smoke script does not validate the values it puts into eval" smoke-eval-unvalidated "$dir"
 dir=$(fresh_copy); break_file "$dir/smoke-harbour.sh" '/exit 3/d'
 expect_rule "the smoke script has no PENDING exit for a skipped check" smoke-skip-reads-as-pass "$dir"
 

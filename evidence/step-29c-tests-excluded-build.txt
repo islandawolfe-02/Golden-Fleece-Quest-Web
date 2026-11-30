@@ -1,0 +1,13 @@
+parent SHA 6c62ac5 (main). executed on work laptop (WSL, 2026-11-30). step 29c: is tests/ safe to exclude from the build context? (tests moved aside, build, moved back)
+✓ built in 17.96s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 16.8s of the 17.9s build (94%).
+
+  total  %build  calls    avg    max  callback
+  16.2s     91%      1  16.2s  16.2s  plugin @tailwindcss/vite:generate:build · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+build-exit=0
+a11y
+ci
+e2e
