@@ -21,7 +21,7 @@ const SHOTS_OF = {
   '7x7': ['title', 'voyage', 'papers', 'wreck', 'won', 'lost-provisions', 'mobile', 'reduced-motion'],
 };
 const BOARDS = Object.keys(SHOTS_OF);
-const FILE_PREFIX = 'step-27';
+const FILE_PREFIX = 'step-28';
 const SETTLE_MS = 2500; // longer than the panel exit, the chart unfold and the rock slide (all under 2 s)
 const WIN_SETTLE_MS = 6000; // the confetti burst falls for about 3 s
 const SLOW_MACHINE_TIMEOUT_MS = 90000;

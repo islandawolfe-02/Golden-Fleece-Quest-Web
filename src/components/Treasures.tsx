@@ -16,7 +16,7 @@ function startOfLine(name: string): string {
 
 export function Treasures({ treasures, collected }: TreasuresProps) {
   return (
-    <ul className="treasures" role="list" aria-label="Treasures">
+    <ul className="treasures boxed" role="list" aria-label="Treasures">
       {treasures.map((treasure, index) => {
         const look = treasureLookAt(index);
         const isFound = collected.includes(treasure.id);

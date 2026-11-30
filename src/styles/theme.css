@@ -104,14 +104,7 @@ h1 {
   border: 2px dashed var(--color-sea-foam);
 }
 
-/* The Clashing Rocks: stone fill, a hatch and a dark icon. The icon is drawn by CSS, so the cell's text stays empty. */
-.cell.wall {
-  background: repeating-linear-gradient(
-    45deg,
-    var(--color-rock-stone) 0 5px,
-    color-mix(in srgb, var(--color-rock-stone) 80%, var(--color-night-navy)) 5px 10px
-  );
-}
+/* The Clashing Rocks sit on the same sea as every other square (no grey tile): the rock art itself is the signal. */
 
 
 /* Controls. */
@@ -163,7 +156,7 @@ input#session-id {
   display: grid;
   grid-template-columns: repeat(3, auto);
   gap: 0.5rem;
-  justify-content: start;
+  justify-content: center;
 }
 
 .moves [data-direction="north"] { grid-column: 2; grid-row: 1; }
@@ -174,8 +167,11 @@ input#session-id {
 .keys-hint {
   grid-column: 1 / -1;
   margin: 0;
-  color: var(--color-rock-stone);
-  font-size: 0.875rem;
+  color: var(--color-mist);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  text-align: center;
 }
 
 /* A list item keeps the disclosure triangle (display: flex removed it). The padding makes the 44 px target. */
@@ -218,14 +214,22 @@ dl.state dd {
   font-weight: 700;
 }
 
-.busy,
-.status-line {
+.busy {
   color: var(--color-sea-foam);
 }
 
-.hint {
+/* The seer's answer area always takes the same room (five lines of the column), so a hint arriving only fades in: it
+   never changes a height, so nothing above or below it moves. The border shows only with a hint, and costs no room
+   (it is drawn inside, with the padding already there). */
+.hint-slot {
+  box-sizing: border-box;
+  min-height: 7.5rem;
   padding-left: 0.75rem;
-  border-left: 4px solid var(--color-fleece-gold);
+  border-left: 4px solid transparent;
+}
+
+.hint {
+  border-left-color: var(--color-fleece-gold);
 }
 
 /* An error: storm-signal words with a frame and an icon, so colour is not the only sign. */
@@ -241,7 +245,8 @@ dl.state dd {
 }
 
 /* Live regions stay mounted while empty; this keeps them out of sight without removing them from the page. */
-.sr-empty {
+.sr-empty,
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;

@@ -13,10 +13,13 @@ export function HarbourMark() {
 export function Lighthouse() {
   return (
     <svg className="lighthouse" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <path className="mark-beam" d="M24 12 L2 6 M24 12 L46 6 M24 12 L4 20 M24 12 L44 20" />
-      <path className="mark-tower" d="M18 42 L21 18 L27 18 L30 42 Z" />
-      <rect className="mark-lantern" x="20" y="10" width="8" height="8" />
-      <path className="mark-line" d="M19 30 L29 30 M18.5 36 L29.5 36" />
+      <path className="mark-beam" d="M24 11 L2 5 M24 11 L46 5 M24 11 L3 17 M24 11 L45 17" />
+      <path className="mark-tower" d="M17 41 L20.5 19 L27.5 19 L31 41 Z" />
+      <path className="mark-band" d="M19.2 28 L28.8 28 L29.6 33 L18.4 33 Z" />
+      <rect className="mark-gallery" x="17.5" y="17" width="13" height="2.5" />
+      <rect className="mark-lantern" x="20.5" y="10" width="7" height="7" />
+      <path className="mark-roof" d="M19.5 10 L24 5 L28.5 10 Z" />
+      <path className="mark-rocks" d="M10 42 L15 38 L33 38 L38 42 Z" />
       <path className="mark-foam" d="M3 45 Q9 42 15 45 T27 45 T39 45 T46 45" />
     </svg>
   );

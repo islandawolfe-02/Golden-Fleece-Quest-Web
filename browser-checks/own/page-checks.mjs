@@ -233,6 +233,33 @@ async function focusChecks(browser, { label, url }) {
   await context.close();
 }
 
+// Row 28: asking the seer fills #hint-result, and nothing else on the page may move (the board, the move buttons, the seer's
+// own box and the panel under it keep their exact position and size).
+async function hintLayoutChecks(browser, { label, url }) {
+  const context = await openContext(browser, { viewport: WIDE });
+  const page = await context.newPage();
+  await page.goto(url);
+  await page.waitForSelector('.title-screen');
+  await play(page);
+  await page.waitForTimeout(SETTLE_MS);
+  const rects = () => page.evaluate(() => {
+    const boxOf = (selector) => {
+      const r = document.querySelector(selector).getBoundingClientRect();
+      return [r.x, r.y, r.width, r.height].map((n) => Math.round(n * 10) / 10).join(',');
+    };
+    return ['#board', '[data-direction="north"]', '[data-direction="south"]', '.seer', '#hint', '.panel-voyage'].map(boxOf);
+  });
+  const before = await rects();
+  await page.click('#hint');
+  await page.waitForFunction(() => document.querySelector('#hint-result').textContent.trim() !== '', null, { timeout: SLOW_MACHINE_TIMEOUT_MS });
+  await page.waitForSelector('#busy', { state: 'hidden' });
+  await page.waitForTimeout(SETTLE_MS);
+  const after = await rects();
+  const moved = before.filter((box, index) => box !== after[index]);
+  check(moved.length === 0, `${label}: a hint arriving moves nothing (the board, the buttons, the seer box, the panel); moved: ${moved.join('; ') || 'none'}`);
+  await context.close();
+}
+
 // Rocks, the bump, the win and its confetti (reference board, known moves), and the load that does not redraw the chart.
 async function rockBumpAndWinChecks(page, label, reducedMotion, knownMoves) {
   const reduced = reducedMotion === 'reduce';
@@ -344,6 +371,7 @@ try {
     }
     await scrollbarChecks(page);
     await focusChecks(browser, page);
+    await hintLayoutChecks(browser, page);
     await motionChecks(browser, page);
   }
 } finally {

@@ -239,3 +239,76 @@ main[data-screen="title"] .notices {
     transition: opacity 0.15s linear;
   }
 }
+
+/* Row 28: the control column is a stack of bordered boxes in the game's own display font (the helm, the seer, the
+   metrics under the chart, the provisions and the treasures). One border, one radius, one surface for all of them. */
+.helm,
+.seer,
+.boxed,
+dl.state {
+  box-sizing: border-box;
+  border: 2px solid var(--color-rock-stone);
+  border-radius: 0.75rem;
+  background: var(--color-deep-water);
+}
+
+.helm {
+  width: 100%;
+  padding: 1rem;
+}
+
+.helm button {
+  border-color: var(--color-fleece-gold);
+  background: var(--color-night-navy);
+  color: var(--color-fleece-gold);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  letter-spacing: 0.04em;
+}
+
+.helm button:hover {
+  background: var(--color-fleece-gold);
+  color: var(--color-night-navy);
+}
+
+.panel-voyage {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.boxed {
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem 1rem;
+}
+
+.provisions {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+.provisions-count {
+  display: inline-block;
+  color: var(--color-fleece-gold);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.stage-centre dl.state {
+  padding: 0.5rem 1rem;
+  font-family: var(--font-display);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .provisions-count { animation: fade-in 0.4s ease-out; }
+  .hint { animation: fade-in 0.4s ease-out; }
+  button { transition: opacity 0.2s linear, background-color 0.2s linear, color 0.2s linear; }
+}
