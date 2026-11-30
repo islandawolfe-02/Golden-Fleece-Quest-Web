@@ -51,7 +51,7 @@ async function openVoyage(answer: FakeAnswer) {
   await userEvent.setup().click(element('#new-game'));
   await waitFor(() => expect(element('#busy').hidden).toBe(true));
   // The empty panel plays its exit (about 350 ms) before the new phase's panel enters (step 13), so wait for the new one.
-  await waitFor(() => expect(document.querySelector('.stage-right section[aria-label]')).not.toBeNull(), { timeout: 3000 });
+  await waitFor(() => expect(document.querySelector('.stage-controls section[class^="panel-"]')).not.toBeNull(), { timeout: 3000 });
   return fake;
 }
 
@@ -132,13 +132,31 @@ describe('panels', () => {
 
     expect(element('.provisions').textContent).toContain('17 days of provisions');
     const treasures = [...document.querySelectorAll('.treasures li')].map((item) => item.textContent);
-    expect(treasures).toEqual(['t1: not yet found', 't2: collected', 't3: not yet found']);
+    expect(treasures).toEqual([
+      'The Golden Fleece: not yet found',
+      "The Dragon's Tooth: found",
+      "Medea's Charm: not yet found",
+    ]);
+    expect(document.querySelectorAll('.treasures li svg[data-treasure]').length).toBe(3);
+  });
+
+  test('the compass and the seer share one control column, compass first, so there is no left column', async () => {
+    await openVoyage(sessionWith(REFERENCE_BOARD, PLAYING_STATE));
+
+    const controls = element('.stage-controls');
+    const compass = controls.querySelector('.moves');
+    const seer = controls.querySelector('.seer');
+
+    expect(compass).not.toBeNull();
+    expect(seer).not.toBeNull();
+    expect(compass !== null && seer !== null && Boolean(compass.compareDocumentPosition(seer) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+    expect(document.querySelector('.stage-left')).toBeNull();
   });
 
   test('before a voyage there is no phase panel, only the title', () => {
     renderApp([]);
 
-    expect(document.querySelector('.stage-right section[aria-label]')).toBeNull();
+    expect(document.querySelector('.stage-controls section[class^="panel-"]')).toBeNull();
     expect(screen.queryByText('Score', { selector: '.panel-won *' })).toBeNull();
   });
 });

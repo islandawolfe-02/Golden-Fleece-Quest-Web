@@ -1,5 +1,6 @@
 // Row 21: the Argo, the Clashing Rocks, the treasure icons, Pagasae and Iolcus, and the chart's frame. The art is
 // decoration: every piece is hidden from screen readers and each cell's own label names what is there.
+import { readFileSync } from 'node:fs';
 import { render, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { Board } from '../../src/api/types';
@@ -54,17 +55,17 @@ describe('the Argo on the chart', () => {
   test('faces east at the start, and turns after each accepted move, rowing only after a move', async () => {
     renderApp([START, MOVED, { status: 200, body: SOUTH_BODY, headers: { ETag: '"3"' } }]);
     const user = await pressPlay();
-    expect(element('.argo-ship').getAttribute('data-facing')).toBe('east');
-    expect(element('.argo-ship').hasAttribute('data-rowing')).toBe(false);
+    expect(element('.cell .argo-ship').getAttribute('data-facing')).toBe('east');
+    expect(element('.cell .argo-ship').hasAttribute('data-rowing')).toBe(false);
 
     await user.click(element('[data-direction="east"]'));
     await waitFor(() => expect(element('[data-field="position"]').textContent).toBe('(1,0)'));
-    expect(element('.argo-ship').hasAttribute('data-rowing')).toBe(true);
+    expect(element('.cell .argo-ship').hasAttribute('data-rowing')).toBe(true);
 
     await waitFor(() => expect(element('#busy').hidden).toBe(true));
     await user.click(element('[data-direction="south"]'));
     await waitFor(() => expect(element('[data-field="position"]').textContent).toBe('(1,1)'));
-    expect(element('.argo-ship').getAttribute('data-facing')).toBe('south');
+    expect(element('.cell .argo-ship').getAttribute('data-facing')).toBe('south');
   });
 });
 
@@ -117,5 +118,26 @@ describe('the other pieces of the chart', () => {
     const { container } = render(<SeaChart board={SEVEN_BY_SEVEN_BOARD} position={AT_ORIGIN} collected={[]} />);
 
     expect(container.querySelectorAll('image, foreignObject, [href], [src]')).toHaveLength(0);
+  });
+});
+
+describe('the chart surface', () => {
+  test('a parchment grain (an inline noise filter) lies over the chart, hidden and untouchable', () => {
+    const { container } = render(<SeaChart board={SEVEN_BY_SEVEN_BOARD} position={AT_ORIGIN} collected={[]} />);
+
+    const grain = container.querySelector('svg.chart-grain');
+
+    expect(grain).not.toBeNull();
+    expect(grain?.getAttribute('aria-hidden')).toBe('true');
+    expect(grain?.querySelector('feTurbulence')).not.toBeNull();
+    expect(container.querySelector('#board svg.chart-grain')).toBeNull();
+  });
+
+  test('no style file uses a data: or picture url (the CSP allows images only from our own origin)', () => {
+    for (const name of ['art.css', 'fog.css', 'layout.css', 'scenes.css', 'theme.css']) {
+      const css = readFileSync(`src/styles/${name}`, 'utf8');
+
+      expect(css, name).not.toMatch(/url\(/i);
+    }
   });
 });

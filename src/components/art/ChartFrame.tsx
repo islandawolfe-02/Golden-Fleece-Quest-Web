@@ -40,3 +40,17 @@ export function CompassRose() {
     </svg>
   );
 }
+
+/** A fine parchment grain over the chart: noise made by an inline SVG filter (no picture file, so the CSP's img-src 'self' holds).
+    It lies above the squares, is hidden from screen readers and never takes a click. */
+export function ChartGrain() {
+  return (
+    <svg className="chart-grain" aria-hidden="true" focusable="false">
+      <filter id="chart-grain-noise" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#chart-grain-noise)" />
+    </svg>
+  );
+}

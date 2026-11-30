@@ -9,7 +9,7 @@ import { treasureLookAt, type TreasureLook } from '../game/treasureArt';
 import type { BumpCue } from '../motion/bump';
 import { rockSlideOf, shouldPlayRockSlide, type RockSlide } from '../motion/rocks';
 import { placeKey } from '../game/fog';
-import { CompassRose, MeanderFrame } from './art/ChartFrame';
+import { ChartGrain, CompassRose, MeanderFrame } from './art/ChartFrame';
 import { ChartCell, type CellKind } from './ChartCell';
 
 // Before a voyage there is no board from the server: a blank chart of this size is drawn, decorative only.
@@ -136,6 +136,7 @@ export function SeaChart(props: SeaChartProps) {
       <div id="board" className="board" role="grid" aria-label="Board">
         {rows}
       </div>
+      <ChartGrain />
       <CompassRose />
     </div>
   );

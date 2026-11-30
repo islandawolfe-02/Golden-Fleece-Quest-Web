@@ -33,6 +33,17 @@ describe('the title screen', () => {
     expect(within(title).getByRole('button', { name: 'Play' }).id).toBe('new-game');
   });
 
+  test('shows the Argo on the horizon as a hidden picture that is not interactive and does not move', () => {
+    renderApp([]);
+
+    const argo = element('.title-screen .title-argo');
+
+    expect(argo.getAttribute('aria-hidden')).toBe('true');
+    expect(argo.querySelector('svg.argo-ship')).not.toBeNull();
+    expect(argo.querySelector('[data-rowing]')).toBeNull();
+    expect(argo.querySelectorAll('button, a, [tabindex]').length).toBe(0);
+  });
+
   test('Play starts a voyage and the title leaves', async () => {
     renderApp([START]);
 

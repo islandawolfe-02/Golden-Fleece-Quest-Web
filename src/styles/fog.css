@@ -1,13 +1,26 @@
-/* Fog of war (row 23): a square the Argo has not been near is covered by sea mist, drawn from gradients only (no
-   picture files). The mist drifts slowly; under prefers-reduced-motion it is a still texture. */
+/* Fog of war (rows 23 and 25): a square the Argo has not been near is covered by soft sea mist, not a grey square.
+   The mist is layered, blurred radial gradients (no picture files); the square's own edge is hidden so neighbouring
+   squares of mist run together. The mist drifts slowly; under prefers-reduced-motion it is a still frame.
+   A square in sight is never touched by any of this, so it stays fully clear. */
 .cell.fogged {
+  overflow: hidden;
+  border-color: transparent;
   background-color: color-mix(in srgb, var(--color-wine-dark) 70%, var(--color-deep-tide));
+}
+
+/* Bigger than the square, so the blur never shows a clear edge inside it; the square's overflow hides the rest. */
+.cell.fogged::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
   background-image:
-    radial-gradient(ellipse at 30% 40%, rgb(238 242 236 / 24%), transparent 60%),
-    radial-gradient(ellipse at 75% 70%, rgb(238 242 236 / 18%), transparent 55%),
-    radial-gradient(ellipse at 55% 15%, rgb(238 242 236 / 12%), transparent 50%);
-  background-size: 200% 200%;
+    radial-gradient(ellipse at 30% 40%, rgb(238 242 236 / 30%), transparent 60%),
+    radial-gradient(ellipse at 75% 70%, rgb(238 242 236 / 24%), transparent 55%),
+    radial-gradient(ellipse at 55% 15%, rgb(238 242 236 / 16%), transparent 50%);
+  background-size: 160% 160%;
+  filter: blur(0.5rem);
   animation: drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
 }
 
 @keyframes drift {
@@ -16,7 +29,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cell.fogged {
+  .cell.fogged::before {
     animation: none;
   }
 }
