@@ -1,0 +1,33 @@
+parent 63ee8bd; HEAD cc1ffbe9ab6a833a3376c0f83424103ff79892a6; executed on work laptop (WSL, 2026-11-30)
+$ bash tests/e2e/run-e2e-composed.sh success
+workspace: /tmp/tmp.HZi2CJmFpZ
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.HZi2CJmFpZ
+
+Running 21 tests using 1 worker
+
+  ✓   1 tests/a11y/accessibility.spec.ts:35:3 › axe finds no serious or critical violations › on the title screen (3.8s)
+  ✓   2 tests/a11y/accessibility.spec.ts:42:3 › axe finds no serious or critical violations › on the voyage (5.3s)
+  ✓   3 tests/a11y/accessibility.spec.ts:48:3 › axe finds no serious or critical violations › after a refused move (the error notice is showing) (5.1s)
+  ✓   4 tests/a11y/accessibility.spec.ts:56:3 › axe finds no serious or critical violations › when the voyage is won (5.7s)
+  ✓   5 tests/a11y/accessibility.spec.ts:66:3 › axe finds no serious or critical violations › when the voyage is lost (5.4s)
+  ✓   6 tests/a11y/accessibility.spec.ts:74:3 › axe finds no serious or critical violations › with the Ship's papers drawer open (5.0s)
+  ✓   7 tests/a11y/accessibility.spec.ts:81:3 › axe finds no serious or critical violations › with the Reset question open (5.0s)
+  ✓   8 tests/a11y/accessibility.spec.ts:89:3 › axe finds no serious or critical violations › when the Argo is wrecked on the 7 by 7 board (6.1s)
+  ✓   9 tests/a11y/accessibility.spec.ts:97:3 › axe finds no serious or critical violations › on the random 7 by 7 board, on the title and on the voyage (7.4s)
+  ✓  10 tests/a11y/accessibility.spec.ts:111:3 › keyboard only › a keyboard-only playthrough wins the reference board (972ms)
+  ✓  11 tests/a11y/accessibility.spec.ts:139:3 › a narrow screen › no horizontal scroll at 320 px on the title, on the voyage and after the win (8.7s)
+  ✓  12 tests/a11y/accessibility.spec.ts:157:3 › a narrow screen › no horizontal scroll at 320 px on the 7 by 7 board (3.2s)
+  ✓  13 tests/e2e/game.spec.ts:24:3 › criterion 1: a won game › completed game: East, East, South, South on reference wins with score 10 and a later GET agrees (2.0s)
+  ✓  14 tests/e2e/game.spec.ts:43:3 › criterion 2: refused moves › a wall move shows ILLEGAL_ACTION and request id and an independent GET is unchanged (1.8s)
+  ✓  15 tests/e2e/game.spec.ts:62:3 › criterion 2: refused moves › a move after the win sent directly with the API is rejected GAME_COMPLETE and the GET is unchanged (83ms)
+  ✓  16 tests/e2e/game.spec.ts:81:3 › retries and other tabs › the same Idempotency-Key sent twice gives one move and an identical body (55ms)
+  ✓  17 tests/e2e/game.spec.ts:97:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message (2.3s)
+  ✓  18 tests/e2e/game.spec.ts:119:3 › retries and other tabs › reload restores the voyage (1.9s)
+  ✓  19 tests/e2e/game.spec.ts:133:3 › criterion 5, the browser half: a failed save › Fail next save shows SAVE_FAILED and the request id equals the response X-Request-Id and the stored state is unchanged (2.2s)
+  ✓  20 tests/e2e/game.spec.ts:158:3 › owner decision D6: a crash ends the voyage on a generated board › North from the start wrecks the Argo: 200 lost, an independent GET agrees, the wreck scene shows (2.5s)
+  ✓  21 tests/e2e/game.spec.ts:177:3 › criterion 4: the seer › the hint comes from the model or the fallback, and the state does not change (2.6s)
+
+  21 passed (1.4m)
+stopped; logs kept in /tmp/tmp.HZi2CJmFpZ
+exit: 0
