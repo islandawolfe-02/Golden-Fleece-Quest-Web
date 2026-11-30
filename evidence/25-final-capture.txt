@@ -1,0 +1,25 @@
+parent SHA: 73d160db1728913449ca99201049f6c92696eb9c
+executed on work laptop (WSL, 2026-11-30)
+cmd: env PAGE_CHECK_SCRIPT=scripts/capture-evidence.mjs bash tests/e2e/run-checker-composed.sh success
+workspace: /tmp/tmp.z60zbs5gbp
+api: http://127.0.0.1:15055
+stop with: bash tests/e2e/composed-up.sh stop /tmp/tmp.z60zbs5gbp
+  wrote step-25-3x3-title.png
+  wrote step-25-3x3-voyage.png
+  wrote step-25-3x3-papers.png
+  wrote step-25-3x3-rejection.png
+  wrote step-25-3x3-won.png
+  wrote step-25-3x3-lost-provisions.png
+  wrote step-25-3x3-mobile.png
+  wrote step-25-3x3-reduced-motion.png
+  wrote step-25-7x7-title.png
+  wrote step-25-7x7-voyage.png
+  wrote step-25-7x7-papers.png
+  wrote step-25-7x7-wreck.png
+  wrote step-25-7x7-won.png
+  wrote step-25-7x7-lost-provisions.png
+  wrote step-25-7x7-mobile.png
+  wrote step-25-7x7-reduced-motion.png
+PASS all 16 screenshots are in /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/evidence/screenshots/
+stopped; logs kept in /tmp/tmp.z60zbs5gbp
+exit: 0
