@@ -2,7 +2,7 @@
    and the Reset question. Only the movement that answers the player, and none of it under prefers-reduced-motion
    (a 150 ms fade instead). No inline styles: the CSP says style-src 'self'. */
 
-/* The title: a wine-dark sea, one fine gold horizon line, the name, and one Play button. */
+/* The title: a night-navy sea, one fine gold horizon line, the name, and one Play button. */
 .title-screen {
   position: fixed;
   inset: 0;
@@ -13,7 +13,7 @@
   justify-content: center;
   gap: 2rem;
   padding: 1rem;
-  background: linear-gradient(180deg, var(--color-wine-dark) 0 55%, var(--color-deep-tide) 100%);
+  background: linear-gradient(180deg, var(--color-night-navy) 0 55%, var(--color-deep-water) 100%);
   text-align: center;
 }
 
@@ -124,9 +124,9 @@ main[data-screen="title"] .game-screen {
   flex-direction: column;
   gap: 0.5rem;
   padding: 1rem;
-  border: 1px solid var(--color-rock-slate);
+  border: 1px solid var(--color-rock-stone);
   border-radius: 0.75rem;
-  background: var(--color-deep-tide);
+  background: var(--color-deep-water);
 }
 
 .seer p {
@@ -169,8 +169,8 @@ main[data-screen="title"] .notices {
   width: min(26rem, 100vw);
   padding: 1rem;
   overflow-y: auto;
-  border-right: 2px solid var(--color-rock-slate);
-  background: var(--color-wine-dark);
+  border-right: 2px solid var(--color-rock-stone);
+  background: var(--color-night-navy);
   transform: translateX(-100%);
   visibility: hidden;
   transition: transform 0.3s ease-out, visibility 0s linear 0.3s;
@@ -213,7 +213,7 @@ main[data-screen="title"] .notices {
   padding: 1.25rem;
   border: 2px solid var(--color-fleece-gold);
   border-radius: 0.75rem;
-  background: var(--color-wine-dark);
+  background: var(--color-night-navy);
   transform: translate(-50%, -50%);
 }
 

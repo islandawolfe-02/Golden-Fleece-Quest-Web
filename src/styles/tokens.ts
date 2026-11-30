@@ -1,12 +1,14 @@
-// The six colours of the design (frontend-design-direction.md section 2). tokens.css holds the same hex values for
+// The colours of the Deep Aegean design (frontend-design-direction.md section 2). tokens.css holds the same hex values for
 // the style sheet; tests/unit/theme.test.ts checks that the two files agree and that every pair meets its contrast target.
 export const PALETTE = {
-  wineDark: '#26183A',
-  deepTide: '#3A2756',
+  nightNavy: '#0B1B33',
+  deepWater: '#0F3156',
+  seaBlue: '#1F5F8B',
   fleeceGold: '#E6B530',
   seaFoam: '#EEF2EC',
-  // Raised from #6E6A7C, which was only 2.50:1 on deep tide (the step 12 RED run), below the 3:1 for interface parts.
-  rockSlate: '#8E8A9E',
+  // A pale warm stone: the sea cells are mid blue, so a darker slate would be only 2.0:1 against them.
+  rockStone: '#C9C3B2',
+  mist: '#A9BCCB',
   stormSignal: '#F07A6A',
 };
 

@@ -1,0 +1,662 @@
+e295985ca464d252822cf6846b1b3a9f6c006e4a
+tested commit: e295985ca464d252822cf6846b1b3a9f6c006e4a (dirty: uncommitted changes are included)
+temp dir: /home/<wsl-user>/unit-tests.1Y2s9I
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 246 packages in 7s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/<wsl-user>/unit-tests.1Y2s9I
+
+ ✓ tests/unit/scenes.test.tsx (11 tests) 1682ms
+   ✓ a wreck on the page (1)
+     ✓ North from the start on a generated board: the server says lost, and the wreck scene and the log say why 1396ms
+ ✓ tests/unit/step10Prefix.test.tsx (12 tests) 2022ms
+   ✓ the wait is its own state (4)
+     ✓ the compass stays locked after New game while the 30 second wait runs 1479ms
+ ✓ tests/unit/step07Review.test.tsx (12 tests) 3553ms
+   ✓ 1: a failed action is announced once (1)
+     ✓ a rejected move shows its message in #error only; the status line stays empty 1114ms
+   ✓ 2: advice goes only when an open succeeds (2)
+     ✓ a failed New game leaves the advice on screen 693ms
+     ✓ a successful New game clears the advice 1104ms
+   ✓ 6: "Voyage ready" is worked out once (1)
+     ✓ a later change in the cached state does not rewrite the opened text 344ms
+ ✓ tests/unit/step16Prefix2.test.tsx (17 tests) 5205ms
+   ✓ item 1: a replayed move is logged unless its key was logged already (2)
+     ✓ a lost answer, then Try again answered as a replay, gives exactly one log entry 1098ms
+   ✓ items 2 and 3: the in-memory log follows the active session (2)
+     ✓ play A, New game (B), Load A: the log is empty and nothing is written back 2291ms
+     ✓ the saved log of a session is read once, not on every render 331ms
+   ✓ item 7 (a guard: it passed before the fix): New game removes the log of the session it leaves (1)
+     ✓ A, New game B, move on B, New game C: the saved logs of A and B are gone 805ms
+ ✓ tests/unit/titleAndPapers.test.tsx (15 tests) 5801ms
+   ✓ the title screen (5)
+     ✓ shows the name and one Play button (#new-game) and nothing else to press 479ms
+     ✓ Play starts a voyage and the title leaves 1009ms
+   ✓ the Ships papers drawer (4)
+     ✓ opens from the menu button as a modal dialog, and Escape closes it and returns the focus 398ms
+     ✓ keeps the focus inside: Tab from the last control goes to the first 567ms
+     ✓ the arrow keys do not sail while the drawer is open 518ms
+   ✓ Reset (4)
+     ✓ while the voyage is playing it asks first, and Keep sailing sends nothing and returns the focus 590ms
+     ✓ Escape means Keep sailing 371ms
+     ✓ Abandon starts a new voyage on a new board (a second POST to the server) 511ms
+     ✓ after a win it starts at once, without asking 340ms
+   ✓ Load session from the drawer (1)
+     ✓ shuts the drawer as it starts, so the loaded voyage or an error is not hidden behind it 441ms
+ ✓ tests/unit/rocksBumpAndWin.test.tsx (21 tests) 7938ms
+   ✓ the rocks (3)
+     ✓ the rocks slide in after New game and not after Load session 992ms
+   ✓ the bump (7)
+     ✓ a blocked move marks the Argo with the direction, and the next move clears it 611ms
+     ✓ a blocked move at the edge shows the error but no bump 607ms
+     ✓ another error code leaves no bump 502ms
+   ✓ the win on screen (6)
+     ✓ a winning move made on this page throws confetti exactly once, with the worker off 348ms
+     ✓ a win made in another tab, then Load session on the same id, throws no confetti 375ms
+     ✓ a recovery after STALE_VERSION that shows a won voyage throws no confetti 392ms
+     ✓ loading a session that is already won throws no confetti 1243ms
+     ✓ the won panel holds the Fleece glyph 2372ms
+ ✓ tests/unit/errorScreen.test.tsx (21 tests) 9140ms
+   ✓ the notice always shows the code and the request id (7)
+     ✓ 0 972ms
+     ✓ 1 388ms
+     ✓ 2 569ms
+     ✓ 3 413ms
+     ✓ 4 365ms
+     ✓ an error with no request id still shows the code 309ms
+   ✓ 429 and 503 STORE_UNAVAILABLE (4)
+     ✓ 429 says the wait and locks the compass and the seer, and sends no second request 346ms
+     ✓ 503 STORE_UNAVAILABLE Try again keeps the same Idempotency-Key 1446ms
+     ✓ Try again is locked while the wait runs 509ms
+   ✓ what happens after a failed save or an unknown result (7)
+     ✓ SAVE_FAILED refetches the session and says the position is unchanged 398ms
+     ✓ SAVE_FAILED Try again re-sends the same key and the same If-Match 429ms
+     ✓ INTERNAL_ERROR refetches, offers no Try again, and the next click gets a new key 434ms
+     ✓ a lost answer says the move may not be saved, and Try again re-sends the same key 413ms
+     ✓ GAME_COMPLETE refetches the session and shows the finished voyage 318ms
+   ✓ a failed Load session (1)
+     ✓ 404 says there is no voyage with that id 433ms
+ ✓ tests/unit/gameScreen.test.tsx (11 tests) 3810ms
+   ✓ the supplied ids and attributes (3)
+     ✓ exactly one element per data-field 485ms
+     ✓ data fields show exactly (0,0), 6, 0, none, playing after New game 845ms
+   ✓ reference mode (2)
+     ✓ ?boardId=reference starts the reference board 514ms
+     ✓ without the parameter New game starts the random board 328ms
+   ✓ what the checker reads after a click (4)
+     ✓ busy shows before the click handler returns and hides only after the new position is rendered 319ms
+ ✓ tests/unit/fogOfWar.test.tsx (19 tests) 2020ms
+   ✓ the fog on the page (3)
+     ✓ sailing lifts the fog, and the squares stood on are saved for the session 1012ms
+     ✓ a reload brings back the squares stood on before 307ms
+ ✓ tests/unit/chartArt.test.tsx (12 tests) 1886ms
+   ✓ the Argo on the chart (2)
+     ✓ faces east at the start, and turns after each accepted move, rowing only after a move 1253ms
+stderr | tests/unit/moveHooks.test.tsx > useMove keys > a 422 sets a bug notice and the next click gets a new key
+App bug: the server refused our request. IDEMPOTENCY_KEY_REUSED req-1
+
+ ✓ tests/unit/moveHooksFixes.test.tsx (9 tests) 744ms
+ ✓ tests/unit/moveHooks.test.tsx (10 tests) 1003ms
+ ✓ tests/unit/resumeAndShipsLog.test.tsx (11 tests) 4408ms
+   ✓ the stored session id (4)
+     ✓ the active session id is stored in localStorage after New game 874ms
+     ✓ on reload the stored session loads and shows the same fields 347ms
+     ✓ New game creates a new session and leaves the old one stored on the server 513ms
+   ✓ the ship's log (7)
+     ✓ the log gets one entry per accepted or rejected move 560ms
+     ✓ the polite status line gives the facts and the log tells the same move as a story 425ms
+     ✓ New game removes the old session's saved log 706ms
+ ✓ tests/unit/sessionApi.test.ts (20 tests) 227ms
+ ✓ tests/unit/step06ReviewHooks.test.tsx (6 tests) 471ms
+ ✓ tests/unit/step06ReviewScreen.test.tsx (12 tests) 5341ms
+   ✓ focus stays on the button that was clicked (2)
+     ✓ after a move the East button still has keyboard focus 1732ms
+   ✓ every result is announced in one polite status line (6)
+     ✓ New game says where the voyage starts 314ms
+     ✓ a move says where the ship is and how many moves are left 575ms
+     ✓ a move onto a treasure says Treasure collected 424ms
+     ✓ the winning move says the Fleece is won with score 10 343ms
+     ✓ a rejected move leaves the status line empty: the alert in #error says the reason once 406ms
+   ✓ a failed Load session (1)
+     ✓ puts the active session id back in the box 966ms
+ ✓ tests/unit/errorMessages.test.tsx (23 tests) 138ms
+ ✓ tests/unit/client.test.ts (11 tests) 75ms
+ ❯ tests/unit/theme.test.ts (24 tests | 18 failed) 121ms
+   ✓ contrastRatio (3)
+     ✓ white on black is 21 12ms
+     ✓ foam on night navy is 15.22 1ms
+     ✓ a colour on itself is 1 0ms
+   ❯ the palette (18)
+     × uses the Deep Aegean hex values 52ms
+     × token pairs meet contrast targets: foam text on night navy 4ms
+     × token pairs meet contrast targets: foam text on deep water 9ms
+     × token pairs meet contrast targets: foam text on the sea cells 1ms
+     × token pairs meet contrast targets: gold on night navy 0ms
+     × token pairs meet contrast targets: gold on deep water 1ms
+     × token pairs meet contrast targets: gold treasure on the sea cells 1ms
+     × token pairs meet contrast targets: night navy text on gold buttons 0ms
+     × token pairs meet contrast targets: storm signal on night navy 1ms
+     × token pairs meet contrast targets: storm signal on deep water 0ms
+     × token pairs meet contrast targets: rock stone against the sea cells 0ms
+     × token pairs meet contrast targets: rock stone on deep water 0ms
+     × token pairs meet contrast targets: rock stone on night navy 0ms
+     × token pairs meet contrast targets: mist against the sea cells 0ms
+     × token pairs meet contrast targets: night navy icon on rock stone 0ms
+     × token pairs meet contrast targets: gold focus ring on night navy 0ms
+     × token pairs meet contrast targets: gold focus ring on the sea cells 13ms
+     ✓ tokens.css declares the same hex values as tokens.ts 17ms
+   ❯ style files (3)
+     ✓ fonts are loaded from our own origin: no url() points at another host 1ms
+     × the focus ring is a 3 px gold outline plus a 2 px night-navy inner ring 1ms
+     ✓ buttons and the session box are at least 44 px high and wide 0ms
+ ✓ tests/unit/askTheSeer.test.tsx (7 tests) 3388ms
+   ✓ the seer panel (1)
+     ✓ the hint button reads Ask the seer and sits in a labelled region 420ms
+   ✓ advice from the seer (4)
+     ✓ success advice shows (model) and the direction 781ms
+     ✓ fallback advice shows (fallback) and says the seer is unsure 595ms
+     ✓ hint null shows no permitted move 456ms
+     ✓ the hint request is a POST to the hint route of the active session with an empty body 417ms
+   ✓ the seer never changes the voyage (2)
+     ✓ 503 HINT_UNAVAILABLE leaves the voyage untouched and the controls usable 322ms
+     ✓ state before and after a hint is identical (readouts and the cached session) 393ms
+ ✓ tests/unit/step15Prefix.test.tsx (6 tests) 937ms
+   ✓ the panel that is leaving (2)
+     ✓ is inert and hidden from screen readers while it exits, and the new panel is neither 767ms
+ ✓ tests/unit/phases.test.tsx (10 tests) 6363ms
+   ✓ phase (2)
+     ✓ the page starts in the harbour and moves to the voyage when New game succeeds 961ms
+   ✓ controls (2)
+     ✓ the UI sends no move after won (button disabled) 907ms
+   ✓ panels (6)
+     ✓ win panel shows score 30 on the random board 943ms
+     ✓ win panel shows score 10 on the reference board (from the server value) 850ms
+     ✓ lost panel shows what happened 851ms
+     ✓ the voyage panel shows provisions from the server and treasures from collected, not computed 860ms
+     ✓ the compass and the seer share one control column, compass first, so there is no left column 825ms
+ ✓ tests/unit/keyboardAndLiveRegions.test.tsx (18 tests) 15022ms
+   ✓ arrow keys sail (14)
+     ✓ an arrow key sends exactly one move 1653ms
+     ✓ ArrowUp sails north 1226ms
+     ✓ ArrowLeft sails west 943ms
+     ✓ ArrowRight sails east 969ms
+     ✓ ArrowDown sails south 998ms
+     ✓ arrow keys are ignored while typing in #session-id 843ms
+     ✓ Enter with {} sends nothing 865ms
+     ✓ a with {} sends nothing 894ms
+     ✓ ArrowLeft with {"altKey":true} sends nothing 849ms
+     ✓ ArrowRight with {"ctrlKey":true} sends nothing 788ms
+     ✓ ArrowRight with {"metaKey":true} sends nothing 860ms
+     ✓ ArrowRight with {"shiftKey":true} sends nothing 842ms
+   ✓ the polite status line and the log say the same words (1)
+     ✓ after an arrow key the status line holds the words of describeMove 891ms
+   ✓ Tab order and focus (3)
+     ✓ the first Tab stops are the menu and Reset, then the compass, then the seer 1121ms
+     ✓ focus returns to the compass after Reset starts a new voyage 887ms
+ ✓ tests/unit/boardPreview.test.tsx (5 tests) 997ms
+   ✓ the chart before a voyage (4)
+     ✓ reference mode draws the 9-cell reference board from GET /api/boards/reference 335ms
+     ✓ the board comes from the envelope once a voyage starts 522ms
+ ✓ tests/unit/step12Prefix.test.tsx (5 tests) 2555ms
+   ✓ a held arrow key is one move (2)
+     ✓ a repeat event sends nothing, even after the first move has settled 950ms
+   ✓ Tab order by phase (3)
+     ✓ once a voyage opens the order is the menu, Reset, the compass, then the seer 1164ms
+ ✓ tests/unit/seaChart.test.tsx (6 tests) 877ms
+   ✓ SeaChart (6)
+     ✓ chart draws 49 cells for a 7 by 7 board and marks every wall from the envelope 374ms
+ ✓ tests/unit/motion.test.tsx (6 tests) 1044ms
+   ✓ PhaseTransition (2)
+     ✓ the old panel stays until its exit finishes 926ms
+ ✓ tests/unit/queryClientAndBusy.test.tsx (4 tests) 97ms
+ ✓ tests/unit/seerTextAndBoardId.test.ts (7 tests) 11ms
+ ✓ tests/unit/parse.test.ts (5 tests) 27ms
+ ✓ tests/unit/idempotencyKey.test.ts (2 tests) 19ms
+ ✓ tests/unit/step16Prefix.test.tsx (2 tests) 823ms
+   ✓ a move on a session the server does not know (2)
+     ✓ NOT_FOUND on a move forgets the stored id and shows the resume note 604ms
+ ✓ tests/unit/App.test.tsx (2 tests) 350ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/theme.test.ts > the palette > uses the Deep Aegean hex values
+AssertionError: expected { wineDark: '#26183A', …(5) } to deeply equal { nightNavy: '#0B1B33', …(7) }
+
+- Expected
++ Received
+
+  {
+-   "deepWater": "#0F3156",
++   "deepTide": "#3A2756",
+    "fleeceGold": "#E6B530",
+-   "mist": "#A9BCCB",
+-   "nightNavy": "#0B1B33",
+-   "rockStone": "#C9C3B2",
+-   "seaBlue": "#1F5F8B",
++   "rockSlate": "#8E8A9E",
+    "seaFoam": "#EEF2EC",
+    "stormSignal": "#F07A6A",
++   "wineDark": "#26183A",
+  }
+
+ ❯ tests/unit/theme.test.ts:51:21
+     49| describe('the palette', () => {
+     50|   test('uses the Deep Aegean hex values', () => {
+     51|     expect(PALETTE).toEqual({
+       |                     ^
+     52|       nightNavy: '#0B1B33',
+     53|       deepWater: '#0F3156',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: foam text on night navy
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: foam text on deep water
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: foam text on the sea cells
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: gold on night navy
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: gold on deep water
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: gold treasure on the sea cells
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: storm signal on night navy
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: storm signal on deep water
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: gold focus ring on night navy
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: gold focus ring on the sea cells
+TypeError: Cannot read properties of undefined (reading 'slice')
+ ❯ channelOf src/styles/tokens.ts:45:23
+     43| function channelOf(hex: string, position: number): number {
+     44|   const start = HASH_LENGTH + position * DIGITS_PER_CHANNEL;
+     45|   return parseInt(hex.slice(start, start + DIGITS_PER_CHANNEL), HEX_RA…
+       |                       ^
+     46| }
+     47|
+ ❯ luminance src/styles/tokens.ts:50:29
+ ❯ contrastRatio src/styles/tokens.ts:59:18
+ ❯ tests/unit/theme.test.ts:64:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: night navy text on gold buttons
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: rock stone against the sea cells
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: rock stone on deep water
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: rock stone on night navy
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: mist against the sea cells
+ FAIL  tests/unit/theme.test.ts > the palette > token pairs meet contrast targets: night navy icon on rock stone
+TypeError: Cannot read properties of undefined (reading 'slice')
+ ❯ channelOf src/styles/tokens.ts:45:23
+     43| function channelOf(hex: string, position: number): number {
+     44|   const start = HASH_LENGTH + position * DIGITS_PER_CHANNEL;
+     45|   return parseInt(hex.slice(start, start + DIGITS_PER_CHANNEL), HEX_RA…
+       |                       ^
+     46| }
+     47|
+ ❯ luminance src/styles/tokens.ts:50:29
+ ❯ contrastRatio src/styles/tokens.ts:58:17
+ ❯ tests/unit/theme.test.ts:64:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/unit/theme.test.ts > style files > the focus ring is a 3 px gold outline plus a 2 px night-navy inner ring
+AssertionError: expected '/* The look: one dark theme (wine-dar…' to match /:focus-visible\s*{[^}]*box-shadow:\s*…/
+
+- Expected:
+/:focus-visible\s*{[^}]*box-shadow:\s*0 0 0 2px var\(--color-night-navy\)/
+
++ Received:
+"/* The look: one dark theme (wine-dark sea, one gold accent). Plain CSS over the Tailwind tokens, in this one file,
+   so the page needs no inline style (the CSP says style-src 'self'). Colour is never the only signal: rocks have a
+   hatch and an icon, treasures a glyph, errors an icon and words. Works from 320 px wide up. */
+:root {
+  color-scheme: dark;
+  /* 44 px at the browser's default size: the smallest touch target (WCAG 2.2, target size). */
+  --touch-target: 2.75rem;
+  /* The chart cell: as big as fits, so the chart stays the hero. The 4.5rem takes off the page padding, the frame and
+     a classic scrollbar (about 1 rem, which 100vw still counts), so 7 cells never overflow a 320 px screen. */
+  --cell-size: clamp(2rem, calc((100vw - 7rem) / 7), 4.5rem);
+}
+
+html {
+  background: var(--color-wine-dark);
+}
+
+body {
+  margin: 0;
+  background: var(--color-wine-dark);
+  color: var(--color-sea-foam);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.9375rem; /* 31 px, the type scale's fifth step */
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 48rem) {
+  h1 {
+    font-size: 2.4375rem; /* 39 px */
+  }
+}
+
+/* The keyboard focus ring: a 3 px gold outline with a 2 px wine-dark ring inside it, so it shows on every surface
+   (on a gold button the dark ring is what makes the gold outline stand out). */
+:focus-visible {
+  outline: 3px solid var(--color-fleece-gold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-wine-dark);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.controls label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* The chart. */
+.board {
+  padding: 0.5rem;
+  border: 2px solid var(--color-rock-slate);
+  border-radius: 0.5rem;
+  background: var(--color-deep-tide);
+}
+
+.chart-row {
+  display: flex;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  box-sizing: border-box;
+  place-items: center;
+  border: 1px solid rgb(238 242 236 / 25%); /* foam gridlines, quiet */
+  background: var(--color-deep-tide);
+  color: var(--color-sea-foam);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.cell[data-kind=\"treasure\"] {
+  color: var(--color-fleece-gold);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* The exit has a dashed frame as well as its word, so it is not told apart by colour. */
+.cell[data-kind=\"exit\"] {
+  border: 2px dashed var(--color-sea-foam);
+}
+
+/* The Clashing Rocks: slate fill, a hatch and a dark icon. The icon is drawn by CSS, so the cell's text stays empty. */
+.cell.wall {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-rock-slate) 0 5px,
+    color-mix(in srgb, var(--color-rock-slate) 80%, var(--color-wine-dark)) 5px 10px
+  );
+}
+
+
+/* Controls. */
+button {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-rock-slate);
+  border-radius: 0.5rem;
+  background: var(--color-deep-tide);
+  color: var(--color-sea-foam);
+  cursor: pointer;
+  font: inherit;
+}
+
+button:hover {
+  border-color: var(--color-fleece-gold);
+}
+
+/* The one primary action. */
+#new-game {
+  border-color: var(--color-fleece-gold);
+  background: var(--color-fleece-gold);
+  color: var(--color-wine-dark);
+  font-weight: 700;
+}
+
+/* A button that cannot be used right now (aria-disabled keeps keyboard focus on it, unlike disabled). */
+button[aria-disabled=\"true\"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input#session-id {
+  box-sizing: border-box;
+  width: min(100%, 24rem);
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-rock-slate);
+  border-radius: 0.5rem;
+  background: var(--color-wine-dark);
+  color: var(--color-sea-foam);
+  font: inherit;
+}
+
+/* The compass rose: north above, west and east beside, south below (the DOM order stays north, west, east, south). */
+.moves {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 0.5rem;
+  justify-content: start;
+}
+
+.moves [data-direction=\"north\"] { grid-column: 2; grid-row: 1; }
+.moves [data-direction=\"west\"] { grid-column: 1; grid-row: 2; }
+.moves [data-direction=\"east\"] { grid-column: 3; grid-row: 2; }
+.moves [data-direction=\"south\"] { grid-column: 2; grid-row: 3; }
+
+.keys-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-rock-slate);
+  font-size: 0.875rem;
+}
+
+/* A list item keeps the disclosure triangle (display: flex removed it). The padding makes the 44 px target. */
+summary {
+  display: list-item;
+  min-height: var(--touch-target);
+  box-sizing: border-box;
+  padding-block: 0.625rem;
+  cursor: pointer;
+}
+
+.fail {
+  display: flex;
+  min-height: var(--touch-target);
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#fail-next {
+  flex: none; /* a narrow screen must not squeeze the box */
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: var(--color-fleece-gold);
+}
+
+/* Readouts and messages. */
+dl.state {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+}
+
+dl.state dt {
+  color: var(--color-rock-slate);
+  font-size: 0.875rem;
+}
+
+dl.state dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.busy,
+.status-line {
+  color: var(--color-sea-foam);
+}
+
+.hint {
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--color-fleece-gold);
+}
+
+/* An error: storm-signal words with a frame and an icon, so colour is not the only sign. */
+.error {
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-storm-signal);
+  border-radius: 0.5rem;
+  color: var(--color-storm-signal);
+}
+
+.error::before {
+  content: \"\\26A0\\FE0E  \";
+}
+
+/* Live regions stay mounted while empty; this keeps them out of sight without removing them from the page. */
+.sr-empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The wrapper that lets the chart unfold (src/motion/ChartUnfold.tsx). It must not shrink or stretch the chart. */
+.chart-frame {
+  flex: none;
+  max-width: 100%;
+}
+
+/* The win: a static gold glow, always there (it is all a player who asked for less motion sees), and the Fleece glyph. */
+.panel-won {
+  padding: 1rem;
+  border: 2px solid var(--color-fleece-gold);
+  border-radius: 0.5rem;
+  box-shadow: 0 0 1.5rem color-mix(in srgb, var(--color-fleece-gold) 45%, transparent);
+}
+
+.fleece {
+  display: inline-block;
+  color: var(--color-fleece-gold);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+/* A bumping Argo is a wrapper around the glyph, so it must not change the glyph's own box. */
+.bump {
+  display: inline-block;
+}
+
+/* The confetti canvas (made by celebrate.ts on the first win): over the whole page, decoration only, never catches a click. */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The ship's log: the one ruled, numbered list. Rules between the lines, no cards. */
+.ships-log h2 {
+  margin: 1rem 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.ships-log ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ships-log li {
+  padding: 0.375rem 0;
+  border-top: 1px solid rgb(238 242 236 / 25%);
+  font-size: 0.9375rem;
+}
+
+.log-empty,
+.log-resumed,
+.resume-note {
+  margin: 0.25rem 0;
+  color: var(--color-sea-foam);
+  font-size: 0.9375rem;
+}
+
+.log-resumed {
+  border-top: 1px solid var(--color-fleece-gold);
+  padding-top: 0.375rem;
+}
+"
+
+ ❯ tests/unit/theme.test.ts:89:17
+     87|
+     88|     expect(css).toMatch(/:focus-visible\s*{[^}]*outline:\s*3px solid v…
+     89|     expect(css).toMatch(/:focus-visible\s*{[^}]*box-shadow:\s*0 0 0 2p…
+       |                 ^
+     90|   });
+     91|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 32 passed (33)
+      Tests  18 failed | 344 passed (362)
+   Start at  10:56:27
+   Duration  34.86s (tests 42%, environment 33%, transform 9%, import 8%, setup 8%)
+
+    Isolate  33 workers spawned · ~2.67s startup each (spawn + environment, per file)
+             at least ~9.93s faster with isolate: false — reuses workers across files instead of one per file
+
+npm test exit code: 1
+exit: 1
