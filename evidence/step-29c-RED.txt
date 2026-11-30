@@ -1,0 +1,23 @@
+parent SHA 6c62ac5 (main). executed on work laptop (WSL, 2026-11-30). RED step 29c
+OK   a clean dist passes
+OK   an inline script fails
+OK   an inline style tag fails
+OK   an inline style attribute fails
+OK   an inline event handler fails
+OK   an absolute API URL fails
+OK   an http:// link fails
+OK   a font from another host fails
+OK   a protocol-relative font fails
+FAIL an inlined data: url fails (the edge CSP blocks it) (expected exit 1, got 0)
+FAIL a quoted data: url fails (expected exit 1, got 0)
+OK   a font from our own origin passes
+OK   a missing folder is a setup problem (exit 2)
+FAILED 2
+exit=2
+FAIL .dockerignore does not list **/node_modules (a nested one would be copied) (expected exit 1 and rule=dockerignore-incomplete, got exit 3)
+FAIL .dockerignore does not list .github (expected exit 1 and rule=dockerignore-incomplete, got exit 3)
+FAIL .dockerignore does not list browser-checks (expected exit 1 and rule=dockerignore-incomplete, got exit 3)
+FAIL the smoke run line has no --add-host for host.docker.internal (expected exit 1 and rule=smoke-no-add-host, got exit 3)
+FAIL the smoke script does not validate the values it puts into eval (expected exit 1 and rule=smoke-eval-unvalidated, got exit 3)
+FAIL check-harbour-selftest (5)
+exit=1

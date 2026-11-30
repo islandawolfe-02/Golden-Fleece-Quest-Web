@@ -1,0 +1,42 @@
+parent SHA 6c62ac5 (main). executed on work laptop (WSL, 2026-11-30). GREEN step 29c
+== bash tests/e2e/check-built-files-selftest.sh
+PASS check-built-files-selftest
+exit=0
+== bash tests/e2e/check-harbour-selftest.sh
+FAIL .dockerignore does not list node_modules (expected exit 1 and rule=dockerignore-incomplete, got exit 3)
+FAIL check-harbour-selftest (1)
+exit=1
+== bash scripts/check-harbour.sh
+PENDING harbour/Containerfile: rule=base-placeholder: docker.io/library/node:TBD-blocked-network@sha256:TBD-blocked-network has a placeholder; the real tag and digest need the network
+PENDING harbour/Containerfile: rule=base-placeholder: docker.io/nginxinc/nginx-unprivileged:TBD-blocked-network@sha256:TBD-blocked-network has a placeholder; the real tag and digest need the network
+PENDING: no rule is broken, 2 placeholder(s) wait for the network (exit 3 is not a pass); the smoke test and nginx -t are PENDING (CI or the Mac)
+exit=3
+== bash scripts/check-repo-hygiene.sh
+PASS check-repo-hygiene (5 checks)
+exit=0
+== npm run lint
+
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+exit=0
+== npm run typecheck
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+exit=0
+== npm run build && bash scripts/check-built-files.sh dist
+dist/assets/index-BCYev7Em.css   27.43 kB │ gzip:   6.71 kB
+dist/assets/index-BiCZEnHp.js   456.45 kB │ gzip: 146.83 kB
+
+✓ built in 14.44s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 13.6s of the 14.4s build (95%).
+
+  total  %build  calls    avg    max  callback
+  13.3s     92%      1  13.3s  13.3s  plugin @tailwindcss/vite:generate:build · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+PASS check-built-files (dist)
+exit=0

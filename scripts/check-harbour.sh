@@ -219,7 +219,7 @@ check_dockerignore() {
     fail "$ignore" "dockerignore-missing" "without a .dockerignore, COPY . . takes node_modules, .git, evidence and .env files into the build"
     return
   fi
-  for entry in node_modules .git evidence test-results playwright-report dist '.env*' '*.pem' '*.key'; do
+  for entry in '**/node_modules' .git .github browser-checks evidence test-results playwright-report dist '.env*' '*.pem' '*.key'; do
     grep -Fxq -- "$entry" "$ignore" || fail "$ignore" "dockerignore-incomplete" "$entry is not listed"
   done
 }
@@ -245,6 +245,14 @@ check_smoke_script() {
   [ -f "$file" ] || return
   if ! grep -q 'PENDING smoke-harbour' "$file" || ! grep -q 'exit 3' "$file"; then
     fail "$file" "smoke-skip-reads-as-pass" "a skipped check must end the script as PENDING with exit 3, never PASS"
+  fi
+  # A Linux CI runner cannot resolve host.docker.internal unless the run line maps it.
+  if ! grep -q -- '--add-host=host.docker.internal:host-gateway' "$file"; then
+    fail "$file" "smoke-no-add-host" "the docker run line must map host.docker.internal, or the default GAME_API_URL fails on Linux"
+  fi
+  # check() runs eval, so the server-supplied values must be validated first.
+  if ! grep -qF '^[A-Za-z0-9._-]+$' "$file"; then
+    fail "$file" "smoke-eval-unvalidated" "values from the server go into eval strings: validate them against ^[A-Za-z0-9._-]+\$ first"
   fi
 }
 
