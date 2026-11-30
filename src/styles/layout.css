@@ -85,7 +85,7 @@ main[data-screen="title"] .game-screen {
   width: min(100%, 24rem);
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
 .stage-controls .seer {
@@ -104,30 +104,47 @@ main[data-screen="title"] .game-screen {
 }
 
 /* The provisions strip under the chart: the readouts in one slim row. */
+/* The metrics: three equal groups in one row, each a small label over its value, centred, so labels and values line up. */
 .stage-centre dl.state {
   display: flex;
-  flex-wrap: wrap;
+  align-items: stretch;
   justify-content: center;
-  gap: 0.25rem 1.25rem;
+  gap: 0.5rem;
+  margin: 0;
 }
 
-.stage-centre dl.state dt,
-.stage-centre dl.state dd {
-  display: inline;
+.stat {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  text-align: center;
 }
 
-.stage-centre dl.state dt::after {
-  content: " ";
+.stat dt {
+  color: var(--color-mist);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.stat dd {
+  margin: 0;
+  color: var(--color-fleece-gold);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .seer {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 1rem;
-  border: 1px solid var(--color-rock-stone);
-  border-radius: 0.75rem;
-  background: var(--color-deep-water);
 }
 
 .seer p {
@@ -241,21 +258,21 @@ main[data-screen="title"] .notices {
   }
 }
 
-/* Row 28: the control column is a stack of bordered boxes in the game's own display font (the helm, the seer, the
-   metrics under the chart, the provisions and the treasures). One border, one radius, one surface for all of them. */
-.helm,
-.seer,
-.boxed,
-dl.state {
+/* Row 28: the control column is a stack of boxes in the game's own display font (the helm, the seer, the
+   metrics under the chart, the provisions and the treasures). */
+/* Row 29: ONE card style for every box (the helm, the seer, the metrics, the provisions, the treasures, the win and the
+   loss): a thin gold hairline, one radius, one padding, and a faint top-to-bottom gradient with a soft inner highlight
+   on the top edge, like the lit side of the isometric chart. */
+.card {
+  --card-highlight: inset 0 1px 0 rgb(238 242 236 / 12%);
   box-sizing: border-box;
-  border: 2px solid var(--color-rock-stone);
-  border-radius: 0.75rem;
-  background: var(--color-deep-water);
-}
-
-.helm {
   width: 100%;
+  margin: 0;
   padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-fleece-gold) 55%, transparent);
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-sea-blue) 22%, var(--color-deep-water)), var(--color-deep-water));
+  box-shadow: var(--card-highlight), 0 0.25rem 0.75rem rgb(5 13 28 / 35%);
 }
 
 .helm button {
@@ -276,13 +293,7 @@ dl.state {
   display: flex;
   width: 100%;
   flex-direction: column;
-  gap: 0.75rem;
-}
-
-.boxed {
-  width: 100%;
-  margin: 0;
-  padding: 0.75rem 1rem;
+  gap: 1rem;
 }
 
 .provisions {
@@ -299,7 +310,6 @@ dl.state {
 }
 
 .stage-centre dl.state {
-  padding: 0.5rem 1rem;
   font-family: var(--font-display);
 }
 

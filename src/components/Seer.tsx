@@ -11,7 +11,7 @@ interface SeerProps {
 
 export function Seer({ advice, canAsk, onAsk }: SeerProps) {
   return (
-    <section className="seer" aria-label="Ask the seer">
+    <section className="seer card" aria-label="Ask the seer">
       <button
         id="hint"
         type="button"

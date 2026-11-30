@@ -17,7 +17,7 @@ export function WonPanel({ board, state }: WonPanelProps) {
   const reduced = useReducedMotion() === true;
   const found = joinNames(foundTreasureNames(board.treasures, state.collected));
   return (
-    <section className="panel-won" aria-label="Won">
+    <section className="panel-won card" aria-label="Won">
       <div className="win-scene" aria-hidden="true">
         <Lighthouse />
         <motion.span

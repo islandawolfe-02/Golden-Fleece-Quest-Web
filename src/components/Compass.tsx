@@ -31,7 +31,7 @@ export function Compass({ canMove, isBusy, focusTick, onMove }: CompassProps) {
     }
   }, [focusTick]);
   return (
-    <div className="moves helm" role="group" aria-label="Moves">
+    <div className="moves helm card" role="group" aria-label="Moves">
       {DIRECTIONS.map(({ direction, label }, index) => (
         <button
           key={direction}

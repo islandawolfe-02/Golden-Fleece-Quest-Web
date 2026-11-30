@@ -6,7 +6,7 @@ interface ProvisionsProps {
 export function Provisions({ movesRemaining }: ProvisionsProps) {
   // The keyed number is a new element on every change, so its fade-in plays each time (and not at all for reduced motion, in CSS).
   return (
-    <p className="provisions boxed">
+    <p className="provisions card">
       <span key={movesRemaining} className="provisions-count">{movesRemaining}</span> days of provisions
     </p>
   );

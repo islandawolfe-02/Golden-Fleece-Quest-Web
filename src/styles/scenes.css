@@ -13,10 +13,9 @@
   filter: drop-shadow(0 0 0.75rem var(--color-fleece-gold));
 }
 
-.panel-lost {
-  padding: 1rem;
-  border: 2px solid var(--color-rock-stone);
-  border-radius: 0.5rem;
+.panel-lost,
+.panel-won {
+  text-align: center;
 }
 
 .panel-lost p,
@@ -27,6 +26,7 @@
 .wreck-art {
   position: relative;
   max-width: 16rem;
+  margin: 0 auto;
 }
 
 .wreck-scene {
