@@ -95,7 +95,8 @@ main[data-screen="title"] .game-screen {
 
 @media (min-width: 64rem) {
   .stage {
-    grid-template-columns: auto auto;
+    /* A fixed column width, so a longer line in it (a hint) can never widen the column and slide the chart. */
+    grid-template-columns: auto 24rem;
     align-items: start;
     justify-content: center;
     gap: 2rem;
@@ -311,4 +312,9 @@ dl.state {
   .provisions-count { animation: fade-in 0.4s ease-out; }
   .hint { animation: fade-in 0.4s ease-out; }
   button { transition: opacity 0.2s linear, background-color 0.2s linear, color 0.2s linear; }
+}
+
+/* The phase panel's wrapper fills the control column, so its boxes are as wide as the helm and the seer above. */
+.phase-slot {
+  width: 100%;
 }

@@ -255,7 +255,7 @@ async function hintLayoutChecks(browser, { label, url }) {
   await page.waitForSelector('#busy', { state: 'hidden' });
   await page.waitForTimeout(SETTLE_MS);
   const after = await rects();
-  const moved = before.filter((box, index) => box !== after[index]);
+  const moved = before.map((box, index) => `${box} -> ${after[index]}`).filter((change, index) => before[index] !== after[index]);
   check(moved.length === 0, `${label}: a hint arriving moves nothing (the board, the buttons, the seer box, the panel); moved: ${moved.join('; ') || 'none'}`);
   await context.close();
 }

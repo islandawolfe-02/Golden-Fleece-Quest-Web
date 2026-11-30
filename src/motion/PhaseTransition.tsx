@@ -27,7 +27,7 @@ export function PhaseTransition({ phase, children }: PhaseTransitionProps) {
   const { initial, animate, exit, transition } = chooseTransition(reduced);
   return (
     <AnimatePresence mode="wait" initial={false}>
-      <motion.div key={phase} initial={initial} animate={animate} exit={exit} transition={transition}>
+      <motion.div key={phase} className="phase-slot" initial={initial} animate={animate} exit={exit} transition={transition}>
         <PanelGuard>{children}</PanelGuard>
       </motion.div>
     </AnimatePresence>
