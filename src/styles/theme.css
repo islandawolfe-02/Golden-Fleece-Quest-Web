@@ -1,4 +1,4 @@
-/* The look: one dark theme (wine-dark sea, one gold accent). Plain CSS over the Tailwind tokens, in this one file,
+/* The look: one dark theme (night-navy sea, one gold accent). Plain CSS over the Tailwind tokens, in this one file,
    so the page needs no inline style (the CSP says style-src 'self'). Colour is never the only signal: rocks have a
    hatch and an icon, treasures a glyph, errors an icon and words. Works from 320 px wide up. */
 :root {
@@ -11,12 +11,12 @@
 }
 
 html {
-  background: var(--color-wine-dark);
+  background: var(--color-night-navy);
 }
 
 body {
   margin: 0;
-  background: var(--color-wine-dark);
+  background: var(--color-night-navy);
   color: var(--color-sea-foam);
   font-family: var(--font-text);
   font-size: 1rem;
@@ -44,12 +44,12 @@ h1 {
   }
 }
 
-/* The keyboard focus ring: a 3 px gold outline with a 2 px wine-dark ring inside it, so it shows on every surface
+/* The keyboard focus ring: a 3 px gold outline with a 2 px night-navy ring inside it, so it shows on every surface
    (on a gold button the dark ring is what makes the gold outline stand out). */
 :focus-visible {
   outline: 3px solid var(--color-fleece-gold);
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--color-wine-dark);
+  box-shadow: 0 0 0 2px var(--color-night-navy);
 }
 
 .controls {
@@ -70,9 +70,9 @@ h1 {
 /* The chart. */
 .board {
   padding: 0.5rem;
-  border: 2px solid var(--color-rock-slate);
+  border: 2px solid var(--color-rock-stone);
   border-radius: 0.5rem;
-  background: var(--color-deep-tide);
+  background: var(--color-deep-water);
 }
 
 .chart-row {
@@ -87,7 +87,7 @@ h1 {
   box-sizing: border-box;
   place-items: center;
   border: 1px solid rgb(238 242 236 / 25%); /* foam gridlines, quiet */
-  background: var(--color-deep-tide);
+  background: var(--color-sea-blue);
   color: var(--color-sea-foam);
   font-size: 0.875rem;
   line-height: 1;
@@ -104,12 +104,12 @@ h1 {
   border: 2px dashed var(--color-sea-foam);
 }
 
-/* The Clashing Rocks: slate fill, a hatch and a dark icon. The icon is drawn by CSS, so the cell's text stays empty. */
+/* The Clashing Rocks: stone fill, a hatch and a dark icon. The icon is drawn by CSS, so the cell's text stays empty. */
 .cell.wall {
   background: repeating-linear-gradient(
     45deg,
-    var(--color-rock-slate) 0 5px,
-    color-mix(in srgb, var(--color-rock-slate) 80%, var(--color-wine-dark)) 5px 10px
+    var(--color-rock-stone) 0 5px,
+    color-mix(in srgb, var(--color-rock-stone) 80%, var(--color-night-navy)) 5px 10px
   );
 }
 
@@ -119,9 +119,9 @@ button {
   min-width: var(--touch-target);
   min-height: var(--touch-target);
   padding: 0.5rem 1rem;
-  border: 2px solid var(--color-rock-slate);
+  border: 2px solid var(--color-rock-stone);
   border-radius: 0.5rem;
-  background: var(--color-deep-tide);
+  background: var(--color-deep-water);
   color: var(--color-sea-foam);
   cursor: pointer;
   font: inherit;
@@ -135,7 +135,7 @@ button:hover {
 #new-game {
   border-color: var(--color-fleece-gold);
   background: var(--color-fleece-gold);
-  color: var(--color-wine-dark);
+  color: var(--color-night-navy);
   font-weight: 700;
 }
 
@@ -151,9 +151,9 @@ input#session-id {
   min-width: var(--touch-target);
   min-height: var(--touch-target);
   padding: 0.5rem 0.75rem;
-  border: 2px solid var(--color-rock-slate);
+  border: 2px solid var(--color-rock-stone);
   border-radius: 0.5rem;
-  background: var(--color-wine-dark);
+  background: var(--color-night-navy);
   color: var(--color-sea-foam);
   font: inherit;
 }
@@ -174,7 +174,7 @@ input#session-id {
 .keys-hint {
   grid-column: 1 / -1;
   margin: 0;
-  color: var(--color-rock-slate);
+  color: var(--color-rock-stone);
   font-size: 0.875rem;
 }
 
@@ -209,7 +209,7 @@ dl.state {
 }
 
 dl.state dt {
-  color: var(--color-rock-slate);
+  color: var(--color-rock-stone);
   font-size: 0.875rem;
 }
 

@@ -5,7 +5,7 @@
 .cell.fogged {
   overflow: hidden;
   border-color: transparent;
-  background-color: color-mix(in srgb, var(--color-wine-dark) 70%, var(--color-deep-tide));
+  background-color: color-mix(in srgb, var(--color-mist) 55%, var(--color-sea-blue));
 }
 
 /* Bigger than the square, so the blur never shows a clear edge inside it; the square's overflow hides the rest. */

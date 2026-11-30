@@ -4,7 +4,7 @@
    rowing once per accepted move and the ship turning; prefers-reduced-motion switches both off. */
 :root {
   --art-parchment: #d8c9a0; /* the chart's tint, and pale lines on it */
-  --art-ink: #150c24; /* hulls and rock outlines: darker than wine-dark, so they stand out on the chart */
+  --art-ink: #050d1c; /* hulls and rock outlines: darker than night-navy, so they stand out on the chart */
   --art-bronze: #7a5a10; /* curls drawn on gold */
 }
 
@@ -18,7 +18,7 @@
 }
 
 .board {
-  background: color-mix(in srgb, var(--art-parchment) 12%, var(--color-deep-tide));
+  background: color-mix(in srgb, var(--art-parchment) 12%, var(--color-deep-water));
 }
 
 .meander {
@@ -115,7 +115,7 @@
 
 /* The Clashing Rocks. */
 .rocks, .harbour-mark, .lighthouse { width: 90%; height: 90%; }
-.rock-body { fill: var(--color-rock-slate); stroke: var(--art-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.rock-body { fill: var(--color-rock-stone); stroke: var(--art-ink); stroke-width: 1.5; stroke-linejoin: round; }
 .rock-hatch { fill: none; stroke: var(--art-ink); stroke-width: 1.2; }
 .rock-foam, .mark-foam { fill: none; stroke: var(--color-sea-foam); stroke-width: 1.5; opacity: 0.7; }
 
@@ -180,7 +180,7 @@
    so the foam text, the gold treasures and the hatched rocks keep their contrast. Nothing here moves. */
 .cell:not(.wall):not(.fogged) {
   background-image:
-    repeating-radial-gradient(ellipse at 30% 120%, transparent 0 0.7rem, rgb(238 242 236 / 5%) 0.7rem 0.8rem),
+    repeating-radial-gradient(ellipse at 30% 120%, transparent 0 0.7rem, rgb(238 242 236 / 12%) 0.7rem 0.8rem),
     linear-gradient(180deg, rgb(238 242 236 / 4%), transparent 60%);
 }
 
@@ -205,5 +205,5 @@
   width: calc(100% - 1.75rem);
   height: calc(100% - 1.75rem);
   pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 55%, rgb(21 12 36 / 35%) 100%);
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(5 13 28 / 35%) 100%);
 }

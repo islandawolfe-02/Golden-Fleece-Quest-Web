@@ -1,0 +1,5 @@
+e295985ca464d252822cf6846b1b3a9f6c006e4a
+FAIL evidence/step-26-theme-GREEN.txt: rule=local-user-path: a local user path (use a <placeholder>)
+FAIL evidence/step-26-theme-RED.txt: rule=local-user-path: a local user path (use a <placeholder>)
+FAIL: 2 file(s) carry a local identity or a tool name
+exit: 1

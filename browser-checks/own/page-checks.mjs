@@ -19,7 +19,7 @@ const NARROW = { width: 320, height: 640 };
 const WIDE = { width: 1280, height: 800 };
 const TOUCH_TARGET_PX = 44;
 const GOLD = 'rgb(230, 181, 48)';
-const WINE_DARK = 'rgb(38, 24, 58)';
+const NIGHT_NAVY = 'rgb(11, 27, 51)';
 const SAMPLE_MS = 900;
 const VISIBLE_WITHIN_MS = 300;
 const TITLE_LEAVES_WITHIN_MS = 2000;
@@ -157,7 +157,7 @@ async function layoutChecks(browser, { label, url, cells }, name, size) {
   });
   check(ring.id === 'new-game', `${where}: the first Tab stop on the title is Play`);
   check(ring.width === '3px' && ring.color === GOLD, `${where}: the focus ring is a 3 px gold outline (${ring.width} ${ring.color})`);
-  check(ring.shadow.includes(WINE_DARK) && ring.shadow.includes('2px'), `${where}: the focus ring has a 2 px wine-dark inner ring`);
+  check(ring.shadow.includes(NIGHT_NAVY) && ring.shadow.includes('2px'), `${where}: the focus ring has a 2 px night-navy inner ring`);
 
   await play(page);
   const shown = await page.locator('#board .cell').count();

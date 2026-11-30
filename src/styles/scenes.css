@@ -15,7 +15,7 @@
 
 .panel-lost {
   padding: 1rem;
-  border: 2px solid var(--color-rock-slate);
+  border: 2px solid var(--color-rock-stone);
   border-radius: 0.5rem;
 }
 
@@ -38,7 +38,7 @@
 .wreck-hull { fill: var(--art-ink); stroke: var(--color-fleece-gold); stroke-width: 1; stroke-linejoin: round; }
 .wreck-crack { fill: none; stroke: var(--color-sea-foam); stroke-width: 1.5; }
 .wreck-mast { fill: none; stroke: var(--art-parchment); stroke-width: 1.6; stroke-linecap: round; }
-.wreck-rock { fill: var(--color-rock-slate); stroke: var(--art-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.wreck-rock { fill: var(--color-rock-stone); stroke: var(--art-ink); stroke-width: 1.5; stroke-linejoin: round; }
 .wreck-splash { fill: none; stroke: var(--color-sea-foam); stroke-width: 1.4; stroke-linecap: round; }
 .wreck-drop { fill: var(--color-sea-foam); }
 .wreck-wave { fill: none; stroke: var(--color-sea-foam); stroke-width: 1.5; opacity: 0.7; }
