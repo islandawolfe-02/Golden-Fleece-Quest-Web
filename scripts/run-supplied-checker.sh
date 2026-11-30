@@ -56,5 +56,9 @@ fi
 # The group is the first command in the pipeline, so PIPESTATUS[0] is the checker's exit code. The result is
 # ONLY that code: the PASS line in the log is for people to read, never trusted over the exit code.
 checker_exit=${PIPESTATUS[0]}
+# The supplied checker prints absolute paths. Keep the saved log readable but free of local identity: the base folder
+# (also its %20 form) becomes <base>, the home folder <wsl-user>. Only the file changes, not the terminal output.
+base_dir=$(dirname "$repo_root")
+sed -i -e "s|${base_dir// /%20}|<base>|g" -e "s|${base_dir}|<base>|g" -e "s|${HOME}|<wsl-user>|g" "$log_file"
 echo "log kept: $log_file"
 exit "$checker_exit"

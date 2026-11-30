@@ -73,6 +73,20 @@ missing_output=$(CHECKER_STUB="$stub_dir/no-such-checker.sh" CHECKER_LOG_DIR="$s
 missing_code=$?
 check "run-supplied-checker exits 2 when CHECKER_STUB does not exist" "$([ $missing_code -eq 2 ]; echo $?)"
 check "run-supplied-checker names the missing stub" "$(grep -q 'CHECKER_STUB not found' <<<"$missing_output"; echo $?)"
+# 5d. The saved log is redacted at the source: the base folder becomes <base> (also its %20 form) and the home becomes <wsl-user>.
+base_dir=$(dirname "$repo_dir")
+printf 'echo "workspace: %s/Golden-Fleece-Quest-Web/x"
+echo "encoded: %s/y"
+echo "home: %s/.cache/z"
+exit 0
+' "$base_dir" "${base_dir// /%20}" "$HOME" >"$stub_dir/paths.sh"
+mkdir -p "$stub_dir/redact-logs"
+CHECKER_STUB="$stub_dir/paths.sh" CHECKER_LOG_DIR="$stub_dir/redact-logs" bash scripts/run-supplied-checker.sh "http://127.0.0.1:1/" success >/dev/null 2>&1
+redacted_log=$(cat "$stub_dir"/redact-logs/supplied-checker-success-*.txt)
+check "saved checker log has <base> and <wsl-user>" "$(grep -q '<base>' <<<"$redacted_log" && grep -q '<wsl-user>' <<<"$redacted_log"; echo $?)"
+check "saved checker log has no raw base path" "$(grep -qF "$base_dir" <<<"$redacted_log"; [ $? -ne 0 ]; echo $?)"
+check "saved checker log has no raw %20 base path" "$(grep -qF "${base_dir// /%20}" <<<"$redacted_log"; [ $? -ne 0 ]; echo $?)"
+check "saved checker log has no raw home path" "$(grep -qF "$HOME" <<<"$redacted_log"; [ $? -ne 0 ]; echo $?)"
 rm -rf "$stub_dir"
 
 # 6. run-unit-tests.sh: passes the test exit code through, deletes its temp dir even on failure, and refuses /mnt/.
