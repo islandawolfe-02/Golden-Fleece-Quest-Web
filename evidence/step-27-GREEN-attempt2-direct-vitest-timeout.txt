@@ -1,0 +1,19 @@
+10990f9
+
+> golden-fleece-quest-web@0.0.0 typecheck
+> tsc --noEmit
+
+tc 0
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+  10.2s     94%      1  10.2s  10.2s  plugin @tailwindcss/vite:generate:build · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+[2m Test Files [22m [2mno tests[22m
+[2m      Tests [22m [2mno tests[22m
+[2m     Errors [22m [1m[31m2 errors[39m[22m
+[2m   Start at [22m 13:53:13
+[2m   Duration [22m 60.07s
+

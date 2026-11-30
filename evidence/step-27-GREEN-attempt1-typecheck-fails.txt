@@ -1,0 +1,42 @@
+10990f9
+     [33m[2m✓[22m[39m Enter with {} sends nothing[33m 740[2mms[22m[39m
+     [33m[2m✓[22m[39m a with {} sends nothing[33m 726[2mms[22m[39m
+     [33m[2m✓[22m[39m ArrowLeft with {"altKey":true} sends nothing[33m 800[2mms[22m[39m
+     [33m[2m✓[22m[39m ArrowRight with {"ctrlKey":true} sends nothing[33m 736[2mms[22m[39m
+     [33m[2m✓[22m[39m ArrowRight with {"metaKey":true} sends nothing[33m 728[2mms[22m[39m
+     [33m[2m✓[22m[39m ArrowRight with {"shiftKey":true} sends nothing[33m 721[2mms[22m[39m
+   [32m✓[39m the polite status line and the log say the same words [2m(1)[22m
+     [33m[2m✓[22m[39m after an arrow key the status line holds the words of describeMove[33m 775[2mms[22m[39m
+   [32m✓[39m Tab order and focus [2m(3)[22m
+     [33m[2m✓[22m[39m the first Tab stops are the menu and Reset, then the compass, then the seer[33m 935[2mms[22m[39m
+     [33m[2m✓[22m[39m focus returns to the compass after Reset starts a new voyage[33m 880[2mms[22m[39m
+ [32m✓[39m tests/unit/queryClientAndBusy.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m tests/unit/isoBoardCss.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m tests/unit/seerTextAndBoardId.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m tests/unit/step16Prefix.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 746[2mms[22m[39m
+   [32m✓[39m a move on a session the server does not know [2m(2)[22m
+     [33m[2m✓[22m[39m NOT_FOUND on a move forgets the stored id and shows the resume note[33m 534[2mms[22m[39m
+ [32m✓[39m tests/unit/idempotencyKey.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 182[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m34 passed[39m[22m[90m (34)[39m
+[2m      Tests [22m [1m[32m366 passed[39m[22m[90m (366)[39m
+[2m   Start at [22m 13:48:06
+[2m   Duration [22m 25.09s[2m (tests 46%, environment 32%, import 8%, setup 8%, transform 6%)[22m
+
+[2m    Isolate [22m [33m34 workers spawned[39m[2m · ~1.78s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~6.88s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 0
+
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+lint 0
+
+> golden-fleece-quest-web@0.0.0 build
+> tsc --noEmit && vite build
+
+tests/unit/isoBoardCss.test.ts(13,27): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
