@@ -53,21 +53,6 @@
   opacity: 0.7;
 }
 
-/* The compass rose, engraved in the top right corner of the frame. */
-.compass-rose {
-  position: absolute;
-  top: -0.6rem;
-  right: -0.6rem;
-  width: 3.25rem;
-  height: 3.25rem;
-  pointer-events: none;
-}
-
-.rose-ring { fill: none; stroke: var(--color-fleece-gold); stroke-width: 1; }
-.rose-star { fill: var(--art-parchment); opacity: 0.85; }
-.rose-star-small { fill: var(--color-fleece-gold); opacity: 0.6; }
-.rose-north { fill: var(--color-fleece-gold); }
-
 /* A square holds one picture, centred. */
 .cell > * {
   grid-area: 1 / 1;
@@ -116,8 +101,14 @@
 /* The Clashing Rocks. */
 .rocks, .harbour-mark, .lighthouse { width: 90%; height: 90%; }
 .rock-body { fill: var(--color-rock-stone); stroke: var(--art-ink); stroke-width: 1.5; stroke-linejoin: round; }
-.rock-hatch { fill: none; stroke: var(--art-ink); stroke-width: 1.2; }
-.rock-foam, .mark-foam { fill: none; stroke: var(--color-sea-foam); stroke-width: 1.5; opacity: 0.7; }
+/* Lit faces are pale and shaded faces dark, so the rocks read as solid; the cracks are the pattern that is not colour. */
+.rock-lit { fill: #e4dfd0; stroke: var(--art-ink); stroke-width: 0.6; stroke-linejoin: round; }
+.rock-shade { fill: #6f6a60; stroke: var(--art-ink); stroke-width: 0.6; stroke-linejoin: round; }
+.rock-crack { fill: none; stroke: var(--art-ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.rock-spray { fill: none; stroke: var(--color-sea-foam); stroke-width: 1.6; stroke-linecap: round; }
+circle.rock-spray { fill: var(--color-sea-foam); stroke: none; }
+.rock-cast { fill: rgb(5 13 28 / 45%); }
+.mark-foam { fill: none; stroke: var(--color-sea-foam); stroke-width: 1.5; opacity: 0.7; }
 
 /* The treasures. A collected one stays, dimmed, under its check. */
 .treasure-icon { width: 72%; height: 72%; }
@@ -206,4 +197,32 @@
   height: calc(100% - 1.75rem);
   pointer-events: none;
   background: radial-gradient(ellipse at center, transparent 55%, rgb(5 13 28 / 35%) 100%);
+}
+
+/* The raised, tilted look (row 27). Every square has a lit top edge and a dark bottom edge, so it stands a little above
+   the sea, and the Argo and the rocks cast a shadow. These are static. */
+.cell:not(.fogged) {
+  box-shadow: inset 0 2px 0 rgb(238 242 236 / 16%), inset 0 -3px 0 rgb(5 13 28 / 35%);
+}
+
+.board {
+  box-shadow: 0 0.6rem 1.2rem rgb(5 13 28 / 55%);
+}
+
+.argo-ship {
+  filter: drop-shadow(0 3px 2px rgb(5 13 28 / 60%));
+}
+
+.rocks {
+  filter: drop-shadow(2px 3px 2px rgb(5 13 28 / 50%));
+}
+
+/* The tilt only where motion is welcome. The default, and prefers-reduced-motion, is the flat top-down view with no
+   transform at all. The tilt is on the whole chart (frame included); the shake in scenes.css reads the same variable. */
+@media (prefers-reduced-motion: no-preference) {
+  .chart-art {
+    --chart-tilt: perspective(1100px) rotateX(14deg);
+    transform: var(--chart-tilt);
+    transform-origin: 50% 60%;
+  }
 }

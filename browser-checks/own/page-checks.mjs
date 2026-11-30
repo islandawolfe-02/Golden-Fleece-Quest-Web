@@ -280,6 +280,24 @@ async function wreckChecks(page, label, reducedMotion) {
   check(animations.flash === (reduced ? 'none' : 'flash'), `${label} ${reducedMotion}: the cracked-hull flash runs only when motion is allowed (${animations.flash})`);
 }
 
+// Row 27: the board is tilted only when motion is welcome, and a point at the middle of every square must still hit that
+// square (so a tap or a click lands on the right cell in the tilted view).
+async function tiltChecks(tab, label, reducedMotion) {
+  const result = await tab.evaluate(() => {
+    const cells = [...document.querySelectorAll('#board .cell')];
+    let misses = 0;
+    for (const cell of cells) {
+      const box = cell.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      if (hit === null || hit.closest('.cell') !== cell) misses += 1;
+    }
+    return { count: cells.length, misses, tilt: getComputedStyle(document.querySelector('.chart-art')).transform };
+  });
+  const flat = reducedMotion === 'reduce';
+  check(flat ? result.tilt === 'none' : result.tilt !== 'none', `${label} ${reducedMotion}: the chart is ${flat ? 'flat (no transform)' : 'tilted'} (${result.tilt})`);
+  check(result.count > 0 && result.misses === 0, `${label} ${reducedMotion}: the middle of every square hits that square (${result.misses} of ${result.count} missed)`);
+}
+
 // The motion checks: reduced motion moves nothing; full motion is seen moving (the control).
 async function motionChecks(browser, page) {
   const { label, url, knownMoves } = page;
@@ -294,6 +312,7 @@ async function motionChecks(browser, page) {
     check(titleLeft, `${label} ${reducedMotion}: the title finishes its exit and leaves (within ${TITLE_LEAVES_WITHIN_MS} ms)`);
     check((await tab.locator('.panel-voyage').count()) === 1, `${label} ${reducedMotion}: the voyage panel enters after it`);
     await settledChecks(tab, page, reducedMotion);
+    await tiltChecks(tab, label, reducedMotion);
     const moved = transforms.filter((transform) => transform !== 'none');
     if (reducedMotion === 'reduce') {
       check(moved.length === 0, `${label} reduced motion: no transform ever runs on the title, the screen, the chart or the Argo (${moved.join('; ') || 'none'})`);

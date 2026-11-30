@@ -64,12 +64,12 @@ main[data-wreck="fresh"] .chart-art {
 }
 
 @keyframes shake {
-  0% { transform: translateX(0); }
-  15% { transform: translateX(-8px); }
-  35% { transform: translateX(8px); }
-  55% { transform: translateX(-5px); }
-  75% { transform: translateX(3px); }
-  100% { transform: translateX(0); }
+  0% { transform: var(--chart-tilt, none) translateX(0); }
+  15% { transform: var(--chart-tilt, none) translateX(-8px); }
+  35% { transform: var(--chart-tilt, none) translateX(8px); }
+  55% { transform: var(--chart-tilt, none) translateX(-5px); }
+  75% { transform: var(--chart-tilt, none) translateX(3px); }
+  100% { transform: var(--chart-tilt, none) translateX(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 // The grid. Same id, role and class names as the supplied page (#board, .cell, .wall, .player, data-x, data-y).
 // Rows are role="row" wrappers and cells role="gridcell", which is valid ARIA (the supplied cells sat in the grid directly).
-// The grid sits inside a frame of art: a meander border and a compass rose (decoration only).
+// The grid sits inside a frame of art: a meander border (decoration only).
 import { useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import type { Board, Position } from '../api/types';
@@ -9,7 +9,7 @@ import { treasureLookAt, type TreasureLook } from '../game/treasureArt';
 import type { BumpCue } from '../motion/bump';
 import { rockSlideOf, shouldPlayRockSlide, type RockSlide } from '../motion/rocks';
 import { placeKey } from '../game/fog';
-import { ChartGrain, CompassRose, MeanderFrame } from './art/ChartFrame';
+import { ChartGrain, MeanderFrame } from './art/ChartFrame';
 import { ChartCell, type CellKind } from './ChartCell';
 
 // Before a voyage there is no board from the server: a blank chart of this size is drawn, decorative only.
@@ -137,7 +137,6 @@ export function SeaChart(props: SeaChartProps) {
         {rows}
       </div>
       <ChartGrain />
-      <CompassRose />
     </div>
   );
 }

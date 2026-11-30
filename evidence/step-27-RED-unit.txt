@@ -1,0 +1,72 @@
+10990f9
+}
+
+.treasures .treasure-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+}
+
+.treasures li[data-found=\"false\"] .treasure-icon {
+  opacity: 0.45;
+}
+
+.treasures li[data-found=\"true\"] span {
+  font-weight: 700;
+}
+
+/* The chart surface (row 25): faint sea ripples in every square, a parchment grain over the whole chart and a soft
+   vignette at its edges. Gradients and an inline noise filter only, no picture files. Everything here is low in strength,
+   so the foam text, the gold treasures and the hatched rocks keep their contrast. Nothing here moves. */
+.cell:not(.wall):not(.fogged) {
+  background-image:
+    repeating-radial-gradient(ellipse at 30% 120%, transparent 0 0.7rem, rgb(238 242 236 / 12%) 0.7rem 0.8rem),
+    linear-gradient(180deg, rgb(238 242 236 / 4%), transparent 60%);
+}
+
+.chart-grain {
+  position: absolute;
+  top: 0.875rem;
+  left: 0.875rem;
+  width: calc(100% - 1.75rem);
+  height: calc(100% - 1.75rem);
+  box-sizing: border-box;
+  pointer-events: none;
+  /* Soft light: the grain brightens and darkens a little, and never hides a square. */
+  mix-blend-mode: soft-light;
+  opacity: 0.35;
+}
+
+.chart-art::after {
+  content: \"\";
+  position: absolute;
+  top: 0.875rem;
+  left: 0.875rem;
+  width: calc(100% - 1.75rem);
+  height: calc(100% - 1.75rem);
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(5 13 28 / 35%) 100%);
+}
+"
+
+[36m [2m❯[22m tests/unit/isoBoardCss.test.ts:[2m22:25[22m[39m
+    [90m 20|[39m
+    [90m 21|[39m   [34mtest[39m([32m'the old compass rose styles are gone'[39m[33m,[39m () [33m=>[39m {
+    [90m 22|[39m     [34mexpect[39m([33mART_CSS[39m)[33m.[39mnot[33m.[39m[34mtoMatch[39m([36m/compass-rose|rose-star/[39m)[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m 23|[39m   })[33m;[39m
+    [90m 24|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m32 passed[39m[22m[90m (34)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m361 passed[39m[22m[90m (366)[39m
+[2m   Start at [22m 13:46:43
+[2m   Duration [22m 26.40s[2m (tests 46%, environment 31%, import 8%, setup 7%, transform 7%)[22m
+
+[2m    Isolate [22m [33m34 workers spawned[39m[2m · ~1.86s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~7.18s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 1
+done
