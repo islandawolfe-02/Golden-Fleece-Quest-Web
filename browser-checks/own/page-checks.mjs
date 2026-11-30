@@ -119,7 +119,7 @@ async function settledChecks(tab, { label, cells }, reducedMotion) {
       shipInside: shipBox !== null && shipBox.width > 0 && shipBox.left >= playerBox.left - 1 && shipBox.right <= playerBox.right + 1,
       rockHatch: rock === null ? null : getComputedStyle(rock).backgroundImage.includes('gradient') && rock.querySelector('svg.rocks') !== null,
       lighthouse: lighthouse !== null && lighthouse.getBoundingClientRect().width > 0,
-      mist: document.querySelector('.cell.fogged') === null ? null : getComputedStyle(document.querySelector('.cell.fogged')).animationName,
+      mist: document.querySelector('.cell.fogged') === null ? null : getComputedStyle(document.querySelector('.cell.fogged'), '::before').animationName,
       titleGone: document.querySelector('.title-screen') === null,
     };
   });

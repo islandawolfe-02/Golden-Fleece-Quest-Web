@@ -1,0 +1,5 @@
+parent SHA: 73d160db1728913449ca99201049f6c92696eb9c
+executed on work laptop (WSL, 2026-11-30)
+cmd: npm audit --omit=dev
+found 0 vulnerabilities
+exit: 0
