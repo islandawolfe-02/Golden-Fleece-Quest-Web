@@ -1,0 +1,185 @@
+parent SHA: 63ee8bd (executed on work laptop (WSL, 2026-11-30))
+tested commit: 63ee8bd23078dd86668f064c3be92faee87872fb (dirty: uncommitted changes are included)
+temp dir: /home/<wsl-user>/unit-tests.HleDH0
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 246 packages in 4s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/<wsl-user>/unit-tests.HleDH0[39m
+
+ [32m✓[39m tests/unit/scenes.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 1233[2mms[22m[39m
+   [32m✓[39m a wreck on the page [2m(1)[22m
+     [33m[2m✓[22m[39m North from the start on a generated board: the server says lost, and the wreck scene and the log say why[33m 1028[2mms[22m[39m
+ [32m✓[39m tests/unit/step07Review.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 2217[2mms[22m[39m
+   [32m✓[39m 1: a failed action is announced once [2m(1)[22m
+     [33m[2m✓[22m[39m a rejected move shows its message in #error only; the status line stays empty[33m 695[2mms[22m[39m
+   [32m✓[39m 2: advice goes only when an open succeeds [2m(2)[22m
+     [33m[2m✓[22m[39m a failed New game leaves the advice on screen[33m 488[2mms[22m[39m
+     [33m[2m✓[22m[39m a successful New game clears the advice[33m 484[2mms[22m[39m
+ [32m✓[39m tests/unit/step10Prefix.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 1723[2mms[22m[39m
+   [32m✓[39m the wait is its own state [2m(4)[22m
+     [33m[2m✓[22m[39m the compass stays locked after New game while the 30 second wait runs[33m 1081[2mms[22m[39m
+ [32m✓[39m tests/unit/titleAndPapers.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 3572[2mms[22m[39m
+   [32m✓[39m the title screen [2m(5)[22m
+     [33m[2m✓[22m[39m shows the name and one Play button (#new-game) and nothing else to press[33m 340[2mms[22m[39m
+     [33m[2m✓[22m[39m Play starts a voyage and the title leaves[33m 855[2mms[22m[39m
+   [32m✓[39m the Ships papers drawer [2m(4)[22m
+     [33m[2m✓[22m[39m opens from the menu button as a modal dialog, and Escape closes it and returns the focus[33m 433[2mms[22m[39m
+   [32m✓[39m Load session from the drawer [2m(1)[22m
+     [33m[2m✓[22m[39m shuts the drawer as it starts, so the loaded voyage or an error is not hidden behind it[33m 328[2mms[22m[39m
+ [32m✓[39m tests/unit/step16Prefix2.test.tsx [2m([22m[2m17 tests[22m[2m)[22m[33m 3997[2mms[22m[39m
+   [32m✓[39m item 1: a replayed move is logged unless its key was logged already [2m(2)[22m
+     [33m[2m✓[22m[39m a lost answer, then Try again answered as a replay, gives exactly one log entry[33m 775[2mms[22m[39m
+   [32m✓[39m items 2 and 3: the in-memory log follows the active session [2m(2)[22m
+     [33m[2m✓[22m[39m play A, New game (B), Load A: the log is empty and nothing is written back[33m 1867[2mms[22m[39m
+   [32m✓[39m item 7 (a guard: it passed before the fix): New game removes the log of the session it leaves [2m(1)[22m
+     [33m[2m✓[22m[39m A, New game B, move on B, New game C: the saved logs of A and B are gone[33m 730[2mms[22m[39m
+ [32m✓[39m tests/unit/rocksBumpAndWin.test.tsx [2m([22m[2m21 tests[22m[2m)[22m[33m 5378[2mms[22m[39m
+   [32m✓[39m the rocks [2m(3)[22m
+     [33m[2m✓[22m[39m the rocks slide in after New game and not after Load session[33m 636[2mms[22m[39m
+   [32m✓[39m the bump [2m(7)[22m
+     [33m[2m✓[22m[39m a blocked move marks the Argo with the direction, and the next move clears it[33m 451[2mms[22m[39m
+     [33m[2m✓[22m[39m a blocked move at the edge shows the error but no bump[33m 307[2mms[22m[39m
+   [32m✓[39m the win on screen [2m(6)[22m
+     [33m[2m✓[22m[39m a recovery after STALE_VERSION that shows a won voyage throws no confetti[33m 330[2mms[22m[39m
+     [33m[2m✓[22m[39m loading a session that is already won throws no confetti[33m 908[2mms[22m[39m
+     [33m[2m✓[22m[39m the won panel holds the Fleece glyph[33m 1568[2mms[22m[39m
+ [32m✓[39m tests/unit/chartArt.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 1547[2mms[22m[39m
+   [32m✓[39m the Argo on the chart [2m(2)[22m
+     [33m[2m✓[22m[39m faces east at the start, and turns after each accepted move, rowing only after a move[33m 856[2mms[22m[39m
+ [32m✓[39m tests/unit/gameScreen.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 2535[2mms[22m[39m
+   [32m✓[39m the supplied ids and attributes [2m(3)[22m
+     [33m[2m✓[22m[39m exactly one element per data-field[33m 318[2mms[22m[39m
+     [33m[2m✓[22m[39m data fields show exactly (0,0), 6, 0, none, playing after New game[33m 329[2mms[22m[39m
+   [32m✓[39m after a win [2m(1)[22m
+     [33m[2m✓[22m[39m controls stay present and Load session works after a win[33m 340[2mms[22m[39m
+ [32m✓[39m tests/unit/errorScreen.test.tsx [2m([22m[2m21 tests[22m[2m)[22m[33m 7033[2mms[22m[39m
+   [32m✓[39m the notice always shows the code and the request id [2m(7)[22m
+     [33m[2m✓[22m[39m 0[33m 569[2mms[22m[39m
+     [33m[2m✓[22m[39m 3[33m 347[2mms[22m[39m
+     [33m[2m✓[22m[39m 4[33m 320[2mms[22m[39m
+   [32m✓[39m 429 and 503 STORE_UNAVAILABLE [2m(4)[22m
+     [33m[2m✓[22m[39m 503 STORE_UNAVAILABLE Try again keeps the same Idempotency-Key[33m 1237[2mms[22m[39m
+   [32m✓[39m what happens after a failed save or an unknown result [2m(7)[22m
+     [33m[2m✓[22m[39m SAVE_FAILED Try again re-sends the same key and the same If-Match[33m 339[2mms[22m[39m
+     [33m[2m✓[22m[39m 412 refetches the session and does not replay the move[33m 301[2mms[22m[39m
+   [32m✓[39m bugs of ours [2m(2)[22m
+     [33m[2m✓[22m[39m a 422 shows the sail-again text and writes the code and request id to the console[33m 370[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m 404 says there is no voyage with that id[33m 549[2mms[22m[39m
+[90mstderr[2m | tests/unit/moveHooks.test.tsx[2m > [22m[2museMove keys[2m > [22m[2ma 422 sets a bug notice and the next click gets a new key
+[22m[39mApp bug: the server refused our request. IDEMPOTENCY_KEY_REUSED req-1
+
+ [32m✓[39m tests/unit/fogOfWar.test.tsx [2m([22m[2m19 tests[22m[2m)[22m[33m 1596[2mms[22m[39m
+   [32m✓[39m the fog on the page [2m(3)[22m
+     [33m[2m✓[22m[39m sailing lifts the fog, and the squares stood on are saved for the session[33m 870[2mms[22m[39m
+ [32m✓[39m tests/unit/moveHooks.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 855[2mms[22m[39m
+ [32m✓[39m tests/unit/sessionApi.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m tests/unit/resumeAndShipsLog.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 2839[2mms[22m[39m
+   [32m✓[39m the stored session id [2m(4)[22m
+     [33m[2m✓[22m[39m the active session id is stored in localStorage after New game[33m 647[2mms[22m[39m
+     [33m[2m✓[22m[39m New game creates a new session and leaves the old one stored on the server[33m 358[2mms[22m[39m
+   [32m✓[39m the ship's log [2m(7)[22m
+     [33m[2m✓[22m[39m the log gets one entry per accepted or rejected move[33m 373[2mms[22m[39m
+     [33m[2m✓[22m[39m the polite status line gives the facts and the log tells the same move as a story[33m 321[2mms[22m[39m
+ [32m✓[39m tests/unit/moveHooksFixes.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 590[2mms[22m[39m
+ [32m✓[39m tests/unit/errorMessages.test.tsx [2m([22m[2m23 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m tests/unit/client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewHooks.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 411[2mms[22m[39m
+ [32m✓[39m tests/unit/step06ReviewScreen.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 3002[2mms[22m[39m
+   [32m✓[39m focus stays on the button that was clicked [2m(2)[22m
+     [33m[2m✓[22m[39m after a move the East button still has keyboard focus[33m 748[2mms[22m[39m
+   [32m✓[39m every result is announced in one polite status line [2m(6)[22m
+     [33m[2m✓[22m[39m a move says where the ship is and how many moves are left[33m 399[2mms[22m[39m
+   [32m✓[39m a failed Load session [2m(1)[22m
+     [33m[2m✓[22m[39m puts the active session id back in the box[33m 595[2mms[22m[39m
+ [32m✓[39m tests/unit/askTheSeer.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1930[2mms[22m[39m
+   [32m✓[39m advice from the seer [2m(4)[22m
+     [33m[2m✓[22m[39m success advice shows (model) and the direction[33m 428[2mms[22m[39m
+     [33m[2m✓[22m[39m fallback advice shows (fallback) and says the seer is unsure[33m 315[2mms[22m[39m
+ [32m✓[39m tests/unit/theme.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m tests/unit/step15Prefix.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 880[2mms[22m[39m
+   [32m✓[39m the panel that is leaving [2m(2)[22m
+     [33m[2m✓[22m[39m is inert and hidden from screen readers while it exits, and the new panel is neither[33m 744[2mms[22m[39m
+ [32m✓[39m tests/unit/seaChart.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 405[2mms[22m[39m
+ [32m✓[39m tests/unit/step12Prefix.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 1846[2mms[22m[39m
+   [32m✓[39m a held arrow key is one move [2m(2)[22m
+     [33m[2m✓[22m[39m a repeat event sends nothing, even after the first move has settled[33m 577[2mms[22m[39m
+   [32m✓[39m Tab order by phase [2m(3)[22m
+     [33m[2m✓[22m[39m once a voyage opens the order is the menu, Reset, the compass, then the seer[33m 944[2mms[22m[39m
+ [32m✓[39m tests/unit/boardPreview.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 788[2mms[22m[39m
+   [32m✓[39m the chart before a voyage [2m(4)[22m
+     [33m[2m✓[22m[39m the board comes from the envelope once a voyage starts[33m 319[2mms[22m[39m
+ [32m✓[39m tests/unit/phases.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 5597[2mms[22m[39m
+   [32m✓[39m phase [2m(2)[22m
+     [33m[2m✓[22m[39m the page starts in the harbour and moves to the voyage when New game succeeds[33m 631[2mms[22m[39m
+   [32m✓[39m controls [2m(2)[22m
+     [33m[2m✓[22m[39m the UI sends no move after won (button disabled)[33m 825[2mms[22m[39m
+   [32m✓[39m panels [2m(6)[22m
+     [33m[2m✓[22m[39m win panel shows score 30 on the random board[33m 802[2mms[22m[39m
+     [33m[2m✓[22m[39m win panel shows score 10 on the reference board (from the server value)[33m 799[2mms[22m[39m
+     [33m[2m✓[22m[39m lost panel shows what happened[33m 889[2mms[22m[39m
+     [33m[2m✓[22m[39m the voyage panel shows provisions from the server and treasures from collected, not computed[33m 824[2mms[22m[39m
+     [33m[2m✓[22m[39m the compass and the seer share one control column, compass first, so there is no left column[33m 749[2mms[22m[39m
+ [32m✓[39m tests/unit/motion.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 831[2mms[22m[39m
+   [32m✓[39m PhaseTransition [2m(2)[22m
+     [33m[2m✓[22m[39m the old panel stays until its exit finishes[33m 780[2mms[22m[39m
+ [32m✓[39m tests/unit/queryClientAndBusy.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m tests/unit/parse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m tests/unit/seerTextAndBoardId.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m tests/unit/keyboardAndLiveRegions.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 12750[2mms[22m[39m
+   [32m✓[39m arrow keys sail [2m(14)[22m
+     [33m[2m✓[22m[39m an arrow key sends exactly one move[33m 1372[2mms[22m[39m
+     [33m[2m✓[22m[39m ArrowUp sails north[33m 918[2mms[22m[39m
+     [33m[2m✓[22m[39m ArrowLeft sails west[33m 840[2mms[22m[39m
+     [33m[2m✓[22m[39m ArrowRight sails east[33m 810[2mms[22m[39m
+     [33m[2m✓[22m[39m ArrowDown sails south[33m 869[2mms[22m[39m
+     [33m[2m✓[22m[39m arrow keys are ignored while typing in #session-id[33m 733[2mms[22m[39m
+     [33m[2m✓[22m[39m Enter with {} sends nothing[33m 719[2mms[22m[39m
+     [33m[2m✓[22m[39m a with {} sends nothing[33m 749[2mms[22m[39m
+     [33m[2m✓[22m[39m ArrowLeft with {"altKey":true} sends nothing[33m 803[2mms[22m[39m
+     [33m[2m✓[22m[39m ArrowRight with {"ctrlKey":true} sends nothing[33m 739[2mms[22m[39m
+     [33m[2m✓[22m[39m ArrowRight with {"metaKey":true} sends nothing[33m 779[2mms[22m[39m
+     [33m[2m✓[22m[39m ArrowRight with {"shiftKey":true} sends nothing[33m 702[2mms[22m[39m
+   [32m✓[39m the polite status line and the log say the same words [2m(1)[22m
+     [33m[2m✓[22m[39m after an arrow key the status line holds the words of describeMove[33m 770[2mms[22m[39m
+   [32m✓[39m Tab order and focus [2m(3)[22m
+     [33m[2m✓[22m[39m the first Tab stops are the menu and Reset, then the compass, then the seer[33m 886[2mms[22m[39m
+     [33m[2m✓[22m[39m focus returns to the compass after Reset starts a new voyage[33m 810[2mms[22m[39m
+ [32m✓[39m tests/unit/step16Prefix.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 684[2mms[22m[39m
+   [32m✓[39m a move on a session the server does not know [2m(2)[22m
+     [33m[2m✓[22m[39m NOT_FOUND on a move forgets the stored id and shows the resume note[33m 500[2mms[22m[39m
+ [32m✓[39m tests/unit/step28Polish.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 4219[2mms[22m[39m
+   [32m✓[39m row 28 polish [2m(5)[22m
+     [33m[2m✓[22m[39m the visible metrics box shows position, score and status; collected and moves remaining stay as hidden fields[33m 1001[2mms[22m[39m
+     [33m[2m✓[22m[39m the arrow-key hint sits inside the helm box with the four move buttons[33m 853[2mms[22m[39m
+     [33m[2m✓[22m[39m the move announcement is hidden from sight but stays a live status region[33m 806[2mms[22m[39m
+     [33m[2m✓[22m[39m the days of provisions and the treasures each sit in their own box[33m 763[2mms[22m[39m
+     [33m[2m✓[22m[39m the seer answer area is visible and reserved before any hint, with its id and live region kept[33m 795[2mms[22m[39m
+ [32m✓[39m tests/unit/isoBoardCss.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m tests/unit/idempotencyKey.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m tests/unit/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 171[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m35 passed[39m[22m[90m (35)[39m
+[2m      Tests [22m [1m[32m371 passed[39m[22m[90m (371)[39m
+[2m   Start at [22m 14:46:04
+[2m   Duration [22m 22.83s[2m (tests 48%, environment 30%, import 8%, setup 7%, transform 6%)[22m
+
+[2m    Isolate [22m [33m35 workers spawned[39m[2m · ~1.54s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~6.15s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+npm test exit code: 0
+exit: 0

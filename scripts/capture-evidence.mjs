@@ -17,11 +17,11 @@ import { chromium } from '@playwright/test';
 
 // A refused move on the reference board is a 409; on the random board the same move (North from the start) is a wreck (owner decision D6).
 const SHOTS_OF = {
-  '3x3': ['title', 'voyage', 'papers', 'rejection', 'won', 'lost-provisions', 'mobile', 'reduced-motion'],
-  '7x7': ['title', 'voyage', 'papers', 'wreck', 'won', 'lost-provisions', 'mobile', 'reduced-motion'],
+  '3x3': ['title', 'voyage', 'hint', 'papers', 'rejection', 'won', 'lost-provisions', 'mobile', 'reduced-motion'],
+  '7x7': ['title', 'voyage', 'hint', 'papers', 'wreck', 'won', 'lost-provisions', 'mobile', 'reduced-motion'],
 };
 const BOARDS = Object.keys(SHOTS_OF);
-const FILE_PREFIX = 'step-27';
+const FILE_PREFIX = 'step-28';
 const SETTLE_MS = 2500; // longer than the panel exit, the chart unfold and the rock slide (all under 2 s)
 const WIN_SETTLE_MS = 6000; // the confetti burst falls for about 3 s
 const SLOW_MACHINE_TIMEOUT_MS = 90000;
@@ -182,6 +182,12 @@ async function captureBoard(browser, url, boardName, folder) {
 
   await play(page);
   await takeShot(page, folder, boardName, 'voyage');
+  // The seer's answer on screen (row 28): the hint arrives, then the picture is taken once it has faded in.
+  await page.click('#hint');
+  await page.waitForFunction(() => document.querySelector('#hint-result').textContent.trim() !== '');
+  await page.waitForSelector('#busy', { state: 'hidden' });
+  await settle(page);
+  await takeShot(page, folder, boardName, 'hint');
   await papersShot(page, folder, boardName);
 
   // North from the start is the top edge on every board: refused (409) on the reference board, a wreck on the random one.

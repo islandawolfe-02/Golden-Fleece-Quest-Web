@@ -1,0 +1,7 @@
+parent 63ee8bd; HEAD cc1ffbe9ab6a833a3376c0f83424103ff79892a6; executed on work laptop (WSL, 2026-11-30)
+$ npm run lint
+
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+exit: 0
