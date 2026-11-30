@@ -1,0 +1,4 @@
+parent 10990f9; HEAD 64e3639285f30ba72d94f3591e15d773df22d6e2; executed on work laptop (WSL, 2026-11-30)
+$ bash scripts/check-repo-hygiene.sh
+PASS check-repo-hygiene (5 checks)
+exit 0
