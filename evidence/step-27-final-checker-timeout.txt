@@ -18,7 +18,7 @@ Call log:
 [2m    - locator resolved to 49 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="sea" aria-label="Row 1, column 1: Open sea"></div>[22m
 [2m    62 × locator resolved to 9 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="start" aria-label="Row 1, column 1: Pagasae, the start">…</div>[22m
 
-    at /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:30:14 {
+    at <base>/Golden-Fleece-Quest-Web/browser-checks/supplied/rehearse.mjs:30:14 {
   log: [
     "  - waiting for locator('.cell') to be visible",
     '    - locator resolved to 49 elements. Proceeding with the first one: <div data-x="0" data-y="0" class="cell" role="gridcell" data-kind="sea" aria-label="Row 1, column 1: Open sea"></div>',
@@ -29,6 +29,6 @@ Call log:
 
 Node.js v22.22.1
 checker exit code: 1
-log kept: /mnt/c/Offline_Codes/Repositories/SWE-Bootcamp-Projects/Capstone Project/Golden-Fleece-Quest-Web/evidence/supplied-checker-timeout-20261130T140702Z.txt
+log kept: <base>/Golden-Fleece-Quest-Web/evidence/supplied-checker-timeout-20261130T140702Z.txt
 stopped; logs kept in /tmp/tmp.CdkyHQhzrE
 exit 1
