@@ -2,7 +2,7 @@ parent SHA: 995c43f022c67672d52f6bd4b1f991410202d89c
 executed on work laptop (WSL, 2026-11-30)
 cmd: bash scripts/run-unit-tests.sh
 tested commit: 995c43f022c67672d52f6bd4b1f991410202d89c (dirty: uncommitted changes are included)
-temp dir: /home/WSL_USER/unit-tests.HO8sy2
+temp dir: /home/<wsl-user>/unit-tests.HO8sy2
 npm WARN EBADENGINE Unsupported engine {
 npm WARN EBADENGINE   package: 'jsdom@31.0.1',
 npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
@@ -20,7 +20,7 @@ added 246 packages in 4s
 > vitest run
 
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/WSL_USER/unit-tests.HO8sy2[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/<wsl-user>/unit-tests.HO8sy2[39m
 
  [31m❯[39m tests/unit/scenes.test.tsx [2m([22m[2m11 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 1485[2mms[22m[39m
    [32m✓[39m the ship's log narrates the voyage [2m(2)[22m
