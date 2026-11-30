@@ -265,11 +265,9 @@ dl.state dd {
 }
 
 /* The win: a static gold glow, always there (it is all a player who asked for less motion sees), and the Fleece glyph. */
-.panel-won {
-  padding: 1rem;
-  border: 2px solid var(--color-fleece-gold);
-  border-radius: 0.5rem;
-  box-shadow: 0 0 1.5rem color-mix(in srgb, var(--color-fleece-gold) 45%, transparent);
+.panel-won.card {
+  border-color: var(--color-fleece-gold);
+  box-shadow: 0 0 1.5rem color-mix(in srgb, var(--color-fleece-gold) 45%, transparent), var(--card-highlight);
 }
 
 .fleece {

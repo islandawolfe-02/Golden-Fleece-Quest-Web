@@ -66,8 +66,8 @@ describe('row 28 polish', () => {
   test('the days of provisions and the treasures each sit in their own box', async () => {
     await openVoyage();
 
-    expect(element('.provisions').classList.contains('boxed')).toBe(true);
-    expect(element('.treasures').classList.contains('boxed')).toBe(true);
+    expect(element('.provisions').classList.contains('card')).toBe(true);
+    expect(element('.treasures').classList.contains('card')).toBe(true);
   });
 
   test('the seer answer area is visible and reserved before any hint, with its id and live region kept', async () => {

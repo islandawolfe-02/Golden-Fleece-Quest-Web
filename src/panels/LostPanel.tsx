@@ -22,7 +22,7 @@ const WRECK_SENTENCES: Record<WreckCause, string> = {
 export function LostPanel({ board, state, lastDirection }: LostPanelProps) {
   if (!isWreck(state)) {
     return (
-      <section className="panel-lost" data-scene="provisions" aria-label="Lost">
+      <section className="panel-lost card" data-scene="provisions" aria-label="Lost">
         <p>The provisions ran out within sight of Iolcus.</p>
         <p>Score {state.score}.</p>
       </section>
@@ -30,7 +30,7 @@ export function LostPanel({ board, state, lastDirection }: LostPanelProps) {
   }
   const cause = wreckCauseOf(board, state.position, lastDirection);
   return (
-    <section className="panel-lost" data-scene="wreck" aria-label="Lost">
+    <section className="panel-lost card" data-scene="wreck" aria-label="Lost">
       <div className="wreck-art">
         <WreckScene />
         {lastDirection !== null && <span className="wreck-flash" aria-hidden="true" />}
