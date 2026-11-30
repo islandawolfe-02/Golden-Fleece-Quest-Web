@@ -18,3 +18,23 @@ export function treasureLookAt(index: number): TreasureLook {
   const look = LOOKS[index % LOOKS.length];
   return look ?? { art: 'fleece', name: 'the Golden Fleece' };
 }
+
+/** The names of the treasures the server lists as collected, in the board's order: "the Golden Fleece". */
+export function foundTreasureNames(treasures: { id: string }[], collected: string[]): string[] {
+  const names: string[] = [];
+  for (let index = 0; index < treasures.length; index += 1) {
+    const treasure = treasures[index];
+    if (treasure !== undefined && collected.includes(treasure.id)) {
+      names.push(treasureLookAt(index).name);
+    }
+  }
+  return names;
+}
+
+/** "a", "a and b", "a, b and c". */
+export function joinNames(names: string[]): string {
+  if (names.length <= 1) {
+    return names.join('');
+  }
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1] ?? ''}`;
+}

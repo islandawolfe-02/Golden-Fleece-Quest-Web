@@ -50,8 +50,8 @@ export const ROCK_FIRST_DELAY_MS = 250;
 /** A treasure's check starts small and pops to full size. 1 is full size. */
 export const TREASURE_POP_FROM_SCALE = 0.4;
 
-/** The Fleece glyph on the win panel starts small and scales in. 1 is full size. */
-export const FLEECE_FROM_SCALE = 0.5;
+/** The Fleece on the win scene starts this many pixels below its place and rises. */
+export const FLEECE_RISE_FROM_Y = 48;
 
 /** The title screen lifts away over this long (owner decision D1: about 600 ms for the one big moment). */
 export const TITLE_EXIT_MS = 600;

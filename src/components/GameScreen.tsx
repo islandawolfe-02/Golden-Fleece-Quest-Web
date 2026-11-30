@@ -1,5 +1,5 @@
-// The main screen: the chart in the centre, the provisions strip under it, the compass beside it (below it on a narrow
-// screen), the seer and the phase panel. The Ship's papers drawer and Reset sit in the bar at the top.
+// The main screen: the chart in the centre, the provisions strip under it, and one control column beside it (below it
+// on a narrow screen) holding the compass, the seer and the phase panel. The Ship's papers drawer and Reset sit in the bar at the top.
 import { motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import type { Game } from '../game/useGame';
@@ -89,14 +89,12 @@ export function GameScreen({ game, showTitle }: { game: Game; showTitle: boolean
           <Chart game={game} />
           <Readouts state={game.state} />
         </div>
-        <div className="stage-right">
+        <div className="stage-controls">
           <Compass canMove={canMove} isBusy={game.isBusy} focusTick={voyage.compassFocusTick} onMove={voyage.moveTo} />
+          <Seer advice={voyage.advice} canAsk={canMove && !game.isBusy} onAsk={voyage.ask} />
           <PhaseTransition phase={game.phase}>
             <PhasePanel phase={game.phase} board={game.board} state={game.state} lastDirection={voyage.lastDirection} />
           </PhaseTransition>
-        </div>
-        <div className="stage-left">
-          <Seer advice={voyage.advice} canAsk={canMove && !game.isBusy} onAsk={voyage.ask} />
         </div>
       </section>
     </motion.div>

@@ -108,11 +108,24 @@ describe('the chart under fog', () => {
     expect(container.querySelectorAll('.fogged')).toHaveLength(0);
   });
 
+  test('the mist is soft: layered gradients under a blur, with no square border, drifting only when motion is allowed', () => {
+    const css = readFileSync('src/styles/fog.css', 'utf8');
+    const reducedAt = css.indexOf('@media (prefers-reduced-motion: reduce)');
+    const mistRules = css.slice(0, reducedAt);
+
+    expect(mistRules).toContain('.cell.fogged::before');
+    expect(mistRules).toContain('blur(');
+    expect(mistRules.match(/radial-gradient/g)?.length).toBeGreaterThanOrEqual(3);
+    expect(mistRules).toContain('border-color: transparent');
+    expect(mistRules).toContain('animation: drift');
+    expect(css.slice(reducedAt)).toContain('.cell.fogged::before');
+  });
+
   test('the mist is a still texture when the player asks for less motion', () => {
     const css = readFileSync('src/styles/fog.css', 'utf8');
     const reducedBlock = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
 
-    expect(reducedBlock).toContain('.fogged');
+    expect(reducedBlock).toContain('.fogged::before');
     expect(reducedBlock).toContain('animation: none');
   });
 });

@@ -143,3 +143,67 @@
   .argo-ship { transition: none; }
   .argo-ship[data-rowing] .argo-oars { animation: none; }
 }
+
+/* The treasure list: a small picture, the name, and the state in words. A treasure not found yet is drawn dim and dashed
+   under its picture, so the state also shows by shape and not by colour alone. */
+.treasures {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.treasures li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.treasures .treasure-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+}
+
+.treasures li[data-found="false"] .treasure-icon {
+  opacity: 0.45;
+}
+
+.treasures li[data-found="true"] span {
+  font-weight: 700;
+}
+
+/* The chart surface (row 25): faint sea ripples in every square, a parchment grain over the whole chart and a soft
+   vignette at its edges. Gradients and an inline noise filter only, no picture files. Everything here is low in strength,
+   so the foam text, the gold treasures and the hatched rocks keep their contrast. Nothing here moves. */
+.cell:not(.wall):not(.fogged) {
+  background-image:
+    repeating-radial-gradient(ellipse at 30% 120%, transparent 0 0.7rem, rgb(238 242 236 / 5%) 0.7rem 0.8rem),
+    linear-gradient(180deg, rgb(238 242 236 / 4%), transparent 60%);
+}
+
+.chart-grain {
+  position: absolute;
+  top: 0.875rem;
+  left: 0.875rem;
+  width: calc(100% - 1.75rem);
+  height: calc(100% - 1.75rem);
+  box-sizing: border-box;
+  pointer-events: none;
+  /* Soft light: the grain brightens and darkens a little, and never hides a square. */
+  mix-blend-mode: soft-light;
+  opacity: 0.35;
+}
+
+.chart-art::after {
+  content: "";
+  position: absolute;
+  top: 0.875rem;
+  left: 0.875rem;
+  width: calc(100% - 1.75rem);
+  height: calc(100% - 1.75rem);
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(21 12 36 / 35%) 100%);
+}

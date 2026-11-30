@@ -95,6 +95,38 @@ describe('the win scene', () => {
     expect(container.textContent).toContain('Iolcus cheers as the Argo comes home.');
     expect(container.textContent).toContain('Score 10, 4 days used.');
   });
+
+  test('the summary names the treasures found: the Golden Fleece on the 3 by 3 board', () => {
+    const won = { ...PLAYING(2, 2, ['t1'], 2), status: 'won', score: 10 };
+    const { container } = render(<WonPanel board={REFERENCE_BOARD} state={won} />);
+
+    expect(container.querySelector('.win-summary')?.textContent).toContain('Treasures found: the Golden Fleece.');
+  });
+
+  test('the summary names all three, in board order, and leaves out one the server did not list', () => {
+    const all = { ...PLAYING(6, 6, ['t3', 't1', 't2'], 4), status: 'won', score: 30 };
+    const twoOnly = { ...PLAYING(6, 6, ['t2', 't1'], 4), status: 'won', score: 20 };
+
+    const first = render(<WonPanel board={SEVEN_BY_SEVEN_BOARD} state={all} />);
+    expect(first.container.querySelector('.win-summary')?.textContent).toContain(
+      "Treasures found: the Golden Fleece, the Dragon's Tooth and Medea's Charm.",
+    );
+    first.unmount();
+
+    const second = render(<WonPanel board={SEVEN_BY_SEVEN_BOARD} state={twoOnly} />);
+    expect(second.container.querySelector('.win-summary')?.textContent).toContain("Treasures found: the Golden Fleece and the Dragon's Tooth.");
+  });
+
+  test('the Fleece rises over the Iolcus lighthouse: one hidden picture, with a still frame for reduced motion', () => {
+    const won = { ...PLAYING(2, 2, ['t1'], 2), status: 'won', score: 10 };
+    const { container } = render(<WonPanel board={REFERENCE_BOARD} state={won} />);
+    const scene = container.querySelector('.win-scene');
+
+    expect(scene?.getAttribute('aria-hidden')).toBe('true');
+    expect(scene?.querySelector('svg.lighthouse')).not.toBeNull();
+    expect(scene?.querySelector('.fleece svg.treasure-icon[data-treasure="fleece"]')).not.toBeNull();
+    expect(container.querySelector('.panel-won .fleece')).not.toBeNull();
+  });
 });
 
 describe('a wreck on the page', () => {
