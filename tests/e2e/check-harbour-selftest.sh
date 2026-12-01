@@ -208,8 +208,26 @@ dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/limit_req zone=/d'
 expect_rule "no limit_req inside location /api/" api-limit-req-missing "$dir"
 dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/location = \/healthz {/a\            add_header X-Test 1;'
 expect_rule "an add_header inside a location drops the server headers" add-header-in-location "$dir"
-dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/client_max_body_size 1000;/client_max_body_size 0;/'
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/client_max_body_size 2048;/client_max_body_size 0;/'
 expect_rule "client_max_body_size 0 (no limit)" limits-missing "$dir"
+
+# The encrypted channel (ADR 0019, milestone E3): the edge must let the handshake and the secure envelopes through.
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/client_max_body_size [0-9]*;/client_max_body_size 1000;/'
+expect_rule "a body limit under 2 KB drops encrypted moves" secure-body-limit "$dir"
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/client_max_body_size [0-9]*;/client_max_body_size 1k;/'
+expect_rule "a 1k body limit is under 2 KB" secure-body-limit "$dir"
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/client_max_body_size [0-9]*;/client_max_body_size 2k;/'
+expect_exit "a 2k body limit is allowed" 3 "$dir"
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/proxy_hide_header X-Request-Id;/a\            proxy_hide_header X-Secure-Session;'
+expect_rule "the secure session header is hidden" secure-header-filtered "$dir"
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/proxy_hide_header X-Request-Id;/a\            if ($content_type != "application/json") { return 415; }'
+expect_rule "a content-type filter drops the secure content type" secure-header-filtered "$dir"
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/proxy_hide_header X-Request-Id;/a\            proxy_pass_request_headers off;'
+expect_rule "request headers are not passed on" secure-header-filtered "$dir"
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's|location /api/ {|location /api/v1/ {|'
+expect_rule "/api/ no longer covers the handshake" secure-handshake-not-covered "$dir"
+dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/location = \/healthz {/i\        location = /api/secure/handshake { return 404; }'
+expect_rule "a separate handshake location can bypass the /api/ rules" secure-handshake-not-covered "$dir"
 
 # Files that must not hold a wildcard address, and key material.
 dir=$(fresh_copy); echo 'listen 0.0.0.0:8443;' >> "$dir/entrypoint.sh"

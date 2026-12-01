@@ -1,6 +1,6 @@
 // Wraps a fetch function so every call to a game route is encrypted both ways (ADR 0019). The rest of the app
 // (request(), the API calls, the screens) never sees ciphertext: it sees the same plain Response as before.
-import { ApiRequestError, HTTP_ERROR_CODE } from '../api/errors';
+import { ApiRequestError, HTTP_ERROR_CODE, NETWORK_ERROR_CODE, NO_STATUS } from '../api/errors';
 import { handshake, readJsonOrUndefined, type FetchFunction, type SecureSession } from './handshake';
 import { decryptBody, encryptBody, newIv } from './secureCrypto';
 
@@ -8,7 +8,13 @@ export const SECURE_SESSION_HEADER = 'X-Secure-Session';
 export const SECURE_CONTENT_TYPE = 'application/vnd.gfq.secure+json';
 export const SECURE_SESSION_UNKNOWN_CODE = 'SECURE_SESSION_UNKNOWN';
 const BAD_ANSWER_MESSAGE = 'The secure answer from the server could not be read.';
+const UNREADABLE_ANSWER_MESSAGE = 'The answer could not be read, so the result is unknown.';
+const TOO_LARGE_CODE = 'PAYLOAD_TOO_LARGE';
+const TOO_LARGE_MESSAGE = 'The request was too large for the server, or it did not arrive encrypted.';
 const UNAUTHORIZED_STATUS = 401;
+const PAYLOAD_TOO_LARGE_STATUS = 413;
+const FIRST_SUCCESS_STATUS = 200;
+const LAST_SUCCESS_STATUS = 299;
 const REQUEST_ID_HEADER = 'X-Request-Id';
 const EMPTY_BODY = '{}'; // a POST with no real body still encrypts something, so every ciphertext has the same shape
 
@@ -38,10 +44,31 @@ async function encryptRequest(session: SecureSession, path: string, init: Reques
   return { ...init, headers, body: JSON.stringify(envelope) };
 }
 
+/** A plain 413 comes from the edge (harbour) or the middleware, which never encrypts it: show it as too large, do not try to decrypt. */
+async function checkPlainTooLarge(response: Response): Promise<void> {
+  if (response.status !== PAYLOAD_TOO_LARGE_STATUS) {
+    return;
+  }
+  const body = (await readJsonOrUndefined(response.clone())) as { code?: unknown } | null | undefined;
+  if (typeof body?.code !== 'string') {
+    throw new ApiRequestError(response.status, TOO_LARGE_CODE, TOO_LARGE_MESSAGE, response.headers.get(REQUEST_ID_HEADER), null);
+  }
+}
+
+/** The error for an answer that arrived but could not be decrypted. After a 2xx the move may have committed, so the result is unknown. */
+function unreadableAnswerError(response: Response): ApiRequestError {
+  const requestId = response.headers.get(REQUEST_ID_HEADER);
+  if (response.status >= FIRST_SUCCESS_STATUS && response.status <= LAST_SUCCESS_STATUS) {
+    return new ApiRequestError(NO_STATUS, NETWORK_ERROR_CODE, UNREADABLE_ANSWER_MESSAGE, requestId, null);
+  }
+  return new ApiRequestError(response.status, HTTP_ERROR_CODE, BAD_ANSWER_MESSAGE, requestId, null);
+}
+
 /** An encrypted answer becomes a plain Response again (same status and headers). Anything else is already a plain error. */
 async function decryptResponse(session: SecureSession, path: string, method: string, response: Response): Promise<Response> {
   const contentType = response.headers.get('Content-Type') ?? '';
   if (!contentType.toLowerCase().startsWith(SECURE_CONTENT_TYPE)) {
+    await checkPlainTooLarge(response);
     return response;
   }
   try {
@@ -51,7 +78,7 @@ async function decryptResponse(session: SecureSession, path: string, method: str
     headers.set('Content-Type', 'application/json');
     return new Response(plainText, { status: response.status, statusText: response.statusText, headers });
   } catch {
-    throw new ApiRequestError(response.status, HTTP_ERROR_CODE, BAD_ANSWER_MESSAGE, response.headers.get(REQUEST_ID_HEADER), null);
+    throw unreadableAnswerError(response);
   }
 }
 
@@ -81,17 +108,24 @@ export function createSecureFetch(plainFetch: FetchFunction): FetchFunction {
     return sessionPromise;
   };
 
-  const sendOnce = async (input: RequestInfo | URL, init: RequestInit): Promise<{ response: Response; session: SecureSession }> => {
-    const session = await currentSession();
+  const sendOnce = async (
+    input: RequestInfo | URL,
+    init: RequestInit,
+  ): Promise<{ response: Response; session: SecureSession; usedPromise: Promise<SecureSession> }> => {
+    const usedPromise = currentSession();
+    const session = await usedPromise;
     const secureInit = await encryptRequest(session, pathOf(input), init);
-    return { response: await plainFetch(input, secureInit), session };
+    return { response: await plainFetch(input, secureInit), session, usedPromise };
   };
 
   return async (input, init = {}) => {
     let sent = await sendOnce(input, init);
     if (await isSessionUnknown(sent.response)) {
       // The server forgot our keys (restart or idle timeout). The request was never processed, so the SAME one is resent once.
-      sessionPromise = null;
+      // Only forget the session this request used: another call may already have made a fresh one.
+      if (sessionPromise === sent.usedPromise) {
+        sessionPromise = null;
+      }
       sent = await sendOnce(input, init);
     }
     return decryptResponse(sent.session, pathOf(input), init.method ?? 'GET', sent.response);

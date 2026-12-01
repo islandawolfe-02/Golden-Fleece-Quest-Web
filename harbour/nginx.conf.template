@@ -64,9 +64,10 @@ http {
 
         root /usr/share/nginx/html;
 
-        # Size limit: PROPOSED, a little below game-api's own 1 KB limit so the edge answers first.
+        # Size limit: PROPOSED, 2 KB. An encrypted move is an envelope (v, iv, ct) a little larger than the plain body, so the
+        # old 1000 bytes would drop it; the secure channel needs at least 2048 (ADR 0019, E3).
         # TBD (blocked: k6 on the Mac, owner approves).
-        client_max_body_size 1000;
+        client_max_body_size 2048;
 
         # Every header is added here, once, with always. An add_header inside a location would drop these, so no
         # location below sets one.

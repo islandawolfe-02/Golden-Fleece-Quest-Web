@@ -1,0 +1,12 @@
+parent SHA: 3a0bfcd16303d6e8130dab64d5d3e8c3f2d03647
+RED: executed on work laptop (WSL, 2026-12-01); new self-test cases against the checker from main
+FAIL client_max_body_size 0 (no limit) (expected exit 1 and rule=limits-missing, got exit 3)
+FAIL a body limit under 2 KB drops encrypted moves (expected exit 1 and rule=secure-body-limit, got exit 3)
+FAIL a 1k body limit is under 2 KB (expected exit 1 and rule=secure-body-limit, got exit 3)
+FAIL the secure session header is hidden (expected exit 1 and rule=secure-header-filtered, got exit 3)
+FAIL a content-type filter drops the secure content type (expected exit 1 and rule=secure-header-filtered, got exit 3)
+FAIL request headers are not passed on (expected exit 1 and rule=secure-header-filtered, got exit 3)
+FAIL /api/ no longer covers the handshake (expected exit 1 and rule=secure-handshake-not-covered, got exit 3)
+FAIL a separate handshake location can bypass the /api/ rules (expected exit 1 and rule=secure-handshake-not-covered, got exit 3)
+FAIL check-harbour-selftest (8)
+selftest exit 1

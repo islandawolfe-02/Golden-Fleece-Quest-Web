@@ -1,0 +1,304 @@
+parent SHA: 3a0bfcd16303d6e8130dab64d5d3e8c3f2d03647
+RED: executed on work laptop (WSL, 2026-12-01); src/ held back at main, new test file only
+tested commit: 3a0bfcd16303d6e8130dab64d5d3e8c3f2d03647 (dirty: uncommitted changes are included)
+temp dir: <home>/unit-tests.3sBukD
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'jsdom@31.0.1',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm WARN EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm WARN EBADENGINE   current: { node: 'v22.22.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+
+added 246 packages in 5s
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <home>/unit-tests.3sBukD
+
+ ✓ tests/unit/scenes.test.tsx (11 tests) 1313ms
+   ✓ a wreck on the page (1)
+     ✓ North from the start on a generated board: the server says lost, and the wreck scene and the log say why 1142ms
+ ✓ tests/unit/step07Review.test.tsx (12 tests) 2307ms
+   ✓ 1: a failed action is announced once (1)
+     ✓ a rejected move shows its message in #error only; the status line stays empty 777ms
+   ✓ 2: advice goes only when an open succeeds (2)
+     ✓ a failed New game leaves the advice on screen 458ms
+     ✓ a successful New game clears the advice 450ms
+ ✓ tests/unit/step10Prefix.test.tsx (12 tests) 1720ms
+   ✓ the wait is its own state (4)
+     ✓ the compass stays locked after New game while the 30 second wait runs 1071ms
+ ✓ tests/unit/step16Prefix2.test.tsx (17 tests) 3799ms
+   ✓ item 1: a replayed move is logged unless its key was logged already (2)
+     ✓ a lost answer, then Try again answered as a replay, gives exactly one log entry 837ms
+   ✓ items 2 and 3: the in-memory log follows the active session (2)
+     ✓ play A, New game (B), Load A: the log is empty and nothing is written back 1530ms
+   ✓ item 7 (a guard: it passed before the fix): New game removes the log of the session it leaves (1)
+     ✓ A, New game B, move on B, New game C: the saved logs of A and B are gone 698ms
+ ✓ tests/unit/titleAndPapers.test.tsx (15 tests) 4106ms
+   ✓ the title screen (5)
+     ✓ shows the name and one Play button (#new-game) and nothing else to press 374ms
+     ✓ Play starts a voyage and the title leaves 1060ms
+   ✓ the Ships papers drawer (4)
+     ✓ opens from the menu button as a modal dialog, and Escape closes it and returns the focus 417ms
+     ✓ keeps the focus inside: Tab from the last control goes to the first 426ms
+ ✓ tests/unit/rocksBumpAndWin.test.tsx (21 tests) 5952ms
+   ✓ the rocks (3)
+     ✓ the rocks slide in after New game and not after Load session 663ms
+   ✓ the bump (7)
+     ✓ a blocked move marks the Argo with the direction, and the next move clears it 584ms
+     ✓ a blocked move at the edge shows the error but no bump 389ms
+     ✓ another error code leaves no bump 388ms
+   ✓ the win on screen (6)
+     ✓ a winning move made on this page throws confetti exactly once, with the worker off 396ms
+     ✓ a win made in another tab, then Load session on the same id, throws no confetti 389ms
+     ✓ a recovery after STALE_VERSION that shows a won voyage throws no confetti 321ms
+     ✓ loading a session that is already won throws no confetti 872ms
+     ✓ the won panel holds the Fleece glyph 1512ms
+ ✓ tests/unit/chartArt.test.tsx (13 tests) 1545ms
+   ✓ the Argo on the chart (2)
+     ✓ faces east at the start, and turns after each accepted move, rowing only after a move 920ms
+ ✓ tests/unit/gameScreen.test.tsx (11 tests) 2945ms
+   ✓ the supplied ids and attributes (3)
+     ✓ data fields show exactly (0,0), 6, 0, none, playing after New game 378ms
+   ✓ what the checker reads after a click (4)
+     ✓ hint text holds (fallback) for a fallback answer 369ms
+   ✓ busy after a hint (1)
+     ✓ busy stays on for the first move after a hint, until the new position is rendered 595ms
+ ✓ tests/unit/fogOfWar.test.tsx (19 tests) 1399ms
+   ✓ the fog on the page (3)
+     ✓ sailing lifts the fog, and the squares stood on are saved for the session 607ms
+ ✓ tests/unit/errorScreen.test.tsx (21 tests) 8058ms
+   ✓ the notice always shows the code and the request id (7)
+     ✓ 0 805ms
+     ✓ 1 341ms
+     ✓ 2 482ms
+     ✓ 3 346ms
+     ✓ the request id in the notice is the one in the X-Request-Id header when the body has none 360ms
+     ✓ an error with no request id still shows the code 378ms
+   ✓ 429 and 503 STORE_UNAVAILABLE (4)
+     ✓ 429 with no Retry-After header waits the default 2 seconds 311ms
+     ✓ 503 STORE_UNAVAILABLE Try again keeps the same Idempotency-Key 1346ms
+     ✓ Try again is locked while the wait runs 304ms
+   ✓ what happens after a failed save or an unknown result (7)
+     ✓ SAVE_FAILED Try again re-sends the same key and the same If-Match 338ms
+     ✓ INTERNAL_ERROR refetches, offers no Try again, and the next click gets a new key 322ms
+   ✓ a failed Load session (1)
+     ✓ 404 says there is no voyage with that id 504ms
+stderr | tests/unit/moveHooks.test.tsx > useMove keys > a 422 sets a bug notice and the next click gets a new key
+App bug: the server refused our request. IDEMPOTENCY_KEY_REUSED req-1
+
+ ✓ tests/unit/moveHooks.test.tsx (10 tests) 903ms
+ ✓ tests/unit/resumeAndShipsLog.test.tsx (11 tests) 2739ms
+   ✓ the stored session id (4)
+     ✓ the active session id is stored in localStorage after New game 781ms
+     ✓ New game creates a new session and leaves the old one stored on the server 370ms
+   ✓ the ship's log (7)
+     ✓ the log gets one entry per accepted or rejected move 437ms
+ ✓ tests/unit/moveHooksFixes.test.tsx (9 tests) 640ms
+ ✓ tests/unit/sessionApi.test.ts (20 tests) 200ms
+ ✓ tests/unit/secureFetch.test.ts (11 tests) 254ms
+ ✓ tests/unit/step06ReviewHooks.test.tsx (6 tests) 337ms
+ ✓ tests/unit/step06ReviewScreen.test.tsx (12 tests) 2886ms
+   ✓ focus stays on the button that was clicked (2)
+     ✓ after a move the East button still has keyboard focus 650ms
+   ✓ every result is announced in one polite status line (6)
+     ✓ a move says where the ship is and how many moves are left 306ms
+   ✓ a failed Load session (1)
+     ✓ puts the active session id back in the box 562ms
+ ❯ tests/unit/secureFetchAudit.test.ts (11 tests | 5 failed) 181ms
+   ❯ a browser without WebCrypto (plain HTTP to a LAN address) (1)
+     × the handshake says it needs HTTPS instead of "server could not be reached" 35ms
+   ❯ an answer that cannot be decrypted (3)
+     × after a 200 the result is unknown (a lost answer), not a plain failure 49ms
+     × after a 201 the result is unknown too 13ms
+     ✓ after a 409 it stays an HTTP_ERROR with the real status 10ms
+   ❯ two requests that both meet an unknown secure session (1)
+     × the second does not throw away the fresh session the first one made 25ms
+   ❯ a plain 413 from the edge (2)
+     × is shown as too large, without trying to decrypt 13ms
+     ✓ keeps the edge JSON error when it has one 2ms
+   ✓ a handshake answer that looks wrong (4)
+     ✓ rejects a session id that is not 32 lowercase hex characters 1ms
+     ✓ rejects an uppercase session id 11ms
+     ✓ rejects a server key of 64 bytes 4ms
+     ✓ rejects a server key that is not base64url 5ms
+ ✓ tests/unit/errorMessages.test.tsx (23 tests) 81ms
+ ✓ tests/unit/client.test.ts (11 tests) 45ms
+ ✓ tests/unit/theme.test.ts (24 tests) 23ms
+ ✓ tests/unit/askTheSeer.test.tsx (7 tests) 2204ms
+   ✓ advice from the seer (4)
+     ✓ success advice shows (model) and the direction 490ms
+     ✓ fallback advice shows (fallback) and says the seer is unsure 312ms
+     ✓ hint null shows no permitted move 332ms
+     ✓ the hint request is a POST to the hint route of the active session with an empty body 310ms
+ ✓ tests/unit/secureCryptoVector.test.ts (4 tests) 70ms
+ ✓ tests/unit/step12Prefix.test.tsx (5 tests) 1798ms
+   ✓ a held arrow key is one move (2)
+     ✓ a repeat event sends nothing, even after the first move has settled 556ms
+   ✓ Tab order by phase (3)
+     ✓ once a voyage opens the order is the menu, Reset, the compass, then the seer 946ms
+ ✓ tests/unit/step15Prefix.test.tsx (6 tests) 805ms
+   ✓ the panel that is leaving (2)
+     ✓ is inert and hidden from screen readers while it exits, and the new panel is neither 715ms
+ ✓ tests/unit/phases.test.tsx (10 tests) 5657ms
+   ✓ phase (2)
+     ✓ the page starts in the harbour and moves to the voyage when New game succeeds 567ms
+   ✓ controls (2)
+     ✓ the UI sends no move after won (button disabled) 904ms
+   ✓ panels (6)
+     ✓ win panel shows score 30 on the random board 890ms
+     ✓ win panel shows score 10 on the reference board (from the server value) 821ms
+     ✓ lost panel shows what happened 817ms
+     ✓ the voyage panel shows provisions from the server and treasures from collected, not computed 741ms
+     ✓ the compass and the seer share one control column, compass first, so there is no left column 780ms
+ ✓ tests/unit/boardPreview.test.tsx (5 tests) 1260ms
+   ✓ the chart before a voyage (4)
+     ✓ reference mode draws the 9-cell reference board from GET /api/boards/reference 334ms
+     ✓ the board comes from the envelope once a voyage starts 574ms
+ ✓ tests/unit/seaChart.test.tsx (6 tests) 397ms
+ ✓ tests/unit/queryClientAndBusy.test.tsx (4 tests) 49ms
+ ✓ tests/unit/keyboardAndLiveRegions.test.tsx (18 tests) 13467ms
+   ✓ arrow keys sail (14)
+     ✓ an arrow key sends exactly one move 1482ms
+     ✓ ArrowUp sails north 973ms
+     ✓ ArrowLeft sails west 871ms
+     ✓ ArrowRight sails east 933ms
+     ✓ ArrowDown sails south 836ms
+     ✓ arrow keys are ignored while typing in #session-id 796ms
+     ✓ Enter with {} sends nothing 729ms
+     ✓ a with {} sends nothing 742ms
+     ✓ ArrowLeft with {"altKey":true} sends nothing 844ms
+     ✓ ArrowRight with {"ctrlKey":true} sends nothing 697ms
+     ✓ ArrowRight with {"metaKey":true} sends nothing 727ms
+     ✓ ArrowRight with {"shiftKey":true} sends nothing 703ms
+     ✓ holding a key does not send while busy 458ms
+   ✓ the polite status line and the log say the same words (1)
+     ✓ after an arrow key the status line holds the words of describeMove 811ms
+   ✓ Tab order and focus (3)
+     ✓ the first Tab stops are the menu and Reset, then the compass, then the seer 929ms
+     ✓ focus returns to the compass after Reset starts a new voyage 867ms
+ ✓ tests/unit/motion.test.tsx (6 tests) 871ms
+   ✓ PhaseTransition (2)
+     ✓ the old panel stays until its exit finishes 781ms
+ ✓ tests/unit/step16Prefix.test.tsx (2 tests) 1185ms
+   ✓ a move on a session the server does not know (2)
+     ✓ NOT_FOUND on a move forgets the stored id and shows the resume note 668ms
+     ✓ ILLEGAL_ACTION on a move keeps the stored id and shows no note 503ms
+ ✓ tests/unit/parse.test.ts (5 tests) 20ms
+ ✓ tests/unit/step28Polish.test.tsx (5 tests) 4612ms
+   ✓ row 28 polish (5)
+     ✓ the visible metrics box shows position, score and status; collected and moves remaining stay as hidden fields 1220ms
+     ✓ the arrow-key hint sits inside the helm box with the four move buttons 820ms
+     ✓ the move announcement is hidden from sight but stays a live status region 837ms
+     ✓ the days of provisions and the treasures each sit in their own box 853ms
+     ✓ the seer answer area is visible and reserved before any hint, with its id and live region kept 874ms
+ ✓ tests/unit/step29Cards.test.tsx (3 tests) 2142ms
+   ✓ row 29 cards (3)
+     ✓ the helm, seer, provisions, treasures and metrics boxes all use the one card class 1306ms
+     ✓ the metrics are three groups, each holding one label and one value 833ms
+ ✓ tests/unit/seerTextAndBoardId.test.ts (7 tests) 27ms
+ ✓ tests/unit/idempotencyKey.test.ts (2 tests) 10ms
+ ✓ tests/unit/isoBoardCss.test.ts (3 tests) 11ms
+ ✓ tests/unit/App.test.tsx (2 tests) 257ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/secureFetchAudit.test.ts > a browser without WebCrypto (plain HTTP to a LAN address) > the handshake says it needs HTTPS instead of "server could not be reached"
+AssertionError: expected 'NETWORK_ERROR' to be 'SECURE_HANDSHAKE_FAILED' // Object.is equality
+
+Expected: "SECURE_HANDSHAKE_FAILED"
+Received: "NETWORK_ERROR"
+
+ ❯ tests/unit/secureFetchAudit.test.ts:33:26
+     31|     const failure = await failureOf(getSession(SESSION_ID, fake.fetch)…
+     32|
+     33|     expect(failure.code).toBe('SECURE_HANDSHAKE_FAILED');
+       |                          ^
+     34|     expect(failure.message).toContain('HTTPS');
+     35|     expect(fake.handshakes()).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/unit/secureFetchAudit.test.ts > an answer that cannot be decrypted > after a 200 the result is unknown (a lost answer), not a plain failure
+AssertionError: expected 'HTTP_ERROR' to be 'NETWORK_ERROR' // Object.is equality
+
+Expected: "NETWORK_ERROR"
+Received: "HTTP_ERROR"
+
+ ❯ tests/unit/secureFetchAudit.test.ts:56:26
+     54|     const failure = await failureOf(getSession(SESSION_ID, fetchWithGa…
+     55|
+     56|     expect(failure.code).toBe('NETWORK_ERROR');
+       |                          ^
+     57|     expect(failure.status).toBe(0);
+     58|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/unit/secureFetchAudit.test.ts > an answer that cannot be decrypted > after a 201 the result is unknown too
+AssertionError: expected 'HTTP_ERROR' to be 'NETWORK_ERROR' // Object.is equality
+
+Expected: "NETWORK_ERROR"
+Received: "HTTP_ERROR"
+
+ ❯ tests/unit/secureFetchAudit.test.ts:63:26
+     61|     const failure = await failureOf(getSession(SESSION_ID, fetchWithGa…
+     62|
+     63|     expect(failure.code).toBe('NETWORK_ERROR');
+       |                          ^
+     64|   });
+     65|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/unit/secureFetchAudit.test.ts > two requests that both meet an unknown secure session > the second does not throw away the fresh session the first one made
+AssertionError: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ tests/unit/secureFetchAudit.test.ts:82:31
+     80|     await Promise.all([getSession(SESSION_ID, fake.fetch), getSession(…
+     81|
+     82|     expect(fake.handshakes()).toBe(2); // the first one, plus ONE new …
+       |                               ^
+     83|   });
+     84| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/unit/secureFetchAudit.test.ts > a plain 413 from the edge > is shown as too large, without trying to decrypt
+AssertionError: expected 'HTTP_ERROR' to be 'PAYLOAD_TOO_LARGE' // Object.is equality
+
+Expected: "PAYLOAD_TOO_LARGE"
+Received: "HTTP_ERROR"
+
+ ❯ tests/unit/secureFetchAudit.test.ts:92:26
+     90|     const failure = await failureOf(getSession(SESSION_ID, fake.fetch)…
+     91|
+     92|     expect(failure.code).toBe('PAYLOAD_TOO_LARGE');
+       |                          ^
+     93|     expect(failure.status).toBe(413);
+     94|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 38 passed (39)
+      Tests  5 failed | 395 passed (400)
+   Start at  07:43:58
+   Duration  25.45s (tests 48%, environment 31%, import 7%, setup 7%, transform 6%)
+
+    Isolate  39 workers spawned · ~1.54s startup each (spawn + environment, per file)
+             at least ~7.03s faster with isolate: false — reuses workers across files instead of one per file
+
+npm test exit code: 1
