@@ -13,7 +13,7 @@ import { createQueryClient } from '../../src/game/queryClient';
 import { useMove } from '../../src/game/useMove';
 import { useRetryWait } from '../../src/game/useRetryWait';
 import { startNewVoyage } from '../support/appScreen';
-import { createFakeApi, type FakeAnswer, type FakeApi } from '../support/fakeApi';
+import { createFakeApi, createSecureFake, type FakeAnswer, type FakeApi } from '../support/fakeApi';
 import { NO_BUSY, SESSION_ID, createSeededClient, wrapperFor } from '../support/hookHarness';
 import { MOVED_SESSION_JSON, REFERENCE_SESSION_JSON } from '../support/sessions';
 
@@ -189,22 +189,21 @@ describe('Try again belongs to one request of one session', () => {
   test('contract: a keyed retry with an older If-Match is answered by replay, not by 412', async () => {
     // The backend checks the key before If-Match (Routes.cs: key lookup first, then the version). A key it has seen is replayed.
     const seenKeys = new Set<string>();
-    const contractFetch = (_input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> => {
+    const server = createSecureFake((_path, init): FakeAnswer | 'network-failure' => {
       if (init.method !== 'POST') {
-        return Promise.resolve(new Response(MOVED_SESSION_JSON, { status: 200, headers: { ETag: '"2"' } }));
+        return { status: 200, body: MOVED_SESSION_JSON, headers: { ETag: '"2"' } };
       }
       const key = (init.headers as Record<string, string>)['Idempotency-Key'] ?? '';
       if (seenKeys.size === 0) {
         seenKeys.add(key); // applied on the server, but the answer is lost
-        return Promise.reject(new TypeError('Failed to fetch'));
+        return 'network-failure';
       }
       if (seenKeys.has(key)) {
-        const replayHeaders = { ETag: '"2"', 'Idempotent-Replayed': 'true' };
-        return Promise.resolve(new Response(MOVED_SESSION_JSON, { status: 200, headers: replayHeaders }));
+        return { status: 200, body: MOVED_SESSION_JSON, headers: { ETag: '"2"', 'Idempotent-Replayed': 'true' } };
       }
-      return Promise.resolve(new Response(JSON.stringify({ code: 'STALE_VERSION', message: 'm', requestId: 'r' }), { status: 412 }));
-    };
-    vi.stubGlobal('fetch', contractFetch);
+      return { status: 412, body: JSON.stringify({ code: 'STALE_VERSION', message: 'm', requestId: 'r' }) };
+    });
+    vi.stubGlobal('fetch', server.fetch);
     const client = createSeededClient();
     const { result } = renderHook(() => useMove(SESSION_ID, NO_BUSY), { wrapper: wrapperFor(client) });
     act(() => result.current.move('east', false));

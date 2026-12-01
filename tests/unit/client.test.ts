@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { request } from '../../src/api/client';
 import { ApiRequestError } from '../../src/api/errors';
-import { createFakeApi } from '../support/fakeApi';
+import { createPlainFakeApi } from '../support/fakeApi';
 
 // Expected values are literals taken from api-endpoints.md (the error body is { code, message, requestId }).
 const WALL_ERROR_BODY = '{"code":"ILLEGAL_ACTION","message":"A wall blocks that move.","requestId":"req-abc123"}';
@@ -20,7 +20,7 @@ async function failureOf(fetchFunction: typeof fetch): Promise<ApiRequestError> 
 
 describe('request', () => {
   test('request throws ApiRequestError with code, message and requestId from the body', async () => {
-    const fake = createFakeApi([{ status: 409, body: WALL_ERROR_BODY, headers: { 'X-Request-Id': 'header-id' } }]);
+    const fake = createPlainFakeApi([{ status: 409, body: WALL_ERROR_BODY, headers: { 'X-Request-Id': 'header-id' } }]);
 
     const error = await failureOf(fake.fetch);
 
@@ -32,7 +32,7 @@ describe('request', () => {
   });
 
   test('request reads the request id from the X-Request-Id header when the body is not JSON', async () => {
-    const fake = createFakeApi([{ status: 502, body: '<html>Bad Gateway</html>', headers: { 'X-Request-Id': 'edge-77' } }]);
+    const fake = createPlainFakeApi([{ status: 502, body: '<html>Bad Gateway</html>', headers: { 'X-Request-Id': 'edge-77' } }]);
 
     const error = await failureOf(fake.fetch);
 
@@ -40,7 +40,7 @@ describe('request', () => {
   });
 
   test('a thrown fetch becomes NETWORK_ERROR', async () => {
-    const fake = createFakeApi(['network-failure']);
+    const fake = createPlainFakeApi(['network-failure']);
 
     const error = await failureOf(fake.fetch);
 
@@ -50,7 +50,7 @@ describe('request', () => {
   });
 
   test('a non-JSON error page becomes HTTP_ERROR', async () => {
-    const fake = createFakeApi([{ status: 504, body: '<html>Gateway Time-out</html>' }]);
+    const fake = createPlainFakeApi([{ status: 504, body: '<html>Gateway Time-out</html>' }]);
 
     const error = await failureOf(fake.fetch);
 
@@ -59,7 +59,7 @@ describe('request', () => {
   });
 
   test('request returns the parsed JSON and headers on success', async () => {
-    const fake = createFakeApi([{ status: 200, body: '{"ok":true}', headers: { ETag: '"3"' } }]);
+    const fake = createPlainFakeApi([{ status: 200, body: '{"ok":true}', headers: { ETag: '"3"' } }]);
 
     const response = await request('/api/sessions/s1', {}, fake.fetch);
 
@@ -73,7 +73,7 @@ describe('Retry-After', () => {
   const busyBody = '{"code":"TOO_MANY_REQUESTS","message":"Slow down.","requestId":"r1"}';
 
   test('Retry-After seconds are read', async () => {
-    const fake = createFakeApi([{ status: 429, body: busyBody, headers: { 'Retry-After': '7' } }]);
+    const fake = createPlainFakeApi([{ status: 429, body: busyBody, headers: { 'Retry-After': '7' } }]);
 
     const error = await failureOf(fake.fetch);
 
@@ -81,7 +81,7 @@ describe('Retry-After', () => {
   });
 
   test('a missing Retry-After gives null', async () => {
-    const fake = createFakeApi([{ status: 429, body: busyBody }]);
+    const fake = createPlainFakeApi([{ status: 429, body: busyBody }]);
 
     const error = await failureOf(fake.fetch);
 
@@ -89,7 +89,7 @@ describe('Retry-After', () => {
   });
 
   test('an odd Retry-After value (a date) gives null', async () => {
-    const fake = createFakeApi([{ status: 429, body: busyBody, headers: { 'Retry-After': 'Wed, 21 Oct 2026 07:28:00 GMT' } }]);
+    const fake = createPlainFakeApi([{ status: 429, body: busyBody, headers: { 'Retry-After': 'Wed, 21 Oct 2026 07:28:00 GMT' } }]);
 
     const error = await failureOf(fake.fetch);
 

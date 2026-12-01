@@ -1,5 +1,6 @@
 // The game's API calls (api-endpoints.md). Each one returns what the server said; nothing here decides game rules.
-import { request, type ApiResponse } from './client';
+import { secureFetchFor } from '../crypto/secureFetch';
+import { request as plainRequest, type ApiResponse } from './client';
 import { ApiRequestError, HTTP_ERROR_CODE, INVALID_BOARD_ID_CODE, INVALID_SESSION_ID_CODE, NO_STATUS } from './errors';
 import { parseBoard, parseSessionEnvelope } from './parse';
 import type { Board, HintAdvice, SessionSnapshot } from './types';
@@ -10,6 +11,11 @@ export type Direction = 'north' | 'east' | 'south' | 'west';
 export interface MoveResult {
   snapshot: SessionSnapshot;
   replayed: boolean;
+}
+
+/** Every game route goes through the encrypting fetch (ADR 0019); request() above it is unchanged. */
+function request(path: string, init: RequestInit, fetchFunction: typeof fetch = globalThis.fetch): Promise<ApiResponse> {
+  return plainRequest(path, init, secureFetchFor(fetchFunction));
 }
 
 const JSON_HEADERS = { 'Content-Type': 'application/json' };

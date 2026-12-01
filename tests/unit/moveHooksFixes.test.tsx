@@ -127,6 +127,7 @@ describe('one move at a time and never unguarded', () => {
       result.current.move('east', false);
       result.current.move('east', false);
     });
+    await waitFor(() => expect(fake.requests).toHaveLength(1)); // the answer needs a real handshake first
     await waitFor(() => expect(result.current.isPending).toBe(false));
 
     expect(fake.requests).toHaveLength(1);
