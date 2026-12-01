@@ -2,7 +2,7 @@
 // answers from a list, and encrypts the answer (ADR 0019). `requests` holds the PLAIN requests, so tests read like before.
 import { fromBase64Url, toBase64Url } from '../../src/crypto/base64url';
 import { HANDSHAKE_PATH } from '../../src/crypto/handshake';
-import { SECURE_CONTENT_TYPE, SECURE_SESSION_HEADER, headersToRecord } from '../../src/crypto/secureFetch';
+import { SECURE_CONTENT_TYPE, SECURE_SESSION_HEADER, headerValue, headersToRecord } from '../../src/crypto/secureFetch';
 import {
   decryptBody,
   deriveChannelKeys,
@@ -11,6 +11,8 @@ import {
   exportPublicKey,
   makeClientKeyPair,
   newIv,
+  requestAad,
+  responseAad,
   type ChannelKeys,
 } from '../../src/crypto/secureCrypto';
 
@@ -75,7 +77,8 @@ export function createSecureFake(handle: FakeHandler): Omit<FakeApi, 'requests'>
     const method = (init.method ?? 'GET').toUpperCase();
     const headers = headersToRecord(init.headers);
     delete headers[SECURE_SESSION_HEADER];
-    const plainBody = method === 'GET' ? undefined : await decryptBody(keys.requestKey, JSON.parse(String(init.body)), method, path);
+    const aad = requestAad(method, path, headerValue(headers, 'If-Match'), headerValue(headers, 'Idempotency-Key'));
+    const plainBody = method === 'GET' ? undefined : await decryptBody(keys.requestKey, JSON.parse(String(init.body)), aad);
     const plainInit: RequestInit = { ...init, headers, ...(plainBody === undefined ? {} : { body: plainBody }) };
     const answer = await handle(path, plainInit);
     if (answer === 'network-failure') {
@@ -84,7 +87,7 @@ export function createSecureFake(handle: FakeHandler): Omit<FakeApi, 'requests'>
     if (answer.plain === true) {
       return new Response(answer.body, { status: answer.status, headers: answer.headers });
     }
-    const envelope = await encryptBody(keys.responseKey, newIv(), method, path, answer.body);
+    const envelope = await encryptBody(keys.responseKey, newIv(), responseAad(method, path), answer.body);
     const answerHeaders = { ...answer.headers, 'Content-Type': SECURE_CONTENT_TYPE };
     return new Response(JSON.stringify(envelope), { status: answer.status, headers: answerHeaders });
   };

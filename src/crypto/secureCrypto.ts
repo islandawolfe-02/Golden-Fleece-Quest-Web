@@ -61,20 +61,31 @@ export async function deriveChannelKeys(
   return { requestKey, responseKey };
 }
 
-// The AAD ties a body to its method and path, so it cannot be replayed against another route.
-function aesParams(iv: Bytes, method: string, path: string): AesGcmParams {
-  const additionalData = textEncoder.encode(`${AAD_PREFIX}\n${method.toUpperCase()}\n${path}`);
-  return { name: 'AES-GCM', iv, tagLength: TAG_BITS, additionalData };
+/** The AAD of a response: the method and path, so an answer cannot be moved to another route. */
+export function responseAad(method: string, path: string): string {
+  return `${AAD_PREFIX}\n${method.toUpperCase()}\n${path}`;
+}
+
+/**
+ * The AAD of a request (ADR 0019, amendment 2): the response AAD plus the exact If-Match and Idempotency-Key values,
+ * each empty when absent. Why: changing either plain header, or replaying the body with a fresh key, breaks the tag.
+ */
+export function requestAad(method: string, path: string, ifMatch: string, idempotencyKey: string): string {
+  return `${responseAad(method, path)}\n${ifMatch}\n${idempotencyKey}`;
+}
+
+function aesParams(iv: Bytes, aad: string): AesGcmParams {
+  return { name: 'AES-GCM', iv, tagLength: TAG_BITS, additionalData: textEncoder.encode(aad) };
 }
 
 /** Encrypts the plain JSON text into an envelope. The caller supplies the IV (12 fresh random bytes in real use). */
-export async function encryptBody(key: CryptoKey, iv: Bytes, method: string, path: string, plainText: string): Promise<Envelope> {
-  const sealed = await crypto.subtle.encrypt(aesParams(iv, method, path), key, textEncoder.encode(plainText));
+export async function encryptBody(key: CryptoKey, iv: Bytes, aad: string, plainText: string): Promise<Envelope> {
+  const sealed = await crypto.subtle.encrypt(aesParams(iv, aad), key, textEncoder.encode(plainText));
   return { v: PROTOCOL_VERSION, iv: toBase64Url(iv), ct: toBase64Url(new Uint8Array(sealed)) };
 }
 
 /** Decrypts an envelope into the plain JSON text. Throws when the envelope is malformed or the tag does not verify. */
-export async function decryptBody(key: CryptoKey, envelope: unknown, method: string, path: string): Promise<string> {
+export async function decryptBody(key: CryptoKey, envelope: unknown, aad: string): Promise<string> {
   const candidate = envelope as Partial<Envelope> | null;
   if (typeof candidate?.iv !== 'string' || typeof candidate.ct !== 'string' || candidate.v !== PROTOCOL_VERSION) {
     throw new Error('Not a secure envelope.');
@@ -83,7 +94,7 @@ export async function decryptBody(key: CryptoKey, envelope: unknown, method: str
   if (iv.length !== IV_BYTES) {
     throw new Error('Bad IV length.');
   }
-  const plain = await crypto.subtle.decrypt(aesParams(iv, method, path), key, fromBase64Url(candidate.ct));
+  const plain = await crypto.subtle.decrypt(aesParams(iv, aad), key, fromBase64Url(candidate.ct));
   return textDecoder.decode(plain);
 }
 

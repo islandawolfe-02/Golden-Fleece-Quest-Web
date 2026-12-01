@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { fromBase64Url, toBase64Url, type Bytes } from '../../src/crypto/base64url';
-import { decryptBody, deriveChannelKeys, deriveSharedSecret, encryptBody } from '../../src/crypto/secureCrypto';
+import { decryptBody, deriveChannelKeys, deriveSharedSecret, encryptBody, requestAad } from '../../src/crypto/secureCrypto';
 
 // The known-answer vector of ADR 0019. Every expected value is a literal from the ADR (computed with node:crypto);
 // the backend reproduces the same lines, so a pass here means the two halves interoperate.
@@ -9,10 +9,12 @@ const SERVER_PUBLIC = 'BNZak5d8qj0bCBhS_1ennkZfFmBXcwS66tUF3TpIWJzzUBheiVNy32Ih6
 const SHARED_SECRET = 'zPwmH1gZPJjKStSlO7rG8O4pvE1IQ4CQRGkIYiynmvY';
 const REQUEST_KEY = '1VcXVSOLJy_ONc_q8-fzA6WbRRn4uaEcW9KQMuRxqQs';
 const RESPONSE_KEY = 'IvTpL8JM3blum5DpWhLutkGxg9E1AMuLoSg3Ygwoeio';
-const CIPHERTEXT = 'a3kIbys7DJfk7Y9O2ydr4gucYlwQ-6rqWAc2Y0XL-sXm_jGzEKAggfogzE5maMwdvy8';
+const CIPHERTEXT = 'a3kIbys7DJfk7Y9O2ydr4gucYlwQ-6rqWAc2Y0XL-sXm_tDlplbeG0_VleFkvhPlY9I';
 const SESSION_ID = '00112233445566778899aabbccddeeff';
 const PLAINTEXT = '{"type":"move","direction":"east"}';
 const PATH = '/api/sessions/s1/actions';
+const IF_MATCH = '"7"';
+const IDEMPOTENCY_KEY = '11111111-1111-4111-8111-111111111111';
 const KEY_BYTES = 32;
 const IV_BYTES = 12;
 const CLIENT_PRIVATE_BYTE = 0x11;
@@ -64,16 +66,26 @@ describe('ADR 0019 known-answer vector', () => {
   test('the request envelope matches the vector byte for byte, and decrypts back', async () => {
     const keys = await vectorKeys(false);
 
-    const envelope = await encryptBody(keys.requestKey, filled(IV_BYTES, IV_BYTE), 'POST', PATH, PLAINTEXT);
+    const envelope = await encryptBody(keys.requestKey, filled(IV_BYTES, IV_BYTE), requestAad('POST', PATH, IF_MATCH, IDEMPOTENCY_KEY), PLAINTEXT);
 
     expect(envelope).toEqual({ v: 1, iv: 'RERERERERERERERE', ct: CIPHERTEXT });
-    expect(await decryptBody(keys.requestKey, envelope, 'POST', PATH)).toBe(PLAINTEXT);
+    expect(await decryptBody(keys.requestKey, envelope, requestAad('POST', PATH, IF_MATCH, IDEMPOTENCY_KEY))).toBe(PLAINTEXT);
   });
 
   test('a body moved to another route does not decrypt', async () => {
     const keys = await vectorKeys(false);
-    const envelope = await encryptBody(keys.requestKey, filled(IV_BYTES, IV_BYTE), 'POST', PATH, PLAINTEXT);
+    const envelope = await encryptBody(keys.requestKey, filled(IV_BYTES, IV_BYTE), requestAad('POST', PATH, IF_MATCH, IDEMPOTENCY_KEY), PLAINTEXT);
 
-    await expect(decryptBody(keys.requestKey, envelope, 'POST', '/api/sessions/s2/actions')).rejects.toThrow();
+    await expect(decryptBody(keys.requestKey, envelope, requestAad('POST', '/api/sessions/s2/actions', IF_MATCH, IDEMPOTENCY_KEY))).rejects.toThrow();
+  });
+});
+
+describe('the request AAD binds the plain headers (amendment 2)', () => {
+  test('a changed If-Match or Idempotency-Key does not decrypt', async () => {
+    const keys = await vectorKeys(false);
+    const envelope = await encryptBody(keys.requestKey, filled(IV_BYTES, IV_BYTE), requestAad('POST', PATH, IF_MATCH, IDEMPOTENCY_KEY), PLAINTEXT);
+
+    await expect(decryptBody(keys.requestKey, envelope, requestAad('POST', PATH, '"8"', IDEMPOTENCY_KEY))).rejects.toThrow();
+    await expect(decryptBody(keys.requestKey, envelope, requestAad('POST', PATH, IF_MATCH, 'other-key'))).rejects.toThrow();
   });
 });
