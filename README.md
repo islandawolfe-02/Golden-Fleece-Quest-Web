@@ -22,6 +22,15 @@ removed from any gate; its FAIL is recorded as the owner's decision. Criterion 1
 tests (`tests/e2e/game.spec.ts`, run with `tests/e2e/run-e2e-composed.sh`) and on the page checks in `browser-checks/own/`.
 The pre-redesign backup is the tag `pre-redesign-2026-11-29`.
 
+## Encrypted bodies (ADR 0019)
+
+Every game call (`src/crypto/`) is encrypted in the browser with Web Crypto, on top of TLS: a handshake (ECDH P-256 then HKDF-SHA256)
+gives two AES-256-GCM keys, and each request and answer body travels as `{ v, iv, ct }`. The rest of the app sees plain JSON.
+The unit test `tests/unit/secureCryptoVector.test.ts` reproduces the known-answer vector of the ADR, which is how this half
+interoperates with game-api. The supplied checker (`rehearse.mjs`) sends plain bodies, so it **also fails against the encrypting
+backend, by design** (owner decision). `scripts/capture-evidence.mjs` still reads the stored board with a plain GET and needs the same
+update before it is run against the encrypting backend.
+
 ## Running the unit tests
 
 - `bash scripts/run-unit-tests.sh` (or `bash scripts/run-tests.sh unit`) is the gate to use on the work laptop.

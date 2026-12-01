@@ -55,7 +55,8 @@ function toApiError(response: Response, body: unknown): ApiRequestError {
 
 /** A cancelled request (AbortError) is the caller's own doing, so it passes through; anything else is a lost answer. */
 function rethrowAbortOrNetworkError(error: unknown): never {
-  if (isAbortError(error)) {
+  // An ApiRequestError from the secure layer (a failed handshake) already says what went wrong.
+  if (isAbortError(error) || error instanceof ApiRequestError) {
     throw error;
   }
   // No usable answer: for a move the outcome is unknown, so the UI must not guess.

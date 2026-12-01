@@ -1,7 +1,7 @@
 // Step 11 (plan row 11): the arrow keys sail, typing is left alone, focus order and focus return, and the polite line.
 // The ship's log is built in step 15; its words must come from src/game/announce.ts, the source of the status line.
 import { QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { App } from '../../src/App';
@@ -9,7 +9,7 @@ import { describeMove } from '../../src/game/announce';
 import { createQueryClient } from '../../src/game/queryClient';
 import { parseSessionEnvelope } from '../../src/api/parse';
 import { startNewVoyage } from '../support/appScreen';
-import { createFakeApi, type FakeAnswer, type FakeApi } from '../support/fakeApi';
+import { createFakeApi, createSecureFake, type FakeAnswer, type FakeApi } from '../support/fakeApi';
 import { MOVED_SESSION_JSON, REFERENCE_SESSION_JSON } from '../support/sessions';
 
 const START = { status: 201, body: REFERENCE_SESSION_JSON, headers: { ETag: '"1"' } };
@@ -55,6 +55,8 @@ function focusedName(): string {
 afterEach(() => {
   vi.unstubAllGlobals();
 });
+
+const SETTLE_MS = 50;
 
 describe('arrow keys sail', () => {
   test('an arrow key sends exactly one move', async () => {
@@ -122,15 +124,15 @@ describe('arrow keys sail', () => {
     const held = new Promise<void>((resolve) => {
       release = resolve;
     });
-    const slowFetch = async (input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> => {
-      requests.push({ path: String(input), body: init.body });
+    const server = createSecureFake(async (path) => {
+      requests.push({ path, body: undefined });
       if (requests.length === 1) {
-        return new Response(START.body, { status: 201, headers: START.headers });
+        return START;
       }
       await held;
-      return new Response(MOVED.body, { status: 200, headers: MOVED.headers });
-    };
-    vi.stubGlobal('fetch', slowFetch);
+      return MOVED;
+    });
+    vi.stubGlobal('fetch', server.fetch);
     render(
       <QueryClientProvider client={createQueryClient()}>
         <App />
@@ -141,8 +143,11 @@ describe('arrow keys sail', () => {
 
     fireEvent.keyDown(document.body, { key: 'ArrowRight' });
     await waitFor(() => expect(element('#busy').hidden).toBe(false));
+    await waitFor(() => expect(requests).toHaveLength(2)); // encrypting the first move takes a moment
     fireEvent.keyDown(document.body, { key: 'ArrowRight', repeat: true });
     fireEvent.keyDown(document.body, { key: 'ArrowRight', repeat: true });
+    // A request that wrongly slipped through would need encrypting too; this short settle lets it show up.
+    await act(async () => new Promise((resolve) => setTimeout(resolve, SETTLE_MS)));
 
     expect(requests).toHaveLength(2);
     release();
@@ -157,9 +162,8 @@ describe('the polite status line and the log say the same words', () => {
     const after = parseSessionEnvelope(JSON.parse(MOVED_SESSION_JSON)).state;
 
     fireEvent.keyDown(document.body, { key: 'ArrowRight' });
-    await waitFor(() => expect(element('#move-status').textContent).not.toContain('Voyage ready'));
+    await waitFor(() => expect(element('#move-status').textContent).toBe('Moved east to (1,0). 5 moves left.'));
 
-    expect(element('#move-status').textContent).toBe('Moved east to (1,0). 5 moves left.');
     expect(element('#move-status').textContent).toBe(describeMove('east', before, after));
   });
 });

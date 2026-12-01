@@ -42,6 +42,7 @@ describe('useMove keys', () => {
     const { result } = renderHook(() => useMove(SESSION_ID, NO_BUSY), { wrapper: wrapperFor(createSeededClient()) });
 
     act(() => result.current.move('east', false));
+    await waitFor(() => expect(fake.requests).toHaveLength(1)); // the first answer needs a real handshake first
     await waitFor(() => expect(result.current.isPending).toBe(false));
     act(() => result.current.move('south', false));
     await waitFor(() => expect(fake.requests).toHaveLength(2));

@@ -18,7 +18,7 @@ import { useMove } from '../../src/game/useMove';
 import { useOpenSession } from '../../src/game/useOpenSession';
 import { usePreviewBoard } from '../../src/game/usePreviewBoard';
 import { startNewVoyage } from '../support/appScreen';
-import { createFakeApi, type FakeAnswer } from '../support/fakeApi';
+import { createFakeApi, createSecureFake, type FakeAnswer } from '../support/fakeApi';
 import { NO_BUSY, SESSION_ID, createSeededClient, wrapperFor } from '../support/hookHarness';
 import { REFERENCE_BOARD_JSON, REFERENCE_SESSION_JSON } from '../support/sessions';
 
@@ -161,16 +161,16 @@ describe('4: the ship label names the cell under it', () => {
 
 describe('5: the move is announced against the state at the click', () => {
   test('a refetch landing while the move is in flight does not hide "Treasure collected"', async () => {
-    let answer: (response: Response) => void = () => undefined;
+    let answer: (response: FakeAnswer) => void = () => undefined;
     const sent = vi.fn();
-    vi.stubGlobal(
-      'fetch',
+    const held = createSecureFake(
       () =>
-        new Promise<Response>((resolve) => {
+        new Promise<FakeAnswer>((resolve) => {
           sent();
           answer = resolve;
         }),
     );
+    vi.stubGlobal('fetch', held.fetch);
     const client = createSeededClient();
     const { result } = renderHook(() => useMove(SESSION_ID, NO_BUSY), { wrapper: wrapperFor(client) });
     act(() => {
@@ -182,7 +182,7 @@ describe('5: the move is announced against the state at the click', () => {
     client.setQueryData(sessionKey(SESSION_ID), landed);
 
     await act(async () => {
-      answer(new Response(TREASURE_BODY, { status: 200, headers: { ETag: '"3"' } }));
+      answer({ status: 200, body: TREASURE_BODY, headers: { ETag: '"3"' } });
     });
 
     await waitFor(() => expect(result.current.announcement).toBe('Moved east to (2,0). Treasure collected. 4 moves left.'));

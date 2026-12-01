@@ -1,5 +1,6 @@
 // Small helpers for the end-to-end tests: play through the real page, and read the stored session on the side.
-import { expect, type APIRequestContext, type APIResponse, type Page, type Response } from '@playwright/test';
+import { expect, type APIRequestContext, type Page, type Response } from '@playwright/test';
+import { secureFetchFor } from '../../src/crypto/secureFetch';
 
 export const REFERENCE_PAGE = '/?boardId=reference';
 
@@ -71,16 +72,56 @@ export async function pressMoveKey(page: Page, key: string): Promise<Response> {
   return response;
 }
 
-/** What the server stores for the session, read with a plain GET that does not go through the page. */
+/** What a direct API call answered, with the same small surface the page responses have (status, headers, json). */
+export interface ApiAnswer {
+  status: () => number;
+  headers: () => Record<string, string>;
+  json: () => Promise<unknown>;
+}
+
+// A fetch function over the Playwright request context, so the same encrypting client the page uses (ADR 0019) can
+// also make the direct API calls of these tests. The server accepts no plain body any more.
+function contextFetch(request: APIRequestContext): typeof fetch {
+  return async (input, init = {}) => {
+    const options = { method: init.method ?? 'GET', headers: init.headers as Record<string, string>, data: init.body as string | undefined };
+    const answer = await request.fetch(String(input), options);
+    return new Response(await answer.body(), { status: answer.status(), headers: answer.headers() });
+  };
+}
+
+const encryptedFetches = new WeakMap<APIRequestContext, typeof fetch>();
+
+/** One encrypted call without the page: handshake on first use, then encrypt, send, decrypt. */
+export async function callApi(
+  request: APIRequestContext,
+  method: string,
+  path: string,
+  options: { body?: unknown; headers?: Record<string, string> } = {},
+): Promise<ApiAnswer> {
+  const plain = encryptedFetches.get(request) ?? contextFetch(request);
+  encryptedFetches.set(request, plain);
+  const secure = secureFetchFor(plain);
+  const headers = { 'Content-Type': 'application/json', ...options.headers };
+  const body = options.body === undefined ? undefined : JSON.stringify(options.body);
+  const response = await secure(path, { method, headers, ...(body === undefined ? {} : { body }) });
+  const text = await response.text();
+  return {
+    status: () => response.status,
+    headers: () => Object.fromEntries(response.headers),
+    json: () => Promise.resolve(JSON.parse(text) as unknown),
+  };
+}
+
+/** What the server stores for the session, read with an encrypted GET that does not go through the page. */
 export async function storedSession(request: APIRequestContext, sessionId: string): Promise<StoredSession> {
-  const response = await request.get(`/api/sessions/${sessionId}`);
+  const response = await callApi(request, 'GET', `/api/sessions/${sessionId}`);
   expect(response.status()).toBe(200);
   return (await response.json()) as StoredSession;
 }
 
 /** Starts a reference session with the API alone. Returns its id and ETag. */
 export async function startSessionByApi(request: APIRequestContext): Promise<{ sessionId: string; etag: string }> {
-  const response = await request.post('/api/sessions', { data: { boardId: 'reference' } });
+  const response = await callApi(request, 'POST', '/api/sessions', { body: { boardId: 'reference' } });
   expect(response.status()).toBe(201);
   const body = (await response.json()) as StoredSession;
   return { sessionId: body.sessionId, etag: response.headers()['etag'] ?? '' };
@@ -92,11 +133,11 @@ export function moveByApi(
   sessionId: string,
   direction: string,
   headers: Record<string, string>,
-): Promise<APIResponse> {
-  return request.post(`/api/sessions/${sessionId}/actions`, { data: { type: 'move', direction }, headers });
+): Promise<ApiAnswer> {
+  return callApi(request, 'POST', `/api/sessions/${sessionId}/actions`, { body: { type: 'move', direction }, headers });
 }
 
 /** The X-Request-Id header of a page answer, or an empty string. */
-export function requestIdOf(response: Response | APIResponse): string {
+export function requestIdOf(response: Response | ApiAnswer): string {
   return response.headers()['x-request-id'] ?? '';
 }
