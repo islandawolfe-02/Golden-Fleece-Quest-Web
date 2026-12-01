@@ -26,6 +26,9 @@
 #   api-limit-req-missing / add-header-in-location / edge-header-doubles-upstream
 #   access-log-request-id                 the JSON access log has the one key requestId (never request_id)
 #   entrypoint-set-eu-missing / entrypoint-stray-line   entrypoint.sh has set -eu, and only comments or blank lines before it
+#   secure-body-limit / secure-header-filtered / secure-handshake-not-covered
+#                                         the encrypted channel (ADR 0019, E3): a body limit of at least 2048 bytes, no filter that
+#                                         drops X-Secure-Session or application/vnd.gfq.secure+json, /api/ covers /api/secure/handshake
 #   wildcard-outside-allowed-files       0.0.0.0, --host, host: true or a listen setting outside the Containerfile and the template
 #   key-file-committed / key-material-committed
 # A placeholder (the word TBD in a base image) is not a failure and not a pass: it is PENDING until the network can give the
@@ -256,6 +259,40 @@ check_smoke_script() {
   fi
 }
 
+# The smallest body limit the encrypted channel needs: an envelope is a little larger than the plain move.
+SECURE_MIN_BODY_BYTES=2048
+
+# The client_max_body_size value in bytes (a k or m suffix is understood), or nothing when it is missing or odd.
+body_limit_bytes() {
+  local value number unit
+  value="$(grep -Ei '^[[:space:]]*client_max_body_size[[:space:]]' <<<"$1" | head -n 1 | awk '{print $2}' | tr -d ';')"
+  [[ "$value" =~ ^([0-9]+)([kKmM]?)$ ]] || return 0
+  number="${BASH_REMATCH[1]}"
+  unit="${BASH_REMATCH[2],,}"
+  case "$unit" in
+    k) echo $((number * 1024)) ;;
+    m) echo $((number * 1024 * 1024)) ;;
+    *) echo "$number" ;;
+  esac
+}
+
+# The edge must let the handshake and the encrypted envelopes through unchanged (ADR 0019, milestone E3).
+check_secure_channel() {
+  local file="$1" conf="$2" limit
+  limit="$(body_limit_bytes "$conf")"
+  if [ -z "$limit" ] || [ "$limit" -lt "$SECURE_MIN_BODY_BYTES" ]; then
+    fail "$file" "secure-body-limit" "client_max_body_size must be at least $SECURE_MIN_BODY_BYTES bytes, or encrypted moves are cut off"
+  fi
+  # Anything that looks at, hides or clears the secure header or the content type, or stops headers or the body going on.
+  if matches '\$content_type|\$http_content_type|\$http_x_secure_session|x-secure-session|vnd\.gfq\.secure|proxy_hide_header[[:space:]]+content-type|proxy_pass_request_headers[[:space:]]+off|proxy_pass_request_body[[:space:]]+off|more_clear_headers' "$conf"; then
+    fail "$file" "secure-header-filtered" "a filter on X-Secure-Session or the secure content type (or headers/body not passed on) would break the encrypted channel"
+  fi
+  # /api/secure/handshake must fall under the plain /api/ prefix location (rate limit, methods, proxy), with no location of its own.
+  if ! matches '^[[:space:]]*location[[:space:]]+/api/[[:space:]]*\{' "$conf" || matches '^[[:space:]]*location[^{]*/api/[^[:space:]{]' "$conf"; then
+    fail "$file" "secure-handshake-not-covered" "location /api/ must exist and no other location may match /api/... (the handshake is /api/secure/handshake)"
+  fi
+}
+
 check_template() {
   local file="$1" conf
   conf="$(without_comments "$file")"
@@ -266,6 +303,7 @@ check_template() {
   check_tls "$file" "$conf"
   check_errors_limits_log "$file" "$conf"
   check_locations_and_edge_headers "$file" "$conf"
+  check_secure_channel "$file" "$conf"
 }
 
 # The wildcard address and the listen setting belong in the Containerfile and the template, and nowhere else.

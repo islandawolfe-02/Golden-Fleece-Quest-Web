@@ -1,5 +1,5 @@
 // The handshake (ADR 0019): send our public key, derive both AES keys from the server's answer.
-import { ApiRequestError } from '../api/errors';
+import { ApiRequestError, NO_STATUS } from '../api/errors';
 import { fromBase64Url, toBase64Url } from './base64url';
 import {
   PROTOCOL_VERSION,
@@ -13,7 +13,10 @@ import {
 export const HANDSHAKE_PATH = '/api/secure/handshake';
 export const HANDSHAKE_FAILED_CODE = 'SECURE_HANDSHAKE_FAILED';
 const HANDSHAKE_FAILED_MESSAGE = 'The secure connection to the server could not be set up.';
+const NEEDS_HTTPS_MESSAGE = 'The secure channel needs HTTPS (or localhost) and a current browser.';
 const REQUEST_ID_HEADER = 'X-Request-Id';
+const SECURE_SESSION_ID_PATTERN = /^[0-9a-f]{32}$/; // 16 random bytes as hex (ADR 0019)
+const UNCOMPRESSED_PUBLIC_KEY_BYTES = 65; // P-256: 0x04 plus two 32-byte coordinates
 
 export type FetchFunction = typeof fetch;
 
@@ -54,10 +57,39 @@ function handshakeError(response: Response, body: unknown): ApiRequestError {
   return new ApiRequestError(response.status, HANDSHAKE_FAILED_CODE, HANDSHAKE_FAILED_MESSAGE, requestId, null);
 }
 
+function failedError(status: number, message: string = HANDSHAKE_FAILED_MESSAGE): ApiRequestError {
+  return new ApiRequestError(status, HANDSHAKE_FAILED_CODE, message, null, null);
+}
+
+/** The server's answer must look right before any of it is used: a 32-hex session id and a 65-byte public key. */
+function answerLooksValid(answer: HandshakeAnswer): boolean {
+  if (!SECURE_SESSION_ID_PATTERN.test(answer.secureSessionId)) {
+    return false;
+  }
+  try {
+    return fromBase64Url(answer.serverPublicKey).length === UNCOMPRESSED_PUBLIC_KEY_BYTES;
+  } catch {
+    return false;
+  }
+}
+
+/** The client key pair and its public key text. Any failure here (no WebCrypto, an old browser) is a clear handshake error. */
+async function makeClientKey(): Promise<{ privateKey: CryptoKey; clientPublicKey: string }> {
+  if (globalThis.crypto?.subtle === undefined) {
+    // Browsers only offer WebCrypto on HTTPS or localhost, so plain HTTP to a LAN address lands here.
+    throw failedError(NO_STATUS, NEEDS_HTTPS_MESSAGE);
+  }
+  try {
+    const pair = await makeClientKeyPair();
+    return { privateKey: pair.privateKey, clientPublicKey: toBase64Url(await exportPublicKey(pair.publicKey)) };
+  } catch {
+    throw failedError(NO_STATUS, NEEDS_HTTPS_MESSAGE);
+  }
+}
+
 /** One handshake: send our public key, derive both AES keys from the answer. The private key never leaves this function. */
 export async function handshake(plainFetch: FetchFunction): Promise<SecureSession> {
-  const pair = await makeClientKeyPair();
-  const clientPublicKey = toBase64Url(await exportPublicKey(pair.publicKey));
+  const { privateKey, clientPublicKey } = await makeClientKey();
   const init = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -65,14 +97,14 @@ export async function handshake(plainFetch: FetchFunction): Promise<SecureSessio
   };
   const response = await plainFetch(HANDSHAKE_PATH, init);
   const body = await readJsonOrUndefined(response);
-  if (!response.ok || !isHandshakeAnswer(body)) {
+  if (!response.ok || !isHandshakeAnswer(body) || !answerLooksValid(body)) {
     throw handshakeError(response, body);
   }
   try {
-    const secret = await deriveSharedSecret(pair.privateKey, fromBase64Url(body.serverPublicKey));
+    const secret = await deriveSharedSecret(privateKey, fromBase64Url(body.serverPublicKey));
     const keys = await deriveChannelKeys(secret, fromBase64Url(body.salt), body.secureSessionId);
     return { id: body.secureSessionId, ...keys };
   } catch {
-    throw new ApiRequestError(response.status, HANDSHAKE_FAILED_CODE, HANDSHAKE_FAILED_MESSAGE, null, null);
+    throw failedError(response.status);
   }
 }
