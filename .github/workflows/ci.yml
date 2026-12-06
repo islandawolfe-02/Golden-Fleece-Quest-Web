@@ -1,7 +1,6 @@
 # CI for the web repo (plan section 10). It builds, tests and scans; it NEVER deploys and holds no deploy credential (ADR 0001).
-# Every action is pinned to a 40-character commit SHA with the version in a comment. The real SHAs need the network, so they are
-# TBD (blocked: network) placeholders for now: scripts/check-actions-pinned.sh reports them as PENDING and fails the
-# pinned-actions job until they are filled in, which is the point of the gate.
+# Every action is pinned to a verified release commit, with the version in a comment.
+# scripts/check-actions-pinned.sh refuses unpinned actions; image digest placeholders remain PENDING separately.
 name: ci
 
 on:
@@ -15,7 +14,7 @@ jobs:
   commit-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0 # the check reads the commit history
@@ -39,10 +38,10 @@ jobs:
   build-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - run: npm ci
@@ -63,10 +62,10 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       # Fails on high or critical, for the shipped packages and then for the dev tools too. A dev-only finding may be waived by
@@ -79,7 +78,7 @@ jobs:
   pinned-actions:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       # Exit 3 (a placeholder is left, or PyYAML is missing) fails here on purpose: PENDING is never a pass.
@@ -98,10 +97,10 @@ jobs:
       matrix:
         hint_mode: [success, validation, timeout] # the model's HINT_MODE, one run each
     steps:
-      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - run: npm ci
@@ -135,7 +134,7 @@ jobs:
           exit "$status"
       - name: Screenshots, traces and the checker logs (kept even when a step failed)
         if: always()
-        uses: actions/upload-artifact@TBD-blocked-network # version TBD (blocked: network)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: e2e-${{ matrix.hint_mode }}
           path: |
@@ -147,7 +146,7 @@ jobs:
     needs: [build-test]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@TBD-blocked-network # version TBD (blocked: network)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       # Tests the BUILT artifact, not the source: the linux/amd64 harbour image is built, scanned and run (facilitator standard).
