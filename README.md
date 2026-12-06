@@ -64,10 +64,15 @@ CI builds, tests, scans and pushes the harbour image. **CI never deploys** and t
   reviewers, so the jobs that use it (`move-release-tag` in `publish.yml`, and `rollback.yml`) refuse to run unless the
   repository variable `RELEASE_ENVIRONMENT_READY` is `true`. The owner (1) creates the environment `release` with himself
   as required reviewer, then (2) sets that variable to `true`.
+- **Desktop browser coverage.** Chromium, Firefox and WebKit run the gameplay and accessibility suite in each of the three
+  hint modes. Failure screenshots are retained with new-run diagnostics for one day; video and tracing are off.
+  WebKit coverage does not establish actual Safari acceptance; installed Chrome and trusted Safari checks remain Mac steps.
+  The local Mac runner temporarily skips Firefox because of its startup issue; Linux CI still requires all three engines.
 - **Limitation: the CSP is not tested by the e2e job.** The end-to-end and accessibility runs drive the Vite dev server, not
-  the harbour image. The separate image-smoke job opens the built TLS site in Chromium, checks the CSP and an encrypted
+  the harbour image. The separate image-smoke job opens the built TLS site in all three engines, checks the CSP and an encrypted
   session, and tests proxy refusals with the production encryption client. Its disposable certificate is explicitly trusted
-  by the Node client; Chromium ignores trust errors only for that test certificate. Trusted Safari acceptance remains a Mac step.
+  by the Node client; browsers ignore trust errors only for that test certificate. Compose supplies the private backend network
+  for these tests. The complete deployment runs Harbour and the services in Minikube, using Kubernetes Service DNS.
 - **Release approval (owner, once, during the Mac setup).** The owner creates the GitHub environment named `release` in the
   repository settings and adds himself as a required reviewer. Both jobs that move the `release` tag (`publish.yml` and
   `rollback.yml`) use `environment: release`, so GitHub waits for his approval. They also share the `release-tag`
