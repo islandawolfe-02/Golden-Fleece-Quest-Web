@@ -29,6 +29,24 @@ expect() {
 
 expect "a clean dist passes" 0 "$(make_dist clean)"
 
+dir=$(make_dist loopback-help); echo 'const help="Use HTTPS or localhost (127.0.0.1) for a secure browser context.";' >> "$dir/assets/app.js"
+expect "loopback names in help text pass" 0 "$dir"
+
+dir=$(make_dist backtick-namespace); printf '%s\n' 'const svg=`http://www.w3.org/2000/svg`; fetch(`/api/sessions`);' > "$dir/assets/app.js"
+expect "a backtick-quoted SVG namespace and relative API pass" 0 "$dir"
+
+dir=$(make_dist https-loopback); echo 'fetch("https://localhost")' >> "$dir/assets/app.js"
+expect "an HTTPS loopback API URL fails" 1 "$dir"
+
+dir=$(make_dist relative-loopback); echo 'fetch("//127.0.0.1:5055/health")' >> "$dir/assets/app.js"
+expect "a protocol-relative loopback URL fails" 1 "$dir"
+
+dir=$(make_dist https-api); printf '%s\n' 'fetch(`https://example.com/api/sessions`)' >> "$dir/assets/app.js"
+expect "a backtick-quoted absolute API URL fails" 1 "$dir"
+
+dir=$(make_dist backtick-http); printf '%s\n' 'const link=`http://example.com/`; const svg=`http://www.w3.org/2000/svg`;' > "$dir/assets/app.js"
+expect "an HTTP link beside a backtick-quoted SVG namespace fails" 1 "$dir"
+
 dir=$(make_dist inline-script); sed -i 's|<div id="root"></div>|<div id="root"></div><script>alert(1)</script>|' "$dir/index.html"
 expect "an inline script fails" 1 "$dir"
 

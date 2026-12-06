@@ -1,0 +1,66 @@
+executed on Mac (2026-12-06)
+base commit: 053c9874fe82d72e8b70e60fb3e20111ba20cdf2
+scope: isolated review checkout; existing production build copied unchanged
+trigger: CI build-test falsely classified the secure-channel localhost help text as an absolute API URL
+CI run: https://github.com/islandawolfe-02/Golden-Fleece-Quest-Web/actions/runs/47669733462
+change: identify URL forms, recognize JavaScript quote delimiters, and run built-file self-checks in CI
+CSP headers and application source unchanged
+
+RED: original checker against added regressions
+OK   a clean dist passes
+FAIL loopback names in help text pass (expected exit 0, got 1)
+OK   a backtick-quoted SVG namespace and relative API pass
+OK   an HTTPS loopback API URL fails
+OK   a protocol-relative loopback URL fails
+OK   a backtick-quoted absolute API URL fails
+OK   an HTTP link beside a backtick-quoted SVG namespace fails
+OK   an inline script fails
+OK   an inline style tag fails
+OK   an inline style attribute fails
+OK   an inline event handler fails
+OK   an absolute API URL fails
+OK   an http:// link fails
+OK   a font from another host fails
+OK   a protocol-relative font fails
+OK   an inlined data: url fails (the edge CSP blocks it)
+OK   a quoted data: url fails
+OK   a font from our own origin passes
+OK   a missing folder is a setup problem (exit 2)
+FAILED 1
+exit: 1
+
+GREEN:
+$ bash tests/e2e/check-built-files-selftest.sh
+OK   a clean dist passes
+OK   loopback names in help text pass
+OK   a backtick-quoted SVG namespace and relative API pass
+OK   an HTTPS loopback API URL fails
+OK   a protocol-relative loopback URL fails
+OK   a backtick-quoted absolute API URL fails
+OK   an HTTP link beside a backtick-quoted SVG namespace fails
+OK   an inline script fails
+OK   an inline style tag fails
+OK   an inline style attribute fails
+OK   an inline event handler fails
+OK   an absolute API URL fails
+OK   an http:// link fails
+OK   a font from another host fails
+OK   a protocol-relative font fails
+OK   an inlined data: url fails (the edge CSP blocks it)
+OK   a quoted data: url fails
+OK   a font from our own origin passes
+OK   a missing folder is a setup problem (exit 2)
+PASS check-built-files-selftest
+exit: 0
+$ bash scripts/check-built-files.sh dist
+PASS check-built-files (dist)
+exit: 0
+$ bash scripts/check-workflows.sh
+PASS: every workflow rule holds
+exit: 0
+$ bash scripts/check-yaml.sh
+PASS: 4 YAML file(s) parse
+exit: 0
+PASS all 70 CI guard self-checks in the review checkout
+PENDING hosted confirmation, harbour base-image pins, Trivy digest and composed backend.
+Browser runtime and container builds were not run for this checker-only change.
