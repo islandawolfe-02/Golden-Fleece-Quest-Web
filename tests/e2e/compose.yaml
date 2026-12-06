@@ -1,0 +1,69 @@
+# Browser-test backend from services commit 2178ff11699e6cd41f9648ae09d8060cc46cd008.
+# Each index was verified for linux/amd64 and linux/arm64. Images carry their own health checks.
+# Use a separate Compose project for tests; its session-data volume contains disposable test sessions only.
+x-runtime: &runtime
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,size=64m,mode=1777
+
+services:
+  migrate:
+    <<: *runtime
+    image: ghcr.io/islandawolfe-02/golden-fleece-quest-services/session-store@sha256:6a9542102b32183b415b970926ce6d9fb7572d9fb92399c2cf66250dc38c0a26
+    command: [--migrate]
+    environment:
+      GAME_DB: /data/game.db
+    volumes:
+      - session-data:/data
+    healthcheck:
+      disable: true
+
+  session-store:
+    <<: *runtime
+    image: ghcr.io/islandawolfe-02/golden-fleece-quest-services/session-store@sha256:6a9542102b32183b415b970926ce6d9fb7572d9fb92399c2cf66250dc38c0a26
+    environment:
+      GAME_DB: /data/game.db
+      TRAINING_FAILURES: "1"
+      LAB_ENV: local
+    volumes:
+      - session-data:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  model:
+    <<: *runtime
+    image: ghcr.io/islandawolfe-02/golden-fleece-quest-services/model@sha256:41fc5ed62f9b62d1de1fd96a063b8d450ba7ea3e7d32e10f4f78d33d8b508d39
+    environment:
+      HINT_MODE: ${HINT_MODE:-success}
+
+  hint:
+    <<: *runtime
+    image: ghcr.io/islandawolfe-02/golden-fleece-quest-services/hint@sha256:cba339bb6ec730392a6f440e1e0759d08f66d96fc2c20549a387fba4af914756
+    environment:
+      MODEL_URL: http://model:5056
+      LAB_ENV: local
+    depends_on:
+      model:
+        condition: service_healthy
+
+  game-api:
+    <<: *runtime
+    image: ghcr.io/islandawolfe-02/golden-fleece-quest-services/game-api@sha256:be9c652ac5d64138c26f2be1001b5fc02a1ce67f90c06c11b4a2d69e5c6a7468
+    environment:
+      SESSION_STORE_URL: http://session-store:8080
+      HINT_URL: http://hint:8080
+      TRAINING_FAILURES: "1"
+      LAB_ENV: local
+    ports:
+      - "127.0.0.1:${PORT_API:-5055}:8080"
+    depends_on:
+      session-store:
+        condition: service_healthy
+      hint:
+        condition: service_healthy
+
+volumes:
+  session-data:
