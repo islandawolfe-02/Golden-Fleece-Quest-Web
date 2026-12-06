@@ -55,11 +55,10 @@ CI builds, tests, scans and pushes the harbour image. **CI never deploys** and t
 - **Guard scripts** (each has a failing fixture in `tests/ci/ci-selftest.sh`): `check-actions-pinned.sh`, `check-no-attribution.sh`,
   `check-vulnerabilities.sh`, `check-yaml.sh` (every YAML file under `.github` parses with PyYAML; PENDING, exit 3, if PyYAML is missing), `check-workflows.sh` (least-privilege `permissions:`, no `pull_request_target`, no `${{ }}` inside
   `run:` lines, no secret but `GITHUB_TOKEN`, no deploy command).
-- **PENDING is never a pass.** Every Action is a `TBD-blocked-network` placeholder until the network can give the real
-  40-character SHA, so `check-actions-pinned.sh` exits 3 (PENDING) and the `pinned-actions` job fails on purpose until they are
-  filled in. The e2e and harbour smoke runs need the composed backend (`tests/e2e/compose.yaml`, services images pinned by
-  digest); until that file exists those two jobs FAIL with exit 3 (PENDING), and `push-image` in `publish.yml` needs the whole
-  of `ci.yml`, so nothing is published. **CI stays red until the e2e setup exists on the Mac.** No workflow script may say
+- **PENDING is never a pass.** Actions use verified release commits; harbour base images, the scanner and the composed
+  backend use verified multi-platform index digests. The composed backend migrates its own test database before startup.
+  Pin and configuration checks do not replace browser, image-scan or harbour smoke results. `push-image` in `publish.yml`
+  needs the whole of `ci.yml`, so a failed or PENDING gate prevents publication. No workflow script may say
   `exit 0` (`check-workflows.sh` rule `pending-reads-as-pass`), so a PENDING step can never read as green.
 - **Release environment guard (Mac setup, owner, in this order).** GitHub creates a missing `release` environment with no
   reviewers, so the jobs that use it (`move-release-tag` in `publish.yml`, and `rollback.yml`) refuse to run unless the

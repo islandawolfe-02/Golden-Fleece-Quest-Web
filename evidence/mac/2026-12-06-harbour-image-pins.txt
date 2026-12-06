@@ -1,0 +1,282 @@
+executed on Mac (2026-12-06)
+scope: anonymous registry metadata verification and isolated configuration/self-check review
+base commit: 8d4cf1002290159af08236f5d3e47bb215c4f69c
+The NGINX runtime reuses the deployment repository publication; no new NGINX patch was built.
+Index, platform-manifest and config bytes were SHA-256 checked for each image.
+
+node library/node:22.23.5-alpine3.25@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+  linux/amd64 manifest=sha256:6a0bf90f61533d4e81c50cde9fef48e29ee57f96ad8c8fe55b1d2dbeb234cb5f config=sha256:026feb077a1c522e1539346e7b58803ea84a2e5a708fa0b323e5e268938e4554
+  linux/arm64 manifest=sha256:fdd2d104bef085b0d09e85406a50e76a6f5d58dbeb4d84a5232032a4c7c6103e config=sha256:545b54afec6aa3c449d072b3a4a7ece97786c8af4dc109667f6411c27d817235
+nginx islandawolfe-02/golden-fleece-gitops/nginx:1.30.8-gfq.1-20261206@sha256:8544259d978c1a7613b5a6074b40a27a123f40ac6b58a491fd418f4c07f2a67b
+  linux/amd64 manifest=sha256:7d2639d4c79607a049e799031d3bbd188ed2cbde4680434babfa92ec0813e4e1 config=sha256:5a30348a70dba44747007a02af41eea122f765dbee60b3497d6e20ed752c76a9
+  linux/arm64 manifest=sha256:59d8f2ee1bb3e3e5b4ed5e23274d63dcbc9e9b12b898101a9ddd5e6072c26265 config=sha256:400bb7a66a2cc28d926e2df7a20dfb402c4428caf2d7154b7f065deb0ca07d4a
+trivy aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+  linux/amd64 manifest=sha256:2549d88efbca87517ad102cbd43e741624b5ecd04cb86fa17798774f5a80844c config=sha256:88680d327125f9f581ab267f8a03047ade36124fa9007baee910cab639405c54
+  linux/arm64 manifest=sha256:a4bff869dd4bc1594b33a0ace89c28b6ece891ace12dc150eadea325cbc16f4f config=sha256:7499b0ba51c850cafe0c0c4cf9c5379b18a4c6d9cd3826828b061e3ec6692472
+
+RED: original placeholder pins and missing build-context reference exclusions
+FAIL the real pinned folder passes (expected exit 0, got exit 3)
+OK   a base digest placeholder is pending
+OK   no USER line
+OK   USER root
+OK   USER 0
+OK   USER by name
+FAIL a base image with no digest (expected exit 1 and rule=base-not-pinned-by-digest, got exit 3)
+FAIL a digest that is not 64 hex characters (expected exit 1 and rule=base-digest-invalid, got exit 3)
+OK   no CSP
+OK   CSP with unsafe-inline
+OK   CSP without frame-ancestors
+OK   no HSTS
+OK   HSTS for two years
+OK   HSTS with includeSubDomains and preload
+OK   no nosniff
+OK   no Referrer-Policy
+OK   no Permissions-Policy
+OK   no Cross-Origin-Opener-Policy
+OK   headers without always (missing on error answers)
+OK   a client-sent X-Request-Id is kept
+OK   X-Request-Id is not set for the API
+OK   X-Request-Id is not on the answer
+OK   traceparent is not passed
+OK   a rewrite directive
+OK   proxy_pass with a path (strips /api)
+OK   no proxy_pass
+OK   POST not allowed on /api
+OK   every method allowed on /api
+OK   no /healthz
+OK   /internal/ not blocked
+OK   /internal/ answers 200
+OK   hashed assets not immutable
+OK   index.html not no-cache
+OK   old TLS versions
+OK   no certificate path
+OK   no JSON page for 429
+OK   no JSON page for 504
+OK   the 413 code is not the services' code
+OK   no rate limit
+OK   no size limit
+OK   the access log has no requestId
+OK   the access log also writes the second key request_id
+OK   no .dockerignore
+OK   .dockerignore does not list .env files
+OK   .dockerignore does not list **/node_modules (a nested one would be copied)
+OK   .dockerignore does not list .github
+OK   .dockerignore does not list browser-checks
+FAIL build context must exclude AGENTS.md (expected exit 1 and rule=dockerignore-incomplete, got exit 3)
+FAIL build context must exclude ARCHITECTURE.md (expected exit 1 and rule=dockerignore-incomplete, got exit 3)
+FAIL build context must exclude INSTRUCTIONS.md (expected exit 1 and rule=dockerignore-incomplete, got exit 3)
+FAIL build context must exclude instructions*.md (expected exit 1 and rule=dockerignore-incomplete, got exit 3)
+FAIL build context must exclude Final-notes.md (expected exit 1 and rule=dockerignore-incomplete, got exit 3)
+OK   the smoke run line has no --add-host for host.docker.internal
+OK   the smoke script does not validate the values it puts into eval
+OK   the smoke script has no PENDING exit for a skipped check
+OK   entrypoint refuses a URL with a path
+OK   entrypoint refuses a URL with a trailing slash
+OK   entrypoint refuses a URL with no scheme
+OK   entrypoint refuses a URL with a space
+OK   entrypoint refuses a URL with a second line
+OK   entrypoint accepts scheme://host:port
+OK   a prose line before set -eu in the entrypoint
+OK   no set -eu in the entrypoint
+OK   Retry-After is added to every 429, even the service's own
+OK   Cache-Control is added to /api answers too
+OK   no JSON page for 403
+OK   no limit_req inside location /api/
+OK   an add_header inside a location drops the server headers
+OK   client_max_body_size 0 (no limit)
+OK   a body limit under 2 KB drops encrypted moves
+OK   a 1k body limit is under 2 KB
+OK   a 2k body limit is allowed
+OK   the secure session header is hidden
+OK   a content-type filter drops the secure content type
+OK   request headers are not passed on
+OK   /api/ no longer covers the handshake
+OK   a separate handshake location can bypass the /api/ rules
+OK   a wildcard address in the entrypoint
+OK   --host in the smoke script
+OK   a key file in the folder
+OK   a key file in the repo root, outside harbour/
+OK   a pem file in the folder
+OK   private key text inside a script
+OK   the template is missing
+OK   a wildcard address in the Containerfile and the template is allowed
+FAIL check-harbour-selftest (8)
+exit: 1
+
+GREEN:
+$ bash scripts/check-harbour.sh
+PASS: every harbour rule holds (the smoke test and nginx -t still run in CI or on the Mac)
+exit: 0
+$ bash tests/e2e/check-harbour-selftest.sh
+OK   the real pinned folder passes
+OK   a base digest placeholder is pending
+OK   no USER line
+OK   USER root
+OK   USER 0
+OK   USER by name
+OK   a base image with no digest
+OK   a digest that is not 64 hex characters
+OK   no CSP
+OK   CSP with unsafe-inline
+OK   CSP without frame-ancestors
+OK   no HSTS
+OK   HSTS for two years
+OK   HSTS with includeSubDomains and preload
+OK   no nosniff
+OK   no Referrer-Policy
+OK   no Permissions-Policy
+OK   no Cross-Origin-Opener-Policy
+OK   headers without always (missing on error answers)
+OK   a client-sent X-Request-Id is kept
+OK   X-Request-Id is not set for the API
+OK   X-Request-Id is not on the answer
+OK   traceparent is not passed
+OK   a rewrite directive
+OK   proxy_pass with a path (strips /api)
+OK   no proxy_pass
+OK   POST not allowed on /api
+OK   every method allowed on /api
+OK   no /healthz
+OK   /internal/ not blocked
+OK   /internal/ answers 200
+OK   hashed assets not immutable
+OK   index.html not no-cache
+OK   old TLS versions
+OK   no certificate path
+OK   no JSON page for 429
+OK   no JSON page for 504
+OK   the 413 code is not the services' code
+OK   no rate limit
+OK   no size limit
+OK   the access log has no requestId
+OK   the access log also writes the second key request_id
+OK   no .dockerignore
+OK   .dockerignore does not list .env files
+OK   .dockerignore does not list **/node_modules (a nested one would be copied)
+OK   .dockerignore does not list .github
+OK   .dockerignore does not list browser-checks
+OK   build context must exclude AGENTS.md
+OK   build context must exclude ARCHITECTURE.md
+OK   build context must exclude INSTRUCTIONS.md
+OK   build context must exclude instructions*.md
+OK   build context must exclude Final-notes.md
+OK   the smoke run line has no --add-host for host.docker.internal
+OK   the smoke script does not validate the values it puts into eval
+OK   the smoke script has no PENDING exit for a skipped check
+OK   entrypoint refuses a URL with a path
+OK   entrypoint refuses a URL with a trailing slash
+OK   entrypoint refuses a URL with no scheme
+OK   entrypoint refuses a URL with a space
+OK   entrypoint refuses a URL with a second line
+OK   entrypoint accepts scheme://host:port
+OK   a prose line before set -eu in the entrypoint
+OK   no set -eu in the entrypoint
+OK   Retry-After is added to every 429, even the service's own
+OK   Cache-Control is added to /api answers too
+OK   no JSON page for 403
+OK   no limit_req inside location /api/
+OK   an add_header inside a location drops the server headers
+OK   client_max_body_size 0 (no limit)
+OK   a body limit under 2 KB drops encrypted moves
+OK   a 1k body limit is under 2 KB
+OK   a 2k body limit is allowed
+OK   the secure session header is hidden
+OK   a content-type filter drops the secure content type
+OK   request headers are not passed on
+OK   /api/ no longer covers the handshake
+OK   a separate handshake location can bypass the /api/ rules
+OK   a wildcard address in the entrypoint
+OK   --host in the smoke script
+OK   a key file in the folder
+OK   a key file in the repo root, outside harbour/
+OK   a pem file in the folder
+OK   private key text inside a script
+OK   the template is missing
+OK   a wildcard address in the Containerfile and the template is allowed
+PASS check-harbour-selftest
+exit: 0
+$ bash scripts/check-actions-pinned.sh
+PASS: every action is pinned to a commit SHA
+exit: 0
+$ bash scripts/check-workflows.sh
+PASS: every workflow rule holds
+exit: 0
+$ bash scripts/check-yaml.sh
+PASS: 4 YAML file(s) parse
+exit: 0
+$ bash tests/ci/ci-selftest.sh
+OK   a SHA pin with a version comment passes
+OK   a SHA pin with no comment passes
+OK   a local action passes
+OK   a tag pin fails
+OK   a branch pin fails
+OK   a short SHA fails
+OK   an uppercase SHA fails
+OK   a placeholder is PENDING (exit 3)
+OK   a tag pin beside a placeholder still fails
+OK   a missing workflow file fails
+OK   a high finding fails
+OK   a critical finding fails
+OK   a high count with no names still fails
+OK   a moderate finding passes with a warning
+OK   a clean report passes
+OK   a network error is PENDING (exit 3)
+OK   an empty output is PENDING (exit 3)
+OK   output that is not JSON is PENDING (exit 3)
+OK   a missing recorded file fails
+OK   an unknown scope is a usage error
+OK   a sentence with 'generated with' in the middle passes
+OK   the trailer words in the middle of a line pass
+OK   a co-author trailer fails
+OK   a lower-case co-author trailer fails
+OK   an indented co-author trailer fails
+OK   a 'generated with' line fails
+OK   a bulleted 'generated with' line fails
+OK   a revision range git cannot read fails
+OK   no argument is a usage error
+OK   the real workflows pass every workflow rule
+OK   a workflow with no top-level permissions fails
+OK   pull_request_target fails
+OK   a github expression inside a run: line fails
+OK   a secret other than GITHUB_TOKEN fails
+OK   publish without the release environment fails
+OK   rollback without the release environment fails
+OK   rollback outside the shared release-tag queue fails
+OK   publish outside the shared release-tag queue fails
+OK   ci.yml with packages: write fails
+OK   a deploy command in a workflow fails
+OK   the e2e matrix without all three hint modes fails
+OK   ci.yml that does not run on pull_request fails
+OK   ci.yml that also runs on push (a duplicate run) fails
+OK   a run: script with exit 0 (a PENDING that reads as a pass) fails
+OK   a missing compose file that does not exit 3 fails
+OK   continue-on-error on a job fails
+OK   push-image that does not wait for ci fails
+OK   rollback without the release-environment guard fails
+OK   move-release-tag without the release-environment guard fails
+OK   a checkout that keeps the credentials fails
+OK   a checkout in publish.yml that keeps the credentials fails
+OK   publish that may overwrite an existing version tag fails
+OK   the real .github folder parses
+OK   a good file parses
+OK   a bad indent fails
+OK   an unclosed bracket fails
+OK   a list at the top fails
+OK   an empty file fails
+OK   a folder with no YAML file fails
+OK   a missing folder is a usage error
+OK   no PyYAML is PENDING (exit 3), never a pass
+OK   a clean file passes
+OK   a placeholder user path passes
+OK   a Linux home path fails
+OK   a Windows user path with a backslash fails
+OK   a Windows user path with a slash fails
+OK   a WSL view of a Windows user path fails
+OK   a build-agent name fails
+OK   an AI tool name fails
+OK   a folder that is not a repository is a usage error
+PASS ci-selftest
+exit: 0
+PASS exact registry pins; application code, dependency lock, Node version file, TLS/CSP template and entrypoint unchanged.
+PENDING actual harbour build/scan, nginx -t, restricted TLS runtime, encrypted browser integration and hosted CI.
+No image was built, published or deployed during this review.

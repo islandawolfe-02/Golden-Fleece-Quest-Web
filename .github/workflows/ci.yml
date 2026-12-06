@@ -153,9 +153,12 @@ jobs:
       # Tests the BUILT artifact, not the source: the linux/amd64 harbour image is built, scanned and run (facilitator standard).
       - name: Build the harbour image
         run: docker build -f harbour/Containerfile -t harbour-smoke:local .
-      # The scanner runs from a container pinned by digest; its version and digest are TBD (blocked: network).
+      # Trivy 0.77.0: the registry index covers both amd64 and arm64.
       - name: Image scan (fails on HIGH or CRITICAL)
-        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock docker.io/aquasec/trivy@sha256:TBD-blocked-network image --severity HIGH,CRITICAL --exit-code 1 harbour-smoke:local
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            docker.io/aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image --scanners vuln,secret --severity HIGH,CRITICAL --exit-code 1 --timeout 10m harbour-smoke:local
       - name: Smoke test of the image
         run: |
           if [ ! -f tests/e2e/compose.yaml ]; then

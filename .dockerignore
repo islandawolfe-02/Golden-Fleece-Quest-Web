@@ -12,3 +12,9 @@ dist
 .env*
 *.pem
 *.key
+# Local reference documents are excluded from Docker independently of Git.
+AGENTS.md
+ARCHITECTURE.md
+INSTRUCTIONS.md
+instructions*.md
+Final-notes.md

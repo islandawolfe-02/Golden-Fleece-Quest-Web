@@ -2,7 +2,7 @@
 # Usage: bash tests/e2e/check-harbour-selftest.sh
 # Proves scripts/check-harbour.sh fails for each broken rule. Each case copies the real harbour folder to a temp dir,
 # breaks ONE thing, and expects exit 1 with the named rule in the output. Also proves the folder as it is has no broken
-# rule (exit 3: PENDING, because the base images are still placeholders), and that real digests turn that into a pass.
+# rule, and that replacing a real digest with a placeholder is PENDING rather than a pass.
 # Nothing is built or run, and nothing in the repo is touched.
 set -u
 cd "$(dirname "$0")/../.." || exit 2
@@ -10,8 +10,6 @@ checker="scripts/check-harbour.sh"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 failures=0
-
-DIGEST="sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 
 # fresh_copy: a new copy of the real folder; prints its path. (mktemp, not a counter: this runs in a subshell.)
 # The case folder stands for the repo root: it holds harbour/ and the root .dockerignore, so root-level rules can be broken too.
@@ -47,11 +45,11 @@ break_file() {
   sed -i "$2" "$1" || { echo "FAIL the test itself: sed failed on $1"; failures=$((failures + 1)); }
 }
 
-# The folder as it is: nothing broken, but the base images are placeholders, so PENDING (exit 3), never a pass.
-expect_exit "the real folder has no broken rule (pending: base images)" 3 harbour
+# The real folder passes; a placeholder remains PENDING (exit 3), never a pass.
+expect_exit "the real pinned folder passes" 0 harbour
 dir=$(fresh_copy)
-break_file "$dir/Containerfile" "s|:TBD-blocked-network@sha256:TBD-blocked-network|@$DIGEST|"
-expect_exit "real digests make it pass" 0 "$dir"
+break_file "$dir/Containerfile" 's|@sha256:[0-9a-f]\{64\}|@sha256:TBD-blocked-network|g'
+expect_exit "a base digest placeholder is pending" 3 "$dir"
 
 # Containerfile rules.
 dir=$(fresh_copy); break_file "$dir/Containerfile" '/^USER /d'
@@ -62,9 +60,9 @@ dir=$(fresh_copy); break_file "$dir/Containerfile" 's/^USER .*/USER 0/'
 expect_rule "USER 0" user-is-root "$dir"
 dir=$(fresh_copy); break_file "$dir/Containerfile" 's/^USER .*/USER nginx/'
 expect_rule "USER by name" user-not-numeric "$dir"
-dir=$(fresh_copy); break_file "$dir/Containerfile" '0,/^FROM .*nginx-unprivileged[^ ]*/s||FROM docker.io/nginxinc/nginx-unprivileged:1.27|'
+dir=$(fresh_copy); break_file "$dir/Containerfile" '/^FROM [^ ]*$/s|@sha256:[0-9a-f]\{64\}||'
 expect_rule "a base image with no digest" base-not-pinned-by-digest "$dir"
-dir=$(fresh_copy); break_file "$dir/Containerfile" '0,/^FROM .*nginx-unprivileged[^ ]*/s||FROM docker.io/nginxinc/nginx-unprivileged:1.27@sha256:abc|'
+dir=$(fresh_copy); break_file "$dir/Containerfile" '/^FROM [^ ]*$/s|@sha256:[0-9a-f]\{64\}|@sha256:abc|'
 expect_rule "a digest that is not 64 hex characters" base-digest-invalid "$dir"
 
 # Header rules.
@@ -156,6 +154,13 @@ expect_rule ".dockerignore does not list .github" dockerignore-incomplete "$dir"
 dir=$(fresh_copy); grep -v '^browser-checks' "$dir/../.dockerignore" > "$dir/../di.tmp"; mv "$dir/../di.tmp" "$dir/../.dockerignore"
 expect_rule ".dockerignore does not list browser-checks" dockerignore-incomplete "$dir"
 
+for entry in AGENTS.md ARCHITECTURE.md INSTRUCTIONS.md 'instructions*.md' Final-notes.md; do
+  dir=$(fresh_copy)
+  grep -Fxv "$entry" "$dir/../.dockerignore" > "$dir/../di.tmp"
+  mv "$dir/../di.tmp" "$dir/../.dockerignore"
+  expect_rule "build context must exclude $entry" dockerignore-incomplete "$dir"
+done
+
 # The smoke script: a skipped check must end as PENDING (exit 3), never PASS.
 dir=$(fresh_copy); break_file "$dir/smoke-harbour.sh" 's/--add-host=host.docker.internal:host-gateway//'
 expect_rule "the smoke run line has no --add-host for host.docker.internal" smoke-no-add-host "$dir"
@@ -217,7 +222,7 @@ expect_rule "a body limit under 2 KB drops encrypted moves" secure-body-limit "$
 dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/client_max_body_size [0-9]*;/client_max_body_size 1k;/'
 expect_rule "a 1k body limit is under 2 KB" secure-body-limit "$dir"
 dir=$(fresh_copy); break_file "$dir/nginx.conf.template" 's/client_max_body_size [0-9]*;/client_max_body_size 2k;/'
-expect_exit "a 2k body limit is allowed" 3 "$dir"
+expect_exit "a 2k body limit is allowed" 0 "$dir"
 dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/proxy_hide_header X-Request-Id;/a\            proxy_hide_header X-Secure-Session;'
 expect_rule "the secure session header is hidden" secure-header-filtered "$dir"
 dir=$(fresh_copy); break_file "$dir/nginx.conf.template" '/proxy_hide_header X-Request-Id;/a\            if ($content_type != "application/json") { return 415; }'
@@ -247,7 +252,7 @@ expect_rule "the template is missing" file-missing "$dir"
 
 # The wildcard address and the listen port ARE allowed in the Containerfile and the template.
 dir=$(fresh_copy); echo 'ENV SOMETHING=0.0.0.0' >> "$dir/Containerfile"; echo '# listen 0.0.0.0:8443;' >> "$dir/nginx.conf.template"
-expect_exit "a wildcard address in the Containerfile and the template is allowed" 3 "$dir"
+expect_exit "a wildcard address in the Containerfile and the template is allowed" 0 "$dir"
 
 if [ "$failures" -gt 0 ]; then echo "FAIL check-harbour-selftest ($failures)"; exit 1; fi
 echo "PASS check-harbour-selftest"

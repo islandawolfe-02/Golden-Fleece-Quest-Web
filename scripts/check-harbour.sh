@@ -222,7 +222,8 @@ check_dockerignore() {
     fail "$ignore" "dockerignore-missing" "without a .dockerignore, COPY . . takes node_modules, .git, evidence and .env files into the build"
     return
   fi
-  for entry in '**/node_modules' .git .github browser-checks evidence test-results playwright-report dist '.env*' '*.pem' '*.key'; do
+  for entry in '**/node_modules' .git .github browser-checks evidence test-results playwright-report dist '.env*' '*.pem' '*.key' \
+    AGENTS.md ARCHITECTURE.md INSTRUCTIONS.md 'instructions*.md' Final-notes.md; do
     grep -Fxq -- "$entry" "$ignore" || fail "$ignore" "dockerignore-incomplete" "$entry is not listed"
   done
 }
