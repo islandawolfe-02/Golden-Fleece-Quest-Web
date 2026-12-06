@@ -168,6 +168,12 @@ dir=$(fresh_copy); break_file "$dir/smoke-harbour.sh" 's/\^\[A-Za-z0-9\._-\]+\$/
 expect_rule "the smoke script does not validate the values it puts into eval" smoke-eval-unvalidated "$dir"
 dir=$(fresh_copy); break_file "$dir/smoke-harbour.sh" '/exit 3/d'
 expect_rule "the smoke script has no PENDING exit for a skipped check" smoke-skip-reads-as-pass "$dir"
+dir=$(fresh_copy); break_file "$dir/smoke-harbour.sh" '/node tests\/harbour\/api-smoke.mjs/d'
+expect_rule "the smoke script omits the encrypted client" smoke-encrypted-client-missing "$dir"
+dir=$(fresh_copy); break_file "$dir/smoke-harbour.sh" 's/--cacert/--insecure/g'
+expect_rule "the smoke script does not verify the temporary certificate" smoke-tls-trust-missing "$dir"
+dir=$(fresh_copy); break_file "$dir/smoke-harbour.sh" 's/NODE_EXTRA_CA_CERTS/IGNORED_CA_CERTS/g'
+expect_rule "the Node client does not trust the temporary certificate" smoke-tls-trust-missing "$dir"
 
 # The entrypoint refuses a GAME_API_URL that is not scheme://host[:port] with no path (a path would rewrite /api).
 # It runs the real entrypoint: a refusal prints "scheme://host" and exits 2 before any file is touched. (An accepted URL goes

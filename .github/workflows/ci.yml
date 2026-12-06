@@ -150,6 +150,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - name: Chromium for the built-edge browser checks
+        run: npx --no-install playwright install --with-deps chromium
       # Tests the BUILT artifact, not the source: the linux/amd64 harbour image is built, scanned and run (facilitator standard).
       - name: Build the harbour image
         run: docker build -f harbour/Containerfile -t harbour-smoke:local .
