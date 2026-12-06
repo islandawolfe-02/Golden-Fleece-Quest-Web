@@ -1,0 +1,31 @@
+executed on Mac (2026-12-06)
+frontend base commit: 33c769ad69dda0c92dec2c93dd97100c0ae7ef58
+backend source revision: 2178ff11699e6cd41f9648ae09d8060cc46cd008
+scope: anonymous registry verification and offline Compose validation only
+Each index, platform manifest and image config was SHA-256 verified; all revision labels match the backend source.
+
+game-api ghcr.io/islandawolfe-02/golden-fleece-quest-services/game-api@sha256:be9c652ac5d64138c26f2be1001b5fc02a1ce67f90c06c11b4a2d69e5c6a7468
+  linux/amd64 manifest=sha256:8186210a5cc01bdafad55b7184ef53e7e79b3a4b4d0abd43201694f8dc98872c config=sha256:0a29729697dd216bfa4329882b4ce6d99bc55bd300f306e3e2b43b9d1907c8ab user=1654
+  linux/arm64 manifest=sha256:df1e8e8b49473c8c20ecd3f9aebbed687e7fa0b68e988af03876ac260149000a config=sha256:f281c58dfca9bc823acb92a8c19098874371a7c70e5da55b3f355c87783ed9f8 user=1654
+session-store ghcr.io/islandawolfe-02/golden-fleece-quest-services/session-store@sha256:6a9542102b32183b415b970926ce6d9fb7572d9fb92399c2cf66250dc38c0a26
+  linux/amd64 manifest=sha256:e4238acd765650768140256c7314331a7de8e7a2b3df344dfeace5ab70c0acb7 config=sha256:531ee9d2ae08baee3e9f788333d45b62b21c0b88c54b22382ad19528bc9df906 user=1654
+  linux/arm64 manifest=sha256:8bae652abc344966daa867b3a4135c73f33a34c04a72ac21ad99322504ca47f0 config=sha256:9e2b921a9157a207c44c4ebf1920462908120cc203a9fba249bfe719c737105f user=1654
+hint ghcr.io/islandawolfe-02/golden-fleece-quest-services/hint@sha256:cba339bb6ec730392a6f440e1e0759d08f66d96fc2c20549a387fba4af914756
+  linux/amd64 manifest=sha256:e88b9e179d33943ff287f511eda9a26156e9286dfe65e622159217422900988f config=sha256:adefc63be3547fe5a0d974dd0066bebac483a0eca7ceabb7e51a441d98f8b824 user=1654
+  linux/arm64 manifest=sha256:481b0b7371fabbd06b75eb895ad3c9958ce2afeb94068194e3ee3d3ebc2e8026 config=sha256:9bd637d00cd8f74c9a3c93c2e53e104da11cc829dbfb0388ed725cd8914796f8 user=1654
+model ghcr.io/islandawolfe-02/golden-fleece-quest-services/model@sha256:41fc5ed62f9b62d1de1fd96a063b8d450ba7ea3e7d32e10f4f78d33d8b508d39
+  linux/amd64 manifest=sha256:cacba30fc918616bf13ec5acb1fb22ec4555f1f0baaa22436eb588f7bdc3076e config=sha256:9835227c9a63dc6e049931ec680e1f5c8ecadffbd738ebfacc247e8f1adb4ada user=1000
+  linux/arm64 manifest=sha256:d7eb257c44d90618c0fe93461d4b175dc4063a1559737a1a6c873c3cb9caa11f config=sha256:fbde3d27cc5808753026abeea6ff48f60b5b55886d00629e894d95303204effa user=1000
+
+RED: docker compose -f tests/e2e/compose.yaml config --quiet
+open <repo>/tests/e2e/compose.yaml: no such file or directory
+exit: 1
+
+GREEN: docker compose config for each HINT_MODE and the local test port
+PASS success: pinned images, migration/health dependencies, isolated data volume, loopback port and runtime restrictions
+PASS validation: pinned images, migration/health dependencies, isolated data volume, loopback port and runtime restrictions
+PASS timeout: pinned images, migration/health dependencies, isolated data volume, loopback port and runtime restrictions
+PASS default API port matches the existing CI proxy target (5055)
+
+PENDING container startup, migration execution, API health, encrypted browser tests and hosted CI.
+No container was started, image built or deployed during this configuration review.

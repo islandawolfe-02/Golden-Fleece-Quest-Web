@@ -1,0 +1,24 @@
+executed on Mac (2026-12-06)
+scope: digest-pinned composed backend startup; no browser tests
+frontend base commit: 33c769ad69dda0c92dec2c93dd97100c0ae7ef58
+backend revision: 2178ff11699e6cd41f9648ae09d8060cc46cd008
+Raw logs are retained locally under .git/local-docs/.
+
+PASS success: migrations applied; session-store, model, hint and game-api became healthy.
+PASS success: disposable test volume and network removed.
+success-start.log SHA-256: 09e8d99d3e4262b0824350e88f6399bd9697c44d103b23d412ed90e231c53b1e
+success-backend.log SHA-256: 7bad45e3c380831136e8791e6bef104e8eabbdc13d6cc1594dd57a4841700da8
+
+PASS validation: migrations applied; session-store, model, hint and game-api became healthy.
+PASS validation: disposable test volume and network removed.
+validation-start.log SHA-256: 244a15c58deba8485d691a0ca4329a8526e3b080da34da0023a8d2f4832c9a64
+validation-backend.log SHA-256: e4f87a1eb7a3e1449d04c33ff8ad3ed48d564a6b9d598bbe05070af99ec4cb50
+
+PASS timeout: migrations applied; session-store, model, hint and game-api became healthy.
+PASS timeout: disposable test volume and network removed.
+timeout-start.log SHA-256: b39d3c202fd2ce52defc94fa5215f895f03ad57c40e1b83154a60a5e5122c60c
+timeout-backend.log SHA-256: d132d80db001f49840cb9657d77baca2f0cb44f3467b0f8964375f4de49c3b4f
+
+The terminal-only PASS messages and host curl result were not retained in these logs.
+PENDING encrypted browser interoperability, functional hint-mode behavior, harbour smoke and hosted CI.
+No cluster deployment was performed.
