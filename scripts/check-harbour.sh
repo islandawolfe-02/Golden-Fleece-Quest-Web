@@ -258,6 +258,12 @@ check_smoke_script() {
   if ! grep -qF '^[A-Za-z0-9._-]+$' "$file"; then
     fail "$file" "smoke-eval-unvalidated" "values from the server go into eval strings: validate them against ^[A-Za-z0-9._-]+\$ first"
   fi
+  if ! without_comments "$file" | grep -qF 'node tests/harbour/api-smoke.mjs'; then
+    fail "$file" "smoke-encrypted-client-missing" "the built edge must be tested with the production encryption client"
+  fi
+  if ! without_comments "$file" | grep -q -- '--cacert' || ! without_comments "$file" | grep -q 'NODE_EXTRA_CA_CERTS='; then
+    fail "$file" "smoke-tls-trust-missing" "curl and the Node client must verify the disposable certificate"
+  fi
 }
 
 # The smallest body limit the encrypted channel needs: an envelope is a little larger than the plain move.

@@ -1,0 +1,32 @@
+executed on Mac (2026-12-06)
+scope: native arm64 built harbour, disposable TLS certificate and digest-pinned test backend
+frontend base commit: 7983ce83323e349bc15328e550428a1e3b118230 (smoke-test working-tree changes included)
+PASS full smoke-harbour command completed
+
+built image ID: sha256:2abc7d1021f6f4a55d3e4660103a754d0d5ad7fa586c36d68a0d32e06df65cb8
+OK   / serves index.html
+OK   the CSP header is present
+OK   the other headers are present
+OK   HSTS has a short max-age and no includeSubDomains
+OK   index.html is no-cache
+OK   a hashed asset is immutable
+OK   /healthz answers 200
+OK   the untrusted test certificate is rejected
+OK   an unknown file is 404
+OK   /internal/ is 404
+OK   the process user is not root
+OK   nginx -t passes
+PASS encrypted handshake, session, GET and move with bound headers; edge request-id correlation
+PASS encrypted envelope over 2048 bytes receives 413 JSON without changing stored state
+PASS edge 429 JSON, Retry-After and request id; stored state unchanged after recovery
+PASS built TLS site opens a voyage in Chromium with WebCrypto and no CSP violations
+OK   encrypted API and built-browser checks pass
+OK   traceparent reaches the API
+PASS smoke-harbour
+
+smoke.log SHA-256: cddfa6f14c0127364d4aa3b329bd40e5f54ada59bf1e9519e1fd5786fc1896e6
+backend.log SHA-256: 0e60715d5c18881522fec2e1ee644327d83702ac2f0667b9f1acadaf7df69f3c
+Curl and the Node client verified the temporary certificate; the untrusted-certificate negative control failed as required.
+Chromium ignored trust errors only for this temporary certificate. This does not establish trusted Safari acceptance.
+PENDING full gameplay/accessibility coverage on Chromium, Firefox and WebKit, mobile/tablet emulation and actual Safari acceptance.
+No image was published and no cluster deployment performed.

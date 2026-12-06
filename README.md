@@ -65,7 +65,9 @@ CI builds, tests, scans and pushes the harbour image. **CI never deploys** and t
   repository variable `RELEASE_ENVIRONMENT_READY` is `true`. The owner (1) creates the environment `release` with himself
   as required reviewer, then (2) sets that variable to `true`.
 - **Limitation: the CSP is not tested by the e2e job.** The end-to-end and accessibility runs drive the Vite dev server, not
-  the harbour image, so the edge headers (the CSP above all) are first tested in a browser on the Mac.
+  the harbour image. The separate image-smoke job opens the built TLS site in Chromium, checks the CSP and an encrypted
+  session, and tests proxy refusals with the production encryption client. Its disposable certificate is explicitly trusted
+  by the Node client; Chromium ignores trust errors only for that test certificate. Trusted Safari acceptance remains a Mac step.
 - **Release approval (owner, once, during the Mac setup).** The owner creates the GitHub environment named `release` in the
   repository settings and adds himself as a required reviewer. Both jobs that move the `release` tag (`publish.yml` and
   `rollback.yml`) use `environment: release`, so GitHub waits for his approval. They also share the `release-tag`
