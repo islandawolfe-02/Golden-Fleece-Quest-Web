@@ -22,11 +22,14 @@ if printf '%s' "$index_one_line" | grep -qiE '<[a-z][^>]*[[:space:]]style[[:spac
 if printf '%s' "$index_one_line" | grep -qiE '<[a-z][^>]*[[:space:]]on[a-z]+[[:space:]]*='; then fail "index.html has an inline event handler"; fi
 
 # -I skips binary files (fonts, images); every other built file is text.
-if grep -rIniE '127\.0\.0\.1|localhost|https?://[^"'"'"' )]*/api' "$dist" >/dev/null; then
-  fail "a built file names an absolute API address: $(grep -rIniE '127\.0\.0\.1|localhost|https?://[^"'"'"' )]*/api' "$dist" | head -3)"
+# URLs stop at every JavaScript quote style, including Vite's backtick strings.
+url_chars='[^[:space:]"'"'"'`)]'
+absolute_api="(https?:)?//(127\\.0\\.0\\.1|localhost)|https?://${url_chars}*/api"
+if grep -rIiE "$absolute_api" "$dist" >/dev/null; then
+  fail "a built file names an absolute API address: $(grep -rInoE "$absolute_api" "$dist" | head -3)"
 fi
-if grep -rIoE 'http://[^"'"'"' )]*' "$dist" | grep -v 'http://www\.w3\.org/' | grep -q .; then
-  fail "a built file has an http:// link: $(grep -rIoE 'http://[^"'"'"' )]*' "$dist" | grep -v 'http://www\.w3\.org/' | head -3)"
+if grep -rIoE "http://${url_chars}*" "$dist" | grep -v 'http://www\.w3\.org/' | grep -q .; then
+  fail "a built file has an http:// link: $(grep -rIoE "http://${url_chars}*" "$dist" | grep -v 'http://www\.w3\.org/' | head -3)"
 fi
 
 css_files=$(find "$dist" -name '*.css')

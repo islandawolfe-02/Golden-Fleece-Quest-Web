@@ -52,6 +52,7 @@ jobs:
         run: |
           npm run probes
           bash tests/e2e/check-harbour-selftest.sh
+          bash tests/e2e/check-built-files-selftest.sh
           bash tests/ci/ci-selftest.sh
       - run: npm run build
       - name: No local user path or tool name in any tracked text file
