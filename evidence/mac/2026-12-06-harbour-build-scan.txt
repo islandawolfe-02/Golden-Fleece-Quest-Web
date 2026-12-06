@@ -1,0 +1,18 @@
+executed on Mac (2026-12-06)
+scope: native linux/arm64 harbour build and severity-filtered Trivy image scan
+frontend base commit: 8d4cf1002290159af08236f5d3e47bb215c4f69c (harbour pin working-tree changes included)
+image: harbour-smoke:local
+image ID: sha256:2abc7d1021f6f4a55d3e4660103a754d0d5ad7fa586c36d68a0d32e06df65cb8
+runtime user from image metadata: 10001
+OS: alpine 3.24.4
+scanner: docker.io/aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+scanners: vuln,secret; severity filter: HIGH,CRITICAL
+PASS image scan: packages=70; HIGH=0; CRITICAL=0; secrets=0
+PASS build log image ID matches the scan report
+ImageConfig and Packages inventories were inspected; raw reports remain local.
+Owner reported the version/envsubst/non-root command sequence completed; its terminal output was not saved.
+harbour.json SHA-256: e351496500f86435368b143ef32aa2f014d41ec18a7c5618cbbf27cb7ef9c333
+build.log SHA-256: d6fa45d1ef3fcb6ea77a7a5046fa651f3432378a10307342c3c8f265237ad3bb
+PENDING native amd64 build/scan, restricted TLS startup, nginx -t and encrypted browser interoperability.
+LOW/MEDIUM findings were excluded by this scan filter; shipped npm dependencies have a separate audit gate.
+No image was published or cluster deployment performed.
