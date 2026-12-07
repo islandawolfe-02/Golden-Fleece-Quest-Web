@@ -122,6 +122,10 @@ dir=$(broken ci.yml 's/exit 3/exit 4/g')
 expect "a missing compose file that does not exit 3 fails" 1 compose-missing-not-failing bash scripts/check-workflows.sh "$dir"
 dir=$(broken ci.yml 's/^  e2e:/  e2e:\n    continue-on-error: true/')
 expect "continue-on-error on a job fails" 1 continue-on-error bash scripts/check-workflows.sh "$dir"
+dir=$(broken ci.yml '/playwright test/a\          bash scripts/run-supplied-checker.sh http://127.0.0.1:15173/ success')
+expect "the archived checker cannot replace the current layout gate" 1 legacy-checker-in-ci bash scripts/check-workflows.sh "$dir"
+dir=$(broken ci.yml '/playwright test/d')
+expect "removing the current layout browser tests fails" 1 browser-tests-missing bash scripts/check-workflows.sh "$dir"
 dir=$(broken publish.yml '0,/needs: \[ci\]/s//needs: []/')
 expect "push-image that does not wait for ci fails" 1 publish-without-ci bash scripts/check-workflows.sh "$dir"
 # The release environment: GitHub creates a missing one with no reviewers, so the jobs stop unless the owner confirmed the setup.

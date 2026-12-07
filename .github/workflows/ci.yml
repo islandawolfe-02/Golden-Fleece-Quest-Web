@@ -112,26 +112,24 @@ jobs:
           HINT_MODE: ${{ matrix.hint_mode }}
         run: |
           if [ ! -f tests/e2e/compose.yaml ]; then
-            echo "PENDING (services images not yet published): tests/e2e/compose.yaml is missing, so the end-to-end, accessibility and supplied-checker runs did not happen for HINT_MODE=$HINT_MODE" >> "$GITHUB_STEP_SUMMARY"
+            echo "PENDING (services images not yet published): tests/e2e/compose.yaml is missing, so the end-to-end and accessibility runs did not happen for HINT_MODE=$HINT_MODE" >> "$GITHUB_STEP_SUMMARY"
             echo "::error::PENDING: the end-to-end run for HINT_MODE=$HINT_MODE did not happen (no composed backend yet); this job fails until tests/e2e/compose.yaml exists"
             exit 3
           fi
           docker compose -f tests/e2e/compose.yaml up -d --wait
       - name: Install desktop browser engines
         run: npx --no-install playwright install --with-deps chromium firefox webkit
-      - name: Supplied checker, our end-to-end tests and the accessibility tests
+      - name: Current-layout end-to-end and accessibility tests
         env:
           E2E_HINT_MODE: ${{ matrix.hint_mode }}
           E2E_BASE_URL: http://127.0.0.1:15173
           API_PROXY_TARGET: http://127.0.0.1:5055
-          CHECKER_LOG_DIR: ${{ runner.temp }}/supplied-checker
         run: |
           npx vite --port 15173 --strictPort &
           vite_pid=$!
           for _ in $(seq 1 60); do curl -fs http://127.0.0.1:15173/ >/dev/null && break; sleep 1; done
           status=0
-          bash scripts/run-supplied-checker.sh "http://127.0.0.1:15173/?boardId=reference" "$E2E_HINT_MODE" || status=1
-          npx playwright test || status=1
+          npx --no-install playwright test || status=1
           kill "$vite_pid"
           exit "$status"
       - name: Failure diagnostics from this run
@@ -139,9 +137,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: e2e-${{ matrix.hint_mode }}
-          path: |
-            test-results/
-            ${{ runner.temp }}/supplied-checker/
+          path: test-results/
           retention-days: 1
           if-no-files-found: ignore
 

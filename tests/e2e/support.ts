@@ -23,6 +23,9 @@ export const RANDOM_PAGE = '/';
 async function playFrom(page: Page, address: string): Promise<string> {
   await page.goto(address);
   await page.waitForSelector('.title-screen');
+  await expect(page.locator('#new-game')).toBeVisible();
+  await expect(page.locator('.game-screen')).toHaveAttribute('inert', '');
+  await expect(page.locator('.cell').first()).toBeHidden();
   const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');
   await page.click('#new-game');
   await created;
