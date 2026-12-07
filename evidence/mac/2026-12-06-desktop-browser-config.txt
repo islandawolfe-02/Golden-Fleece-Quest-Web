@@ -1,0 +1,73 @@
+executed on Mac (2026-12-06)
+repo baseline: cf95ca64b5119d80ef8b1d99ef94dc78726a1d8e
+scope: desktop browser projects and the built Harbour test network
+
+RED: the baseline did not configure a Firefox project
+command: playwright test --list --project=firefox
+Error: Project(s) "firefox" not found. Available projects: ""
+    at Object.filterProjects (<repo>/node_modules/playwright/lib/runner/index.js:2096:11)
+    at runTests (<repo>/node_modules/playwright/lib/cli/testActions.js:61:30)
+    at _Command.<anonymous> (<repo>/node_modules/playwright/lib/program.js:53:7)
+
+Hosted failure observed before this change:
+run: 47679492734; image-smoke job: 146177472223
+NGINX could not connect to http://172.17.0.1:5055/api/sessions (connection refused).
+The test backend publishes its host API port on 127.0.0.1 only. On Linux the container gateway
+cannot reach that loopback binding. The smoke container now joins the resolved Compose project
+network and uses http://game-api:8080. Explicit host URL overrides retain their host mapping.
+Harbour's production entrypoint, proxy template, image base digests and encryption code are unchanged.
+The complete deployment uses Minikube and Kubernetes Service DNS; Compose is only a test harness.
+
+Hosted Chromium baseline results (not results for the new matrix):
+run 47679492734: 21 own browser/accessibility tests passed in each of success, validation and timeout.
+Those three jobs remained red because the supplied checker intentionally fails under decision D3.
+The supplied checker is unchanged by this patch.
+
+GREEN configuration and regression checks:
+PASS lint and TypeScript checks
+PASS Node syntax for the TLS helper and shell syntax for the changed scripts
+PASS harbour rule checks and all 89 harbour guard self-check cases
+PASS Action pins, workflow rules and parsing all four workflow YAML files
+PASS all 70 CI guard self-check cases
+PASS 63 own tests discovered across Chromium, Firefox and WebKit (21 per engine)
+PASS project metadata inherits the chosen hint mode for success and timeout
+PASS Compose resolves gfq-network-check_default for an explicit project name
+PASS the API host port remains bound to 127.0.0.1
+PASS Node 22.23.5 satisfies every Node engine range in package-lock.json
+PASS the local runner's mocked success and failure paths clean only their unique test project
+PASS diff whitespace checks
+
+The CI Node pin moves from 22.22.1 to 22.23.5 to satisfy the locked jsdom and XML serializer
+engine ranges. The lockfile and the owner's installed system Node are unchanged.
+Failure screenshots are enabled; tracing and video remain off. CI uploads only new-run failure
+diagnostics with one-day retention. No extra runner jobs or mobile emulation were added.
+
+PENDING: execution of the new three-engine matrix in all three hint modes and the built TLS smoke.
+PENDING: trusted Safari/installed Chrome acceptance and actual Minikube/NetworkPolicy verification.
+PENDING: image rescan after the final changes and hosted CI for this patch.
+
+Local Mac follow-up and owner scope decision:
+Run gfq-web-desktop-20261206-232458-3673 passed all 21 success-mode Chromium cases.
+Firefox launch repeatedly timed out at 180000 ms on macOS 27.0.1, matching upstream issue 42768.
+A bounded probe rendered successfully with Firefox 151.0 and disposable app data. Cleanup then
+failed because macOS added deny-delete ACLs to the disposable Downloads and Library directories.
+RED/GREEN fixture reproduced the cleanup failure and confirmed removing ACLs only inside the
+generated scratch root permits deletion. No real user profile or permissions were changed.
+Owner requested skipping local Firefox. The Mac runner now selects Chromium and WebKit, prints
+an explicit Firefox skip and stops after the first test failure. Its startup preflight runs before
+backend startup. The TLS helper honors the explicit skip only on Darwin; Linux ignores it.
+PASS controls: only Mac Firefox can be skipped; Linux Firefox remains required even with that flag.
+PASS local runner controls: both selected projects, all three modes, TLS flag propagation and
+unique-project cleanup on success and failure. Real selected suites remain PENDING.
+
+Mac WebKit keyboard follow-up:
+Run gfq-web-desktop-20261206-234809-19089 passed 30 success-mode cases, then failed the keyboard-only
+case because plain Tab did not focus Play in Mac WebKit. The remaining 11 cases were not run.
+All scoped test containers, the network and disposable volume were removed successfully.
+The test now uses Option+Tab for Mac WebKit's native full-control navigation; other platforms
+and engines retain plain Tab. Focus, Enter activation, compass focus and arrow-key win assertions
+remain intact. Application code, OS preferences and deployment configuration are unchanged.
+RED: the recorded run failed at the first Play focus assertion after 30000 ms.
+PASS lint, typecheck and controls for Mac WebKit versus Chromium/Firefox and Linux WebKit.
+PENDING: real rerun of the keyboard-only case and the remaining desktop/TLS matrix.
+Source: https://github.com/microsoft/playwright/issues/41808

@@ -164,6 +164,8 @@ done
 # The smoke script: a skipped check must end as PENDING (exit 3), never PASS.
 dir=$(fresh_copy); break_file "$dir/smoke-harbour.sh" 's/--add-host=host.docker.internal:host-gateway//'
 expect_rule "the smoke run line has no --add-host for host.docker.internal" smoke-no-add-host "$dir"
+dir=$(fresh_copy); break_file "$dir/smoke-harbour.sh" 's/--network "\$network"//'
+expect_rule "the smoke run line has no composed backend network" smoke-network-missing "$dir"
 dir=$(fresh_copy); break_file "$dir/smoke-harbour.sh" 's/\^\[A-Za-z0-9\._-\]+\$/x/'
 expect_rule "the smoke script does not validate the values it puts into eval" smoke-eval-unvalidated "$dir"
 dir=$(fresh_copy); break_file "$dir/smoke-harbour.sh" '/exit 3/d'

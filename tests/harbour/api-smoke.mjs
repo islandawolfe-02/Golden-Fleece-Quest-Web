@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import process from 'node:process';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { chromium } from '@playwright/test';
+import { chromium, firefox, webkit } from '@playwright/test';
 import { createServer } from 'vite';
 
 const { AbortSignal, Headers, URL, crypto, fetch } = globalThis;
@@ -105,32 +105,36 @@ try {
   assert.equal(afterBurst.headers.get('ETag'), before.headers.get('ETag'));
   process.stdout.write('PASS edge 429 JSON, Retry-After and request id; stored state unchanged after recovery\n');
 
-  const browser = await chromium.launch();
-  try {
-    // Chromium uses its own trust store. This bypass is limited to the disposable smoke certificate;
-    // Node requests above still validate that certificate through NODE_EXTRA_CA_CERTS.
-    const page = await browser.newPage({ ignoreHTTPSErrors: true });
-    const pageErrors = [];
-    page.on('pageerror', (error) => pageErrors.push(error.message));
-    await page.addInitScript(() => {
-      globalThis.smokeCspViolations = [];
-      globalThis.addEventListener('securitypolicyviolation', (event) => {
-        globalThis.smokeCspViolations.push(event.violatedDirective);
+  for (const browserType of [chromium, firefox, webkit]) {
+    // shortcut: local macOS Firefox startup hangs; restore local coverage after the browser fix. Linux CI keeps it.
+    if (process.platform === 'darwin' && process.env.GFQ_SKIP_LOCAL_FIREFOX === '1' && browserType.name() === 'firefox') continue;
+    const browser = await browserType.launch();
+    try {
+      // Browsers use their own trust stores. This bypass is limited to the disposable smoke certificate;
+      // Node requests above still validate that certificate through NODE_EXTRA_CA_CERTS.
+      const page = await browser.newPage({ ignoreHTTPSErrors: true });
+      const pageErrors = [];
+      page.on('pageerror', (error) => pageErrors.push(error.message));
+      await page.addInitScript(() => {
+        globalThis.smokeCspViolations = [];
+        globalThis.addEventListener('securitypolicyviolation', (event) => {
+          globalThis.smokeCspViolations.push(event.violatedDirective);
+        });
       });
-    });
-    const response = await page.goto(base);
-    assert.equal(response.status(), 200);
-    assert.match(response.headers()['content-security-policy'], /script-src 'self'/);
-    assert.equal(await page.evaluate(() => globalThis.isSecureContext && !!globalThis.crypto.subtle), true);
-    const opened = page.waitForResponse((answer) => answer.url().endsWith('/api/sessions') && answer.request().method() === 'POST');
-    await page.locator('#new-game').click();
-    assert.equal((await opened).status(), 201);
-    await page.locator('[data-field="position"]').filter({ hasText: '(0,0)' }).waitFor();
-    assert.deepEqual(await page.evaluate(() => globalThis.smokeCspViolations), []);
-    assert.deepEqual(pageErrors, []);
-    process.stdout.write('PASS built TLS site opens a voyage in Chromium with WebCrypto and no CSP violations\n');
-  } finally {
-    await browser.close();
+      const response = await page.goto(base);
+      assert.equal(response.status(), 200);
+      assert.match(response.headers()['content-security-policy'], /script-src 'self'/);
+      assert.equal(await page.evaluate(() => globalThis.isSecureContext && !!globalThis.crypto.subtle), true);
+      const opened = page.waitForResponse((answer) => answer.url().endsWith('/api/sessions') && answer.request().method() === 'POST');
+      await page.locator('#new-game').click();
+      assert.equal((await opened).status(), 201);
+      await page.locator('[data-field="position"]').filter({ hasText: '(0,0)' }).waitFor();
+      assert.deepEqual(await page.evaluate(() => globalThis.smokeCspViolations), []);
+      assert.deepEqual(pageErrors, []);
+      process.stdout.write(`PASS built TLS site opens a voyage in ${browserType.name()} with WebCrypto and no CSP violations\n`);
+    } finally {
+      await browser.close();
+    }
   }
 } finally {
   await vite.close();

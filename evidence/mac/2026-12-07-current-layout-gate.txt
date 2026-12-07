@@ -1,0 +1,59 @@
+executed on Mac (2026-12-07)
+baseline: 99f802bf7f9df55e60f36d7dc2e65c0d639298f4
+
+Owner decision: replace the legacy checker CI invocation with the current-layout browser suite.
+The supplied checker and its manual wrapper remain unchanged; its actual FAIL is preserved below.
+
+Archived supplied-checker result:
+run: https://github.com/islandawolfe-02/Golden-Fleece-Quest-Web/actions/runs/47687142508
+success, validation and timeout each ran 63 own tests successfully, including all three engines.
+Each job failed because the original supplied checker stopped before clicking Play:
+
+page.waitForSelector: Timeout 30000ms exceeded.
+waiting for locator('.cell') to be visible
+browser-checks/supplied/rehearse.mjs:30:14
+checker exit code: 1
+
+The board is intentionally hidden behind the Play-only title (D3). The original checker expects
+the old layout and later uses plain API reads; it is not reported as passing.
+
+RED regression evidence:
+FAIL the archived checker cannot replace the current layout gate (expected exit 1 and rule legacy-checker-in-ci, got exit 0)
+FAIL removing the current layout browser tests fails (expected exit 1 and rule browser-tests-missing, got exit 0)
+FAIL ci-selftest (2)
+
+GREEN: all 72 CI guard self-check cases pass.
+PASS lint and typecheck; all four workflow YAML files parse; Action and Harbour guards pass.
+PASS 66 tests discovered: 22 per desktop engine, including the saved-voyage drawer load case.
+PASS actual workflow step controls: browser exit 0 -> step 0; browser exit 1/3 -> step 1.
+The publish dependency on the complete CI gate, no-continue-on-error rule, three hint modes,
+all three CI engines, audits and HIGH/CRITICAL image scan gate are unchanged.
+Failure-only screenshots and one-day artifact retention remain; historical evidence is not uploaded.
+
+Current-layout replacement coverage:
+- Play is visible while the board is hidden and the game screen is inert before starting.
+- Existing tests cover wins, rejected moves and stored-state agreement, retries, stale tabs,
+  save failures, hints for all modes, keyboard play and accessibility.
+- The new load case opens the closed drawer, loads a different saved won voyage and checks
+  status/score/position and an independent encrypted stored-state read.
+
+Unchanged supplied/manual files (SHA-256):
+799eaf7c18ca83df7336d5fa760404bc7d66c0bb28f0611a84beb78ecf961f90  browser-checks/supplied/rehearse.mjs
+52a8ae29335b515738653c0973f195558cda24563e2c67d7f76ecd7bf72cc222  browser-checks/supplied/package.json
+97c8e37a981f974ff7a9dc9276dbb679612323afa083bdcf5701e3176ce2193f  browser-checks/supplied/package-lock.json
+1924093648011b17eb1bd52cd5e302f61d65495fd957413ee59b4108ee6504aa  scripts/run-supplied-checker.sh
+
+PASS new layout case: 2 cases in each hint mode (6 total), Chromium and WebKit on the Mac.
+PASS scoped test containers, network and disposable database volume removed.
+PENDING: the new hosted CI run (198 cases expected, including Firefox).
+Trusted actual Safari and Minikube deployment acceptance remain separate pending work.
+No application code, dependency lockfiles, OS preferences or deployment manifests were changed.
+
+Private runtime run: gfq-web-desktop-20261207-173400-89400
+This filtered run did not repeat the unchanged Harbour image smoke; it passed in the prior hosted run.
+Raw-log SHA-256 values (raw logs stay private):
+e25a907e7f4b34d39abd0c7b88b1dd4d44355da17babfcc7ceb88ba53ffd50eb  browser-startup.log
+b787342b6407fd50c01a3e456b137f49d3c776315caea9f951c9602b5447c3cc  success-tests.log
+22fe0c8ba5f513e1411f149856c63e1130b199bcbe50bf82a792c9a29ca51a2d  validation-tests.log
+2530995b589f005484127f12a658d337b9d93ce90518ebe6ac63fd0119af40b8  timeout-tests.log
+c5b2905c1696d8e3852a7c11584bf390ec64cdfc59267686cd1ca2751b89ee69  cleanup.log

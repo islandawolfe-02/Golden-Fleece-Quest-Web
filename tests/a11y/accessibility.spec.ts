@@ -108,10 +108,12 @@ test.describe('axe finds no serious or critical violations', () => {
 });
 
 test.describe('keyboard only', () => {
-  test('a keyboard-only playthrough wins the reference board', async ({ page }) => {
+  test('a keyboard-only playthrough wins the reference board', async ({ page, browserName }, testInfo) => {
     await page.goto(REFERENCE_PAGE);
     await page.waitForSelector('.title-screen');
-    await page.keyboard.press('Tab'); // the first stop on the title is Play
+    // Mac WebKit uses Option+Tab to reach buttons when system-wide keyboard navigation is off.
+    const tabKey = browserName === 'webkit' && testInfo.project.metadata.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+    await page.keyboard.press(tabKey); // the first stop on the title is Play
     await expect(page.locator('#new-game')).toBeFocused();
 
     const created = page.waitForResponse((response) => response.url().endsWith('/api/sessions') && response.request().method() === 'POST');

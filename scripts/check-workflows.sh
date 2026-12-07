@@ -12,6 +12,8 @@
 #   release-concurrency-missing         both use the shared concurrency group release-tag (one move of the tag at a time)
 #   version-tag-overwrite               publish.yml refuses to overwrite an existing vX.Y.Z tag
 #   hint-mode-matrix                    the e2e job runs the model's three HINT_MODE values
+#   legacy-checker-in-ci                the archived checker is retained for manual use, not the current-layout gate
+#   browser-tests-missing               CI must run the current-layout browser/accessibility suite
 #   ci-trigger                          ci.yml runs on pull_request and workflow_call only (a push trigger would run it twice)
 #   pending-reads-as-pass               no run: script says exit 0 (a PENDING step must fail, never read as green)
 #   compose-missing-not-failing         ci.yml ends the e2e and image-smoke jobs with exit 3 while tests/e2e/compose.yaml is missing
@@ -113,6 +115,10 @@ check_ci_workflow() {
   fi
   grep -Eq 'hint_mode:[[:space:]]*\[success,[[:space:]]*validation,[[:space:]]*timeout\]' <<<"$code" ||
     fail "$file" "hint-mode-matrix" "the e2e job needs hint_mode: [success, validation, timeout]"
+  grep -Eq 'run-supplied-checker\.sh|browser-checks/supplied/rehearse\.mjs' <<<"$code" &&
+    fail "$file" "legacy-checker-in-ci" "the archived checker must not replace the current-layout tests"
+  grep -Eq '^[[:space:]]*npx (--no-install )?playwright test([[:space:]]|$)' <<<"$code" ||
+    fail "$file" "browser-tests-missing" "CI must execute the current-layout browser/accessibility suite"
 }
 
 for file in "$folder"/*.yml; do

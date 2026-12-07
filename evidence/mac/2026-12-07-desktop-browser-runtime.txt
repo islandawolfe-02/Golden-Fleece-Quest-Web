@@ -1,0 +1,63 @@
+executed on Mac (2026-12-07)
+repo baseline: cf95ca64b5119d80ef8b1d99ef94dc78726a1d8e
+scope: desktop Chromium and WebKit; Firefox intentionally skipped locally
+private run: gfq-web-desktop-20261207-000007-27176
+
+Runtime results:
+PASS success: 42 tests (21 Chromium, 21 WebKit)
+PASS validation: 42 tests (21 Chromium, 21 WebKit)
+PASS timeout: 42 tests (21 Chromium, 21 WebKit)
+PASS previously failing Mac WebKit keyboard-only playthrough (targeted case)
+PASS browser startup controls for Chromium and WebKit
+
+Built Harbour checks:
+OK   / serves index.html
+OK   the CSP header is present
+OK   the other headers are present
+OK   HSTS has a short max-age and no includeSubDomains
+OK   index.html is no-cache
+OK   a hashed asset is immutable
+OK   /healthz answers 200
+OK   the untrusted test certificate is rejected
+OK   an unknown file is 404
+OK   /internal/ is 404
+OK   the process user is not root
+OK   nginx -t passes
+PASS encrypted handshake, session, GET and move with bound headers; edge request-id correlation
+PASS encrypted envelope over 2048 bytes receives 413 JSON without changing stored state
+PASS edge 429 JSON, Retry-After and request id; stored state unchanged after recovery
+PASS built TLS site opens a voyage in chromium with WebCrypto and no CSP violations
+PASS built TLS site opens a voyage in webkit with WebCrypto and no CSP violations
+OK   encrypted API and built-browser checks pass
+OK   traceparent reaches the API
+PASS smoke-harbour
+
+PASS scoped test containers, network and disposable database volume removed
+
+Private raw-log SHA-256 values (raw logs remain outside Git):
+e25a907e7f4b34d39abd0c7b88b1dd4d44355da17babfcc7ceb88ba53ffd50eb  browser-startup.log
+461c3e845cefb7887f065154c3298a80ad7af17020dab7ece2138bca2bd15b80  keyboard-check.log
+86bb4372d668ea74265ec5de231df722aa42634f9e8bfddb9f48cce3215de93c  success-tests.log
+a1a8e32faf92c575ff32046d015e1fe50850fd98a08d42722ba9e34933361731  harbour-tls.log
+8ac6ec27b084ef781e1deea8eeb7b31ef0b151841825e4e107022a310ddb8bea  validation-tests.log
+ac0a2d23e2d40d65d1b78e1ca9e9164dfd34deb8366a592d62b7a8a645fa418a  timeout-tests.log
+6ade7548f0337b778dc16fbb1286c0d8ef54f50c170aee8e751c7733e83f1aa9  cleanup.log
+
+Tested source SHA-256 values:
+3defb84f1d83223f7250407e3d781c34ccfbceba7de280067d6adb38b56cb1f1  .github/workflows/ci.yml
+b2afc67902c3f2fda89443fd46f58866d10ae3313e6b23257ecf6d4b322cfc90  .nvmrc
+b577d21c3a75067e6fc190187a867c2eb17cfc0e5520e11377fdf873bec7ea91  README.md
+5f3e8d7096878ed9f9b3c34f5ab96cbfd3d7c7231ed55aa5ec9e1bfe4f5da50a  harbour/smoke-harbour.sh
+fc3bf8d0c6037813d56085d3b834cc5bce5e4b7da6a3ba87dc8acc58c57b30b7  playwright.config.ts
+f6bea31a79b14e628c7fdcbf4bc99904a60143c05ee22abf99016eb55ecca14c  scripts/check-harbour.sh
+d621bfef95b7aa3d7a74487eb751f39896b45734442490e6c79691f1cfef1057  tests/a11y/accessibility.spec.ts
+4db57090b1a7719b4c6542b221d658f5679dde756fc8e50cbd8e5fee11be1c4e  tests/e2e/check-harbour-selftest.sh
+5bc732d58e8daa637d05247501a6d8b829d3cd2212539b0c524dd13aa3a20521  tests/harbour/api-smoke.mjs
+
+Limits:
+Firefox is skipped on the Mac because of the browser startup issue; Linux CI still requires Firefox.
+The TLS browser contexts ignore trust errors only for their disposable test certificate.
+The Node client and curl explicitly trust that certificate and check rejection without that trust.
+The supplied checker remains unchanged and intentionally fails under owner decision D3.
+PENDING: hosted CI, Firefox on Linux, installed Chrome/trusted Safari and actual Minikube acceptance.
+No application runtime code or Kubernetes deployment configuration changed.

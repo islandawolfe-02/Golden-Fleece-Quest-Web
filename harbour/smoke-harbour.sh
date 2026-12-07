@@ -4,13 +4,13 @@
 # image) in front of the composed backend, and checks what plan 9.1 promises. Exit 0 = every check passed.
 # Settings (environment):
 #   CONTAINER_TOOL  docker or podman (default docker)
-#   GAME_API_URL    where the container finds the composed game-api (default http://host.docker.internal:5055)
+#   GAME_API_URL    where the container finds the composed game-api (default http://game-api:8080)
 #   API_LOG         optional: live game-api log file; otherwise logs are read from the Compose test project
 #   HARBOUR_PORT    the port on this machine's loopback address (default 18443)
 set -u
 cd "$(dirname "$0")/.." || exit 2
 tool="${CONTAINER_TOOL:-docker}"
-api_url="${GAME_API_URL:-http://host.docker.internal:5055}"
+api_url="${GAME_API_URL:-http://game-api:8080}"
 port="${HARBOUR_PORT:-18443}"
 base="https://127.0.0.1:$port"
 image="harbour-smoke:local"
@@ -44,9 +44,13 @@ chmod 0777 "$work/logs"
 
 tls_curl() { curl --cacert "$work/tls/tls.crt" --connect-timeout 5 --max-time 15 "$@"; }
 
+# Use the backend's private network: Linux containers cannot reach a host loopback-only port through its gateway.
+network=$("$tool" compose -f tests/e2e/compose.yaml config --format json | \
+  node -e 'const c=JSON.parse(require("node:fs").readFileSync(0,"utf8")); process.stdout.write(c.networks.default.name);') || exit 2
+
 "$tool" build -f harbour/Containerfile -t "$image" . || { echo "FAIL the image did not build"; exit 1; }
 # The same limits as the pod: a read-only root file system, /tmp writable, the Secret and the log folder mounted.
-container=$("$tool" run -d --add-host=host.docker.internal:host-gateway --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp -p "127.0.0.1:$port:8443" \
+container=$("$tool" run -d --network "$network" --add-host=host.docker.internal:host-gateway --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp -p "127.0.0.1:$port:8443" \
   -v "$work/tls:/etc/harbour/tls:ro" -v "$work/logs:/var/log/harbour" \
   -e "GAME_API_URL=$api_url" "$image") || { echo "FAIL the container did not start"; exit 1; }
 

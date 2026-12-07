@@ -252,7 +252,10 @@ check_smoke_script() {
   fi
   # A Linux CI runner cannot resolve host.docker.internal unless the run line maps it.
   if ! grep -q -- '--add-host=host.docker.internal:host-gateway' "$file"; then
-    fail "$file" "smoke-no-add-host" "the docker run line must map host.docker.internal, or the default GAME_API_URL fails on Linux"
+    fail "$file" "smoke-no-add-host" "the docker run line must map host.docker.internal for explicit host URL overrides"
+  fi
+  if ! without_comments "$file" | grep -qF -- '--network "$network"'; then
+    fail "$file" "smoke-network-missing" "harbour must join the composed backend network"
   fi
   # check() runs eval, so the server-supplied values must be validated first.
   if ! grep -qF '^[A-Za-z0-9._-]+$' "$file"; then

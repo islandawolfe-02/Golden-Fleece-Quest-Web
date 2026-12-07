@@ -17,11 +17,18 @@ export default defineConfig({
   expect: { timeout: SLOW_ACTION_MS },
   reporter: 'list',
   outputDir: 'test-results',
-  metadata: { hintMode: process.env.E2E_HINT_MODE ?? 'success' },
+  projects: [
+    { name: 'chromium', use: { browserName: 'chromium' } },
+    { name: 'firefox', use: { browserName: 'firefox' } },
+    { name: 'webkit', use: { browserName: 'webkit' } },
+  ],
+  metadata: { hintMode: process.env.E2E_HINT_MODE ?? 'success', platform: process.platform },
   use: {
     baseURL: process.env.E2E_BASE_URL ?? 'http://127.0.0.1:15173',
     navigationTimeout: SLOW_MACHINE_MS,
     actionTimeout: SLOW_ACTION_MS,
     trace: 'off',
+    screenshot: 'only-on-failure',
+    video: 'off',
   },
 });
