@@ -1,11 +1,11 @@
-// Row 20 (owner decisions D1, D2, D4, D12, D13): the Play-only title, the Ship's papers drawer, Reset with its
-// confirmation, and a reload that skips the title. Expected texts are literals from the brief.
+// The title, the Ship's papers drawer, Reset with its
+// confirmation, and an explicit choice to resume after reloading. Expected texts are literals from the brief.
 import { fireEvent, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { readdirSync, readFileSync } from 'node:fs';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { SESSION_STORAGE_KEY } from '../../src/game/storage';
-import { element, pressPlay, renderApp } from '../support/appScreen';
+import { element, pressPlay, renderApp, resumeSavedVoyage } from '../support/appScreen';
 import { REFERENCE_SESSION_JSON } from '../support/sessions';
 
 const SESSION_ID = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
@@ -53,16 +53,19 @@ describe('the title screen', () => {
     expect(element('[data-field="position"]').textContent).toBe('(0,0)');
   });
 
-  test('a reload with a saved voyage skips the title at once', () => {
+  test('a reload with a saved voyage stays on the title with Resume available', () => {
     localStorage.setItem(SESSION_STORAGE_KEY, SESSION_ID);
     renderApp([{ status: 200, body: REFERENCE_SESSION_JSON, headers: { ETag: '"1"' } }]);
 
-    expect(document.querySelector('.title-screen')).toBeNull();
+    expect(document.querySelector('.title-screen')).not.toBeNull();
+    expect(element('#resume-voyage').textContent).toBe('Resume voyage');
   });
 
   test('a saved voyage the server forgot brings the title back', async () => {
     localStorage.setItem(SESSION_STORAGE_KEY, SESSION_ID);
     renderApp([NOT_FOUND]);
+
+    await resumeSavedVoyage();
 
     await waitFor(() => expect(document.querySelector('.title-screen')).not.toBeNull());
   });

@@ -4,8 +4,8 @@ Frontend for the Golden Fleece Quest: the voyage of the Argo, drawn as a navigat
 
 ## The screens (redesign, rows 20 to 24)
 
-- **Title:** a Play button only (`#new-game`). Play lifts the title away and opens the game screen (a 150 ms fade for reduced motion).
-  A reload with a saved voyage skips the title and resumes it.
+- **Title:** Play (`#new-game`) starts a new voyage. If this browser remembers a voyage, Resume voyage opens its saved state.
+  Every visit starts on the title; no saved voyage opens automatically. Opening a voyage lifts the title away (a 150 ms fade for reduced motion).
 - **Game screen:** the chart in the centre with fog of war, the compass, the seer, Reset (`#reset-voyage`: a new voyage on a new
   board; while a voyage is being played it asks first) and the menu button (`#papers-toggle`) for the **Ship's papers** drawer.
   The drawer is closed by default and holds the session id, Load session, the ship's log and the rehearsal tools.
@@ -16,7 +16,7 @@ Frontend for the Golden Fleece Quest: the voyage of the Argo, drawn as a navigat
 ## Current-layout browser gate and archived supplied checker
 
 The supplied checker (`browser-checks/supplied/`) needs cells on the first screen and clicks Load session without opening a
-menu. The redesign has a Play-only title and puts Load session in a closed drawer, so **the supplied checker prints FAIL.** The owner
+menu. The layout puts the title before the board and Load session in a closed drawer, so **the supplied checker prints FAIL.** The owner
 chose this knowingly (decision D3, 2026-11-29): "my design everywhere, checker fails".
 On 2026-12-07 the owner chose to replace its CI invocation with the current-layout Playwright and accessibility suite.
 The supplied files and manual wrapper are preserved unchanged; their original FAIL remains recorded in

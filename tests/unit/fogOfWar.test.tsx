@@ -8,7 +8,7 @@ import type { Board } from '../../src/api/types';
 import { SeaChart } from '../../src/components/SeaChart';
 import { loadVisited, revealedFrom, visitedKey } from '../../src/game/fog';
 import { SESSION_STORAGE_KEY } from '../../src/game/storage';
-import { element, pressPlay, renderApp } from '../support/appScreen';
+import { element, pressPlay, renderApp, resumeSavedVoyage } from '../support/appScreen';
 import { MOVED_SESSION_JSON, REFERENCE_SESSION_JSON, SEVEN_BY_SEVEN_BOARD } from '../support/sessions';
 
 const SESSION_ID = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
@@ -148,6 +148,7 @@ describe('the fog on the page', () => {
     localStorage.setItem(SESSION_STORAGE_KEY, SESSION_ID);
     localStorage.setItem(visitedKey(SESSION_ID), 'zzz');
     renderApp([{ status: 200, body: REFERENCE_SESSION_JSON, headers: { ETag: '"1"' } }]);
+    await resumeSavedVoyage();
 
     await waitFor(() => expect(element('[data-field="position"]').textContent).toBe('(0,0)'));
 
@@ -158,6 +159,7 @@ describe('the fog on the page', () => {
     localStorage.setItem(SESSION_STORAGE_KEY, SESSION_ID);
     localStorage.setItem(visitedKey(SESSION_ID), JSON.stringify([{ x: 0, y: 0 }, { x: 1, y: 0 }]));
     renderApp([{ status: 200, body: MOVED_SESSION_JSON, headers: { ETag: '"2"' } }]);
+    await resumeSavedVoyage();
 
     await waitFor(() => expect(element('[data-field="position"]').textContent).toBe('(1,0)'));
 

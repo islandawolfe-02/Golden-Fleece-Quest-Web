@@ -39,6 +39,18 @@ test.describe('axe finds no serious or critical violations', () => {
     expect(await blockingViolations(page)).toEqual([]);
   });
 
+  test('on the returning title with Resume, including a narrow reduced-motion view', async ({ page }) => {
+    await startReferenceGame(page);
+    await page.setViewportSize({ width: NARROW_WIDTH_PX, height: NARROW_HEIGHT_PX });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+
+    await expect(page.locator('#new-game')).toBeVisible();
+    await expect(page.locator('#resume-voyage')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    expect(await blockingViolations(page)).toEqual([]);
+  });
+
   test('on the voyage', async ({ page }) => {
     await startReferenceGame(page);
 

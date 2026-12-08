@@ -13,6 +13,7 @@ import {
   openPapers,
   REFERENCE_PAGE,
   requestIdOf,
+  resumeSavedVoyage,
   startRandomGame,
   startReferenceGame,
   startSessionByApi,
@@ -98,7 +99,8 @@ test.describe('retries and other tabs', () => {
     const first = await context.newPage();
     const sessionId = await startReferenceGame(first);
     const second = await context.newPage();
-    await second.goto(REFERENCE_PAGE); // the same browser: it resumes the saved voyage
+    await second.goto(REFERENCE_PAGE); // the same browser remembers the saved voyage
+    await resumeSavedVoyage(second);
     await expect(second.locator('#session-id')).toHaveValue(sessionId);
     await expect(second.locator('[data-field="position"]')).toHaveText('(0,0)');
     await clickMove(first, 'east');
@@ -121,6 +123,7 @@ test.describe('retries and other tabs', () => {
     await clickMove(page, 'east');
 
     await page.reload();
+    await resumeSavedVoyage(page);
 
     await expect(page.locator('#session-id')).toHaveValue(sessionId);
     await expect(page.locator('[data-field="position"]')).toHaveText('(1,0)');

@@ -6,7 +6,7 @@ import { useBusy } from './useBusy';
 import { makeOpenActions } from './openActions';
 import { phaseOf, type Phase } from './phase';
 import { useOpenSession } from './useOpenSession';
-import { readSavedVoyageId, rememberOpened, useResumeOnLoad, useSavedVoyageNotes } from './useSavedVoyage';
+import { readSavedVoyageId, rememberOpened, useSavedVoyageNotes } from './useSavedVoyage';
 import { usePreviewBoard } from './usePreviewBoard';
 import { useSessionSnapshot } from './useSessionSnapshot';
 import { useVoyage, type Voyage } from './useVoyage';
@@ -26,8 +26,9 @@ export interface Game {
   savedVoyageKept: boolean;
   forgetSavedVoyage: () => void;
   isBusy: boolean;
-  /** A voyage saved before a reload is being opened again (owner decision D12: no title screen meanwhile). */
-  isResuming: boolean;
+  /** A remembered voyage can be opened from the title without creating a new game. */
+  canResume: boolean;
+  resumeVoyage: () => void;
   /** The server says the voyage is still going (never worked out here) and no 429 or 503 wait is running. */
   canMove: boolean;
   /** Try again must stay locked: a request is running or a wait is on. */
@@ -85,11 +86,7 @@ export function useGame(): Game {
   // '' is never sent: the compass and the seer stay disabled until a session exists.
   const voyage = useVoyage(activeId ?? '', busy, open.error, saved.onGone);
   const { newGame, load, resume } = makeOpenActions(open, voyage, activeId, idText, setIdText, saved);
-  // True from the first render when a saved id exists, so a reload never flashes the title before the voyage appears.
-  const [isResuming, setIsResuming] = useState(() => readSavedVoyageId() !== null);
-  useResumeOnLoad((savedId) => {
-    void resume(savedId).finally(() => setIsResuming(false));
-  });
+  const savedId = readSavedVoyageId();
   const previewBoard = usePreviewBoard(boardId);
   return {
     // The session's own board wins; the preview only fills the chart before a voyage.
@@ -101,7 +98,12 @@ export function useGame(): Game {
     savedVoyageKept: saved.isKept,
     forgetSavedVoyage: saved.forget,
     isBusy: busy.isBusy,
-    isResuming,
+    canResume: savedId !== null,
+    resumeVoyage: () => {
+      if (savedId !== null) {
+        void resume(savedId);
+      }
+    },
     canMove: state?.status === PLAYING && !voyage.isWaiting,
     tryAgainLocked: busy.isBusy || voyage.isWaiting,
     idText,

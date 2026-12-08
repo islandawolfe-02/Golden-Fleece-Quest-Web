@@ -2,7 +2,7 @@
    and the Reset question. Only the movement that answers the player, and none of it under prefers-reduced-motion
    (a 150 ms fade instead). No inline styles: the CSP says style-src 'self'. */
 
-/* The title: a night-navy sea, one fine gold horizon line, the name, and one Play button. */
+/* The title: a night-navy sea, one fine gold horizon line, Play, and Resume when a voyage is saved. */
 .title-screen {
   position: fixed;
   inset: 0;
@@ -29,7 +29,8 @@
   background: linear-gradient(90deg, transparent, var(--color-fleece-gold), transparent);
 }
 
-.title-screen #new-game {
+.title-screen #new-game,
+.title-screen #resume-voyage {
   min-width: 9rem;
   min-height: 3.25rem;
   font-size: 1.25rem;

@@ -1,0 +1,80 @@
+executed on Mac (2026-12-08)
+base commit: 53a63ccad294f39788222a62a9e5184a4e4e5ae6
+working tree: modified, not committed
+The final suite includes an additional busy-state regression check.
+
+command: npm test
+exit: 0
+--- output ---
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <repo>
+
+
+ Test Files  41 passed (41)
+      Tests  414 passed (414)
+   Start at  18:18:58
+   Duration  13.02s (tests 58%, environment 26%, import 9%, setup 6%, transform 2%)
+
+    Isolate  41 workers spawned · ~614ms startup each (spawn + environment, per file)
+             at least ~2.98s faster with isolate: false — reuses workers across files instead of one per file
+
+
+command: npm run lint
+exit: 0
+--- output ---
+
+> golden-fleece-quest-web@0.0.0 lint
+> eslint .
+
+
+command: npm run build
+exit: 0
+--- output ---
+
+> golden-fleece-quest-web@0.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 575 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.27 kB
+dist/assets/index-CrT2L2ud.css   27.51 kB │ gzip:   6.74 kB
+dist/assets/index-Bu_X48y7.js   462.17 kB │ gzip: 148.92 kB
+
+✓ built in 237ms
+
+command: npm run probes
+exit: 0
+--- output ---
+
+> golden-fleece-quest-web@0.0.0 probes
+> bash scripts/run-tests.sh probes
+
+OK   any-probe.ts: failed with @typescript-eslint/no-explicit-any
+OK   non-null-probe.ts: failed with @typescript-eslint/no-non-null-assertion
+OK   magic-number-probe.ts: failed with @typescript-eslint/no-magic-numbers
+OK   brace-probe.ts: failed with curly
+OK   inner-html-probe.tsx: failed with no-restricted-syntax
+OK   eqeqeq-probe.ts: failed with eqeqeq
+OK   nested-ternary-probe.ts: failed with no-nested-ternary
+OK   console-probe.ts: failed with no-console
+OK   eval-probe.ts: failed with no-eval
+OK   implied-eval-probe.ts: failed with no-implied-eval
+OK   new-func-probe.ts: failed with no-new-func
+OK   complexity-probe.ts: failed with complexity
+OK   max-lines-per-function-probe.ts: failed with max-lines-per-function
+OK   max-lines-probe.ts: failed with max-lines
+OK   rules-of-hooks-probe.tsx: failed with react-hooks/rules-of-hooks
+OK   exhaustive-deps-probe.tsx: failed with react-hooks/exhaustive-deps
+OK   allowed-type-literal-ok.ts: passed as required
+OK   implicit-any-probe.ts: failed with TS7006
+PASS probes (18 probes behaved as required)
+
+Additional checks: built-file CSP guard, local-identity guard and diff whitespace check passed.
+No dependency changes; vulnerability audits were not repeated locally.
