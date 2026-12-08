@@ -1,0 +1,79 @@
+executed on Mac (2026-12-08)
+base commit: 53a63ccad294f39788222a62a9e5184a4e4e5ae6
+working tree: modified, not committed
+command: npm test -- tests/unit/titleResumeChoice.test.tsx
+exit: 1
+The four initial acceptance tests failed before the behavior changed.
+--- output ---
+
+> golden-fleece-quest-web@0.0.0 test
+> vitest run tests/unit/titleResumeChoice.test.tsx
+
+
+ RUN  v5.1.2 <repo>
+
+ ❯ tests/unit/titleResumeChoice.test.tsx (4 tests | 4 failed) 94ms
+   × a saved voyage shows Play and Resume voyage without loading it automatically 39ms
+   × keyboard Resume voyage opens the saved session with its exact saved state 36ms
+   × Play with a saved voyage creates a new session without deleting the old one 10ms
+   × a missing saved voyage removes Resume and keeps Play available 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/titleResumeChoice.test.tsx > a saved voyage shows Play and Resume voyage without loading it automatically
+Error: no element matches .title-screen
+ ❯ element tests/support/appScreen.tsx:24:11
+     22|   const found = document.querySelector<HTMLElement>(selector);
+     23|   if (found === null) {
+     24|     throw new Error(`no element matches ${selector}`);
+       |           ^
+     25|   }
+     26|   return found;
+ ❯ tests/unit/titleResumeChoice.test.tsx:17:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/titleResumeChoice.test.tsx > keyboard Resume voyage opens the saved session with its exact saved state
+Error: no element matches #new-game
+ ❯ element tests/support/appScreen.tsx:24:11
+     22|   const found = document.querySelector<HTMLElement>(selector);
+     23|   if (found === null) {
+     24|     throw new Error(`no element matches ${selector}`);
+       |           ^
+     25|   }
+     26|   return found;
+ ❯ tests/unit/titleResumeChoice.test.tsx:31:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/unit/titleResumeChoice.test.tsx > Play with a saved voyage creates a new session without deleting the old one
+Error: no element matches #new-game
+ ❯ element tests/support/appScreen.tsx:24:11
+     22|   const found = document.querySelector<HTMLElement>(selector);
+     23|   if (found === null) {
+     24|     throw new Error(`no element matches ${selector}`);
+       |           ^
+     25|   }
+     26|   return found;
+ ❯ tests/unit/titleResumeChoice.test.tsx:53:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/unit/titleResumeChoice.test.tsx > a missing saved voyage removes Resume and keeps Play available
+Error: no element matches #resume-voyage
+ ❯ element tests/support/appScreen.tsx:24:11
+     22|   const found = document.querySelector<HTMLElement>(selector);
+     23|   if (found === null) {
+     24|     throw new Error(`no element matches ${selector}`);
+       |           ^
+     25|   }
+     26|   return found;
+ ❯ tests/unit/titleResumeChoice.test.tsx:68:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  18:14:45
+   Duration  993ms (environment 44%, import 20%, transform 17%, tests 10%, setup 8%)

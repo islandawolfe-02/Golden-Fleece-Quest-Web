@@ -45,6 +45,16 @@ export function startRandomGame(page: Page): Promise<string> {
   return playFrom(page, RANDOM_PAGE);
 }
 
+/** Opens the remembered voyage only after the player chooses Resume on the title. */
+export async function resumeSavedVoyage(page: Page): Promise<void> {
+  await expect(page.locator('#resume-voyage')).toBeVisible();
+  const loaded = page.waitForResponse((response) => response.url().includes('/api/sessions/') && response.request().method() === 'GET');
+  await page.click('#resume-voyage');
+  expect((await loaded).status()).toBe(200);
+  await page.waitForSelector('#busy', { state: 'hidden' });
+  await page.waitForSelector('.title-screen', { state: 'detached' });
+}
+
 /** Opens the Ship's papers drawer from the menu button (it is closed by default). */
 export async function openPapers(page: Page): Promise<void> {
   await page.click('#papers-toggle');

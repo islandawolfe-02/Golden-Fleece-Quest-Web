@@ -1,0 +1,100 @@
+executed on Mac (2026-12-08)
+base commit: 53a63ccad294f39788222a62a9e5184a4e4e5ae6
+working tree: modified, not committed
+runner: existing disposable desktop runner; the recorded invocation used an external local copy
+selection: reload, two tabs, returning title, Play from title, title screen, Load session
+exit: 0
+14 selected checks per hint mode (success, validation, timeout), 42 total.
+Chromium and WebKit; Firefox skipped locally and remains required in Linux CI.
+Backend test containers and their disposable volume were removed by the runner.
+Harbour TLS image smoke not rerun locally; required CI checks remain pending.
+--- output ---
+Logs: .git/local-docs/gfq-web-desktop-20261208-181856-82780
+SKIP Firefox locally: macOS startup issue; Firefox remains required in Linux CI.
+Checking browser startup before starting the backend...
+PASS chromium startup
+PASS webkit startup
+Running desktop suite: success
+
+Running 14 tests using 1 worker
+
+(node:83363) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/a11y/accessibility.spec.ts:35:3 › axe finds no serious or critical violations › on the title screen (3.4s)
+  ✓   2 [chromium] › tests/a11y/accessibility.spec.ts:42:3 › axe finds no serious or critical violations › on the returning title with Resume, including a narrow reduced-motion view (4.4s)
+  ✓   3 [chromium] › tests/e2e/game.spec.ts:98:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message (2.6s)
+  ✓   4 [chromium] › tests/e2e/game.spec.ts:121:3 › retries and other tabs › reload restores the voyage (2.2s)
+  ✓   5 [chromium] › tests/e2e/layout.spec.ts:5:1 › a reload waits on the title and keyboard Resume preserves the saved voyage (2.2s)
+  ✓   6 [chromium] › tests/e2e/layout.spec.ts:32:1 › Play from a returning title creates a new voyage and keeps the previous one on the server (2.2s)
+  ✓   7 [chromium] › tests/e2e/layout.spec.ts:44:1 › Load session in Ship's papers restores another saved voyage (1.8s)
+(node:83599) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [webkit] › tests/a11y/accessibility.spec.ts:35:3 › axe finds no serious or critical violations › on the title screen (5.3s)
+  ✓   9 [webkit] › tests/a11y/accessibility.spec.ts:42:3 › axe finds no serious or critical violations › on the returning title with Resume, including a narrow reduced-motion view (4.4s)
+  ✓  10 [webkit] › tests/e2e/game.spec.ts:98:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message (3.0s)
+  ✓  11 [webkit] › tests/e2e/game.spec.ts:121:3 › retries and other tabs › reload restores the voyage (2.5s)
+  ✓  12 [webkit] › tests/e2e/layout.spec.ts:5:1 › a reload waits on the title and keyboard Resume preserves the saved voyage (2.4s)
+  ✓  13 [webkit] › tests/e2e/layout.spec.ts:32:1 › Play from a returning title creates a new voyage and keeps the previous one on the server (2.6s)
+  ✓  14 [webkit] › tests/e2e/layout.spec.ts:44:1 › Load session in Ship's papers restores another saved voyage (2.0s)
+
+  14 passed (43.6s)
+  ✓  14 [webkit] › tests/e2e/layout.spec.ts:44:1 › Load session in Ship's papers restores another saved voyage (2.0s)
+
+  14 passed (43.6s)
+Running desktop suite: validation
+
+Running 14 tests using 1 worker
+
+(node:84116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/a11y/accessibility.spec.ts:35:3 › axe finds no serious or critical violations › on the title screen (3.4s)
+  ✓   2 [chromium] › tests/a11y/accessibility.spec.ts:42:3 › axe finds no serious or critical violations › on the returning title with Resume, including a narrow reduced-motion view (4.1s)
+  ✓   3 [chromium] › tests/e2e/game.spec.ts:98:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message (2.6s)
+  ✓   4 [chromium] › tests/e2e/game.spec.ts:121:3 › retries and other tabs › reload restores the voyage (2.2s)
+  ✓   5 [chromium] › tests/e2e/layout.spec.ts:5:1 › a reload waits on the title and keyboard Resume preserves the saved voyage (2.2s)
+  ✓   6 [chromium] › tests/e2e/layout.spec.ts:32:1 › Play from a returning title creates a new voyage and keeps the previous one on the server (2.2s)
+  ✓   7 [chromium] › tests/e2e/layout.spec.ts:44:1 › Load session in Ship's papers restores another saved voyage (1.7s)
+(node:84356) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [webkit] › tests/a11y/accessibility.spec.ts:35:3 › axe finds no serious or critical violations › on the title screen (4.5s)
+  ✓   9 [webkit] › tests/a11y/accessibility.spec.ts:42:3 › axe finds no serious or critical violations › on the returning title with Resume, including a narrow reduced-motion view (4.5s)
+  ✓  10 [webkit] › tests/e2e/game.spec.ts:98:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message (3.1s)
+  ✓  11 [webkit] › tests/e2e/game.spec.ts:121:3 › retries and other tabs › reload restores the voyage (2.5s)
+  ✓  12 [webkit] › tests/e2e/layout.spec.ts:5:1 › a reload waits on the title and keyboard Resume preserves the saved voyage (2.4s)
+  ✓  13 [webkit] › tests/e2e/layout.spec.ts:32:1 › Play from a returning title creates a new voyage and keeps the previous one on the server (2.5s)
+  ✓  14 [webkit] › tests/e2e/layout.spec.ts:44:1 › Load session in Ship's papers restores another saved voyage (2.0s)
+
+  14 passed (42.2s)
+  ✓  14 [webkit] › tests/e2e/layout.spec.ts:44:1 › Load session in Ship's papers restores another saved voyage (2.0s)
+
+  14 passed (42.2s)
+Running desktop suite: timeout
+
+Running 14 tests using 1 worker
+
+(node:84854) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/a11y/accessibility.spec.ts:35:3 › axe finds no serious or critical violations › on the title screen (3.4s)
+  ✓   2 [chromium] › tests/a11y/accessibility.spec.ts:42:3 › axe finds no serious or critical violations › on the returning title with Resume, including a narrow reduced-motion view (4.1s)
+  ✓   3 [chromium] › tests/e2e/game.spec.ts:98:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message (2.5s)
+  ✓   4 [chromium] › tests/e2e/game.spec.ts:121:3 › retries and other tabs › reload restores the voyage (2.1s)
+  ✓   5 [chromium] › tests/e2e/layout.spec.ts:5:1 › a reload waits on the title and keyboard Resume preserves the saved voyage (2.2s)
+  ✓   6 [chromium] › tests/e2e/layout.spec.ts:32:1 › Play from a returning title creates a new voyage and keeps the previous one on the server (2.2s)
+  ✓   7 [chromium] › tests/e2e/layout.spec.ts:44:1 › Load session in Ship's papers restores another saved voyage (1.7s)
+(node:85064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [webkit] › tests/a11y/accessibility.spec.ts:35:3 › axe finds no serious or critical violations › on the title screen (5.2s)
+  ✓   9 [webkit] › tests/a11y/accessibility.spec.ts:42:3 › axe finds no serious or critical violations › on the returning title with Resume, including a narrow reduced-motion view (5.0s)
+  ✓  10 [webkit] › tests/e2e/game.spec.ts:98:3 › retries and other tabs › two tabs: the second tab's move gets 412 and shows the other-tab message (2.9s)
+  ✓  11 [webkit] › tests/e2e/game.spec.ts:121:3 › retries and other tabs › reload restores the voyage (2.5s)
+  ✓  12 [webkit] › tests/e2e/layout.spec.ts:5:1 › a reload waits on the title and keyboard Resume preserves the saved voyage (2.5s)
+  ✓  13 [webkit] › tests/e2e/layout.spec.ts:32:1 › Play from a returning title creates a new voyage and keeps the previous one on the server (2.5s)
+  ✓  14 [webkit] › tests/e2e/layout.spec.ts:44:1 › Load session in Ship's papers restores another saved voyage (2.0s)
+
+  14 passed (43.0s)
+  ✓  14 [webkit] › tests/e2e/layout.spec.ts:44:1 › Load session in Ship's papers restores another saved voyage (2.0s)
+
+  14 passed (43.0s)
+PASS selected desktop suites in all three hint modes
+NOT RERUN: unchanged Harbour TLS smoke (filtered browser run).
+LOCAL FIREFOX SKIPPED; Linux CI Firefox results remain required.

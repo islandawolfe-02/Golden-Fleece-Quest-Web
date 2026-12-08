@@ -8,7 +8,7 @@ import { App } from '../../src/App';
 import { createQueryClient } from '../../src/game/queryClient';
 import { appendCapped, loadShipLog, MAXIMUM_LOG_ENTRIES, shipLogKey, type ShipLogEntry } from '../../src/game/shipLog';
 import { SESSION_STORAGE_KEY } from '../../src/game/storage';
-import { startNewVoyage } from '../support/appScreen';
+import { resumeSavedVoyage, startNewVoyage } from '../support/appScreen';
 import { createFakeApi, type FakeAnswer, type FakeApi } from '../support/fakeApi';
 import { MOVED_SESSION_JSON, REFERENCE_SESSION_JSON } from '../support/sessions';
 
@@ -75,10 +75,11 @@ describe('the stored session id', () => {
     expect(localStorage.getItem(SESSION_STORAGE_KEY)).toBe(SESSION_ID);
   });
 
-  test('on reload the stored session loads and shows the same fields', async () => {
+  test('Resume after reload shows the same saved fields', async () => {
     localStorage.setItem(SESSION_STORAGE_KEY, SESSION_ID);
 
     const fake = renderApp([MOVED]);
+    await resumeSavedVoyage();
 
     await waitFor(() => expect(element('[data-field="position"]').textContent).toBe('(1,0)'));
     expect(element('[data-field="movesRemaining"]').textContent).toBe('5');
@@ -92,6 +93,7 @@ describe('the stored session id', () => {
     localStorage.setItem(SESSION_STORAGE_KEY, SESSION_ID);
 
     renderApp([NOT_FOUND]);
+    await resumeSavedVoyage();
 
     await waitFor(() => expect(element('.resume-note').textContent).toContain('was forgotten'));
     expect(localStorage.getItem(SESSION_STORAGE_KEY)).toBeNull();
@@ -102,6 +104,7 @@ describe('the stored session id', () => {
   test('New game creates a new session and leaves the old one stored on the server', async () => {
     localStorage.setItem(SESSION_STORAGE_KEY, SESSION_ID);
     const fake = renderApp([MOVED, OTHER_START]);
+    await resumeSavedVoyage();
     await waitFor(() => expect(element('[data-field="position"]').textContent).toBe('(1,0)'));
 
     await openVoyage();
@@ -148,6 +151,7 @@ describe('the ship\'s log', () => {
     localStorage.setItem(shipLogKey(SESSION_ID), JSON.stringify([SAVED_ENTRY]));
 
     renderApp([MOVED]);
+    await resumeSavedVoyage();
 
     await waitFor(() => expect(logLines()).toEqual(['Day 1: Moved east to (1,0). 5 moves left.'])); // the saved text is shown as it was saved
     expect(element('.log-resumed').textContent).toBe('Voyage resumed at day 1');
@@ -166,6 +170,7 @@ describe('the ship\'s log', () => {
     localStorage.setItem(SESSION_STORAGE_KEY, SESSION_ID);
     localStorage.setItem(shipLogKey(SESSION_ID), JSON.stringify([SAVED_ENTRY]));
     renderApp([MOVED, OTHER_START]);
+    await resumeSavedVoyage();
     await waitFor(() => expect(element('[data-field="position"]').textContent).toBe('(1,0)'));
 
     await openVoyage();
@@ -178,6 +183,7 @@ describe('the ship\'s log', () => {
     localStorage.setItem(shipLogKey(SESSION_ID), 'this is {not json');
 
     renderApp([MOVED]);
+    await resumeSavedVoyage();
 
     await waitFor(() => expect(element('[data-field="position"]').textContent).toBe('(1,0)'));
     expect(logLines()).toEqual([]);

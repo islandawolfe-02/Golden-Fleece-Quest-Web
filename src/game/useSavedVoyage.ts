@@ -1,5 +1,5 @@
 // What this browser remembers about the active voyage (plan 4.2): its id, so a reload can open it again.
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { isSafeId } from '../api/sessionApi';
 import { forgetVisited } from './fog';
 import { forgetShipLog } from './shipLog';
@@ -21,29 +21,13 @@ export function forgetSavedId(): void {
   removeStored(SESSION_STORAGE_KEY);
 }
 
-/** The saved voyage id with its spaces trimmed (once, here), or null when nothing usable is saved. */
+/** The saved voyage id with its spaces trimmed, or null when nothing usable is saved. */
 export function readSavedVoyageId(): string | null {
   const saved = readStored(SESSION_STORAGE_KEY);
   if (saved === null || saved.trim() === '') {
     return null;
   }
   return saved.trim();
-}
-
-/** Once, when the page loads: opens the saved voyage, if there is one. */
-export function useResumeOnLoad(resume: (savedId: string) => void): void {
-  // A ref, so React's development double run of effects still resumes only once.
-  const hasTried = useRef(false);
-  useEffect(() => {
-    if (hasTried.current) {
-      return;
-    }
-    hasTried.current = true;
-    const savedId = readSavedVoyageId();
-    if (savedId !== null) {
-      resume(savedId);
-    }
-  }, [resume]);
 }
 
 /** What the page says about the voyage saved before a reload: nothing, "it was forgotten", or "it is kept but would not open". */

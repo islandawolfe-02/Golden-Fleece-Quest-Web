@@ -10,7 +10,7 @@ import { shouldLogMove } from '../../src/game/moveOutcome';
 import { loadShipLog, MAXIMUM_LOG_ENTRIES, shipLogKey, type ShipLogEntry } from '../../src/game/shipLog';
 import { SESSION_STORAGE_KEY } from '../../src/game/storage';
 import { readSavedVoyageId, rememberOpened } from '../../src/game/useSavedVoyage';
-import { startNewVoyage } from '../support/appScreen';
+import { resumeSavedVoyage, startNewVoyage } from '../support/appScreen';
 import { createFakeApi, type FakeAnswer, type FakeApi } from '../support/fakeApi';
 import { MOVED_SESSION_JSON, REFERENCE_SESSION_JSON } from '../support/sessions';
 
@@ -168,6 +168,7 @@ describe('items 5 and 6: a saved voyage that cannot be opened', () => {
     localStorage.setItem(SESSION_STORAGE_KEY, SESSION_ID);
 
     renderApp([NOT_FOUND]);
+    await resumeSavedVoyage();
 
     await waitFor(() => expect(element('.resume-note').textContent).toContain('was forgotten'));
     expect(element('#error').textContent).toBe('');
@@ -178,6 +179,7 @@ describe('items 5 and 6: a saved voyage that cannot be opened', () => {
     localStorage.setItem(SESSION_STORAGE_KEY, SESSION_ID);
 
     renderApp([UNAVAILABLE]);
+    await resumeSavedVoyage();
 
     await waitFor(() => expect(element('#error').textContent).toContain('STORE_UNAVAILABLE'));
     expect(localStorage.getItem(SESSION_STORAGE_KEY)).toBe(SESSION_ID);
@@ -193,6 +195,7 @@ describe('items 5 and 6: a saved voyage that cannot be opened', () => {
   test('a successful New game hides the Forget this voyage button', async () => {
     localStorage.setItem(SESSION_STORAGE_KEY, SESSION_ID);
     renderApp([UNAVAILABLE, START_B]);
+    await resumeSavedVoyage();
     await waitFor(() => expect(element('#forget-voyage')).toBeTruthy());
 
     await newGame();

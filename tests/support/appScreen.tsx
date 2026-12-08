@@ -39,6 +39,12 @@ export async function pressPlay(): Promise<ReturnType<typeof userEvent.setup>> {
   return user;
 }
 
+/** Explicitly opens the remembered voyage, including cases where the server refuses it. */
+export async function resumeSavedVoyage(): Promise<void> {
+  await userEvent.setup().click(element('#resume-voyage'));
+  await waitFor(() => expect(element('#busy').hidden).toBe(true));
+}
+
 /**
  * Starts a voyage the way a player does: Play on the title, or Reset (and Abandon, when it asks) once a voyage is open.
  * Waits until the page is no longer busy.
